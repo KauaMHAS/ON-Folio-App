@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Saori.Api/Saori.Api.csproj" />
+  <Project Path="Saori.App/Saori.App.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="Saori.Domain/Saori.Domain.csproj" />
+  <Project Path="Saori.Infrastructure/Saori.Infrastructure.csproj" />
+</Solution>

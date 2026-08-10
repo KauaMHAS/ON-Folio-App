@@ -1,0 +1,6 @@
+@Saori.Api_HostAddress = http://localhost:5073
+
+GET {{Saori.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

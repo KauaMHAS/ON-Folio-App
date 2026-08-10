@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Saori.App\\Saori.App.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Saori.Api\\Saori.Api.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
