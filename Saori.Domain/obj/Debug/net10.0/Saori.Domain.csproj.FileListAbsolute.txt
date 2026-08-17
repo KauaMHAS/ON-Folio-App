@@ -1,0 +1,12 @@
+C:\Users\etechas\Downloads\App\ON-Folio-App\Saori.Domain\bin\Debug\net10.0\Saori.Domain.deps.json
+C:\Users\etechas\Downloads\App\ON-Folio-App\Saori.Domain\bin\Debug\net10.0\Saori.Domain.dll
+C:\Users\etechas\Downloads\App\ON-Folio-App\Saori.Domain\bin\Debug\net10.0\Saori.Domain.pdb
+C:\Users\etechas\Downloads\App\ON-Folio-App\Saori.Domain\obj\Debug\net10.0\Saori.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\etechas\Downloads\App\ON-Folio-App\Saori.Domain\obj\Debug\net10.0\Saori.Domain.AssemblyInfoInputs.cache
+C:\Users\etechas\Downloads\App\ON-Folio-App\Saori.Domain\obj\Debug\net10.0\Saori.Domain.AssemblyInfo.cs
+C:\Users\etechas\Downloads\App\ON-Folio-App\Saori.Domain\obj\Debug\net10.0\Saori.Domain.csproj.CoreCompileInputs.cache
+C:\Users\etechas\Downloads\App\ON-Folio-App\Saori.Domain\obj\Debug\net10.0\Saori.Domain.sourcelink.json
+C:\Users\etechas\Downloads\App\ON-Folio-App\Saori.Domain\obj\Debug\net10.0\Saori.Domain.dll
+C:\Users\etechas\Downloads\App\ON-Folio-App\Saori.Domain\obj\Debug\net10.0\refint\Saori.Domain.dll
+C:\Users\etechas\Downloads\App\ON-Folio-App\Saori.Domain\obj\Debug\net10.0\Saori.Domain.pdb
+C:\Users\etechas\Downloads\App\ON-Folio-App\Saori.Domain\obj\Debug\net10.0\ref\Saori.Domain.dll

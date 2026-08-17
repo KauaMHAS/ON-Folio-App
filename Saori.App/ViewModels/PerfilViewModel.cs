@@ -1,0 +1,44 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Saori.App.Services;
+
+namespace Saori.App.ViewModels;
+
+public partial class PerfilViewModel : ObservableObject
+{
+    private readonly AuthService _authService;
+    public PerfilViewModel(AuthService authService) => _authService = authService;
+
+    [ObservableProperty] private string nome = string.Empty;
+    [ObservableProperty] private string email = string.Empty;
+    [ObservableProperty] private string? cidade;
+    [ObservableProperty] private bool carregando;
+
+    [RelayCommand]
+    private async Task CarregarAsync()
+    {
+        Carregando = true;
+        var perfil = await _authService.ObterPerfilAsync();
+        Carregando = false;
+
+        if (perfil is null) return;
+        Nome = perfil.Nome;
+        Email = perfil.Email;
+        Cidade = perfil.Cidade;
+    }
+
+    [RelayCommand]
+    private async Task SalvarAsync()
+    {
+        Carregando = true;
+        await _authService.AtualizarPerfilAsync(Nome, Cidade);
+        Carregando = false;
+    }
+
+    [RelayCommand]
+    private async Task LogoutAsync()
+    {
+        _authService.Logout();
+        await Shell.Current.GoToAsync("//login");
+    }
+}
