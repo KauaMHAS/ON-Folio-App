@@ -40,7 +40,7 @@ public partial class LoginViewModel : ObservableObject
         if (!sucesso) { MensagemErro = erro ?? "Erro ao fazer login."; return; }
 
         await Shell.Current.GoToAsync("//home");
-    }
+    } 
 
     [RelayCommand]
     private async Task IrParaCadastroAsync() => await Shell.Current.GoToAsync("cadastro");

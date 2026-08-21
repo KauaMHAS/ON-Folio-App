@@ -10,7 +10,7 @@
         "projectUniqueName": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Api\\Saori.Api.csproj",
         "projectName": "Saori.Api",
         "projectPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Api\\Saori.Api.csproj",
-        "packagesPath": "D:\\NUGET_PACKAGES",
+        "packagesPath": "D:\\NugetPackages",
         "outputPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Api\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
@@ -83,6 +83,10 @@
               "suppressParent": "All",
               "target": "Package",
               "version": "[10.0.10, )"
+            },
+            "Microsoft.OpenApi": {
+              "target": "Package",
+              "version": "[2.3.9, 2.3.9]"
             }
           },
           "imports": [
@@ -528,7 +532,7 @@
         "projectUniqueName": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj",
         "projectName": "Saori.Domain",
         "projectPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj",
-        "packagesPath": "D:\\NUGET_PACKAGES",
+        "packagesPath": "D:\\NugetPackages",
         "outputPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
@@ -870,7 +874,7 @@
         "projectUniqueName": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Infrastructure\\Saori.Infrastructure.csproj",
         "projectName": "Saori.Infrastructure",
         "projectPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Infrastructure\\Saori.Infrastructure.csproj",
-        "packagesPath": "D:\\NUGET_PACKAGES",
+        "packagesPath": "D:\\NugetPackages",
         "outputPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [

@@ -11,7 +11,7 @@ public partial class PerfilViewModel : ObservableObject
 
     [ObservableProperty] private string nome = string.Empty;
     [ObservableProperty] private string email = string.Empty;
-    [ObservableProperty] private string? cidade;
+    [ObservableProperty] private int pontos;
     [ObservableProperty] private bool carregando;
 
     [RelayCommand]
@@ -24,14 +24,14 @@ public partial class PerfilViewModel : ObservableObject
         if (perfil is null) return;
         Nome = perfil.Nome;
         Email = perfil.Email;
-        Cidade = perfil.Cidade;
+        Pontos = perfil.Pontos;
     }
 
     [RelayCommand]
     private async Task SalvarAsync()
     {
         Carregando = true;
-        await _authService.AtualizarPerfilAsync(Nome, Cidade);
+        await _authService.AtualizarPerfilAsync(Nome);
         Carregando = false;
     }
 

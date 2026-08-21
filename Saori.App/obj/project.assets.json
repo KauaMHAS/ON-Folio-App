@@ -42533,7 +42533,7 @@
     ]
   },
   "packageFolders": {
-    "D:\\NUGET_PACKAGES": {},
+    "D:\\NugetPackages": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
@@ -42542,7 +42542,7 @@
       "projectUniqueName": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
       "projectName": "Saori.App",
       "projectPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
-      "packagesPath": "D:\\NUGET_PACKAGES",
+      "packagesPath": "D:\\NugetPackages",
       "outputPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.App\\obj\\",
       "projectStyle": "PackageReference",
       "crossTargeting": true,

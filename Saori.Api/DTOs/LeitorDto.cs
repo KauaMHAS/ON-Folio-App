@@ -1,0 +1,11 @@
+﻿namespace Saori.Api.DTOs
+{
+    public class LeitorDto
+    {
+        public int IdLeitor { get; set; }
+        public string Nome { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public int Pontos { get; set; }
+    }
+
+}

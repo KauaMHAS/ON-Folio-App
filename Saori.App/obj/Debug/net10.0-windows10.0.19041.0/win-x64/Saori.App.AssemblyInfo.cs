@@ -18,7 +18,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Saori.App")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+cfdcd29c1c522a19df79ab301aeb3a1d4380b4a7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+f67e382ffc05c990ba1fab2d5e32c9b310e6c209")]
 [assembly: System.Reflection.AssemblyProductAttribute("Saori.App")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Saori.App")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

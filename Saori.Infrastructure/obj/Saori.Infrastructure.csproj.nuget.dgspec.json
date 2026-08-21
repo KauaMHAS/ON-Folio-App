@@ -10,7 +10,7 @@
         "projectUniqueName": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj",
         "projectName": "Saori.Domain",
         "projectPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj",
-        "packagesPath": "D:\\NUGET_PACKAGES",
+        "packagesPath": "D:\\NugetPackages",
         "outputPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
@@ -352,7 +352,7 @@
         "projectUniqueName": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Infrastructure\\Saori.Infrastructure.csproj",
         "projectName": "Saori.Infrastructure",
         "projectPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Infrastructure\\Saori.Infrastructure.csproj",
-        "packagesPath": "D:\\NUGET_PACKAGES",
+        "packagesPath": "D:\\NugetPackages",
         "outputPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [

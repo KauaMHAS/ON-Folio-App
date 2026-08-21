@@ -6,7 +6,6 @@ namespace Saori.Infrastructure.Data
     public class SaoriDbContext : DbContext
     {
         public SaoriDbContext(DbContextOptions<SaoriDbContext> options) : base(options) { }
-
         public DbSet<Leitor> Leitores => Set<Leitor>();
         public DbSet<ListaDesejos> ListasDesejos => Set<ListaDesejos>();
         public DbSet<Livro> Livros => Set<Livro>();
@@ -23,6 +22,7 @@ namespace Saori.Infrastructure.Data
             // ===== Chaves primárias (nomes de coluna fiéis ao DER) =====
             modelBuilder.Entity<Leitor>().HasKey(l => l.IdLeitor);
             modelBuilder.Entity<Leitor>().Property(l => l.IdLeitor).HasColumnName("id_leitor");
+            modelBuilder.Entity<Leitor>().HasIndex(l => l.Email).IsUnique();
 
             modelBuilder.Entity<Livro>().HasKey(l => l.IdLivro);
             modelBuilder.Entity<Livro>().Property(l => l.IdLivro).HasColumnName("id_livro");

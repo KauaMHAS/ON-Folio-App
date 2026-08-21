@@ -800,7 +800,7 @@
           }
         }
       },
-      "Microsoft.OpenApi/2.0.0": {
+      "Microsoft.OpenApi/2.3.9": {
         "type": "package",
         "compile": {
           "lib/net8.0/Microsoft.OpenApi.dll": {
@@ -2813,10 +2813,10 @@
         "microsoft.identitymodel.tokens.nuspec"
       ]
     },
-    "Microsoft.OpenApi/2.0.0": {
-      "sha512": "GGYLfzV/G/ct80OZ45JxnWP7NvMX1BCugn/lX7TH5o0lcVaviavsLMTxmFV2AybXWjbi3h6FF1vgZiTK6PXndw==",
+    "Microsoft.OpenApi/2.3.9": {
+      "sha512": "ILwsyAMvb64TTrjo5qix4jUtNeedxlCBW6htGarLGC3hFKDr3215HYi4J+j2y5wEGiR0X1asgXnB0ZV8DfcoVg==",
       "type": "package",
-      "path": "microsoft.openapi/2.0.0",
+      "path": "microsoft.openapi/2.3.9",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -2827,7 +2827,7 @@
         "lib/netstandard2.0/Microsoft.OpenApi.dll",
         "lib/netstandard2.0/Microsoft.OpenApi.pdb",
         "lib/netstandard2.0/Microsoft.OpenApi.xml",
-        "microsoft.openapi.2.0.0.nupkg.sha512",
+        "microsoft.openapi.2.3.9.nupkg.sha512",
         "microsoft.openapi.nuspec"
       ]
     },
@@ -3288,12 +3288,13 @@
       "Microsoft.AspNetCore.OpenApi >= 10.0.10",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.10",
       "Microsoft.EntityFrameworkCore.Tools >= 10.0.10",
+      "Microsoft.OpenApi >= 2.3.9 <= 2.3.9",
       "Saori.Domain >= 1.0.0",
       "Saori.Infrastructure >= 1.0.0"
     ]
   },
   "packageFolders": {
-    "D:\\NUGET_PACKAGES": {},
+    "D:\\NugetPackages": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
@@ -3302,7 +3303,7 @@
       "projectUniqueName": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Api\\Saori.Api.csproj",
       "projectName": "Saori.Api",
       "projectPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Api\\Saori.Api.csproj",
-      "packagesPath": "D:\\NUGET_PACKAGES",
+      "packagesPath": "D:\\NugetPackages",
       "outputPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Api\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
@@ -3375,6 +3376,10 @@
             "suppressParent": "All",
             "target": "Package",
             "version": "[10.0.10, )"
+          },
+          "Microsoft.OpenApi": {
+            "target": "Package",
+            "version": "[2.3.9, 2.3.9]"
           }
         },
         "imports": [
@@ -3819,7 +3824,7 @@
       "code": "NU1903",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc",
+      "message": "Package 'Microsoft.OpenApi' 2.3.9 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc",
       "libraryId": "Microsoft.OpenApi",
       "targetGraphs": [
         "net10.0"

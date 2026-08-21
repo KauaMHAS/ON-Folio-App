@@ -10,7 +10,7 @@
         "projectUniqueName": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
         "projectName": "Saori.App",
         "projectPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
-        "packagesPath": "D:\\NUGET_PACKAGES",
+        "packagesPath": "D:\\NugetPackages",
         "outputPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.App\\obj\\",
         "projectStyle": "PackageReference",
         "crossTargeting": true,

@@ -34,19 +34,19 @@ public class AuthController : ControllerBase
         if (string.IsNullOrWhiteSpace(dto.Senha) || dto.Senha.Length < 6)
             return BadRequest(new { erro = "Senha deve ter no mínimo 6 caracteres." });
 
-        var jaExiste = await _db.Usuarios.AnyAsync(u => u.Email == emailNormalizado);
+        var jaExiste = await _db.Leitores.AnyAsync(l => l.Email == emailNormalizado);
         if (jaExiste)
             return Conflict(new { erro = "Este e-mail já está cadastrado." });
 
-        var usuario = new Usuario
+        var leitor = new Leitor
         {
             Nome = dto.Nome.Trim(),
             Email = emailNormalizado,
-            SenhaHash = BCrypt.Net.BCrypt.HashPassword(dto.Senha),
-            Cidade = dto.Cidade
+            Senha = BCrypt.Net.BCrypt.HashPassword(dto.Senha), // guarda o HASH, nunca a senha em texto puro
+            Pontos = 0
         };
 
-        _db.Usuarios.Add(usuario);
+        _db.Leitores.Add(leitor);
         await _db.SaveChangesAsync();
 
         return StatusCode(201, new { mensagem = "Conta criada com sucesso!" });
@@ -56,16 +56,16 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> Login(LoginRequestDto dto)
     {
         var emailNormalizado = dto.Email.Trim().ToLower();
-        var usuario = await _db.Usuarios.FirstOrDefaultAsync(u => u.Email == emailNormalizado);
+        var leitor = await _db.Leitores.FirstOrDefaultAsync(l => l.Email == emailNormalizado);
 
-        if (usuario is null || !BCrypt.Net.BCrypt.Verify(dto.Senha, usuario.SenhaHash))
+        if (leitor is null || !BCrypt.Net.BCrypt.Verify(dto.Senha, leitor.Senha))
             return Unauthorized(new { erro = "E-mail ou senha incorretos." });
 
         var claims = new[]
         {
-            new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
-            new Claim(ClaimTypes.Email, usuario.Email),
-            new Claim(ClaimTypes.Name, usuario.Nome)
+            new Claim(ClaimTypes.NameIdentifier, leitor.IdLeitor.ToString()),
+            new Claim(ClaimTypes.Email, leitor.Email),
+            new Claim(ClaimTypes.Name, leitor.Nome)
         };
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!));
@@ -82,13 +82,12 @@ public class AuthController : ControllerBase
         return Ok(new LoginResponseDto
         {
             Token = new JwtSecurityTokenHandler().WriteToken(token),
-            Usuario = new UsuarioDto
+            Leitor = new LeitorDto
             {
-                Id = usuario.Id,
-                Nome = usuario.Nome,
-                Email = usuario.Email,
-                Cidade = usuario.Cidade,
-                DataCadastro = usuario.DataCadastro
+                IdLeitor = leitor.IdLeitor,
+                Nome = leitor.Nome,
+                Email = leitor.Email,
+                Pontos = leitor.Pontos
             }
         });
     }

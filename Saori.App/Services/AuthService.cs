@@ -36,6 +36,15 @@ public class AuthService
         return (true, null);
     }
 
+    public async Task<Leitor?> ObterPerfilAsync()
+    {
+        await AnexarTokenAsync();
+        var resposta = await _http.GetAsync("api/leitores/perfil");
+        return resposta.IsSuccessStatusCode
+            ? await resposta.Content.ReadFromJsonAsync<Leitor>()
+            : null;
+    }
+
     public async Task<bool> EstaLogadoAsync()
     {
         var token = await SecureStorage.GetAsync(TokenKey);
@@ -55,20 +64,11 @@ public class AuthService
         _http.DefaultRequestHeaders.Authorization = null;
     }
 
-    public async Task<UsuarioDto?> ObterPerfilAsync()
+    public async Task<bool> AtualizarPerfilAsync(string nome)
     {
         await AnexarTokenAsync();
-        var resposta = await _http.GetAsync("api/usuarios/perfil");
-        return resposta.IsSuccessStatusCode
-            ? await resposta.Content.ReadFromJsonAsync<UsuarioDto>()
-            : null;
-    }
-
-    public async Task<bool> AtualizarPerfilAsync(string nome, string? cidade)
-    {
-        await AnexarTokenAsync();
-        var resposta = await _http.PutAsJsonAsync("api/usuarios/perfil",
-            new AtualizarPerfilRequest { Nome = nome, Cidade = cidade });
+        var resposta = await _http.PutAsJsonAsync("api/leitores/perfil",
+            new AtualizarPerfilRequest { Nome = nome });
         return resposta.IsSuccessStatusCode;
     }
 }

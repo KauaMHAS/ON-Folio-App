@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Saori.App.ViewModels"
+             x:Class="Saori.App.Views.CadastroPage"
+             x:DataType="vm:CadastroViewModel"
+             Title="Criar conta">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
+            <Label Text="Criar conta" FontSize="28" FontAttributes="Bold" />
+
+            <Entry Placeholder="Nome completo" Text="{Binding Nome}" />
+            <Entry Placeholder="E-mail" Text="{Binding Email}" Keyboard="Email" />
+            <Entry Placeholder="Senha" Text="{Binding Senha}" IsPassword="True" />
+            <Entry Placeholder="Confirmar senha" Text="{Binding ConfirmarSenha}" IsPassword="True" />
+
+            <Label Text="{Binding MensagemErro}" TextColor="Red" IsVisible="{Binding TemErro}" />
+
+            <Button Text="Criar conta" Command="{Binding CriarContaCommand}" />
+            <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,11 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\Saori.Api",
+    "\\Saori.Api\\Controllers",
+    "\\Saori.Domain",
+    "\\Saori.Domain\\Entities"
+  ],
+  "SelectedNode": "\\Saori.Api\\Controllers\\AuthController.cs",
+  "PreviewInSolutionExplorer": false
+}

@@ -8,7 +8,7 @@
     "net10.0": []
   },
   "packageFolders": {
-    "D:\\NUGET_PACKAGES": {},
+    "D:\\NugetPackages": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
@@ -17,7 +17,7 @@
       "projectUniqueName": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj",
       "projectName": "Saori.Domain",
       "projectPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj",
-      "packagesPath": "D:\\NUGET_PACKAGES",
+      "packagesPath": "D:\\NugetPackages",
       "outputPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Domain\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
