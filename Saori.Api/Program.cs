@@ -15,7 +15,12 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<SaoriDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("SaoriDb")));
 
-var jwtKey = builder.Configuration["Jwt:Key"]!;
+var jwtKey = builder.Configuration["Jwt:Key"]
+    ?? throw new InvalidOperationException("Configuração 'Jwt:Key' não encontrada no appsettings.json.");
+var jwtIssuer = builder.Configuration["Jwt:Issuer"]
+    ?? throw new InvalidOperationException("Configuração 'Jwt:Issuer' não encontrada no appsettings.json.");
+var jwtAudience = builder.Configuration["Jwt:Audience"]
+    ?? throw new InvalidOperationException("Configuração 'Jwt:Audience' não encontrada no appsettings.json.");
 
 builder.Services.AddAuthentication(options =>
 {
@@ -30,8 +35,8 @@ builder.Services.AddAuthentication(options =>
         ValidateAudience = true,
         ValidateLifetime = true,
         ValidateIssuerSigningKey = true,
-        ValidIssuer = builder.Configuration["Jwt:Issuer"],
-        ValidAudience = builder.Configuration["Jwt:Audience"],
+        ValidIssuer = jwtIssuer,
+        ValidAudience = jwtAudience,
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
     };
 });
@@ -39,8 +44,7 @@ builder.Services.AddAuthentication(options =>
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
-app.UseAuthentication(); // confirma QUEM é o usuário
-app.UseAuthorization();  // confirma O QUE ele pode fazer
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -49,7 +53,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.UseAuthorization();
+app.UseAuthentication(); // confirma QUEM é o usuário
+app.UseAuthorization();  // confirma O QUE ele pode fazer
 
 app.MapControllers();
 
