@@ -1,13 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
+using System.Numerics;
 
 namespace Saori.Domain.Entities
 {
     public class Troca
     {
         public int IdTroca { get; set; }
-        public int PontosGerados { get; set; }
+        public int? PontosGerados { get; set; }
         public DateTime? DataRetirada { get; set; }
         public DateTime? DataEntrega { get; set; }
 
@@ -17,7 +16,7 @@ namespace Saori.Domain.Entities
         public int LeitorId { get; set; }
         public Leitor Leitor { get; set; } = null!;
 
-        public int LivroId { get; set; }
-        public Livro Livro { get; set; } = null!;
+        // Uma Troca pode envolver vários Livros ao mesmo tempo
+        public ICollection<Livro> Livros { get; set; } = new List<Livro>();
     }
 }

@@ -1,11 +1,15 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Saori.Domain.Entities;
+using Saori.Domain.Entities;
+using System.Numerics;
 
 namespace Saori.Infrastructure.Data
 {
     public class SaoriDbContext : DbContext
     {
         public SaoriDbContext(DbContextOptions<SaoriDbContext> options) : base(options) { }
+
         public DbSet<Leitor> Leitores => Set<Leitor>();
         public DbSet<ListaDesejos> ListasDesejos => Set<ListaDesejos>();
         public DbSet<Livro> Livros => Set<Livro>();
@@ -19,13 +23,28 @@ namespace Saori.Infrastructure.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // ===== Chaves primárias (nomes de coluna fiéis ao DER) =====
+            // ===== Nomes de tabela (batem com o script SQL, tudo minúsculo) =====
+            modelBuilder.Entity<Leitor>().ToTable("leitor");
+            modelBuilder.Entity<ListaDesejos>().ToTable("lista_desejos");
+            modelBuilder.Entity<Livro>().ToTable("livro");
+            modelBuilder.Entity<StatusLivro>().ToTable("status_livro");
+            modelBuilder.Entity<Troca>().ToTable("troca");
+            modelBuilder.Entity<StatusTroca>().ToTable("status_troca");
+            modelBuilder.Entity<Reserva>().ToTable("reserva");
+            modelBuilder.Entity<Notificacao>().ToTable("notificacao");
+            modelBuilder.Entity<Instituicao>().ToTable("instituicao");
+            modelBuilder.Entity<PontoTroca>().ToTable("ponto_troca");
+
+            // ===== Chaves primárias =====
             modelBuilder.Entity<Leitor>().HasKey(l => l.IdLeitor);
             modelBuilder.Entity<Leitor>().Property(l => l.IdLeitor).HasColumnName("id_leitor");
             modelBuilder.Entity<Leitor>().HasIndex(l => l.Email).IsUnique();
 
             modelBuilder.Entity<Livro>().HasKey(l => l.IdLivro);
             modelBuilder.Entity<Livro>().Property(l => l.IdLivro).HasColumnName("id_livro");
+            modelBuilder.Entity<Livro>().Property(l => l.ListaDesejosId).HasColumnName("id_lista_desejos");
+            modelBuilder.Entity<Livro>().Property(l => l.StatusLivroId).HasColumnName("status_livro");
+            modelBuilder.Entity<Livro>().Property(l => l.TrocaId).HasColumnName("id_troca");
 
             modelBuilder.Entity<StatusLivro>().HasKey(s => s.StatusLivroId);
             modelBuilder.Entity<StatusLivro>().Property(s => s.StatusLivroId).HasColumnName("status_livro");
@@ -35,19 +54,29 @@ namespace Saori.Infrastructure.Data
 
             modelBuilder.Entity<Troca>().HasKey(t => t.IdTroca);
             modelBuilder.Entity<Troca>().Property(t => t.IdTroca).HasColumnName("id_troca");
+            modelBuilder.Entity<Troca>().Property(t => t.IdStatusTroca).HasColumnName("id_status_troca");
+            modelBuilder.Entity<Troca>().Property(t => t.LeitorId).HasColumnName("id_leitor");
 
             modelBuilder.Entity<Reserva>().HasKey(r => r.IdReserva);
             modelBuilder.Entity<Reserva>().Property(r => r.IdReserva).HasColumnName("id_reserva");
+            modelBuilder.Entity<Reserva>().Property(r => r.LeitorId).HasColumnName("id_leitor");
+            modelBuilder.Entity<Reserva>().Property(r => r.PontoTrocaId).HasColumnName("id_ponto_troca");
 
             modelBuilder.Entity<Notificacao>().HasKey(n => n.IdNotificacao);
             modelBuilder.Entity<Notificacao>().Property(n => n.IdNotificacao).HasColumnName("id_notificacao");
+            modelBuilder.Entity<Notificacao>().Property(n => n.LeitorId).HasColumnName("id_leitor");
 
             modelBuilder.Entity<Instituicao>().HasKey(i => i.IdInstituicao);
             modelBuilder.Entity<Instituicao>().Property(i => i.IdInstituicao).HasColumnName("id_instituicao");
 
-            // PontoTroca: PK reaproveita o nome "id_troca" (confirmado, não é erro)
+            // PontoTroca: a PK real da tabela é "id_ponto_troca" (renomeada no script
+            // para não colidir com a PK de Troca) — a propriedade C# continua se
+            // chamando IdTroca, só o nome da COLUNA no banco é diferente.
             modelBuilder.Entity<PontoTroca>().HasKey(p => p.IdTroca);
-            modelBuilder.Entity<PontoTroca>().Property(p => p.IdTroca).HasColumnName("id_troca");
+            modelBuilder.Entity<PontoTroca>().Property(p => p.IdTroca).HasColumnName("id_ponto_troca");
+            modelBuilder.Entity<PontoTroca>().Property(p => p.InstituicaoId).HasColumnName("id_instituicao");
+
+            modelBuilder.Entity<ListaDesejos>().Property(ld => ld.LeitorId).HasColumnName("id_leitor");
 
             // ===== Leitor <-> ListaDesejos (1:1) =====
             modelBuilder.Entity<ListaDesejos>()
@@ -57,19 +86,11 @@ namespace Saori.Infrastructure.Data
                 .OnDelete(DeleteBehavior.Cascade);
 
             // ===== ListaDesejos "contém" Livro (0,n) =====
-            // Restrict: evita 2º caminho de cascade até Livro (o direto é via Leitor dono)
             modelBuilder.Entity<Livro>()
                 .HasOne(l => l.ListaDesejos)
                 .WithMany(ld => ld.Livros)
                 .HasForeignKey(l => l.ListaDesejosId)
                 .OnDelete(DeleteBehavior.Restrict);
-
-            // ===== Livro -> Leitor (dono) =====
-            modelBuilder.Entity<Livro>()
-                .HasOne(l => l.Leitor)
-                .WithMany(l => l.Livros)
-                .HasForeignKey(l => l.LeitorId)
-                .OnDelete(DeleteBehavior.Cascade);
 
             // ===== Livro -> StatusLivro =====
             modelBuilder.Entity<Livro>()
@@ -77,6 +98,14 @@ namespace Saori.Infrastructure.Data
                 .WithMany(s => s.Livros)
                 .HasForeignKey(l => l.StatusLivroId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            // ===== Livro -> Troca (envolve, 0..1) =====
+            // Se a Troca for apagada, o Livro só perde a associação (não é apagado junto)
+            modelBuilder.Entity<Livro>()
+                .HasOne(l => l.Troca)
+                .WithMany(t => t.Livros)
+                .HasForeignKey(l => l.TrocaId)
+                .OnDelete(DeleteBehavior.SetNull);
 
             // ===== Troca -> StatusTroca =====
             modelBuilder.Entity<Troca>()
@@ -91,23 +120,6 @@ namespace Saori.Infrastructure.Data
                 .WithMany(l => l.Trocas)
                 .HasForeignKey(t => t.LeitorId)
                 .OnDelete(DeleteBehavior.Cascade);
-
-            // ===== Troca -> Livro (envolve) =====
-            // Restrict: evita 2º caminho de cascade (Leitor -> Livro -> Troca) conflitando
-            // com o caminho direto Leitor -> Troca
-            modelBuilder.Entity<Troca>()
-                .HasOne(t => t.Livro)
-                .WithMany(l => l.Trocas)
-                .HasForeignKey(t => t.LivroId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            // Regra de negócio: um livro só pode estar em UMA troca ativa por vez.
-            // Índice único filtrado — permite histórico (várias trocas concluídas/canceladas
-            // pro mesmo livro), mas barra duas trocas simultâneas em aberto.
-            modelBuilder.Entity<Troca>()
-                .HasIndex(t => t.LivroId)
-                .HasFilter("[id_status_troca] IN (SELECT id_status_troca FROM status_troca WHERE descricao NOT IN ('Concluida','Cancelada'))")
-                .IsUnique(false); // ver nota abaixo
 
             // ===== Leitor -> Reserva (faz) =====
             modelBuilder.Entity<Reserva>()
@@ -137,20 +149,9 @@ namespace Saori.Infrastructure.Data
                 .HasForeignKey(p => p.InstituicaoId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // ===== Seed inicial dos status =====
-            modelBuilder.Entity<StatusLivro>().HasData(
-                new StatusLivro { StatusLivroId = "Disponivel" },
-                new StatusLivro { StatusLivroId = "Reservado" },
-                new StatusLivro { StatusLivroId = "EmTroca" },
-                new StatusLivro { StatusLivroId = "Indisponivel" }
-            );
-
-            modelBuilder.Entity<StatusTroca>().HasData(
-                new StatusTroca { IdStatusTroca = 1, Descricao = "Agendada" },
-                new StatusTroca { IdStatusTroca = 2, Descricao = "EmAndamento" },
-                new StatusTroca { IdStatusTroca = 3, Descricao = "Concluida" },
-                new StatusTroca { IdStatusTroca = 4, Descricao = "Cancelada" }
-            );
+            // Regra de negócio: um livro só pode estar em UMA troca ativa por vez
+            // (esse índice não é criado automaticamente pelo EF sem migrations —
+            // se quiser essa regra valendo, crie o índice direto no SQL também)
         }
     }
 }
