@@ -1,0 +1,248 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Saori.App</name>
+    </assembly>
+    <members>
+        <member name="T:Saori.App.ViewModels.CadastroLivroViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroLivroViewModel.Titulo">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroLivroViewModel.titulo"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroLivroViewModel.Autor">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroLivroViewModel.autor"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroLivroViewModel.Genero">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroLivroViewModel.genero"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroLivroViewModel.Estado">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroLivroViewModel.estado"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroLivroViewModel.FotoPreview">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroLivroViewModel.fotoPreview"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroLivroViewModel.MensagemErro">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroLivroViewModel.mensagemErro"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroLivroViewModel.Carregando">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroLivroViewModel.carregando"/>
+        </member>
+        <member name="F:Saori.App.ViewModels.CadastroLivroViewModel.escolherFotoCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.CadastroLivroViewModel.EscolherFotoCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroLivroViewModel.EscolherFotoCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.CadastroLivroViewModel.EscolherFotoAsync"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.CadastroLivroViewModel.tirarFotoCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.CadastroLivroViewModel.TirarFotoCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroLivroViewModel.TirarFotoCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.CadastroLivroViewModel.TirarFotoAsync"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.CadastroLivroViewModel.cadastrarCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.CadastroLivroViewModel.CadastrarCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroLivroViewModel.CadastrarCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.CadastroLivroViewModel.CadastrarAsync"/>.</summary>
+        </member>
+        <member name="T:Saori.App.ViewModels.CadastroViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroViewModel.Nome">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroViewModel.nome"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroViewModel.Email">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroViewModel.email"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroViewModel.Senha">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroViewModel.senha"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroViewModel.ConfirmarSenha">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroViewModel.confirmarSenha"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroViewModel.MensagemErro">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroViewModel.mensagemErro"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroViewModel.Carregando">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroViewModel.carregando"/>
+        </member>
+        <member name="F:Saori.App.ViewModels.CadastroViewModel.criarContaCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.CadastroViewModel.CriarContaCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroViewModel.CriarContaCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.CadastroViewModel.CriarContaAsync"/>.</summary>
+        </member>
+        <member name="T:Saori.App.ViewModels.LoginViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:Saori.App.ViewModels.LoginViewModel.Email">
+            <inheritdoc cref="F:Saori.App.ViewModels.LoginViewModel.email"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.LoginViewModel.Senha">
+            <inheritdoc cref="F:Saori.App.ViewModels.LoginViewModel.senha"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.LoginViewModel.MensagemErro">
+            <inheritdoc cref="F:Saori.App.ViewModels.LoginViewModel.mensagemErro"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.LoginViewModel.Carregando">
+            <inheritdoc cref="F:Saori.App.ViewModels.LoginViewModel.carregando"/>
+        </member>
+        <member name="F:Saori.App.ViewModels.LoginViewModel.entrarCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.LoginViewModel.EntrarCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.LoginViewModel.EntrarCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.LoginViewModel.EntrarAsync"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.LoginViewModel.irParaCadastroCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.LoginViewModel.IrParaCadastroCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.LoginViewModel.IrParaCadastroCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.LoginViewModel.IrParaCadastroAsync"/>.</summary>
+        </member>
+        <member name="T:Saori.App.ViewModels.PerfilViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:Saori.App.ViewModels.PerfilViewModel.Nome">
+            <inheritdoc cref="F:Saori.App.ViewModels.PerfilViewModel.nome"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.PerfilViewModel.Email">
+            <inheritdoc cref="F:Saori.App.ViewModels.PerfilViewModel.email"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.PerfilViewModel.Pontos">
+            <inheritdoc cref="F:Saori.App.ViewModels.PerfilViewModel.pontos"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.PerfilViewModel.Carregando">
+            <inheritdoc cref="F:Saori.App.ViewModels.PerfilViewModel.carregando"/>
+        </member>
+        <member name="F:Saori.App.ViewModels.PerfilViewModel.carregarCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.PerfilViewModel.CarregarCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.PerfilViewModel.CarregarCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.PerfilViewModel.CarregarAsync"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.PerfilViewModel.salvarCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.PerfilViewModel.SalvarCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.PerfilViewModel.SalvarCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.PerfilViewModel.SalvarAsync"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.PerfilViewModel.logoutCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.PerfilViewModel.LogoutCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.PerfilViewModel.LogoutCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.PerfilViewModel.LogoutAsync"/>.</summary>
+        </member>
+        <member name="T:Saori.App.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Titulo">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Titulo" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Autor">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Autor" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Genero">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Genero" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Estado">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Estado" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.FotoPreview">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "FotoPreview" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.MensagemErro">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "MensagemErro" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TemErro">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TemErro" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Carregando">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Carregando" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Nome">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Nome" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Email">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Email" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Senha">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Senha" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ConfirmarSenha">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ConfirmarSenha" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PodeEnviar">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PodeEnviar" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Pontos">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Pontos" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Titulo">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Titulo" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Autor">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Autor" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Genero">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Genero" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Estado">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Estado" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.FotoPreview">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "FotoPreview" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.MensagemErro">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "MensagemErro" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TemErro">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TemErro" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Carregando">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Carregando" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Nome">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Nome" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Email">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Email" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Senha">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Senha" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ConfirmarSenha">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ConfirmarSenha" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PodeEnviar">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PodeEnviar" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Pontos">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Pontos" generated properties.</summary>
+        </member>
+    </members>
+</doc>

@@ -52,7 +52,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
+app.UseStaticFiles();
 app.UseAuthentication(); // confirma QUEM é o usuário
 app.UseAuthorization();  // confirma O QUE ele pode fazer
 

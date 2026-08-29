@@ -47,6 +47,17 @@ public class AuthController : ControllerBase
         };
 
         _db.Leitores.Add(leitor);
+
+        await _db.SaveChangesAsync();
+
+        // Toda conta precisa de uma ListaDesejos própria desde a criação
+        _db.ListasDesejos.Add(new ListaDesejos
+        {
+            DataCriacao = DateTime.UtcNow,
+            LeitorId = leitor.IdLeitor
+        });
+
+
         await _db.SaveChangesAsync();
 
         return StatusCode(201, new { mensagem = "Conta criada com sucesso!" });

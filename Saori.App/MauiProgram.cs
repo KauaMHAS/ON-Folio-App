@@ -32,7 +32,9 @@ namespace Saori.App
             });
 
             builder.Services.AddSingleton<AuthService>();
-
+            builder.Services.AddSingleton<LivroService>();
+            builder.Services.AddTransient<CadastroLivroViewModel>();
+            builder.Services.AddTransient<CadastroLivroPage>();
             builder.Services.AddTransient<LoginViewModel>();
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<CadastroViewModel>();

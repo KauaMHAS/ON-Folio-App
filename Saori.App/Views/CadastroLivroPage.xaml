@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Saori.App.ViewModels"
+             x:Class="Saori.App.Views.CadastroLivroPage"
+             x:DataType="vm:CadastroLivroViewModel"
+             Title="Cadastrar Livro">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Border StrokeShape="RoundRectangle 12" HeightRequest="180" BackgroundColor="#F3F0FA">
+                <Image Source="{Binding FotoPreview}" Aspect="AspectFill" />
+            </Border>
+
+            <HorizontalStackLayout Spacing="12">
+                <Button Text="Escolher da galeria" Command="{Binding EscolherFotoCommand}" />
+                <Button Text="Tirar foto" Command="{Binding TirarFotoCommand}" />
+            </HorizontalStackLayout>
+
+            <Entry Placeholder="Título" Text="{Binding Titulo}" />
+            <Entry Placeholder="Autor" Text="{Binding Autor}" />
+            <Entry Placeholder="Gênero" Text="{Binding Genero}" />
+
+            <Picker Title="Estado de conservação" SelectedItem="{Binding Estado}">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Novo</x:String>
+                        <x:String>Seminovo</x:String>
+                        <x:String>Usado</x:String>
+                        <x:String>Danificado</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Label Text="{Binding MensagemErro}" TextColor="Red" IsVisible="{Binding TemErro}" />
+
+            <Button Text="Cadastrar" Command="{Binding CadastrarCommand}" />
+            <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
