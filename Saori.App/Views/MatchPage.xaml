@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Saori.App.ViewModels"
+             xmlns:models="clr-namespace:Saori.App.Models.MatchModels"
+             x:Class="Saori.App.Views.MatchPage"
+             x:DataType="vm:MatchViewModel"
+             Title="Matches">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="24" RowSpacing="12">
+
+        <Button Grid.Row="0" Text="Buscar novos matches" Command="{Binding BuscarNovosCommand}" />
+        <Label Grid.Row="1" Text="{Binding MensagemStatus}" TextColor="Purple" HorizontalOptions="Center" />
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Matches}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:MatchDto">
+                    <Border StrokeShape="RoundRectangle 12" Margin="0,6" Padding="16"
+                            BackgroundColor="#F8F5FF">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding OutroLeitorNome, StringFormat='Match com {0}'}"
+                                   FontAttributes="Bold" FontSize="16" />
+                            <Label Text="{Binding LivroQueEuGanho, StringFormat='Você ganha: {0}'}" />
+                            <Label Text="{Binding LivroQueEuOfereco, StringFormat='Você oferece: {0}'}" />
+                            <Label Text="{Binding Status, StringFormat='Status: {0}'}" TextColor="Gray" />
+
+                            <HorizontalStackLayout Spacing="10"
+                                IsVisible="{Binding Status, Converter={StaticResource EqualConverter}, ConverterParameter='Pendente'}">
+                                <Button Text="Aceitar" BackgroundColor="Green"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MatchViewModel}}, Path=AceitarCommand}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Text="Recusar" BackgroundColor="DarkRed"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MatchViewModel}}, Path=RecusarCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

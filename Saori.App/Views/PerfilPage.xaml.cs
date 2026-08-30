@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.Input;
 using Saori.App.ViewModels;
 
 namespace Saori.App.Views;
@@ -9,5 +10,7 @@ public partial class PerfilPage : ContentPage
         InitializeComponent();
         BindingContext = vm;
         Loaded += async (s, e) => await vm.CarregarCommand.ExecuteAsync(null);
+
+        
     }
 }

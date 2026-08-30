@@ -1,0 +1,39 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Saori.App.Services;
+
+namespace Saori.App.ViewModels;
+
+public partial class HomeViewModel : ObservableObject
+{
+    private readonly AuthService _authService;
+    public HomeViewModel(AuthService authService) => _authService = authService;
+
+    private string saudacaoUsuario = "Bem-vindo(a)!";
+
+    public string SaudacaoUsuario
+    {
+        get => saudacaoUsuario;
+        set => SetProperty(ref saudacaoUsuario, value);
+    }
+
+    [RelayCommand]
+    private async Task CarregarAsync()","explanation":"Substitui o campo gerado por [ObservableProperty] por propriedade pública SaudacaoUsuario que usa SetProperty para notificar mudanças."}ERROR: oldString did not match file content exactly. Please fetch the file and ensure the exact whitespace and context are provided. Note the file content may have changed since last read. If you cannot find a unique match, provide a larger context block surrounding the target text.
+    {
+        var perfil = await _authService.ObterPerfilAsync();
+        if (perfil is not null)
+            SaudacaoUsuario = $"Olá, {perfil.Nome}! 👋";
+    }
+
+    [RelayCommand]
+    private async Task IrParaCadastroLivroAsync() => await Shell.Current.GoToAsync("cadastro-livro");
+
+    [RelayCommand]
+    private async Task IrParaWishlistAsync() => await Shell.Current.GoToAsync("wishlist");
+
+    [RelayCommand]
+    private async Task IrParaMatchAsync() => await Shell.Current.GoToAsync("match");
+
+    [RelayCommand]
+    private async Task IrParaPerfilAsync() => await Shell.Current.GoToAsync("perfil");
+}

@@ -11,9 +11,14 @@
         <Entry Placeholder="Nome" Text="{Binding Nome}" />
         <Label Text="{Binding Email}" FontAttributes="Bold" />
         <Label Text="{Binding Pontos, StringFormat='Pontos: {0}'}" />
-
+        
+        <Button Text="Cadastrar Livro" Command="{Binding IrParaCadastroLivroCommand}" />
+        <Button Text="Ver Matches" Command="{Binding IrParaMatchCommand}" />
         <Button Text="Salvar" Command="{Binding SalvarCommand}" />
+        <Button Text="Minha Wishlist" Command="{Binding IrParaWishlistCommand}" />
         <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" />
+        
+
 
         <Button Text="Sair" Command="{Binding LogoutCommand}" BackgroundColor="DarkRed" />
     </VerticalStackLayout>

@@ -11,6 +11,8 @@ namespace Saori.Infrastructure.Data
         public SaoriDbContext(DbContextOptions<SaoriDbContext> options) : base(options) { }
 
         public DbSet<Leitor> Leitores => Set<Leitor>();
+
+        public DbSet<Interesse> Interesses => Set<Interesse>();
         public DbSet<ListaDesejos> ListasDesejos => Set<ListaDesejos>();
         public DbSet<Livro> Livros => Set<Livro>();
         public DbSet<StatusLivro> StatusLivros => Set<StatusLivro>();
@@ -20,6 +22,8 @@ namespace Saori.Infrastructure.Data
         public DbSet<Notificacao> Notificacoes => Set<Notificacao>();
         public DbSet<Instituicao> Instituicoes => Set<Instituicao>();
         public DbSet<PontoTroca> PontosTroca => Set<PontoTroca>();
+
+        public DbSet<Match> Matches => Set<Match>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -78,6 +82,25 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<PontoTroca>().Property(p => p.InstituicaoId).HasColumnName("id_instituicao");
 
             modelBuilder.Entity<ListaDesejos>().Property(ld => ld.LeitorId).HasColumnName("id_leitor");
+
+            //interesses:
+
+
+            modelBuilder.Entity<Interesse>().ToTable("interesse");
+            modelBuilder.Entity<Interesse>().HasKey(i => i.IdInteresse);
+            modelBuilder.Entity<Interesse>().Property(i => i.IdInteresse).HasColumnName("id_interesse");
+            modelBuilder.Entity<Interesse>().Property(i => i.LeitorId).HasColumnName("id_leitor");
+
+            //MATCHS
+
+            modelBuilder.Entity<Match>().ToTable("match_troca");
+            modelBuilder.Entity<Match>().HasKey(m => m.IdMatch);
+            modelBuilder.Entity<Match>().Property(m => m.IdMatch).HasColumnName("id_match");
+            modelBuilder.Entity<Match>().Property(m => m.DataCriacao).HasColumnName("data_criacao");
+            modelBuilder.Entity<Match>().Property(m => m.LeitorAId).HasColumnName("id_leitor_a");
+            modelBuilder.Entity<Match>().Property(m => m.LivroAId).HasColumnName("id_livro_a");
+            modelBuilder.Entity<Match>().Property(m => m.LeitorBId).HasColumnName("id_leitor_b");
+            modelBuilder.Entity<Match>().Property(m => m.LivroBId).HasColumnName("id_livro_b");
 
             // ===== Leitor <-> ListaDesejos (1:1) =====
             modelBuilder.Entity<ListaDesejos>()
@@ -149,6 +172,24 @@ namespace Saori.Infrastructure.Data
                 .WithMany(i => i.PontosTroca)
                 .HasForeignKey(p => p.InstituicaoId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+           
+            modelBuilder.Entity<Interesse>()
+                .HasOne(i => i.Leitor)
+                .WithMany(l => l.Interesses)
+                .HasForeignKey(i => i.LeitorId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Match>().HasOne(m => m.LeitorA).WithMany()
+    .HasForeignKey(m => m.LeitorAId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Match>().HasOne(m => m.LeitorB).WithMany()
+                .HasForeignKey(m => m.LeitorBId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Match>().HasOne(m => m.LivroA).WithMany()
+                .HasForeignKey(m => m.LivroAId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Match>().HasOne(m => m.LivroB).WithMany()
+                .HasForeignKey(m => m.LivroBId).OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Match>().HasIndex(m => new { m.LivroAId, m.LivroBId }).IsUnique();
 
             // Regra de negócio: um livro só pode estar em UMA troca ativa por vez
             // (esse índice não é criado automaticamente pelo EF sem migrations —

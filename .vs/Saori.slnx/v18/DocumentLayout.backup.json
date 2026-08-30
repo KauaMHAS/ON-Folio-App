@@ -3,24 +3,144 @@
   "WorkspaceRootPath": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\platforms\\android\\androidmanifest.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\platforms\\android\\androidmanifest.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+      "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.api\\controllers\\matchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\controllers\\matchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\viewmodels\\cadastrolivroviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\cadastrolivroviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\obj\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\Platforms\\Windows\\App.g.i.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Saori.App\\obj\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\Platforms\\Windows\\App.g.i.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.api\\controllers\\interessescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\controllers\\interessescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\viewmodels\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\views\\homepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\homepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\views\\homepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\homepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\appshell.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\appshell.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\appshell.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\appshell.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\views\\matchpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\matchpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\viewmodels\\perfilviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\perfilviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\views\\perfilpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\perfilpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\views\\matchpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\matchpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\viewmodels\\matchviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\matchviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\services\\matchservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\services\\matchservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\models\\matchmodels\\respondermatchrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\models\\matchmodels\\respondermatchrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\models\\matchmodels\\matchdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\models\\matchmodels\\matchdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.api\\dtos\\matchdtos\\respondermatchrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\dtos\\matchdtos\\respondermatchrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.api\\dtos\\matchdtos\\matchdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\dtos\\matchdtos\\matchdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EF6B10A0-5334-071D-6803-D3EE2900209B}|Saori.Infrastructure\\Saori.Infrastructure.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.infrastructure\\data\\saoridbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EF6B10A0-5334-071D-6803-D3EE2900209B}|Saori.Infrastructure\\Saori.Infrastructure.csproj|solutionrelative:saori.infrastructure\\data\\saoridbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.domain\\entities\\match.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\match.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\viewmodels\\cadastrolivroviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\cadastrolivroviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\views\\wishlistpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\wishlistpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\views\\wishlistpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\wishlistpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\viewmodels\\wishlistviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\wishlistviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\services\\interesseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\services\\interesseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\models\\interessedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\models\\interessedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\models\\adicionarinteresserequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\models\\adicionarinteresserequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.api\\dtos\\adicionarinteresserequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\dtos\\adicionarinteresserequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.api\\dtos\\interessedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\dtos\\interessedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.domain\\entities\\leitor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\leitor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.domain\\entities\\interesse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\interesse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\views\\perfilpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\perfilpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\platforms\\android\\androidmanifest.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\platforms\\android\\androidmanifest.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\platforms\\android\\mainactivity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -71,16 +191,8 @@
       "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\livrodtos\\cadastrarlivrorequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EF6B10A0-5334-071D-6803-D3EE2900209B}|Saori.Infrastructure\\Saori.Infrastructure.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.infrastructure\\data\\saoridbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EF6B10A0-5334-071D-6803-D3EE2900209B}|Saori.Infrastructure\\Saori.Infrastructure.csproj|solutionrelative:saori.infrastructure\\data\\saoridbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.domain\\entities\\livro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\livro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.domain\\entities\\leitor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\leitor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.domain\\entities\\statustroca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -89,10 +201,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.api\\dtos\\atualizarperfilrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\dtos\\atualizarperfilrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\obj\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\Platforms\\Windows\\App.g.i.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Saori.App\\obj\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\Platforms\\Windows\\App.g.i.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -163,20 +271,8 @@
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\cadastropage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\views\\perfilpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\perfilpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\views\\perfilpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\perfilpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\views\\cadastropage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\cadastropage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\viewmodels\\perfilviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\perfilviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\models\\atualizarperfilrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -185,10 +281,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\mainpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\mainpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\user\\downloads\\sla\\on-folio-app\\saori.app\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
@@ -262,24 +354,128 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MauiProgram.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\MauiProgram.cs",
+              "RelativeDocumentMoniker": "Saori.App\\MauiProgram.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\MauiProgram.cs",
+              "RelativeToolTip": "Saori.App\\MauiProgram.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAgwDQAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T14:39:56.833Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "HomePage.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\HomePage.xaml",
+              "RelativeDocumentMoniker": "Saori.App\\Views\\HomePage.xaml",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\HomePage.xaml",
+              "RelativeToolTip": "Saori.App\\Views\\HomePage.xaml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABQAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-08-30T22:10:20.191Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "InteressesController.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\Controllers\\InteressesController.cs",
+              "RelativeDocumentMoniker": "Saori.Api\\Controllers\\InteressesController.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\Controllers\\InteressesController.cs",
+              "RelativeToolTip": "Saori.Api\\Controllers\\InteressesController.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAjwCsAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:35:25.246Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "App.g.i.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\obj\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\Platforms\\Windows\\App.g.i.cs",
+              "RelativeDocumentMoniker": "Saori.App\\obj\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\Platforms\\Windows\\App.g.i.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\obj\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\Platforms\\Windows\\App.g.i.cs",
+              "RelativeToolTip": "Saori.App\\obj\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\Platforms\\Windows\\App.g.i.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAUwBcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-28T22:55:29.424Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "AndroidManifest.xml",
-              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Platforms\\Android\\AndroidManifest.xml",
-              "RelativeDocumentMoniker": "Saori.App\\Platforms\\Android\\AndroidManifest.xml",
-              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Platforms\\Android\\AndroidManifest.xml",
-              "RelativeToolTip": "Saori.App\\Platforms\\Android\\AndroidManifest.xml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAALAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
-              "WhenOpened": "2026-08-29T21:45:17.081Z",
+              "Title": "MatchController.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\Controllers\\MatchController.cs",
+              "RelativeDocumentMoniker": "Saori.Api\\Controllers\\MatchController.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\Controllers\\MatchController.cs",
+              "RelativeToolTip": "Saori.Api\\Controllers\\MatchController.cs",
+              "ViewState": "AgIAAF8AAAAAAAAAAAAjwGkAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:51:48.511Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "HomeViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\ViewModels\\HomeViewModel.cs",
+              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\HomeViewModel.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\ViewModels\\HomeViewModel.cs",
+              "RelativeToolTip": "Saori.App\\ViewModels\\HomeViewModel.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAIA7wBIAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T22:11:08.784Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AppShell.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\AppShell.xaml.cs",
+              "RelativeDocumentMoniker": "Saori.App\\AppShell.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\AppShell.xaml.cs",
+              "RelativeToolTip": "Saori.App\\AppShell.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-19T19:30:48.093Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "App.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\App.xaml",
+              "RelativeDocumentMoniker": "Saori.App\\App.xaml",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\App.xaml",
+              "RelativeToolTip": "Saori.App\\App.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-08-19T20:19:22.242Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "HomePage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\HomePage.xaml.cs",
+              "RelativeDocumentMoniker": "Saori.App\\Views\\HomePage.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\HomePage.xaml.cs",
+              "RelativeToolTip": "Saori.App\\Views\\HomePage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T22:10:36.586Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "AppShell.xaml",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\AppShell.xaml",
               "RelativeDocumentMoniker": "Saori.App\\AppShell.xaml",
@@ -292,33 +488,332 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "AppShell.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\AppShell.xaml.cs",
-              "RelativeDocumentMoniker": "Saori.App\\AppShell.xaml.cs",
-              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\AppShell.xaml.cs",
-              "RelativeToolTip": "Saori.App\\AppShell.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAABPAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-19T19:30:48.093Z",
+              "DocumentIndex": 12,
+              "Title": "PerfilPage.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\PerfilPage.xaml",
+              "RelativeDocumentMoniker": "Saori.App\\Views\\PerfilPage.xaml",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\PerfilPage.xaml",
+              "RelativeToolTip": "Saori.App\\Views\\PerfilPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-08-19T20:39:36.093Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 11,
+              "Title": "PerfilViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\ViewModels\\PerfilViewModel.cs",
+              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\PerfilViewModel.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\ViewModels\\PerfilViewModel.cs",
+              "RelativeToolTip": "Saori.App\\ViewModels\\PerfilViewModel.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAuwCcAAABUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T14:39:33.029Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MatchPage.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\MatchPage.xaml",
+              "RelativeDocumentMoniker": "Saori.App\\Views\\MatchPage.xaml",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\MatchPage.xaml",
+              "RelativeToolTip": "Saori.App\\Views\\MatchPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-08-30T21:54:33.98Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "MatchPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\MatchPage.xaml.cs",
+              "RelativeDocumentMoniker": "Saori.App\\Views\\MatchPage.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\MatchPage.xaml.cs",
+              "RelativeToolTip": "Saori.App\\Views\\MatchPage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:55:20.158Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "MatchViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\ViewModels\\MatchViewModel.cs",
+              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\MatchViewModel.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\ViewModels\\MatchViewModel.cs",
+              "RelativeToolTip": "Saori.App\\ViewModels\\MatchViewModel.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAuwDYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:54:02.763Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "MatchService.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Services\\MatchService.cs",
+              "RelativeDocumentMoniker": "Saori.App\\Services\\MatchService.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Services\\MatchService.cs",
+              "RelativeToolTip": "Saori.App\\Services\\MatchService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:53:47.093Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ResponderMatchRequest.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\MatchModels\\ResponderMatchRequest.cs",
+              "RelativeDocumentMoniker": "Saori.App\\Models\\MatchModels\\ResponderMatchRequest.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\MatchModels\\ResponderMatchRequest.cs",
+              "RelativeToolTip": "Saori.App\\Models\\MatchModels\\ResponderMatchRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:53:27.333Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "MatchDto.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\MatchModels\\MatchDto.cs",
+              "RelativeDocumentMoniker": "Saori.App\\Models\\MatchModels\\MatchDto.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\MatchModels\\MatchDto.cs",
+              "RelativeToolTip": "Saori.App\\Models\\MatchModels\\MatchDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:52:49.305Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ResponderMatchRequestDto.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\DTOs\\MatchDtos\\ResponderMatchRequestDto.cs",
+              "RelativeDocumentMoniker": "Saori.Api\\DTOs\\MatchDtos\\ResponderMatchRequestDto.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\DTOs\\MatchDtos\\ResponderMatchRequestDto.cs",
+              "RelativeToolTip": "Saori.Api\\DTOs\\MatchDtos\\ResponderMatchRequestDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:51:25.768Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "MatchDto.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\DTOs\\MatchDtos\\MatchDto.cs",
+              "RelativeDocumentMoniker": "Saori.Api\\DTOs\\MatchDtos\\MatchDto.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\DTOs\\MatchDtos\\MatchDto.cs",
+              "RelativeToolTip": "Saori.Api\\DTOs\\MatchDtos\\MatchDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:51:09.784Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Match.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\Match.cs",
+              "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Match.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\Match.cs",
+              "RelativeToolTip": "Saori.Domain\\Entities\\Match.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAcwBQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:49:13.69Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "SaoriDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Infrastructure\\Data\\SaoriDbContext.cs",
+              "RelativeDocumentMoniker": "Saori.Infrastructure\\Data\\SaoriDbContext.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Infrastructure\\Data\\SaoriDbContext.cs",
+              "RelativeToolTip": "Saori.Infrastructure\\Data\\SaoriDbContext.cs",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAiwL8AAABiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T12:33:22.279Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
               "Title": "CadastroLivroViewModel.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\ViewModels\\CadastroLivroViewModel.cs",
               "RelativeDocumentMoniker": "Saori.App\\ViewModels\\CadastroLivroViewModel.cs",
               "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\ViewModels\\CadastroLivroViewModel.cs",
               "RelativeToolTip": "Saori.App\\ViewModels\\CadastroLivroViewModel.cs",
-              "ViewState": "AgIAAB0AAAAAAAAAAADwvwMAAAAmAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-29T21:27:27.712Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 23,
+              "Title": "WishlistPage.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\WishlistPage.xaml",
+              "RelativeDocumentMoniker": "Saori.App\\Views\\WishlistPage.xaml",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\WishlistPage.xaml",
+              "RelativeToolTip": "Saori.App\\Views\\WishlistPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-08-30T21:39:02.432Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "WishlistPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\WishlistPage.xaml.cs",
+              "RelativeDocumentMoniker": "Saori.App\\Views\\WishlistPage.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\WishlistPage.xaml.cs",
+              "RelativeToolTip": "Saori.App\\Views\\WishlistPage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:39:45.802Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "WishlistViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\ViewModels\\WishlistViewModel.cs",
+              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\WishlistViewModel.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\ViewModels\\WishlistViewModel.cs",
+              "RelativeToolTip": "Saori.App\\ViewModels\\WishlistViewModel.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAqwEMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:37:55.866Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "InteresseService.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Services\\InteresseService.cs",
+              "RelativeDocumentMoniker": "Saori.App\\Services\\InteresseService.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Services\\InteresseService.cs",
+              "RelativeToolTip": "Saori.App\\Services\\InteresseService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:37:22.518Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "InteresseDto.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\InteresseDto.cs",
+              "RelativeDocumentMoniker": "Saori.App\\Models\\InteresseDto.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\InteresseDto.cs",
+              "RelativeToolTip": "Saori.App\\Models\\InteresseDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:36:55.557Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "AdicionarInteresseRequest.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\AdicionarInteresseRequest.cs",
+              "RelativeDocumentMoniker": "Saori.App\\Models\\AdicionarInteresseRequest.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\AdicionarInteresseRequest.cs",
+              "RelativeToolTip": "Saori.App\\Models\\AdicionarInteresseRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:36:15.011Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "AdicionarInteresseRequestDto.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\DTOs\\AdicionarInteresseRequestDto.cs",
+              "RelativeDocumentMoniker": "Saori.Api\\DTOs\\AdicionarInteresseRequestDto.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\DTOs\\AdicionarInteresseRequestDto.cs",
+              "RelativeToolTip": "Saori.Api\\DTOs\\AdicionarInteresseRequestDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:34:56.329Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "InteresseDto.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\DTOs\\InteresseDto.cs",
+              "RelativeDocumentMoniker": "Saori.Api\\DTOs\\InteresseDto.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\DTOs\\InteresseDto.cs",
+              "RelativeToolTip": "Saori.Api\\DTOs\\InteresseDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:33:46.776Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Interesse.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\Interesse.cs",
+              "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Interesse.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\Interesse.cs",
+              "RelativeToolTip": "Saori.Domain\\Entities\\Interesse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:31:10.354Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "PerfilPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\PerfilPage.xaml.cs",
+              "RelativeDocumentMoniker": "Saori.App\\Views\\PerfilPage.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\PerfilPage.xaml.cs",
+              "RelativeToolTip": "Saori.App\\Views\\PerfilPage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-19T20:40:11.034Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Leitor.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\Leitor.cs",
+              "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Leitor.cs",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\Leitor.cs",
+              "RelativeToolTip": "Saori.Domain\\Entities\\Leitor.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAgwBQAAABXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T12:26:56.684Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "AndroidManifest.xml",
+              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Platforms\\Android\\AndroidManifest.xml",
+              "RelativeDocumentMoniker": "Saori.App\\Platforms\\Android\\AndroidManifest.xml",
+              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Platforms\\Android\\AndroidManifest.xml",
+              "RelativeToolTip": "Saori.App\\Platforms\\Android\\AndroidManifest.xml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-08-29T21:45:17.081Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
               "Title": "CadastroLivroPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\CadastroLivroPage.xaml.cs",
               "RelativeDocumentMoniker": "Saori.App\\Views\\CadastroLivroPage.xaml.cs",
@@ -326,25 +821,11 @@
               "RelativeToolTip": "Saori.App\\Views\\CadastroLivroPage.xaml.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-29T21:30:16.102Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-29T21:30:16.102Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "MauiProgram.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\MauiProgram.cs",
-              "RelativeDocumentMoniker": "Saori.App\\MauiProgram.cs",
-              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\MauiProgram.cs",
-              "RelativeToolTip": "Saori.App\\MauiProgram.cs",
-              "ViewState": "AgIAABkAAAAAAAAAAAAgwCQAAAA/AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T14:39:56.833Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 35,
               "Title": "MainActivity.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Platforms\\Android\\MainActivity.cs",
               "RelativeDocumentMoniker": "Saori.App\\Platforms\\Android\\MainActivity.cs",
@@ -352,12 +833,11 @@
               "RelativeToolTip": "Saori.App\\Platforms\\Android\\MainActivity.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-29T21:34:21.333Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-29T21:34:21.333Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 37,
               "Title": "CadastroLivroPage.xaml",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\CadastroLivroPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Views\\CadastroLivroPage.xaml",
@@ -365,12 +845,11 @@
               "RelativeToolTip": "Saori.App\\Views\\CadastroLivroPage.xaml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-08-29T21:29:55.601Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-29T21:29:55.601Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 38,
               "Title": "LivroService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Services\\LivroService.cs",
               "RelativeDocumentMoniker": "Saori.App\\Services\\LivroService.cs",
@@ -378,12 +857,11 @@
               "RelativeToolTip": "Saori.App\\Services\\LivroService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAADcAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-29T21:26:56.632Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-29T21:26:56.632Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 39,
               "Title": "LivroModels.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\LivroModels.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\LivroModels.cs",
@@ -391,12 +869,11 @@
               "RelativeToolTip": "Saori.App\\Models\\LivroModels.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-29T21:26:20.319Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-29T21:26:20.319Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 43,
               "Title": "LivrosController.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\Controllers\\LivrosController.cs",
               "RelativeDocumentMoniker": "Saori.Api\\Controllers\\LivrosController.cs",
@@ -404,12 +881,11 @@
               "RelativeToolTip": "Saori.Api\\Controllers\\LivrosController.cs",
               "ViewState": "AgIAAGgAAAAAAAAAAAAAwHYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-29T21:21:27.753Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-29T21:21:27.753Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 44,
               "Title": "AtualizarDisponibilidadeRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\LivroDtos\\AtualizarDisponibilidadeRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\LivroDtos\\AtualizarDisponibilidadeRequestDto.cs",
@@ -417,12 +893,11 @@
               "RelativeToolTip": "Saori.Api\\LivroDtos\\AtualizarDisponibilidadeRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-29T21:20:44.038Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-29T21:20:44.038Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 45,
               "Title": "LivroDto.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\LivroDtos\\LivroDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\LivroDtos\\LivroDto.cs",
@@ -430,12 +905,11 @@
               "RelativeToolTip": "Saori.Api\\LivroDtos\\LivroDto.cs",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-29T21:20:05.922Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-29T21:20:05.922Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 42,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\Program.cs",
               "RelativeDocumentMoniker": "Saori.Api\\Program.cs",
@@ -443,12 +917,11 @@
               "RelativeToolTip": "Saori.Api\\Program.cs",
               "ViewState": "AgIAACsAAAAAAAAAAAAkwDYAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T12:35:07.007Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-17T12:35:07.007Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 41,
               "Title": "AuthController.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\Controllers\\AuthController.cs",
               "RelativeDocumentMoniker": "Saori.Api\\Controllers\\AuthController.cs",
@@ -456,12 +929,11 @@
               "RelativeToolTip": "Saori.Api\\Controllers\\AuthController.cs",
               "ViewState": "AgIAACIAAAAAAAAAAAAkwDkAAAALAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T14:23:44.377Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-17T14:23:44.377Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 40,
               "Title": "Leitor.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\Leitor.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\Leitor.cs",
@@ -469,12 +941,11 @@
               "RelativeToolTip": "Saori.App\\Models\\Leitor.cs",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAAAgAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T14:35:48.051Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-17T14:35:48.051Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 46,
               "Title": "CadastrarLivroRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\LivroDtos\\CadastrarLivroRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\LivroDtos\\CadastrarLivroRequestDto.cs",
@@ -482,12 +953,11 @@
               "RelativeToolTip": "Saori.Api\\LivroDtos\\CadastrarLivroRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-29T21:19:18.567Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-29T21:19:18.567Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 48,
               "Title": "StatusTroca.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\StatusTroca.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\StatusTroca.cs",
@@ -495,23 +965,11 @@
               "RelativeToolTip": "Saori.Domain\\Entities\\StatusTroca.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T12:29:14.604Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-17T12:29:14.604Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "App.g.i.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\obj\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\Platforms\\Windows\\App.g.i.cs",
-              "RelativeDocumentMoniker": "Saori.App\\obj\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\Platforms\\Windows\\App.g.i.cs",
-              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\obj\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\Platforms\\Windows\\App.g.i.cs",
-              "RelativeToolTip": "Saori.App\\obj\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\Platforms\\Windows\\App.g.i.cs",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-28T22:55:29.424Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 49,
               "Title": "AtualizarPerfilRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\DTOs\\AtualizarPerfilRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\AtualizarPerfilRequestDto.cs",
@@ -519,12 +977,11 @@
               "RelativeToolTip": "Saori.Api\\DTOs\\AtualizarPerfilRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T14:22:56.772Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-17T14:22:56.772Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 51,
               "Title": "Troca.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\Troca.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Troca.cs",
@@ -536,33 +993,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "SaoriDbContext.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Infrastructure\\Data\\SaoriDbContext.cs",
-              "RelativeDocumentMoniker": "Saori.Infrastructure\\Data\\SaoriDbContext.cs",
-              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Infrastructure\\Data\\SaoriDbContext.cs",
-              "RelativeToolTip": "Saori.Infrastructure\\Data\\SaoriDbContext.cs",
-              "ViewState": "AgIAACAAAAAAAAAAAADwvy8AAABcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T12:33:22.279Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "Leitor.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\Leitor.cs",
-              "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Leitor.cs",
-              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\Leitor.cs",
-              "RelativeToolTip": "Saori.Domain\\Entities\\Leitor.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAgwBAAAABLAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T12:26:56.684Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 47,
               "Title": "Livro.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\Livro.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Livro.cs",
@@ -570,12 +1001,11 @@
               "RelativeToolTip": "Saori.Domain\\Entities\\Livro.cs",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAABgAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T12:28:45.95Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-17T12:28:45.95Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 50,
               "Title": "LoginViewModel.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\ViewModels\\LoginViewModel.cs",
               "RelativeDocumentMoniker": "Saori.App\\ViewModels\\LoginViewModel.cs",
@@ -587,7 +1017,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 52,
               "Title": "AuthService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Services\\AuthService.cs",
               "RelativeDocumentMoniker": "Saori.App\\Services\\AuthService.cs",
@@ -599,7 +1029,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 56,
               "Title": "launchSettings.json",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "Saori.Api\\Properties\\launchSettings.json",
@@ -611,7 +1041,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 53,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\appsettings.json",
               "RelativeDocumentMoniker": "Saori.Api\\appsettings.json",
@@ -623,7 +1053,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 54,
               "Title": "Saori.Api.csproj",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\Saori.Api.csproj",
               "RelativeDocumentMoniker": "Saori.Api\\Saori.Api.csproj",
@@ -636,20 +1066,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 55,
               "Title": "Saori.App.csproj",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
               "RelativeDocumentMoniker": "Saori.App\\Saori.App.csproj",
               "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
               "RelativeToolTip": "Saori.App\\Saori.App.csproj",
-              "ViewState": "AgIAAEIAAAAAAAAAAAAAAEsAAAAuAAAAAAAAAA==",
+              "ViewState": "AgIAADkAAAAAAAAAACBjwEsAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2026-08-19T19:27:09.699Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 58,
               "Title": "Saori.App",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
               "RelativeDocumentMoniker": "Saori.App\\Saori.App.csproj",
@@ -661,7 +1091,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 57,
               "Title": "Saori.Domain.csproj",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj",
               "RelativeDocumentMoniker": "Saori.Domain\\Saori.Domain.csproj",
@@ -674,7 +1104,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 67,
               "Title": "CadastroPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\CadastroPage.xaml.cs",
               "RelativeDocumentMoniker": "Saori.App\\Views\\CadastroPage.xaml.cs",
@@ -686,7 +1116,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 62,
               "Title": "ErroResponse.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\ErroResponse.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\ErroResponse.cs",
@@ -698,7 +1128,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 60,
               "Title": "LoginRequest.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\LoginRequest.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\LoginRequest.cs",
@@ -710,7 +1140,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 63,
               "Title": "LeitorDto.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\DTOs\\LeitorDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\LeitorDto.cs",
@@ -722,7 +1152,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 59,
               "Title": "LoginResponse.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\LoginResponse.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\LoginResponse.cs",
@@ -734,7 +1164,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 61,
               "Title": "CadastroRequest.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\CadastroRequest.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\CadastroRequest.cs",
@@ -746,20 +1176,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
-              "Title": "PerfilPage.xaml",
-              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\PerfilPage.xaml",
-              "RelativeDocumentMoniker": "Saori.App\\Views\\PerfilPage.xaml",
-              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\PerfilPage.xaml",
-              "RelativeToolTip": "Saori.App\\Views\\PerfilPage.xaml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABPAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-08-19T20:39:36.093Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 66,
               "Title": "CadastroPage.xaml",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\CadastroPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Views\\CadastroPage.xaml",
@@ -767,12 +1184,11 @@
               "RelativeToolTip": "Saori.App\\Views\\CadastroPage.xaml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-08-19T20:38:09.507Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-19T20:38:09.507Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 65,
               "Title": "LoginPage.xaml",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\LoginPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Views\\LoginPage.xaml",
@@ -780,12 +1196,11 @@
               "RelativeToolTip": "Saori.App\\Views\\LoginPage.xaml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAABSAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-08-19T19:28:10.108Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-19T19:28:10.108Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 64,
               "Title": "CadastroViewModel.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\ViewModels\\CadastroViewModel.cs",
               "RelativeDocumentMoniker": "Saori.App\\ViewModels\\CadastroViewModel.cs",
@@ -797,31 +1212,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
-              "Title": "PerfilViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\ViewModels\\PerfilViewModel.cs",
-              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\PerfilViewModel.cs",
-              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\ViewModels\\PerfilViewModel.cs",
-              "RelativeToolTip": "Saori.App\\ViewModels\\PerfilViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAbAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T14:39:33.029Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 41,
-              "Title": "PerfilPage.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\PerfilPage.xaml.cs",
-              "RelativeDocumentMoniker": "Saori.App\\Views\\PerfilPage.xaml.cs",
-              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\PerfilPage.xaml.cs",
-              "RelativeToolTip": "Saori.App\\Views\\PerfilPage.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-19T20:40:11.034Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 68,
               "Title": "AtualizarPerfilRequest.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Models\\AtualizarPerfilRequest.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\AtualizarPerfilRequest.cs",
@@ -833,7 +1224,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 69,
               "Title": "MainPage.xaml",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\MainPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\MainPage.xaml",
@@ -845,19 +1236,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
-              "Title": "App.xaml",
-              "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\App.xaml",
-              "RelativeDocumentMoniker": "Saori.App\\App.xaml",
-              "ToolTip": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\App.xaml",
-              "RelativeToolTip": "Saori.App\\App.xaml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-08-19T20:19:22.242Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 70,
               "Title": "launchSettings.json",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "Saori.App\\Properties\\launchSettings.json",
@@ -869,7 +1248,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 71,
               "Title": "LoginResponseDto.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\DTOs\\LoginResponseDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\LoginResponseDto.cs",
@@ -881,7 +1260,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 72,
               "Title": "Saori.App.ViewModels.PerfilViewModel.g.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\AppData\\Local\\Temp\\VSGeneratedDocuments\\faf440d6-64ce-67fa-3f79-afda8f5b0e74\\Saori.App.ViewModels.PerfilViewModel.g.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\ACER_NITRO\\AppData\\Local\\Temp\\VSGeneratedDocuments\\faf440d6-64ce-67fa-3f79-afda8f5b0e74\\Saori.App.ViewModels.PerfilViewModel.g.cs",
@@ -893,7 +1272,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 73,
               "Title": "Saori.App.ViewModels.PerfilViewModel.g.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\AppData\\Local\\Temp\\VSGeneratedDocuments\\2bf8f740-39aa-1fd5-e180-17ba2de19a87\\Saori.App.ViewModels.PerfilViewModel.g.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\ACER_NITRO\\AppData\\Local\\Temp\\VSGeneratedDocuments\\2bf8f740-39aa-1fd5-e180-17ba2de19a87\\Saori.App.ViewModels.PerfilViewModel.g.cs",
@@ -905,7 +1284,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 74,
               "Title": "Saori.App.ViewModels.PerfilViewModel.g.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\AppData\\Local\\Temp\\VSGeneratedDocuments\\5c4ced37-6734-4ece-772e-7de2eba83371\\Saori.App.ViewModels.PerfilViewModel.g.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\ACER_NITRO\\AppData\\Local\\Temp\\VSGeneratedDocuments\\5c4ced37-6734-4ece-772e-7de2eba83371\\Saori.App.ViewModels.PerfilViewModel.g.cs",
@@ -917,7 +1296,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 75,
               "Title": "__KnownINotifyPropertyChangedArgs.g.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\AppData\\Local\\Temp\\VSGeneratedDocuments\\9e9dd41a-c37a-c8b8-1045-f708b332d986\\__KnownINotifyPropertyChangedArgs.g.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\ACER_NITRO\\AppData\\Local\\Temp\\VSGeneratedDocuments\\9e9dd41a-c37a-c8b8-1045-f708b332d986\\__KnownINotifyPropertyChangedArgs.g.cs",
@@ -929,7 +1308,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
+              "DocumentIndex": 76,
               "Title": "CadastroRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\DTOs\\CadastroRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\CadastroRequestDto.cs",
@@ -941,7 +1320,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 54,
+              "DocumentIndex": 77,
               "Title": "LoginRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\DTOs\\LoginRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\LoginRequestDto.cs",
@@ -953,7 +1332,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 55,
+              "DocumentIndex": 78,
               "Title": "LeitoresControlller.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\Controllers\\LeitoresControlller.cs",
               "RelativeDocumentMoniker": "Saori.Api\\Controllers\\LeitoresControlller.cs",
@@ -965,7 +1344,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 56,
+              "DocumentIndex": 79,
               "Title": "LoginPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Views\\LoginPage.xaml.cs",
               "RelativeDocumentMoniker": "Saori.App\\Views\\LoginPage.xaml.cs",
@@ -977,7 +1356,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 58,
+              "DocumentIndex": 81,
               "Title": "Reserva.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\Reserva.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Reserva.cs",
@@ -989,7 +1368,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 59,
+              "DocumentIndex": 82,
               "Title": "StatusLivro.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\StatusLivro.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\StatusLivro.cs",
@@ -1001,7 +1380,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 57,
+              "DocumentIndex": 80,
               "Title": "PontoTroca.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\PontoTroca.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\PontoTroca.cs",
@@ -1013,7 +1392,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 60,
+              "DocumentIndex": 83,
               "Title": "ListaDesejos.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\ListaDesejos.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\ListaDesejos.cs",
@@ -1025,7 +1404,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 61,
+              "DocumentIndex": 84,
               "Title": "Notificacao.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\Notificacao.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Notificacao.cs",
@@ -1037,7 +1416,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 62,
+              "DocumentIndex": 85,
               "Title": "Instituicao.cs",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Entities\\Instituicao.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Instituicao.cs",
@@ -1049,7 +1428,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 63,
+              "DocumentIndex": 86,
               "Title": "appsettings.Development.json",
               "DocumentMoniker": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\appsettings.Development.json",
               "RelativeDocumentMoniker": "Saori.Api\\appsettings.Development.json",

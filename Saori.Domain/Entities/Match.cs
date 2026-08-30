@@ -1,0 +1,21 @@
+﻿namespace Saori.Domain.Entities
+{
+    public class Match
+    {
+        public int IdMatch { get; set; }
+        public string Status { get; set; } = "Pendente";
+        public DateTime DataCriacao { get; set; } = DateTime.UtcNow;
+
+        public int LeitorAId { get; set; }
+        public Leitor LeitorA { get; set; } = null!;
+
+        public int LivroAId { get; set; } // livro do LeitorA que o LeitorB quer
+        public Livro LivroA { get; set; } = null!;
+
+        public int LeitorBId { get; set; }
+        public Leitor LeitorB { get; set; } = null!;
+
+        public int LivroBId { get; set; } // livro do LeitorB que o LeitorA quer
+        public Livro LivroB { get; set; } = null!;
+    }
+}

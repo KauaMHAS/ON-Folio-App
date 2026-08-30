@@ -11,6 +11,8 @@ public partial class PerfilViewModel : ObservableObject
 
     [ObservableProperty] private string nome = string.Empty;
     [ObservableProperty] private string email = string.Empty;
+
+
     [ObservableProperty] private int pontos;
     [ObservableProperty] private bool carregando;
 
@@ -28,6 +30,18 @@ public partial class PerfilViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private async Task IrParaCadastroLivroAsync() => await Shell.Current.GoToAsync("cadastro-livro");
+
+
+    [RelayCommand]
+    private async Task IrParaWishlistAsync() => await Shell.Current.GoToAsync("wishlist");
+
+    [RelayCommand]
+    private async Task IrParaMatchAsync() => await Shell.Current.GoToAsync("match");
+
+
+
+    [RelayCommand]
     private async Task SalvarAsync()
     {
         Carregando = true;
@@ -41,4 +55,6 @@ public partial class PerfilViewModel : ObservableObject
         _authService.Logout();
         await Shell.Current.GoToAsync("//login");
     }
+
+
 }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Saori.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5735eb4d2a72c7487b3da842bb60d4fead0fefdd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6909cae8a7b26a438f26240579a670e77f2ef028")]
 [assembly: System.Reflection.AssemblyProductAttribute("Saori.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Saori.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

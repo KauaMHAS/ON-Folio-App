@@ -33,6 +33,12 @@ namespace Saori.App
 
             builder.Services.AddSingleton<AuthService>();
             builder.Services.AddSingleton<LivroService>();
+            builder.Services.AddSingleton<InteresseService>();
+            builder.Services.AddSingleton<MatchService>();
+            builder.Services.AddTransient<MatchViewModel>();
+            builder.Services.AddTransient<MatchPage>();
+            builder.Services.AddTransient<WishlistViewModel>();
+            builder.Services.AddTransient<WishlistPage>();
             builder.Services.AddTransient<CadastroLivroViewModel>();
             builder.Services.AddTransient<CadastroLivroPage>();
             builder.Services.AddTransient<LoginViewModel>();
@@ -41,6 +47,10 @@ namespace Saori.App
             builder.Services.AddTransient<CadastroPage>();
             builder.Services.AddTransient<PerfilViewModel>();
             builder.Services.AddTransient<PerfilPage>();
+
+
+            builder.Services.AddTransient<HomeViewModel>();
+            builder.Services.AddTransient<HomePage>();
 
             return builder.Build();
         }

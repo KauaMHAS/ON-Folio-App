@@ -32,6 +32,48 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Saori.Api.Controllers.InteressesController",
+    "Method": "Adicionar",
+    "RelativePath": "api/interesses",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Saori.Api.DTOs.AdicionarInteresseRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.InteressesController",
+    "Method": "Listar",
+    "RelativePath": "api/interesses",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.InteressesController",
+    "Method": "Remover",
+    "RelativePath": "api/interesses/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Saori.Api.Controllers.LeitoresController",
     "Method": "ObterPerfil",
     "RelativePath": "api/leitores/perfil",
@@ -118,6 +160,47 @@
     "ContainingType": "Saori.Api.Controllers.LivrosController",
     "Method": "MeusLivros",
     "RelativePath": "api/livros/meus",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.MatchController",
+    "Method": "Responder",
+    "RelativePath": "api/match/{id}/responder",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Saori.Api.DTOs.MatchDtos.ResponderMatchRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.MatchController",
+    "Method": "Buscar",
+    "RelativePath": "api/match/buscar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.MatchController",
+    "Method": "MeusMatches",
+    "RelativePath": "api/match/meus",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,

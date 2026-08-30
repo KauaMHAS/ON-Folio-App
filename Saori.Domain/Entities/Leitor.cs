@@ -17,5 +17,7 @@ namespace Saori.Domain.Entities
         public ICollection<Troca> Trocas { get; set; } = new List<Troca>();
         public ICollection<Reserva> Reservas { get; set; } = new List<Reserva>();
         public ICollection<Notificacao> Notificacoes { get; set; } = new List<Notificacao>();
+
+        public ICollection<Interesse> Interesses { get; set; } = new List<Interesse>();
     }
 }

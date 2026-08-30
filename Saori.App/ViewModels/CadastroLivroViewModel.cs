@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Saori.App.Services;
-using static Android.Icu.Text.CaseMap;
+
 
 namespace Saori.App.ViewModels;
 

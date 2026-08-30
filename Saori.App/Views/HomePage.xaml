@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Saori.App.ViewModels;assembly=Saori.App"
+             x:Class="Saori.App.Views.HomePage"
+             x:DataType="vm:HomeViewModel"
+             Title="Saori">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
+
+            <Label Text="{Binding SaudacaoUsuario}" FontSize="24" FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <BoxView HeightRequest="1" BackgroundColor="LightGray" Margin="0,10" />
+
+            <Button Text="📚 Cadastrar Livro" Command="{Binding IrParaCadastroLivroCommand}" />
+            <Button Text="⭐ Minha Wishlist" Command="{Binding IrParaWishlistCommand}" />
+            <Button Text="🔄 Ver Matches" Command="{Binding IrParaMatchCommand}" />
+            <Button Text="👤 Meu Perfil" Command="{Binding IrParaPerfilCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
