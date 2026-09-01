@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "PcZoVIBM9iI=",
+  "dgSpecHash": "LdAVt5mvpyc=",
   "success": true,
-  "projectFilePath": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\Saori.Api.csproj",
+  "projectFilePath": "C:\\Users\\User\\Downloads\\aa222\\ON-Folio-App\\Saori.Api\\Saori.Api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\User\\.nuget\\packages\\azure.core\\1.47.1\\azure.core.1.47.1.nupkg.sha512",
     "C:\\Users\\User\\.nuget\\packages\\azure.identity\\1.14.2\\azure.identity.1.14.2.nupkg.sha512",
@@ -61,9 +61,9 @@
       "code": "NU1903",
       "level": "Warning",
       "message": "O pacote 'Microsoft.OpenApi' 2.3.9 tem uma alta vulnerabilidade de gravidade conhecida, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc",
-      "projectPath": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\Saori.Api.csproj",
+      "projectPath": "C:\\Users\\User\\Downloads\\aa222\\ON-Folio-App\\Saori.Api\\Saori.Api.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Api\\Saori.Api.csproj",
+      "filePath": "C:\\Users\\User\\Downloads\\aa222\\ON-Folio-App\\Saori.Api\\Saori.Api.csproj",
       "libraryId": "Microsoft.OpenApi",
       "targetGraphs": [
         "net10.0"

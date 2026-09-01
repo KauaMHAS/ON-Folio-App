@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj": {}
+    "C:\\Users\\User\\Downloads\\aa222\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj": {}
   },
   "projects": {
-    "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj": {
+    "C:\\Users\\User\\Downloads\\aa222\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\User\\Downloads\\aa222\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj",
         "projectName": "Saori.Domain",
-        "projectPath": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj",
+        "projectPath": "C:\\Users\\User\\Downloads\\aa222\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj",
         "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.Domain\\obj\\",
+        "outputPath": "C:\\Users\\User\\Downloads\\aa222\\ON-Folio-App\\Saori.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

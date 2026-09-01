@@ -7,8 +7,8 @@ namespace Saori.Domain.Entities
     public class PontoTroca
     {
         public int IdTroca { get; set; } // PK — nome mantido conforme confirmado (não é typo)
-        public double? Longitude { get; set; }
-        public double? Latitude { get; set; }
+        public decimal? Longitude { get; set; } // ← trocado de double para decimal
+        public decimal? Latitude { get; set; }  // ← trocado de double para decimal
         public string? HorarioFuncionamento { get; set; }
         public string Nome { get; set; } = string.Empty;
         public string Endereco { get; set; } = string.Empty;
@@ -18,5 +18,6 @@ namespace Saori.Domain.Entities
         public Instituicao Instituicao { get; set; } = null!;
 
         public ICollection<Reserva> Reservas { get; set; } = new List<Reserva>();
+        public ICollection<Livro> LivrosArmazenados { get; set; } = new List<Livro>();
     }
 }

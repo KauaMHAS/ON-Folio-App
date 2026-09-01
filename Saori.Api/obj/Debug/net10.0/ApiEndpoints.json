@@ -32,6 +32,32 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Saori.Api.Controllers.InstituicoesController",
+    "Method": "Criar",
+    "RelativePath": "api/instituicoes",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Saori.Api.DTOs.PontoTrocaDtos.CriarInstituicaoRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.InstituicoesController",
+    "Method": "Listar",
+    "RelativePath": "api/instituicoes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Saori.Api.Controllers.InteressesController",
     "Method": "Adicionar",
     "RelativePath": "api/interesses",
@@ -158,6 +184,27 @@
   },
   {
     "ContainingType": "Saori.Api.Controllers.LivrosController",
+    "Method": "DefinirPontoTroca",
+    "RelativePath": "api/livros/{id}/ponto-troca",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Saori.Api.DTOs.PontoTrocaDtos.DeixarLivroRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.LivrosController",
     "Method": "MeusLivros",
     "RelativePath": "api/livros/meus",
     "HttpMethod": "GET",
@@ -201,6 +248,132 @@
     "ContainingType": "Saori.Api.Controllers.MatchController",
     "Method": "MeusMatches",
     "RelativePath": "api/match/meus",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.PontosTrocaController",
+    "Method": "Criar",
+    "RelativePath": "api/pontos-troca",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Saori.Api.DTOs.PontoTrocaDtos.CriarPontoTrocaRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.PontosTrocaController",
+    "Method": "Listar",
+    "RelativePath": "api/pontos-troca",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.PontosTrocaController",
+    "Method": "LivrosArmazenados",
+    "RelativePath": "api/pontos-troca/{id}/livros",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.TrocasController",
+    "Method": "Solicitar",
+    "RelativePath": "api/trocas",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Saori.Api.DTOs.TrocaDtos.SolicitarTrocaRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.TrocasController",
+    "Method": "Concluir",
+    "RelativePath": "api/trocas/{id}/concluir",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.TrocasController",
+    "Method": "EscolherPontoTroca",
+    "RelativePath": "api/trocas/{id}/ponto-troca",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Saori.Api.DTOs.TrocaDtos.EscolherPontoTrocaRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.TrocasController",
+    "Method": "Responder",
+    "RelativePath": "api/trocas/{id}/responder",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Saori.Api.DTOs.TrocaDtos.ResponderTrocaRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.TrocasController",
+    "Method": "Minhas",
+    "RelativePath": "api/trocas/minhas",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,

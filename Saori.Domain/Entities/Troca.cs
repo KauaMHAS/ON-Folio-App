@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Numerics;
 
 namespace Saori.Domain.Entities
 {
@@ -13,10 +12,15 @@ namespace Saori.Domain.Entities
         public int IdStatusTroca { get; set; }
         public StatusTroca StatusTroca { get; set; } = null!;
 
-        public int LeitorId { get; set; }
+        public int LeitorId { get; set; } // quem solicitou a troca
         public Leitor Leitor { get; set; } = null!;
 
-        // Uma Troca pode envolver vários Livros ao mesmo tempo
+        public int? LeitorReceptorId { get; set; } // quem precisa aceitar/recusar
+        public Leitor? LeitorReceptor { get; set; }
+
+        public int? PontoTrocaId { get; set; } // onde vai acontecer o encontro
+        public PontoTroca? PontoTroca { get; set; }
+
         public ICollection<Livro> Livros { get; set; } = new List<Livro>();
     }
 }

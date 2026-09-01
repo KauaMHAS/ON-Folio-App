@@ -42539,11 +42539,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
+      "projectUniqueName": "C:\\Users\\User\\Downloads\\aa222\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
       "projectName": "Saori.App",
-      "projectPath": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
+      "projectPath": "C:\\Users\\User\\Downloads\\aa222\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
       "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\User\\Downloads\\sla\\ON-Folio-App\\Saori.App\\obj\\",
+      "outputPath": "C:\\Users\\User\\Downloads\\aa222\\ON-Folio-App\\Saori.App\\obj\\",
       "projectStyle": "PackageReference",
       "crossTargeting": true,
       "fallbackFolders": [

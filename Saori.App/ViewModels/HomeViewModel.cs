@@ -30,4 +30,10 @@ public partial class HomeViewModel : ObservableObject
 
     [RelayCommand]
     private async Task IrParaPerfilAsync() => await Shell.Current.GoToAsync("perfil");
+
+    [RelayCommand]
+    private async Task IrParaPontosTrocaAsync() => await Shell.Current.GoToAsync("pontos-troca");
+
+    [RelayCommand]
+    private async Task IrParaTrocasAsync() => await Shell.Current.GoToAsync("trocas");
 }

@@ -13,6 +13,8 @@ namespace Saori.App
             Routing.RegisterRoute("cadastro-livro", typeof(CadastroLivroPage));
             Routing.RegisterRoute("wishlist", typeof(WishlistPage));
             Routing.RegisterRoute("match", typeof(MatchPage));
+            Routing.RegisterRoute("pontos-troca", typeof(PontosTrocaPage));
+            Routing.RegisterRoute("trocas", typeof(TrocasPage));
         }
     }
 }

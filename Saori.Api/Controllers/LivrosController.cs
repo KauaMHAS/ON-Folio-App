@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Saori.Api.DTOs;
+using Saori.Api.DTOs.PontoTrocaDtos;
 using Saori.Api.LivroDtos;
 using Saori.Domain.Entities;
 using Saori.Infrastructure.Data;
@@ -115,5 +116,27 @@ public class LivrosController : ControllerBase
             StatusLivroId = l.StatusLivroId,
             FotoUrl = fotoUrlCompleta
         };
+    }
+
+    [HttpPut("{id}/ponto-troca")]
+    public async Task<IActionResult> DefinirPontoTroca(int id, DeixarLivroRequestDto dto)
+    {
+        var livro = await _db.Livros
+            .Include(l => l.ListaDesejos)
+            .FirstOrDefaultAsync(l => l.IdLivro == id);
+
+        if (livro is null) return NotFound();
+        if (livro.ListaDesejos.LeitorId != LeitorIdAtual)
+            return Forbid(); // não deixa mexer no livro de outra pessoa
+
+        if (dto.IdPontoTroca is not null)
+        {
+            var pontoExiste = await _db.PontosTroca.AnyAsync(p => p.IdTroca == dto.IdPontoTroca);
+            if (!pontoExiste) return BadRequest(new { erro = "Ponto de troca informado não existe." });
+        }
+
+        livro.PontoTrocaId = dto.IdPontoTroca;
+        await _db.SaveChangesAsync();
+        return NoContent();
     }
 }

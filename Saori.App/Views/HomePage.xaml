@@ -17,6 +17,8 @@
             <Button Text="⭐ Minha Wishlist" Command="{Binding IrParaWishlistCommand}" />
             <Button Text="🔄 Ver Matches" Command="{Binding IrParaMatchCommand}" />
             <Button Text="👤 Meu Perfil" Command="{Binding IrParaPerfilCommand}" />
+            <Button Text="📍 Pontos de Troca" Command="{Binding IrParaPontosTrocaCommand}" />
+            <Button Text="🔁 Minhas Trocas" Command="{Binding IrParaTrocasCommand}" />
 
         </VerticalStackLayout>
     </ScrollView>

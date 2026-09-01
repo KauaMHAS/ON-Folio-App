@@ -50,6 +50,7 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Livro>().Property(l => l.StatusLivroId).HasColumnName("status_livro");
             modelBuilder.Entity<Livro>().Property(l => l.TrocaId).HasColumnName("id_troca");
             modelBuilder.Entity<Livro>().Property(l => l.FotoUrl).HasColumnName("foto_url");
+            modelBuilder.Entity<Livro>().Property(l => l.PontoTrocaId).HasColumnName("id_ponto_troca");
 
             modelBuilder.Entity<StatusLivro>().HasKey(s => s.StatusLivroId);
             modelBuilder.Entity<StatusLivro>().Property(s => s.StatusLivroId).HasColumnName("status_livro");
@@ -61,6 +62,11 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Troca>().Property(t => t.IdTroca).HasColumnName("id_troca");
             modelBuilder.Entity<Troca>().Property(t => t.IdStatusTroca).HasColumnName("id_status_troca");
             modelBuilder.Entity<Troca>().Property(t => t.LeitorId).HasColumnName("id_leitor");
+            modelBuilder.Entity<Troca>().Property(t => t.PontosGerados).HasColumnName("pontos_gerados");
+            modelBuilder.Entity<Troca>().Property(t => t.DataRetirada).HasColumnName("data_retirada");
+            modelBuilder.Entity<Troca>().Property(t => t.DataEntrega).HasColumnName("data_entrega");
+            modelBuilder.Entity<Troca>().Property(t => t.LeitorReceptorId).HasColumnName("id_leitor_receptor");
+            modelBuilder.Entity<Troca>().Property(t => t.PontoTrocaId).HasColumnName("id_ponto_troca");
 
             modelBuilder.Entity<Reserva>().HasKey(r => r.IdReserva);
             modelBuilder.Entity<Reserva>().Property(r => r.IdReserva).HasColumnName("id_reserva");
@@ -73,6 +79,7 @@ namespace Saori.Infrastructure.Data
 
             modelBuilder.Entity<Instituicao>().HasKey(i => i.IdInstituicao);
             modelBuilder.Entity<Instituicao>().Property(i => i.IdInstituicao).HasColumnName("id_instituicao");
+            modelBuilder.Entity<Instituicao>().Property(i => i.HorarioFuncionamento).HasColumnName("horario_funcionamento");
 
             // PontoTroca: a PK real da tabela é "id_ponto_troca" (renomeada no script
             // para não colidir com a PK de Troca) — a propriedade C# continua se
@@ -80,8 +87,10 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<PontoTroca>().HasKey(p => p.IdTroca);
             modelBuilder.Entity<PontoTroca>().Property(p => p.IdTroca).HasColumnName("id_ponto_troca");
             modelBuilder.Entity<PontoTroca>().Property(p => p.InstituicaoId).HasColumnName("id_instituicao");
+            modelBuilder.Entity<PontoTroca>().Property(p => p.HorarioFuncionamento).HasColumnName("horario_funcionamento");
 
             modelBuilder.Entity<ListaDesejos>().Property(ld => ld.LeitorId).HasColumnName("id_leitor");
+            modelBuilder.Entity<ListaDesejos>().Property(ld => ld.DataCriacao).HasColumnName("data_criacao"); // ← adicione essa
 
             //interesses:
 
@@ -90,6 +99,7 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Interesse>().HasKey(i => i.IdInteresse);
             modelBuilder.Entity<Interesse>().Property(i => i.IdInteresse).HasColumnName("id_interesse");
             modelBuilder.Entity<Interesse>().Property(i => i.LeitorId).HasColumnName("id_leitor");
+            modelBuilder.Entity<Interesse>().Property(i => i.DataAdicionado).HasColumnName("data_adicionado");
 
             //MATCHS
 
@@ -101,6 +111,7 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Match>().Property(m => m.LivroAId).HasColumnName("id_livro_a");
             modelBuilder.Entity<Match>().Property(m => m.LeitorBId).HasColumnName("id_leitor_b");
             modelBuilder.Entity<Match>().Property(m => m.LivroBId).HasColumnName("id_livro_b");
+           
 
             // ===== Leitor <-> ListaDesejos (1:1) =====
             modelBuilder.Entity<ListaDesejos>()
@@ -138,6 +149,16 @@ namespace Saori.Infrastructure.Data
                 .HasForeignKey(t => t.IdStatusTroca)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            modelBuilder.Entity<Troca>()
+                .HasOne(t => t.LeitorReceptor).WithMany()
+                .HasForeignKey(t => t.LeitorReceptorId)
+                .OnDelete(DeleteBehavior.Restrict); // Restrict: Troca já tem outra FK pra Leitor (LeitorId)
+
+            modelBuilder.Entity<Troca>()
+                .HasOne(t => t.PontoTroca).WithMany()
+                .HasForeignKey(t => t.PontoTrocaId)
+                .OnDelete(DeleteBehavior.SetNull);
+
             // ===== Troca -> Leitor (realiza) =====
             modelBuilder.Entity<Troca>()
                 .HasOne(t => t.Leitor)
@@ -173,12 +194,18 @@ namespace Saori.Infrastructure.Data
                 .HasForeignKey(p => p.InstituicaoId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-           
+            // ===== Interesse -> Leitor (possui) =====
             modelBuilder.Entity<Interesse>()
                 .HasOne(i => i.Leitor)
                 .WithMany(l => l.Interesses)
                 .HasForeignKey(i => i.LeitorId)
                 .OnDelete(DeleteBehavior.Cascade);
+            // ===== Livro -> PontoDeTroca (possui) =====
+            modelBuilder.Entity<Livro>()
+                .HasOne(l => l.PontoTroca)
+                .WithMany(p => p.LivrosArmazenados)
+                .HasForeignKey(l => l.PontoTrocaId)
+                .OnDelete(DeleteBehavior.SetNull);
 
             modelBuilder.Entity<Match>().HasOne(m => m.LeitorA).WithMany()
     .HasForeignKey(m => m.LeitorAId).OnDelete(DeleteBehavior.Restrict);

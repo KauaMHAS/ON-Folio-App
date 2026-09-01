@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Saori.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6909cae8a7b26a438f26240579a670e77f2ef028")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2f59791b975dccae2590887aa3b921b3a3edd196")]
 [assembly: System.Reflection.AssemblyProductAttribute("Saori.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Saori.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

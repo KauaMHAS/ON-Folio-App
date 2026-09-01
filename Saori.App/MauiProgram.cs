@@ -35,6 +35,12 @@ namespace Saori.App
             builder.Services.AddSingleton<LivroService>();
             builder.Services.AddSingleton<InteresseService>();
             builder.Services.AddSingleton<MatchService>();
+            builder.Services.AddSingleton<PontoTrocaService>();
+            builder.Services.AddSingleton<TrocaService>();
+            builder.Services.AddTransient<TrocasViewModel>();
+            builder.Services.AddTransient<TrocasPage>();
+            builder.Services.AddTransient<PontosTrocaViewModel>();
+            builder.Services.AddTransient<PontosTrocaPage>();
             builder.Services.AddTransient<MatchViewModel>();
             builder.Services.AddTransient<MatchPage>();
             builder.Services.AddTransient<WishlistViewModel>();

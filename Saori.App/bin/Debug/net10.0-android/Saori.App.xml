@@ -84,6 +84,7 @@
             <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
+            <inheritdoc/>
         </member>
         <member name="P:Saori.App.ViewModels.HomeViewModel.SaudacaoUsuario">
             <inheritdoc cref="F:Saori.App.ViewModels.HomeViewModel.saudacaoUsuario"/>
@@ -117,6 +118,12 @@
         </member>
         <member name="P:Saori.App.ViewModels.HomeViewModel.IrParaPerfilCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.HomeViewModel.IrParaPerfilAsync"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.HomeViewModel.irParaPontosTrocaCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.HomeViewModel.IrParaPontosTrocaCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.HomeViewModel.IrParaPontosTrocaCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.HomeViewModel.IrParaPontosTrocaAsync"/>.</summary>
         </member>
         <member name="T:Saori.App.ViewModels.LoginViewModel">
             <inheritdoc/>
@@ -241,6 +248,29 @@
         <member name="P:Saori.App.ViewModels.PerfilViewModel.LogoutCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.PerfilViewModel.LogoutAsync"/>.</summary>
         </member>
+        <member name="T:Saori.App.ViewModels.PontosTrocaViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:Saori.App.ViewModels.PontosTrocaViewModel.Carregando">
+            <inheritdoc cref="F:Saori.App.ViewModels.PontosTrocaViewModel.carregando"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.PontosTrocaViewModel.PontoSelecionado">
+            <inheritdoc cref="F:Saori.App.ViewModels.PontosTrocaViewModel.pontoSelecionado"/>
+        </member>
+        <member name="F:Saori.App.ViewModels.PontosTrocaViewModel.carregarCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.PontosTrocaViewModel.CarregarCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.PontosTrocaViewModel.CarregarCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.PontosTrocaViewModel.CarregarAsync"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.PontosTrocaViewModel.verLivrosCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.PontosTrocaViewModel.VerLivrosCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.PontosTrocaViewModel.VerLivrosCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:Saori.App.ViewModels.PontosTrocaViewModel.VerLivrosAsync(Saori.App.Models.PontoTrocaDto)"/>.</summary>
+        </member>
         <member name="T:Saori.App.ViewModels.WishlistViewModel">
             <inheritdoc/>
             <inheritdoc/>
@@ -340,6 +370,9 @@
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Pontos">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Pontos" generated properties.</summary>
         </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PontoSelecionado">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PontoSelecionado" generated properties.</summary>
+        </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.NovoTitulo">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "NovoTitulo" generated properties.</summary>
         </member>
@@ -402,6 +435,9 @@
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Pontos">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Pontos" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PontoSelecionado">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PontoSelecionado" generated properties.</summary>
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.NovoTitulo">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "NovoTitulo" generated properties.</summary>

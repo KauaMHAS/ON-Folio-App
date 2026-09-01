@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Saori.App.ViewModels"
+             xmlns:models="clr-namespace:Saori.App.Models;assembly=Saori.App"
+             x:Class="Saori.App.Views.PontosTrocaPage"
+             x:DataType="vm:PontosTrocaViewModel"
+             Title="Pontos de Troca">
+    <Grid RowDefinitions="*,*" Padding="24" RowSpacing="16">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label Text="Pontos disponíveis" FontAttributes="Bold" FontSize="16" />
+            <CollectionView ItemsSource="{Binding Pontos}" HeightRequest="260">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:PontoTrocaDto">
+                        <Border StrokeShape="RoundRectangle 10" Margin="0,4" Padding="12" BackgroundColor="#F8F5FF">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Nome}" FontAttributes="Bold" />
+                                <Label Text="{Binding InstituicaoNome, StringFormat='Parceiro: {0}'}" FontSize="12" TextColor="Gray" />
+                                <Label Text="{Binding Endereco}" FontSize="12" />
+                                <Label Text="{Binding Tipo}" FontSize="12" TextColor="Purple" />
+                                <Button Text="Ver livros guardados aqui"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PontosTrocaViewModel}}, Path=VerLivrosCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="8">
+            <Label Text="{Binding PontoSelecionado.Nome, StringFormat='Livros em: {0}'}"
+                   FontAttributes="Bold" IsVisible="{Binding PontoSelecionado, Converter={x:Null}}" />
+            <CollectionView ItemsSource="{Binding LivrosDoPonto}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:LivroResumoDto">
+                        <Grid Padding="0,6" ColumnDefinitions="60,*">
+                            <Image Grid.Column="0" Source="{Binding FotoUrl}" HeightRequest="50" WidthRequest="50" Aspect="AspectFill" />
+                            <VerticalStackLayout Grid.Column="1" Padding="10,0">
+                                <Label Text="{Binding Titulo}" FontAttributes="Bold" />
+                                <Label Text="{Binding Autor}" FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

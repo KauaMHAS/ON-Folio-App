@@ -16,6 +16,7 @@ public partial class MatchViewModel : ObservableObject
 
     [ObservableProperty] private bool carregando;
     [ObservableProperty] private string mensagemStatus = string.Empty;
+    private readonly TrocaService _trocaService; // adicione no construtor também
 
     [RelayCommand]
     private async Task CarregarAsync()
@@ -51,5 +52,13 @@ public partial class MatchViewModel : ObservableObject
     {
         var sucesso = await _matchService.ResponderAsync(match.IdMatch, "Recusado");
         if (sucesso) await CarregarAsync();
+    }
+    
+
+    [RelayCommand]
+    private async Task SolicitarTrocaAsync(MatchDto match)
+    {
+        var (sucesso, erro) = await _trocaService.SolicitarAsync(match.IdMatch);
+        MensagemStatus = sucesso ? "Troca solicitada!" : (erro ?? "Erro ao solicitar troca.");
     }
 }

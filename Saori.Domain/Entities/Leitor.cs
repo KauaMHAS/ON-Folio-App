@@ -13,11 +13,9 @@ namespace Saori.Domain.Entities
         public string Senha { get; set; } = string.Empty; // hash da senha
 
         public ListaDesejos? ListaDesejos { get; set; }
-        public ICollection<Livro> Livros { get; set; } = new List<Livro>();
         public ICollection<Troca> Trocas { get; set; } = new List<Troca>();
         public ICollection<Reserva> Reservas { get; set; } = new List<Reserva>();
         public ICollection<Notificacao> Notificacoes { get; set; } = new List<Notificacao>();
-
         public ICollection<Interesse> Interesses { get; set; } = new List<Interesse>();
     }
 }
