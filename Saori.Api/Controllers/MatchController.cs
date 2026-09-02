@@ -22,7 +22,12 @@ public class MatchController : ControllerBase
     private static bool TituloBate(string? a, string? b) =>
         string.Equals(a?.Trim(), b?.Trim(), StringComparison.OrdinalIgnoreCase);
 
-    // Roda o algoritmo de busca e salva os matches novos que encontrar
+    private async Task<int> IdStatusTrocaPorDescricaoAsync(string descricao)
+    {
+        var status = await _db.StatusTrocas.FirstAsync(s => s.Descricao == descricao);
+        return status.IdStatusTroca;
+    }
+
     [HttpPost("buscar")]
     public async Task<IActionResult> Buscar()
     {
@@ -130,8 +135,9 @@ public class MatchController : ControllerBase
     [HttpPut("{id}/responder")]
     public async Task<IActionResult> Responder(int id, ResponderMatchRequestDto dto)
     {
-        if (dto.Status != "Aceito" && dto.Status != "Recusado")
-            return BadRequest(new { erro = "Status deve ser 'Aceito' ou 'Recusado'." });
+        var statusValidos = new[] { "Aceito", "Recusado", "Cancelado" };
+        if (!statusValidos.Contains(dto.Status))
+            return BadRequest(new { erro = "Status deve ser 'Aceito', 'Recusado' ou 'Cancelado'." });
 
         var meuId = LeitorIdAtual;
         var match = await _db.Matches.FindAsync(id);
@@ -140,6 +146,46 @@ public class MatchController : ControllerBase
             return NotFound();
 
         match.Status = dto.Status;
+
+        // Se o match foi recusado ou cancelado (mesmo depois de já aceito),
+        // desfaz também qualquer Troca que já tinha nascido dele
+        if (dto.Status == "Recusado" || dto.Status == "Cancelado")
+        {
+            var livrosDoMatch = await _db.Livros
+                .Where(l => (l.IdLivro == match.LivroAId || l.IdLivro == match.LivroBId) && l.TrocaId != null)
+                .ToListAsync();
+
+            var idsTroca = livrosDoMatch.Select(l => l.TrocaId!.Value).Distinct().ToList();
+
+            if (idsTroca.Count > 0)
+            {
+                var trocasRelacionadas = await _db.Trocas
+                    .Include(t => t.StatusTroca)
+                    .Include(t => t.Livros)
+                    .Where(t => idsTroca.Contains(t.IdTroca))
+                    .ToListAsync();
+
+                var idStatusCancelada = await IdStatusTrocaPorDescricaoAsync("Cancelada");
+
+                foreach (var troca in trocasRelacionadas)
+                {
+                    if (troca.StatusTroca.Descricao == "Concluida") continue; // não desfaz troca já finalizada
+
+                    troca.IdStatusTroca = idStatusCancelada;
+                    foreach (var livro in troca.Livros) livro.TrocaId = null; // libera os livros de novo
+                }
+            }
+
+            var outroLeitorId = match.LeitorAId == meuId ? match.LeitorBId : match.LeitorAId;
+            _db.Notificacoes.Add(new Notificacao
+            {
+                Mensagem = "Um match que você tinha foi cancelado.",
+                DataEnvio = DateTime.UtcNow,
+                Lida = false,
+                LeitorId = outroLeitorId
+            });
+        }
+
         await _db.SaveChangesAsync();
         return NoContent();
     }

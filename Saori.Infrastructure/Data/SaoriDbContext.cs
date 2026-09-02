@@ -23,6 +23,8 @@ namespace Saori.Infrastructure.Data
         public DbSet<Instituicao> Instituicoes => Set<Instituicao>();
         public DbSet<PontoTroca> PontosTroca => Set<PontoTroca>();
 
+        public DbSet<MensagemChat> MensagensChat => Set<MensagemChat>();
+
         public DbSet<Match> Matches => Set<Match>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -76,6 +78,7 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Notificacao>().HasKey(n => n.IdNotificacao);
             modelBuilder.Entity<Notificacao>().Property(n => n.IdNotificacao).HasColumnName("id_notificacao");
             modelBuilder.Entity<Notificacao>().Property(n => n.LeitorId).HasColumnName("id_leitor");
+            modelBuilder.Entity<Notificacao>().Property(n => n.DataEnvio).HasColumnName("data_envio");
 
             modelBuilder.Entity<Instituicao>().HasKey(i => i.IdInstituicao);
             modelBuilder.Entity<Instituicao>().Property(i => i.IdInstituicao).HasColumnName("id_instituicao");
@@ -89,6 +92,7 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<PontoTroca>().Property(p => p.InstituicaoId).HasColumnName("id_instituicao");
             modelBuilder.Entity<PontoTroca>().Property(p => p.HorarioFuncionamento).HasColumnName("horario_funcionamento");
 
+
             modelBuilder.Entity<ListaDesejos>().Property(ld => ld.LeitorId).HasColumnName("id_leitor");
             modelBuilder.Entity<ListaDesejos>().Property(ld => ld.DataCriacao).HasColumnName("data_criacao"); // ← adicione essa
 
@@ -100,6 +104,7 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Interesse>().Property(i => i.IdInteresse).HasColumnName("id_interesse");
             modelBuilder.Entity<Interesse>().Property(i => i.LeitorId).HasColumnName("id_leitor");
             modelBuilder.Entity<Interesse>().Property(i => i.DataAdicionado).HasColumnName("data_adicionado");
+     
 
             //MATCHS
 
@@ -111,7 +116,21 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Match>().Property(m => m.LivroAId).HasColumnName("id_livro_a");
             modelBuilder.Entity<Match>().Property(m => m.LeitorBId).HasColumnName("id_leitor_b");
             modelBuilder.Entity<Match>().Property(m => m.LivroBId).HasColumnName("id_livro_b");
-           
+
+
+            //chats
+
+            modelBuilder.Entity<MensagemChat>().ToTable("mensagem_chat");
+            modelBuilder.Entity<MensagemChat>().HasKey(m => m.IdMensagem);
+            modelBuilder.Entity<MensagemChat>().Property(m => m.IdMensagem).HasColumnName("id_mensagem");
+            modelBuilder.Entity<MensagemChat>().Property(m => m.DataEnvio).HasColumnName("data_envio");
+            modelBuilder.Entity<MensagemChat>().Property(m => m.MatchId).HasColumnName("id_match");
+            modelBuilder.Entity<MensagemChat>().Property(m => m.LeitorRemetenteId).HasColumnName("id_leitor_remetente");
+
+
+
+
+
 
             // ===== Leitor <-> ListaDesejos (1:1) =====
             modelBuilder.Entity<ListaDesejos>()
@@ -206,6 +225,15 @@ namespace Saori.Infrastructure.Data
                 .WithMany(p => p.LivrosArmazenados)
                 .HasForeignKey(l => l.PontoTrocaId)
                 .OnDelete(DeleteBehavior.SetNull);
+
+
+            modelBuilder.Entity<MensagemChat>()
+                .HasOne(m => m.Match).WithMany()
+                .HasForeignKey(m => m.MatchId).OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<MensagemChat>()
+                .HasOne(m => m.LeitorRemetente).WithMany()
+                .HasForeignKey(m => m.LeitorRemetenteId).OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Match>().HasOne(m => m.LeitorA).WithMany()
     .HasForeignKey(m => m.LeitorAId).OnDelete(DeleteBehavior.Restrict);

@@ -44,6 +44,7 @@ public partial class MatchViewModel : ObservableObject
     private async Task AceitarAsync(MatchDto match)
     {
         var sucesso = await _matchService.ResponderAsync(match.IdMatch, "Aceito");
+        MensagemStatus = sucesso ? "Match aceito!" : "Não foi possível aceitar.";
         if (sucesso) await CarregarAsync();
     }
 
@@ -51,14 +52,22 @@ public partial class MatchViewModel : ObservableObject
     private async Task RecusarAsync(MatchDto match)
     {
         var sucesso = await _matchService.ResponderAsync(match.IdMatch, "Recusado");
+        MensagemStatus = sucesso ? "Match recusado." : "Não foi possível recusar.";
         if (sucesso) await CarregarAsync();
     }
-    
 
     [RelayCommand]
     private async Task SolicitarTrocaAsync(MatchDto match)
     {
         var (sucesso, erro) = await _trocaService.SolicitarAsync(match.IdMatch);
         MensagemStatus = sucesso ? "Troca solicitada!" : (erro ?? "Erro ao solicitar troca.");
+    }
+
+    [RelayCommand]
+    private async Task CancelarAsync(MatchDto match)
+    {
+        var sucesso = await _matchService.ResponderAsync(match.IdMatch, "Cancelado");
+        MensagemStatus = sucesso ? "Match cancelado." : "Não foi possível cancelar.";
+        if (sucesso) await CarregarAsync();
     }
 }

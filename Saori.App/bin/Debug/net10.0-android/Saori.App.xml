@@ -77,7 +77,31 @@
         <member name="P:Saori.App.ViewModels.CadastroViewModel.CriarContaCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.CadastroViewModel.CriarContaAsync"/>.</summary>
         </member>
+        <member name="T:Saori.App.ViewModels.ChatViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:Saori.App.ViewModels.ChatViewModel.IdMatch">
+            <inheritdoc cref="F:Saori.App.ViewModels.ChatViewModel.idMatch"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.ChatViewModel.TextoNovo">
+            <inheritdoc cref="F:Saori.App.ViewModels.ChatViewModel.textoNovo"/>
+        </member>
+        <member name="F:Saori.App.ViewModels.ChatViewModel.carregarCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.ChatViewModel.CarregarCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.ChatViewModel.CarregarCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.ChatViewModel.CarregarAsync"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.ChatViewModel.enviarCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.ChatViewModel.EnviarCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.ChatViewModel.EnviarCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.ChatViewModel.EnviarAsync"/>.</summary>
+        </member>
         <member name="T:Saori.App.ViewModels.HomeViewModel">
+            <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
@@ -125,6 +149,12 @@
         <member name="P:Saori.App.ViewModels.HomeViewModel.IrParaPontosTrocaCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.HomeViewModel.IrParaPontosTrocaAsync"/>.</summary>
         </member>
+        <member name="F:Saori.App.ViewModels.HomeViewModel.irParaTrocasCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.HomeViewModel.IrParaTrocasCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.HomeViewModel.IrParaTrocasCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.HomeViewModel.IrParaTrocasAsync"/>.</summary>
+        </member>
         <member name="T:Saori.App.ViewModels.LoginViewModel">
             <inheritdoc/>
             <inheritdoc/>
@@ -160,6 +190,8 @@
             <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
         </member>
         <member name="P:Saori.App.ViewModels.MatchViewModel.Carregando">
             <inheritdoc cref="F:Saori.App.ViewModels.MatchViewModel.carregando"/>
@@ -190,6 +222,18 @@
         </member>
         <member name="P:Saori.App.ViewModels.MatchViewModel.RecusarCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:Saori.App.ViewModels.MatchViewModel.RecusarAsync(Saori.App.Models.MatchModels.MatchDto)"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.MatchViewModel.solicitarTrocaCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.MatchViewModel.SolicitarTrocaCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.MatchViewModel.SolicitarTrocaCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:Saori.App.ViewModels.MatchViewModel.SolicitarTrocaAsync(Saori.App.Models.MatchModels.MatchDto)"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.MatchViewModel.cancelarCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.MatchViewModel.CancelarCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.MatchViewModel.CancelarCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:Saori.App.ViewModels.MatchViewModel.CancelarAsync(Saori.App.Models.MatchModels.MatchDto)"/>.</summary>
         </member>
         <member name="T:Saori.App.ViewModels.PerfilViewModel">
             <inheritdoc/>
@@ -270,6 +314,40 @@
         </member>
         <member name="P:Saori.App.ViewModels.PontosTrocaViewModel.VerLivrosCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:Saori.App.ViewModels.PontosTrocaViewModel.VerLivrosAsync(Saori.App.Models.PontoTrocaDto)"/>.</summary>
+        </member>
+        <member name="T:Saori.App.ViewModels.TrocasViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:Saori.App.ViewModels.TrocasViewModel.Carregando">
+            <inheritdoc cref="F:Saori.App.ViewModels.TrocasViewModel.carregando"/>
+        </member>
+        <member name="F:Saori.App.ViewModels.TrocasViewModel.carregarCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.TrocasViewModel.CarregarCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.TrocasViewModel.CarregarCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.TrocasViewModel.CarregarAsync"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.TrocasViewModel.aceitarCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.TrocasViewModel.AceitarCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.TrocasViewModel.AceitarCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:Saori.App.ViewModels.TrocasViewModel.AceitarAsync(Saori.App.Models.TrocaModels.TrocaDto)"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.TrocasViewModel.recusarCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.TrocasViewModel.RecusarCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.TrocasViewModel.RecusarCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:Saori.App.ViewModels.TrocasViewModel.RecusarAsync(Saori.App.Models.TrocaModels.TrocaDto)"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.TrocasViewModel.concluirCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.TrocasViewModel.ConcluirCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.TrocasViewModel.ConcluirCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:Saori.App.ViewModels.TrocasViewModel.ConcluirAsync(Saori.App.Models.TrocaModels.TrocaDto)"/>.</summary>
         </member>
         <member name="T:Saori.App.ViewModels.WishlistViewModel">
             <inheritdoc/>
@@ -358,6 +436,12 @@
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ConfirmarSenha">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ConfirmarSenha" generated properties.</summary>
         </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IdMatch">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IdMatch" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TextoNovo">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TextoNovo" generated properties.</summary>
+        </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SaudacaoUsuario">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SaudacaoUsuario" generated properties.</summary>
         </member>
@@ -423,6 +507,12 @@
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ConfirmarSenha">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ConfirmarSenha" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IdMatch">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IdMatch" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TextoNovo">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TextoNovo" generated properties.</summary>
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SaudacaoUsuario">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SaudacaoUsuario" generated properties.</summary>

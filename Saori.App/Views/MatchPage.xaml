@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Saori.App.ViewModels"
-             xmlns:models="clr-namespace:Saori.App.Models.MatchModels"
+             xmlns:models="clr-namespace:Saori.App.Models"
              x:Class="Saori.App.Views.MatchPage"
              x:DataType="vm:MatchViewModel"
              Title="Matches">
@@ -24,18 +24,28 @@
                             <Label Text="{Binding Status, StringFormat='Status: {0}'}" TextColor="Gray" />
 
                             <HorizontalStackLayout Spacing="10"
-                                IsVisible="{Binding Status, Converter={StaticResource EqualConverter}, ConverterParameter='Pendente'}">
+                                    IsVisible="{Binding Status, Converter={StaticResource StringEquals}, ConverterParameter=Pendente}">
                                 <Button Text="Aceitar" BackgroundColor="Green"
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MatchViewModel}}, Path=AceitarCommand}"
                                         CommandParameter="{Binding .}" />
                                 <Button Text="Recusar" BackgroundColor="DarkRed"
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MatchViewModel}}, Path=RecusarCommand}"
                                         CommandParameter="{Binding .}" />
-
-                                <Button Text="Solicitar Troca"
-                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MatchViewModel}}, Path=SolicitarTrocaCommand}"
-                                        CommandParameter="{Binding .}" />           
                             </HorizontalStackLayout>
+
+                            <HorizontalStackLayout Spacing="10"
+                                    IsVisible="{Binding Status, Converter={StaticResource StringEquals}, ConverterParameter=Aceito}">
+                                <Button Text="💬 Conversar" BackgroundColor="#7C3AED" Clicked="OnConversarClicked" />
+                                <Button Text="Cancelar" BackgroundColor="DarkRed"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MatchViewModel}}, Path=CancelarCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </HorizontalStackLayout>
+
+                            <Label Text="Match recusado" TextColor="Gray" FontAttributes="Italic"
+                                   IsVisible="{Binding Status, Converter={StaticResource StringEquals}, ConverterParameter=Recusado}" />
+
+                            <Label Text="Match cancelado" TextColor="Gray" FontAttributes="Italic"
+                                   IsVisible="{Binding Status, Converter={StaticResource StringEquals}, ConverterParameter=Cancelado}" />
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>

@@ -8,7 +8,7 @@
              Title="Minhas Trocas">
     <CollectionView ItemsSource="{Binding Trocas}" Margin="16">
         <CollectionView.ItemTemplate>
-            <DataTemplate x:DataType="Models:TrocaModels:TrocaDto">
+            <DataTemplate x:DataType="models:TrocaDto">
                 <Border StrokeShape="RoundRectangle 12" Margin="0,6" Padding="16" BackgroundColor="#F8F5FF">
                     <VerticalStackLayout Spacing="6">
                         <Label Text="{Binding OutroLeitorNome, StringFormat='Troca com {0}'}"
@@ -16,8 +16,7 @@
                         <Label Text="{Binding MeuLivro, StringFormat='Você oferece: {0}'}" />
                         <Label Text="{Binding LivroDoOutro, StringFormat='Você recebe: {0}'}" />
                         <Label Text="{Binding Status, StringFormat='Status: {0}'}" TextColor="Purple" FontAttributes="Bold" />
-                        <Label Text="{Binding PontoTrocaNome, StringFormat='Ponto de encontro: {0}'}"
-                               IsVisible="{Binding PontoTrocaNome, Converter={StaticResource StringToBool}}" />
+                        <Label Text="{Binding PontoTrocaNome, StringFormat='Ponto de encontro: {0}'}" />
 
                         <HorizontalStackLayout Spacing="10">
                             <Button Text="Aceitar" BackgroundColor="Green"

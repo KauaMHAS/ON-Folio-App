@@ -235,6 +235,43 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Saori.Api.Controllers.ChatController",
+    "Method": "Listar",
+    "RelativePath": "api/match/{idMatch}/mensagens",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idMatch",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.ChatController",
+    "Method": "Enviar",
+    "RelativePath": "api/match/{idMatch}/mensagens",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idMatch",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Saori.Api.DTOs.EnviarMensagemRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Saori.Api.Controllers.MatchController",
     "Method": "Buscar",
     "RelativePath": "api/match/buscar",

@@ -15,6 +15,7 @@ namespace Saori.App
             Routing.RegisterRoute("match", typeof(MatchPage));
             Routing.RegisterRoute("pontos-troca", typeof(PontosTrocaPage));
             Routing.RegisterRoute("trocas", typeof(TrocasPage));
+            Routing.RegisterRoute("chat", typeof(ChatPage));
         }
     }
 }
