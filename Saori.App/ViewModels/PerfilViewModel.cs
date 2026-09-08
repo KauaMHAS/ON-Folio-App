@@ -11,9 +11,6 @@ public partial class PerfilViewModel : ObservableObject
 
     [ObservableProperty] private string nome = string.Empty;
     [ObservableProperty] private string email = string.Empty;
-
-
-    [ObservableProperty] private int pontos;
     [ObservableProperty] private bool carregando;
 
     [RelayCommand]
@@ -26,7 +23,6 @@ public partial class PerfilViewModel : ObservableObject
         if (perfil is null) return;
         Nome = perfil.Nome;
         Email = perfil.Email;
-        Pontos = perfil.Pontos;
     }
 
     [RelayCommand]

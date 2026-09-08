@@ -6,6 +6,6 @@
     "\\Saori.Domain",
     "\\Saori.Domain\\Entities"
   ],
-  "SelectedNode": "\\Saori.Api\\Controllers\\AuthController.cs",
+  "SelectedNode": "\\Saori.Domain\\Entities\\Troca.cs",
   "PreviewInSolutionExplorer": false
 }

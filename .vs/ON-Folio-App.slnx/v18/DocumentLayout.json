@@ -1,9 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\",
+  "WorkspaceRootPath": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Domain\\Entities\\Troca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\Troca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Saori.Domain\\Entities\\Troca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -28,11 +28,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Troca.cs",
-              "DocumentMoniker": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Domain\\Entities\\Troca.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\Troca.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Troca.cs",
-              "ToolTip": "C:\\Users\\etechas\\Downloads\\App\\ON-Folio-App\\Saori.Domain\\Entities\\Troca.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\Troca.cs",
               "RelativeToolTip": "Saori.Domain\\Entities\\Troca.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAABLAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-20T21:39:43.634Z",
               "EditorCaption": ""

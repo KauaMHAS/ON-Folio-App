@@ -250,9 +250,6 @@
         <member name="P:Saori.App.ViewModels.PerfilViewModel.Email">
             <inheritdoc cref="F:Saori.App.ViewModels.PerfilViewModel.email"/>
         </member>
-        <member name="P:Saori.App.ViewModels.PerfilViewModel.Pontos">
-            <inheritdoc cref="F:Saori.App.ViewModels.PerfilViewModel.pontos"/>
-        </member>
         <member name="P:Saori.App.ViewModels.PerfilViewModel.Carregando">
             <inheritdoc cref="F:Saori.App.ViewModels.PerfilViewModel.carregando"/>
         </member>
@@ -451,9 +448,6 @@
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.MensagemStatus">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "MensagemStatus" generated properties.</summary>
         </member>
-        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Pontos">
-            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Pontos" generated properties.</summary>
-        </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PontoSelecionado">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PontoSelecionado" generated properties.</summary>
         </member>
@@ -522,9 +516,6 @@
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.MensagemStatus">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "MensagemStatus" generated properties.</summary>
-        </member>
-        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Pontos">
-            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Pontos" generated properties.</summary>
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PontoSelecionado">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PontoSelecionado" generated properties.</summary>
