@@ -13,10 +13,10 @@
                 <DataTemplate x:DataType="models:MensagemChatDto">
                     <Grid Padding="0,4">
                         <Border StrokeShape="RoundRectangle 14" Padding="12,8"
-                                BackgroundColor="{Binding EnviadaPorMim, Converter={StaticResource BoolToColor}}"
+                                BackgroundColor="#F5EFFB"
                                 HorizontalOptions="{Binding EnviadaPorMim, Converter={StaticResource BoolToAlignment}}"
                                 MaximumWidthRequest="260">
-                            <Label Text="{Binding Texto}" TextColor="White" />
+                            <Label Text="{Binding Texto}" TextColor="Purple" />
                         </Border>
                     </Grid>
                 </DataTemplate>

@@ -4,22 +4,67 @@
              xmlns:vm="clr-namespace:Saori.App.ViewModels"
              x:Class="Saori.App.Views.PerfilPage"
              x:DataType="vm:PerfilViewModel"
-             Title="Perfil">
-    <VerticalStackLayout Padding="24" Spacing="16">
-        <Label Text="Meu Perfil" FontSize="28" FontAttributes="Bold" />
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="White">
+    <Grid RowDefinitions="Auto,*">
 
-        <Entry Placeholder="Nome" Text="{Binding Nome}" />
-        <Label Text="{Binding Email}" FontAttributes="Bold" />
-        <Label Text="{Binding Pontos, StringFormat='Pontos: {0}'}" />
-        
-        <Button Text="Cadastrar Livro" Command="{Binding IrParaCadastroLivroCommand}" />
-        <Button Text="Ver Matches" Command="{Binding IrParaMatchCommand}" />
-        <Button Text="Salvar" Command="{Binding SalvarCommand}" />
-        <Button Text="Minha Wishlist" Command="{Binding IrParaWishlistCommand}" />
-        <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" />
-        
+        <Grid Grid.Row="0" Padding="20,50,20,40" ColumnDefinitions="*,Auto">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#6A1B9A" Offset="0.0" />
+                    <GradientStop Color="#8B3FC9" Offset="1.0" />
+                </LinearGradientBrush>
+            </Grid.Background>
+            <Label Grid.Column="0" Text="Editar Perfil" TextColor="White" FontSize="21" FontAttributes="Bold"
+                   VerticalOptions="Center" />
+            <Border Grid.Column="1" StrokeShape="RoundRectangle 16" BackgroundColor="#3D1461" Padding="14,8"
+                    VerticalOptions="Center">
+                <Label Text="SALVAR" TextColor="White" FontAttributes="Bold" FontSize="12">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SalvarCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Border>
+        </Grid>
 
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="24" Spacing="22">
 
-        <Button Text="Sair" Command="{Binding LogoutCommand}" BackgroundColor="DarkRed" />
-    </VerticalStackLayout>
+                <Border StrokeShape="RoundRectangle 58" WidthRequest="116" HeightRequest="116"
+                        BackgroundColor="White" HorizontalOptions="Center" Margin="0,-58,0,0">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.15" Radius="14" Offset="0,6" />
+                    </Border.Shadow>
+                    <Label Text="👤" FontSize="50" HorizontalOptions="Center" VerticalOptions="Center" TextColor="#B983E8" />
+                </Border>
+
+                <Border StrokeShape="RoundRectangle 16" BackgroundColor="#F5EFFB" Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="🧑  Nome" FontSize="12" TextColor="#8B6BA8" />
+                        <Entry Text="{Binding Nome}" TextColor="#3D1461" FontAttributes="Bold" BackgroundColor="Transparent" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border StrokeShape="RoundRectangle 16" BackgroundColor="#F5EFFB" Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="✉️  Email" FontSize="12" TextColor="#8B6BA8" />
+                        <Label Text="{Binding Email}" TextColor="#3D1461" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border StrokeShape="RoundRectangle 16" BackgroundColor="#6A1B9A" Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="⭐  Pontos acumulados" FontSize="12" TextColor="#E0C9F5" />
+                        <Label Text="{Binding Pontos}" TextColor="White" FontAttributes="Bold" FontSize="24" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" Color="#6A1B9A" />
+
+                <Button Text="Sair" Command="{Binding LogoutCommand}" BackgroundColor="Transparent"
+                        TextColor="#E5484D" BorderColor="#E5484D" BorderWidth="1.5" CornerRadius="22"
+                        Margin="0,20,0,0" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>

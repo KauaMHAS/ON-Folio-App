@@ -40,7 +40,7 @@
             <Picker ItemsSource="{Binding GenerosDisponiveis}" SelectedItem="{Binding Genero}" />
 
             <Label Text="Estado de conservação" />
-            <Picker Title="Estado de conservação" SelectedItem="{Binding Estado}">
+            <Picker SelectedItem="{Binding Estado}">
                 <Picker.ItemsSource>
                     <x:Array Type="{x:Type x:String}">
                         <x:String>Novo</x:String>

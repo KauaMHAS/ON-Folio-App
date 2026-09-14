@@ -7,5 +7,18 @@
         Title="Login" 
         ContentTemplate="{DataTemplate views:LoginPage}" 
         Route="login" />
-    
+
+    <ShellContent Title="Início" ContentTemplate="{DataTemplate views:TelaInicialPage}" Route="inicio" />
+
+    <Shell.Resources>
+        <ResourceDictionary>
+            <Style TargetType="Page" ApplyToDerivedTypes="True">
+                <Setter Property="Shell.BackgroundColor" Value="#6A1B9A" />
+                <Setter Property="Shell.ForegroundColor" Value="White" />
+                <Setter Property="Shell.TitleColor" Value="White" />
+                <Setter Property="Shell.NavBarHasShadow" Value="True" />
+            </Style>
+        </ResourceDictionary>
+    </Shell.Resources>
+
 </Shell>

@@ -1,25 +1,143 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:Saori.App.ViewModels;assembly=Saori.App"
+             xmlns:vm="clr-namespace:Saori.App.ViewModels"
+             xmlns:models="clr-namespace:Saori.App.Models"
              x:Class="Saori.App.Views.HomePage"
              x:DataType="vm:HomeViewModel"
-             Title="Saori">
-    <ScrollView>
-        <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
+             Shell.NavBarIsVisible="False">
+    <Grid RowDefinitions="Auto,*" BackgroundColor="#F5EFFB">
 
-            <Label Text="{Binding SaudacaoUsuario}" FontSize="24" FontAttributes="Bold"
-                   HorizontalOptions="Center" />
+        <Grid Grid.Row="0" Padding="24,50,24,30">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#6A1B9A" Offset="0.0" />
+                    <GradientStop Color="#8B3FC9" Offset="1.0" />
+                </LinearGradientBrush>
+            </Grid.Background>
+            <VerticalStackLayout Spacing="6">
+                <Border StrokeShape="RoundRectangle 40" WidthRequest="80" HeightRequest="80"
+                        BackgroundColor="White" HorizontalOptions="Center">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.2" Radius="10" Offset="0,4" />
+                    </Border.Shadow>
+                    <Label Text="👤" FontSize="34" HorizontalOptions="Center" VerticalOptions="Center" TextColor="#B983E8" />
+                </Border>
+                <Label Text="{Binding Nome}" FontSize="21" FontAttributes="Bold" TextColor="White"
+                       HorizontalOptions="Center" />
+                <Border StrokeShape="RoundRectangle 12" BackgroundColor="#3D1461" Padding="12,4"
+                        HorizontalOptions="Center">
+                    <Label Text="{Binding Pontos, StringFormat='⭐ {0} pontos'}" FontSize="12" TextColor="#E8D4FA" />
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
 
-            <BoxView HeightRequest="1" BackgroundColor="LightGray" Margin="0,10" />
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="24">
 
-            <Button Text="📚 Cadastrar Livro" Command="{Binding IrParaCadastroLivroCommand}" />
-            <Button Text="⭐ Minha Wishlist" Command="{Binding IrParaWishlistCommand}" />
-            <Button Text="🔄 Ver Matches" Command="{Binding IrParaMatchCommand}" />
-            <Button Text="👤 Meu Perfil" Command="{Binding IrParaPerfilCommand}" />
-            <Button Text="📍 Pontos de Troca" Command="{Binding IrParaPontosTrocaCommand}" />
-            <Button Text="🔁 Minhas Trocas" Command="{Binding IrParaTrocasCommand}" />
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Meus livros para trocar" FontAttributes="Bold" FontSize="16" TextColor="#3D1461" />
+                    <CollectionView ItemsSource="{Binding MeusLivros}" HeightRequest="140" ItemsLayout="HorizontalList">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:LivroDto">
+                                <Border StrokeShape="RoundRectangle 14" WidthRequest="95" Margin="0,0,12,0">
+                                    <Border.Shadow>
+                                        <Shadow Brush="#6A1B9A" Opacity="0.15" Radius="8" Offset="0,4" />
+                                    </Border.Shadow>
+                                    <Image Source="{Binding FotosUrls[0]}" Aspect="AspectFill" HeightRequest="130" />
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    <Button Text="+  Cadastrar novo livro" BackgroundColor="#6A1B9A" TextColor="White"
+                            CornerRadius="22" FontAttributes="Bold" Command="{Binding IrParaCadastroLivroCommand}">
+                        <Button.Shadow>
+                            <Shadow Brush="#6A1B9A" Opacity="0.3" Radius="10" Offset="0,4" />
+                        </Button.Shadow>
+                    </Button>
+                </VerticalStackLayout>
 
-        </VerticalStackLayout>
-    </ScrollView>
+                <Label Text="Acesso rápido" FontAttributes="Bold" FontSize="16" TextColor="#3D1461" />
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="14">
+                    <Border Grid.Row="0" Grid.Column="0" StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                        <Border.Shadow>
+                            <Shadow Brush="#6A1B9A" Opacity="0.08" Radius="8" Offset="0,3" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="📚" FontSize="26" />
+                            <Label Text="Meus Livros" FontAttributes="Bold" TextColor="#3D1461" FontSize="13" />
+                        </VerticalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding IrParaLivrosCommand}" />
+                        </Border.GestureRecognizers>
+                    </Border>
+
+                    <Border Grid.Row="0" Grid.Column="1" StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                        <Border.Shadow>
+                            <Shadow Brush="#6A1B9A" Opacity="0.08" Radius="8" Offset="0,3" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="⭐" FontSize="26" />
+                            <Label Text="Wishlist" FontAttributes="Bold" TextColor="#3D1461" FontSize="13" />
+                        </VerticalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding IrParaWishlistCommand}" />
+                        </Border.GestureRecognizers>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="0" StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                        <Border.Shadow>
+                            <Shadow Brush="#6A1B9A" Opacity="0.08" Radius="8" Offset="0,3" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="🔄" FontSize="26" />
+                            <Label Text="Matches" FontAttributes="Bold" TextColor="#3D1461" FontSize="13" />
+                        </VerticalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding IrParaMatchCommand}" />
+                        </Border.GestureRecognizers>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1" StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                        <Border.Shadow>
+                            <Shadow Brush="#6A1B9A" Opacity="0.08" Radius="8" Offset="0,3" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="🔁" FontSize="26" />
+                            <Label Text="Trocas" FontAttributes="Bold" TextColor="#3D1461" FontSize="13" />
+                        </VerticalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding IrParaTrocasCommand}" />
+                        </Border.GestureRecognizers>
+                    </Border>
+
+                    <Border Grid.Row="2" Grid.Column="0" StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                        <Border.Shadow>
+                            <Shadow Brush="#6A1B9A" Opacity="0.08" Radius="8" Offset="0,3" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="📍" FontSize="26" />
+                            <Label Text="Pontos de Troca" FontAttributes="Bold" TextColor="#3D1461" FontSize="13" />
+                        </VerticalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding IrParaPontosTrocaCommand}" />
+                        </Border.GestureRecognizers>
+                    </Border>
+
+                    <Border Grid.Row="2" Grid.Column="1" StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="16">
+                        <Border.Shadow>
+                            <Shadow Brush="#6A1B9A" Opacity="0.08" Radius="8" Offset="0,3" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="👤" FontSize="26" />
+                            <Label Text="Perfil" FontAttributes="Bold" TextColor="#3D1461" FontSize="13" />
+                        </VerticalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding IrParaPerfilCommand}" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Saori.App.Views.TelaInicialPage"
+             Shell.NavBarIsVisible="False">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#F3EBFB" Offset="0.0" />
+            <GradientStop Color="#DCC4F2" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <VerticalStackLayout VerticalOptions="Center" Padding="36" Spacing="10">
+
+        <Border StrokeShape="RoundRectangle 70" WidthRequest="140" HeightRequest="140"
+                BackgroundColor="White" HorizontalOptions="Center" Margin="0,0,0,16">
+            <Border.Shadow>
+                <Shadow Brush="#6A1B9A" Opacity="0.25" Radius="24" Offset="0,10" />
+            </Border.Shadow>
+            <Label Text="📚" FontSize="64" HorizontalOptions="Center" VerticalOptions="Center" />
+        </Border>
+
+        <Label Text="Saori" FontSize="40" FontAttributes="Bold" TextColor="#4A0F73" HorizontalOptions="Center" />
+        <Label Text="Troque livros, descubra histórias." FontSize="15" TextColor="#6A4A8C"
+               HorizontalOptions="Center" />
+
+        <Button Text="Entrar" BackgroundColor="#6A1B9A" TextColor="White" CornerRadius="26"
+                HeightRequest="52" FontAttributes="Bold" Margin="0,40,0,0"
+                Clicked="OnEntrarClicked">
+            <Button.Shadow>
+                <Shadow Brush="#6A1B9A" Opacity="0.35" Radius="14" Offset="0,6" />
+            </Button.Shadow>
+        </Button>
+
+        <Button Text="Criar conta" BackgroundColor="Transparent" TextColor="#6A1B9A"
+                BorderColor="#6A1B9A" BorderWidth="1.5" CornerRadius="26" HeightRequest="52"
+                Clicked="OnCriarContaClicked" />
+    </VerticalStackLayout>
+</ContentPage>

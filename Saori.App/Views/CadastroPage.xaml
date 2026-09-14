@@ -4,20 +4,78 @@
              xmlns:vm="clr-namespace:Saori.App.ViewModels"
              x:Class="Saori.App.Views.CadastroPage"
              x:DataType="vm:CadastroViewModel"
-             Title="Criar conta">
+             Shell.NavBarIsVisible="False">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#F3EBFB" Offset="0.0" />
+            <GradientStop Color="#DCC4F2" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
     <ScrollView>
-        <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
-            <Label Text="Criar conta" FontSize="28" FontAttributes="Bold" />
+        <VerticalStackLayout Padding="32" Spacing="16" VerticalOptions="Center">
 
-            <Entry Placeholder="Nome completo" Text="{Binding Nome}" />
-            <Entry Placeholder="E-mail" Text="{Binding Email}" Keyboard="Email" />
-            <Entry Placeholder="Senha" Text="{Binding Senha}" IsPassword="True" />
-            <Entry Placeholder="Confirmar senha" Text="{Binding ConfirmarSenha}" IsPassword="True" />
+            <Border StrokeShape="RoundRectangle 55" WidthRequest="110" HeightRequest="110"
+                    BackgroundColor="White" HorizontalOptions="Center" Margin="0,0,0,10">
+                <Border.Shadow>
+                    <Shadow Brush="#6A1B9A" Opacity="0.2" Radius="16" Offset="0,6" />
+                </Border.Shadow>
+                <Label Text="👤" FontSize="44" HorizontalOptions="Center" VerticalOptions="Center" TextColor="#B983E8" />
+            </Border>
 
-            <Label Text="{Binding MensagemErro}" TextColor="Red" IsVisible="{Binding TemErro}" />
+            <Label Text="Criar sua conta" FontSize="22" FontAttributes="Bold" TextColor="#4A0F73"
+                   HorizontalOptions="Center" Margin="0,0,0,10" />
 
-            <Button Text="Criar conta" Command="{Binding CriarContaCommand}" />
-            <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" />
+            <Border StrokeShape="RoundRectangle 26" BackgroundColor="White" Padding="18,2">
+                <Border.Shadow>
+                    <Shadow Brush="#6A1B9A" Opacity="0.08" Radius="8" Offset="0,3" />
+                </Border.Shadow>
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Grid.Column="0" Text="🧑" VerticalOptions="Center" Margin="0,0,10,0" />
+                    <Entry Grid.Column="1" Placeholder="Nome completo" Text="{Binding Nome}" BackgroundColor="Transparent" />
+                </Grid>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 26" BackgroundColor="White" Padding="18,2">
+                <Border.Shadow>
+                    <Shadow Brush="#6A1B9A" Opacity="0.08" Radius="8" Offset="0,3" />
+                </Border.Shadow>
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Grid.Column="0" Text="✉️" VerticalOptions="Center" Margin="0,0,10,0" />
+                    <Entry Grid.Column="1" Placeholder="E-mail de usuário" Text="{Binding Email}" Keyboard="Email" BackgroundColor="Transparent" />
+                </Grid>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 26" BackgroundColor="White" Padding="18,2">
+                <Border.Shadow>
+                    <Shadow Brush="#6A1B9A" Opacity="0.08" Radius="8" Offset="0,3" />
+                </Border.Shadow>
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Grid.Column="0" Text="🔒" VerticalOptions="Center" Margin="0,0,10,0" />
+                    <Entry Grid.Column="1" Placeholder="Senha" Text="{Binding Senha}" IsPassword="True" BackgroundColor="Transparent" />
+                </Grid>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 26" BackgroundColor="White" Padding="18,2">
+                <Border.Shadow>
+                    <Shadow Brush="#6A1B9A" Opacity="0.08" Radius="8" Offset="0,3" />
+                </Border.Shadow>
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Grid.Column="0" Text="🔒" VerticalOptions="Center" Margin="0,0,10,0" />
+                    <Entry Grid.Column="1" Placeholder="Confirmação de senha" Text="{Binding ConfirmarSenha}" IsPassword="True" BackgroundColor="Transparent" />
+                </Grid>
+            </Border>
+
+            <Label Text="{Binding MensagemErro}" TextColor="#E5484D" IsVisible="{Binding TemErro}"
+                   HorizontalOptions="Center" FontSize="13" />
+
+            <Button Text="Criar" Command="{Binding CriarContaCommand}" BackgroundColor="#6A1B9A"
+                    TextColor="White" CornerRadius="26" HeightRequest="50" FontAttributes="Bold" Margin="0,14,0,0">
+                <Button.Shadow>
+                    <Shadow Brush="#6A1B9A" Opacity="0.3" Radius="12" Offset="0,5" />
+                </Button.Shadow>
+            </Button>
+            <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" Color="#6A1B9A" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
