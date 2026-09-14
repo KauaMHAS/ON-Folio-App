@@ -58,21 +58,26 @@ public class PontosTrocaController : ControllerBase
         return Ok(pontos.Select(MapToDto));
     }
 
+    
     [HttpGet("{id}/livros")]
     public async Task<IActionResult> LivrosArmazenados(int id)
     {
         var livros = await _db.Livros
+            .Include(l => l.Fotos)
             .Where(l => l.PontoTrocaId == id)
-            .Select(l => new LivroResumoDto
-            {
-                IdLivro = l.IdLivro,
-                Titulo = l.Titulo,
-                Autor = l.Autor,
-                FotoUrl = l.FotoUrl
-            })
             .ToListAsync();
 
-        return Ok(livros);
+        var dtos = livros.Select(l => new LivroResumoDto
+        {
+            IdLivro = l.IdLivro,
+            Titulo = l.Titulo,
+            Autor = l.Autor,
+            FotoUrl = l.Fotos.OrderBy(f => f.Ordem).Select(f => f.Url).FirstOrDefault() is string url
+                ? $"{Request.Scheme}://{Request.Host}{url}"
+                : null
+        });
+
+        return Ok(dtos);
     }
 
     private static PontoTrocaDto MapToDto(PontoTroca p) => new()

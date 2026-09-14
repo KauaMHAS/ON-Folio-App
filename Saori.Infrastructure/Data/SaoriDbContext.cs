@@ -27,6 +27,8 @@ namespace Saori.Infrastructure.Data
 
         public DbSet<Match> Matches => Set<Match>();
 
+        public DbSet<FotoLivro> FotosLivro => Set<FotoLivro>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             // ===== Nomes de tabela (batem com o script SQL, tudo minúsculo) =====
@@ -51,7 +53,6 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Livro>().Property(l => l.ListaDesejosId).HasColumnName("id_lista_desejos");
             modelBuilder.Entity<Livro>().Property(l => l.StatusLivroId).HasColumnName("status_livro");
             modelBuilder.Entity<Livro>().Property(l => l.TrocaId).HasColumnName("id_troca");
-            modelBuilder.Entity<Livro>().Property(l => l.FotoUrl).HasColumnName("foto_url");
             modelBuilder.Entity<Livro>().Property(l => l.PontoTrocaId).HasColumnName("id_ponto_troca");
 
             modelBuilder.Entity<StatusLivro>().HasKey(s => s.StatusLivroId);
@@ -126,6 +127,13 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<MensagemChat>().Property(m => m.DataEnvio).HasColumnName("data_envio");
             modelBuilder.Entity<MensagemChat>().Property(m => m.MatchId).HasColumnName("id_match");
             modelBuilder.Entity<MensagemChat>().Property(m => m.LeitorRemetenteId).HasColumnName("id_leitor_remetente");
+
+            //fotos 
+
+            modelBuilder.Entity<FotoLivro>().ToTable("foto_livro");
+            modelBuilder.Entity<FotoLivro>().HasKey(f => f.IdFoto);
+            modelBuilder.Entity<FotoLivro>().Property(f => f.IdFoto).HasColumnName("id_foto");
+            modelBuilder.Entity<FotoLivro>().Property(f => f.LivroId).HasColumnName("id_livro");
 
 
 
@@ -225,6 +233,12 @@ namespace Saori.Infrastructure.Data
                 .WithMany(p => p.LivrosArmazenados)
                 .HasForeignKey(l => l.PontoTrocaId)
                 .OnDelete(DeleteBehavior.SetNull);
+
+            modelBuilder.Entity<FotoLivro>()
+                .HasOne(f => f.Livro)
+                .WithMany(l => l.Fotos)
+                .HasForeignKey(f => f.LivroId)
+                .OnDelete(DeleteBehavior.Cascade);
 
 
             modelBuilder.Entity<MensagemChat>()

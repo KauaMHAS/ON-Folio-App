@@ -17,25 +17,24 @@ public class LivroService
     }
 
     public async Task<(bool sucesso, string? erro)> CadastrarAsync(
-        string titulo, string autor, string genero, string estado, FileResult? foto)
+     string titulo, string autor, string genero, string estado, List<FileResult> fotos)
     {
         await AnexarTokenAsync();
 
         using var content = new MultipartFormDataContent
-        {
-            { new StringContent(titulo), "Titulo" },
-            { new StringContent(autor), "Autor" },
-            { new StringContent(genero ?? ""), "Genero" },
-            { new StringContent(estado ?? ""), "Estado" }
-        };
+    {
+        { new StringContent(titulo), "Titulo" },
+        { new StringContent(autor), "Autor" },
+        { new StringContent(genero ?? ""), "Genero" },
+        { new StringContent(estado ?? ""), "Estado" }
+    };
 
-        if (foto is not null)
+        foreach (var foto in fotos)
         {
             var stream = await foto.OpenReadAsync();
             var fotoContent = new StreamContent(stream);
-            fotoContent.Headers.ContentType =
-                new MediaTypeHeaderValue(foto.ContentType ?? "image/jpeg");
-            content.Add(fotoContent, "Foto", foto.FileName);
+            fotoContent.Headers.ContentType = new MediaTypeHeaderValue(foto.ContentType ?? "image/jpeg");
+            content.Add(fotoContent, "Fotos", foto.FileName); // mesmo nome "Fotos" pra cada uma — o ASP.NET Core junta tudo numa lista
         }
 
         var resposta = await _http.PostAsync("api/livros", content);

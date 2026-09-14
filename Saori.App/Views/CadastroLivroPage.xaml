@@ -8,9 +8,25 @@
     <ScrollView>
         <VerticalStackLayout Padding="24" Spacing="16">
 
-            <Border StrokeShape="RoundRectangle 12" HeightRequest="180" BackgroundColor="#F3F0FA">
-                <Image Source="{Binding FotoPreview}" Aspect="AspectFill" />
-            </Border>
+            <Label Text="Fotos do livro" FontAttributes="Bold" />
+
+            <CollectionView ItemsSource="{Binding Fotos}" HeightRequest="110" ItemsLayout="HorizontalList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:FotoSelecionada">
+                        <Grid Padding="4" WidthRequest="100">
+                            <Border StrokeShape="RoundRectangle 10" HeightRequest="90">
+                                <Image Source="{Binding Preview}" Aspect="AspectFill" />
+                            </Border>
+                            <Button Text="✕" BackgroundColor="DarkRed" TextColor="White"
+                                    WidthRequest="26" HeightRequest="26" Padding="0"
+                                    CornerRadius="13"
+                                    HorizontalOptions="End" VerticalOptions="Start"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CadastroLivroViewModel}}, Path=RemoverFotoCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
 
             <HorizontalStackLayout Spacing="12">
                 <Button Text="Escolher da galeria" Command="{Binding EscolherFotoCommand}" />
@@ -19,8 +35,11 @@
 
             <Entry Placeholder="Título" Text="{Binding Titulo}" />
             <Entry Placeholder="Autor" Text="{Binding Autor}" />
-            <Entry Placeholder="Gênero" Text="{Binding Genero}" />
 
+            <Label Text="Gênero" />
+            <Picker ItemsSource="{Binding GenerosDisponiveis}" SelectedItem="{Binding Genero}" />
+
+            <Label Text="Estado de conservação" />
             <Picker Title="Estado de conservação" SelectedItem="{Binding Estado}">
                 <Picker.ItemsSource>
                     <x:Array Type="{x:Type x:String}">

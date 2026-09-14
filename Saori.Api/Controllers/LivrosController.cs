@@ -33,28 +33,9 @@ public class LivrosController : ControllerBase
         if (string.IsNullOrWhiteSpace(dto.Titulo) || string.IsNullOrWhiteSpace(dto.Autor))
             return BadRequest(new { erro = "Título e autor são obrigatórios." });
 
-        // Todo Leitor tem exatamente 1 ListaDesejos (criada junto com a conta,
-        // ou você precisa garantir isso no cadastro do Leitor — ver aviso abaixo)
-        var listaDesejos = await _db.ListasDesejos
-            .FirstOrDefaultAsync(ld => ld.LeitorId == LeitorIdAtual);
-
+        var listaDesejos = await _db.ListasDesejos.FirstOrDefaultAsync(ld => ld.LeitorId == LeitorIdAtual);
         if (listaDesejos is null)
             return BadRequest(new { erro = "Leitor não possui uma lista de livros associada." });
-
-        string? fotoUrl = null;
-        if (dto.Foto is not null && dto.Foto.Length > 0)
-        {
-            var extensao = Path.GetExtension(dto.Foto.FileName);
-            var nomeArquivo = $"{Guid.NewGuid()}{extensao}";
-            var pastaUploads = Path.Combine(_env.WebRootPath, "uploads", "livros");
-            Directory.CreateDirectory(pastaUploads);
-            var caminhoCompleto = Path.Combine(pastaUploads, nomeArquivo);
-
-            using var stream = new FileStream(caminhoCompleto, FileMode.Create);
-            await dto.Foto.CopyToAsync(stream);
-
-            fotoUrl = $"/uploads/livros/{nomeArquivo}";
-        }
 
         var livro = new Livro
         {
@@ -64,21 +45,54 @@ public class LivrosController : ControllerBase
             Estado = dto.Estado?.Trim() ?? string.Empty,
             Status = string.Empty,
             StatusLivroId = "Disponivel",
-            ListaDesejosId = listaDesejos.Id,
-            FotoUrl = fotoUrl
+            ListaDesejosId = listaDesejos.Id
         };
 
         _db.Livros.Add(livro);
-        await _db.SaveChangesAsync();
+        await _db.SaveChangesAsync(); // salva primeiro pra ter o IdLivro gerado
 
-        return StatusCode(201, MapToDto(livro));
+        if (dto.Fotos is not null && dto.Fotos.Count > 0)
+        {
+            var pastaUploads = Path.Combine(_env.WebRootPath, "uploads", "livros");
+            Directory.CreateDirectory(pastaUploads);
+
+            for (int i = 0; i < dto.Fotos.Count; i++)
+            {
+                var arquivo = dto.Fotos[i];
+                if (arquivo.Length == 0) continue;
+
+                var extensao = Path.GetExtension(arquivo.FileName);
+                var nomeArquivo = $"{Guid.NewGuid()}{extensao}";
+                var caminhoCompleto = Path.Combine(pastaUploads, nomeArquivo);
+
+                using (var stream = new FileStream(caminhoCompleto, FileMode.Create))
+                {
+                    await arquivo.CopyToAsync(stream);
+                }
+
+                _db.FotosLivro.Add(new FotoLivro
+                {
+                    Url = $"/uploads/livros/{nomeArquivo}",
+                    Ordem = i,
+                    LivroId = livro.IdLivro
+                });
+            }
+
+            await _db.SaveChangesAsync();
+        }
+
+        var livroCompleto = await _db.Livros
+            .Include(l => l.Fotos)
+            .FirstAsync(l => l.IdLivro == livro.IdLivro);
+
+        return StatusCode(201, MapToDto(livroCompleto));
     }
 
     [HttpGet("meus")]
     public async Task<IActionResult> MeusLivros()
     {
         var listaDesejos = await _db.ListasDesejos
-            .Include(ld => ld.Livros)
+            .Include(ld => ld.Livros).ThenInclude(l => l.Fotos)
             .FirstOrDefaultAsync(ld => ld.LeitorId == LeitorIdAtual);
 
         if (listaDesejos is null) return Ok(new List<LivroDto>());
@@ -100,24 +114,6 @@ public class LivrosController : ControllerBase
         return NoContent();
     }
 
-    private LivroDto MapToDto(Livro l)
-    {
-        var fotoUrlCompleta = l.FotoUrl is null
-            ? null
-            : $"{Request.Scheme}://{Request.Host}{l.FotoUrl}";
-
-        return new LivroDto
-        {
-            IdLivro = l.IdLivro,
-            Titulo = l.Titulo,
-            Autor = l.Autor,
-            Genero = l.Genero,
-            Estado = l.Estado,
-            StatusLivroId = l.StatusLivroId,
-            FotoUrl = fotoUrlCompleta
-        };
-    }
-
     [HttpPut("{id}/ponto-troca")]
     public async Task<IActionResult> DefinirPontoTroca(int id, DeixarLivroRequestDto dto)
     {
@@ -126,8 +122,7 @@ public class LivrosController : ControllerBase
             .FirstOrDefaultAsync(l => l.IdLivro == id);
 
         if (livro is null) return NotFound();
-        if (livro.ListaDesejos.LeitorId != LeitorIdAtual)
-            return Forbid(); // não deixa mexer no livro de outra pessoa
+        if (livro.ListaDesejos.LeitorId != LeitorIdAtual) return Forbid();
 
         if (dto.IdPontoTroca is not null)
         {
@@ -139,4 +134,18 @@ public class LivrosController : ControllerBase
         await _db.SaveChangesAsync();
         return NoContent();
     }
+
+    private LivroDto MapToDto(Livro l) => new()
+    {
+        IdLivro = l.IdLivro,
+        Titulo = l.Titulo,
+        Autor = l.Autor,
+        Genero = l.Genero,
+        Estado = l.Estado,
+        StatusLivroId = l.StatusLivroId,
+        FotosUrls = l.Fotos
+            .OrderBy(f => f.Ordem)
+            .Select(f => $"{Request.Scheme}://{Request.Host}{f.Url}")
+            .ToList()
+    };
 }

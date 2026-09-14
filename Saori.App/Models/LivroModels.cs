@@ -12,6 +12,6 @@ namespace Saori.App.Models
         public string Genero { get; set; } = string.Empty;
         public string Estado { get; set; } = string.Empty;
         public string StatusLivroId { get; set; } = string.Empty;
-        public string? FotoUrl { get; set; }
+        public List<string> FotosUrls { get; set; } = new();
     }
 }

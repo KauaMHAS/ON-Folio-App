@@ -325,8 +325,11 @@
                   "Estado": {
                     "type": "string"
                   },
-                  "Foto": {
-                    "$ref": "#/components/schemas/IFormFile"
+                  "Fotos": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/IFormFile"
+                    }
                   }
                 }
               }

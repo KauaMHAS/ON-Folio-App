@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
 
+
+
 namespace Saori.Domain.Entities
 {
     public class Livro
@@ -11,7 +13,8 @@ namespace Saori.Domain.Entities
         public string Autor { get; set; } = string.Empty;
         public string Edicao { get; set; } = string.Empty;
         public string Genero { get; set; } = string.Empty;
-        public string? FotoUrl { get; set; }
+
+        public ICollection<FotoLivro> Fotos { get; set; } = new List<FotoLivro>(); // ← trocou FotoUrl por isso
 
         public int ListaDesejosId { get; set; }
         public ListaDesejos ListaDesejos { get; set; } = null!;
@@ -22,7 +25,6 @@ namespace Saori.Domain.Entities
         public int? TrocaId { get; set; }
         public Troca? Troca { get; set; }
 
-        // ← novo: em qual ponto de troca esse livro está guardado fisicamente (se estiver)
         public int? PontoTrocaId { get; set; }
         public PontoTroca? PontoTroca { get; set; }
     }

@@ -8,6 +8,6 @@ namespace Saori.Api.LivroDtos
         public string Autor { get; set; } = string.Empty;
         public string? Genero { get; set; }
         public string? Estado { get; set; }
-        public IFormFile? Foto { get; set; }
+        public List<IFormFile>? Fotos { get; set; } // ← agora é uma lista
     }
 }
