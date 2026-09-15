@@ -1,5 +1,4 @@
 ﻿using Saori.App.Models;
-using Saori.App.Models.TrocaModels;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 

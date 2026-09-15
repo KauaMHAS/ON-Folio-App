@@ -38,6 +38,12 @@ namespace Saori.App
             builder.Services.AddSingleton<PontoTrocaService>();
             builder.Services.AddSingleton<TrocaService>();
             builder.Services.AddSingleton<ChatService>();
+            builder.Services.AddSingleton<DescobrirService>();
+            builder.Services.AddTransient<PerfilPublicoViewModel>();
+            builder.Services.AddTransient<PerfilPublicoPage>();
+            builder.Services.AddTransient<BoasVindasPage>();
+            builder.Services.AddTransient<DescobrirViewModel>();
+            builder.Services.AddTransient<DescobrirPage>();
             builder.Services.AddTransient<LivrosViewModel>();
             builder.Services.AddTransient<LivrosPage>();
             builder.Services.AddTransient<TelaInicialPage>();

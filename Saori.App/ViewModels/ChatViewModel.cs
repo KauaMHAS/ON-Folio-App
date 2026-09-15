@@ -1,7 +1,8 @@
-﻿using System.Collections.ObjectModel;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Saori.App.Models;
 using Saori.App.Services;
+using System.Collections.ObjectModel;
 
 namespace Saori.App.ViewModels;
 
@@ -15,14 +16,20 @@ public partial class ChatViewModel : ObservableObject
 
     public ObservableCollection<Models.MensagemChatDto> Mensagens { get; } = new();
 
+    [ObservableProperty] private CabecalhoChatDto? cabecalho;
+
     [ObservableProperty] private int idMatch;
     [ObservableProperty] private string textoNovo = string.Empty;
 
     [RelayCommand]
     private async Task CarregarAsync()
     {
+
+        
         if (IdMatch == 0) return;
         var lista = await _chatService.ListarAsync(IdMatch);
+
+        Cabecalho ??= await _chatService.ObterCabecalhoAsync(IdMatch);
 
         Mensagens.Clear();
         foreach (var m in lista) Mensagens.Add(m);
@@ -49,4 +56,11 @@ public partial class ChatViewModel : ObservableObject
     }
 
     public void PararAtualizacaoAutomatica() => _timer?.Stop();
+
+    [RelayCommand]
+    private async Task VerPerfilAsync()
+    {
+        if (Cabecalho is null) return;
+        await Shell.Current.GoToAsync($"perfil-publico?idLeitor={Cabecalho.IdLeitor}&idMatch={IdMatch}");
+    }
 }

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Saori.App.ViewModels"
+             xmlns:models="clr-namespace:Saori.App.Models"
+             x:Class="Saori.App.Views.PerfilPublicoPage"
+             x:DataType="vm:PerfilPublicoViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource RoxoProfundo}">
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Topo roxo com avatar e bio -->
+        <VerticalStackLayout Grid.Row="0" Padding="24,50,24,20" Spacing="10">
+            <Label Text="‹" FontSize="30" TextColor="White" HorizontalOptions="Start">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnVoltarTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Border StrokeShape="RoundRectangle 48" WidthRequest="96" HeightRequest="96"
+                    BackgroundColor="{StaticResource Lavanda}" Stroke="White" StrokeThickness="2"
+                    HorizontalOptions="Center">
+                <Image Source="{Binding Perfil.FotoUrl}" Aspect="AspectFill" />
+            </Border>
+
+            <Label Text="{Binding Perfil.Nome}" FontSize="22" FontAttributes="Bold" TextColor="White" />
+
+            <HorizontalStackLayout Spacing="6">
+                <Label Text="●" FontSize="10" TextColor="{StaticResource VerdeSucesso}" VerticalOptions="Center" />
+                <Label Text="Online" FontSize="12" TextColor="#C4B0E8" VerticalOptions="Center" />
+                <Label Text="{Binding Perfil.IdadeTexto}" FontSize="12" TextColor="#C4B0E8"
+                       VerticalOptions="Center" Margin="10,0,0,0" />
+            </HorizontalStackLayout>
+
+            <Label Text="{Binding Perfil.Bio}" FontSize="13.5" TextColor="#E0D4F5" Margin="0,4,0,0" />
+        </VerticalStackLayout>
+
+        <!-- Painel branco com os livros -->
+        <Border Grid.Row="1" StrokeShape="RoundRectangle 24,24,0,0" BackgroundColor="White"
+                Stroke="Transparent" Padding="0">
+            <ScrollView>
+                <VerticalStackLayout Padding="20" Spacing="20">
+
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Livros que possui" FontAttributes="Bold" FontSize="15"
+                               TextColor="{StaticResource RoxoProfundo}" />
+                        <CollectionView ItemsSource="{Binding LivrosQuePossui}" HeightRequest="160">
+                            <CollectionView.ItemsLayout>
+                                <GridItemsLayout Orientation="Vertical" Span="3"
+                                                 HorizontalItemSpacing="10" VerticalItemSpacing="10" />
+                            </CollectionView.ItemsLayout>
+                            <CollectionView.EmptyView>
+                                <Label Text="Nenhum livro disponível" FontSize="12"
+                                       TextColor="{StaticResource TextoSecundario}" />
+                            </CollectionView.EmptyView>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:LivroResumoDto">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Border StrokeShape="RoundRectangle 8" HeightRequest="104" Stroke="Transparent">
+                                            <Image Source="{Binding FotoUrl}" Aspect="AspectFill" />
+                                        </Border>
+                                        <Label Text="{Binding Titulo}" FontSize="10.5" FontAttributes="Bold"
+                                               TextColor="{StaticResource RoxoProfundo}" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding Autor}" FontSize="9.5"
+                                               TextColor="{StaticResource TextoSecundario}" LineBreakMode="TailTruncation" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Livros que procura" FontAttributes="Bold" FontSize="15"
+                               TextColor="{StaticResource RoxoProfundo}" />
+                        <CollectionView ItemsSource="{Binding LivrosQueProcura}" HeightRequest="120">
+                            <CollectionView.ItemsLayout>
+                                <GridItemsLayout Orientation="Vertical" Span="3"
+                                                 HorizontalItemSpacing="10" VerticalItemSpacing="10" />
+                            </CollectionView.ItemsLayout>
+                            <CollectionView.EmptyView>
+                                <Label Text="Nenhum interesse cadastrado" FontSize="12"
+                                       TextColor="{StaticResource TextoSecundario}" />
+                            </CollectionView.EmptyView>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:InteresseResumoDto">
+                                    <Border StrokeShape="RoundRectangle 10" BackgroundColor="{StaticResource LavandaSuave}"
+                                            Stroke="Transparent" Padding="8" HeightRequest="96">
+                                        <VerticalStackLayout VerticalOptions="Center" Spacing="3">
+                                            <Label Text="📖" FontSize="18" HorizontalOptions="Center" />
+                                            <Label Text="{Binding Titulo}" FontSize="10.5" FontAttributes="Bold"
+                                                   TextColor="{StaticResource RoxoProfundo}"
+                                                   HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                                            <Label Text="{Binding Autor}" FontSize="9"
+                                                   TextColor="{StaticResource TextoSecundario}"
+                                                   HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <Label Text="{Binding MensagemStatus}" TextColor="{StaticResource RoxoPrimario}"
+                           FontSize="12.5" HorizontalOptions="Center" />
+
+                    <Button Text="Fazer solicitação de troca" Style="{StaticResource BotaoPrimario}"
+                            Command="{Binding SolicitarTrocaCommand}" Margin="0,4,0,20" />
+                </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
+</ContentPage>

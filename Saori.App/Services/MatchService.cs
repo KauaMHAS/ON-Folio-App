@@ -43,4 +43,11 @@ public class MatchService
             new ResponderMatchRequest { Status = status });
         return resposta.IsSuccessStatusCode;
     }
+    public async Task<PerfilPublicoDto?> ObterPerfilPublicoAsync(int idLeitor)
+    {
+        await AnexarTokenAsync();
+        var resposta = await _http.GetAsync($"api/leitores/{idLeitor}/perfil-publico");
+        if (!resposta.IsSuccessStatusCode) return null;
+        return await resposta.Content.ReadFromJsonAsync<PerfilPublicoDto>();
+    }
 }

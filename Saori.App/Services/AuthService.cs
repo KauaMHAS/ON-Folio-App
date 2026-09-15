@@ -64,11 +64,11 @@ public class AuthService
         _http.DefaultRequestHeaders.Authorization = null;
     }
 
-    public async Task<bool> AtualizarPerfilAsync(string nome)
+    public async Task<bool> AtualizarPerfilAsync(string nome, string? bio)
     {
         await AnexarTokenAsync();
         var resposta = await _http.PutAsJsonAsync("api/leitores/perfil",
-            new AtualizarPerfilRequest { Nome = nome });
+            new AtualizarPerfilRequest { Nome = nome, Bio = bio });
         return resposta.IsSuccessStatusCode;
     }
 }

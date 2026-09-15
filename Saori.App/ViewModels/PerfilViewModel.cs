@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using Saori.App.Services;
 
+
 namespace Saori.App.ViewModels;
 
 public partial class PerfilViewModel : ObservableObject
@@ -11,7 +12,11 @@ public partial class PerfilViewModel : ObservableObject
 
     [ObservableProperty] private string nome = string.Empty;
     [ObservableProperty] private string email = string.Empty;
+    [ObservableProperty] private string? bio;
+    [ObservableProperty] private string? fotoUrl;
+    [ObservableProperty] private int pontos;
     [ObservableProperty] private bool carregando;
+    [ObservableProperty] private string mensagemStatus = string.Empty;
 
     [RelayCommand]
     private async Task CarregarAsync()
@@ -23,34 +28,24 @@ public partial class PerfilViewModel : ObservableObject
         if (perfil is null) return;
         Nome = perfil.Nome;
         Email = perfil.Email;
+        Bio = perfil.Bio;
+        FotoUrl = perfil.FotoUrl;
+        Pontos = perfil.Pontos;
     }
-
-    [RelayCommand]
-    private async Task IrParaCadastroLivroAsync() => await Shell.Current.GoToAsync("cadastro-livro");
-
-
-    [RelayCommand]
-    private async Task IrParaWishlistAsync() => await Shell.Current.GoToAsync("wishlist");
-
-    [RelayCommand]
-    private async Task IrParaMatchAsync() => await Shell.Current.GoToAsync("match");
-
-
 
     [RelayCommand]
     private async Task SalvarAsync()
     {
         Carregando = true;
-        await _authService.AtualizarPerfilAsync(Nome);
+        var sucesso = await _authService.AtualizarPerfilAsync(Nome, Bio);
         Carregando = false;
+        MensagemStatus = sucesso ? "Perfil atualizado!" : "Não foi possível salvar.";
     }
 
     [RelayCommand]
     private async Task LogoutAsync()
     {
         _authService.Logout();
-        await Shell.Current.GoToAsync("//login");
+        await Shell.Current.GoToAsync("//boasvindas");
     }
-
-
 }

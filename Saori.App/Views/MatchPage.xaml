@@ -5,89 +5,94 @@
              xmlns:models="clr-namespace:Saori.App.Models"
              x:Class="Saori.App.Views.MatchPage"
              x:DataType="vm:MatchViewModel"
-             Title="Matches"
-             BackgroundColor="#F5EFFB">
-    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="12">
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource FundoClaro}">
+    <Grid RowDefinitions="Auto,Auto,*">
 
-        <Button Grid.Row="0" Text="🔍  Buscar novos matches" Command="{Binding BuscarNovosCommand}"
-                BackgroundColor="#6A1B9A" TextColor="White" CornerRadius="22" FontAttributes="Bold">
-            <Button.Shadow>
-                <Shadow Brush="#6A1B9A" Opacity="0.3" Radius="10" Offset="0,4" />
-            </Button.Shadow>
-        </Button>
+        <!-- Header roxo -->
+        <Grid Grid.Row="0" BackgroundColor="{StaticResource RoxoProfundo}" Padding="20,52,20,18">
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="🔥" FontSize="22" VerticalOptions="Center" />
+                <Label Text="Match" FontSize="24" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Grid>
 
-        <Label Grid.Row="1" Text="{Binding MensagemStatus}" TextColor="#6A1B9A" FontAttributes="Bold"
-               HorizontalOptions="Center" FontSize="13" />
+        <!-- Abas -->
+        <Border Grid.Row="1" StrokeShape="RoundRectangle 22" BackgroundColor="{StaticResource LavandaSuave}"
+                Stroke="Transparent" Margin="20,-18,20,10" Padding="4">
+            <Grid ColumnDefinitions="*,*">
+                <Border Grid.Column="0" StrokeShape="RoundRectangle 18" Stroke="Transparent"
+                        BackgroundColor="{Binding AbaNovosAtiva, Converter={StaticResource BoolToColor}}"
+                        Padding="0,9">
+                    <Label Text="Novos matches" FontSize="13" HorizontalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="{Binding AbaNovosAtiva, Converter={StaticResource BoolToTexto}}" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding MostrarNovosCommand}" />
+                    </Border.GestureRecognizers>
+                </Border>
+                <Border Grid.Column="1" StrokeShape="RoundRectangle 18" Stroke="Transparent"
+                        BackgroundColor="{Binding AbaTodosAtiva, Converter={StaticResource BoolToColor}}"
+                        Padding="0,9">
+                    <Label Text="Todos" FontSize="13" HorizontalOptions="Center" FontAttributes="Bold"
+                           TextColor="{Binding AbaTodosAtiva, Converter={StaticResource BoolToTexto}}" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding MostrarTodosCommand}" />
+                    </Border.GestureRecognizers>
+                </Border>
+            </Grid>
+        </Border>
 
-        <CollectionView Grid.Row="2" ItemsSource="{Binding Matches}">
+        <!-- Lista -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Matches}" Margin="16,0,16,16">
             <CollectionView.EmptyView>
-                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8" Padding="40">
-                    <Label Text="🔄" FontSize="48" HorizontalOptions="Center" />
-                    <Label Text="Nenhum match ainda. Toque em &quot;Buscar novos matches&quot;!"
-                           TextColor="#6A4A8C" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                <VerticalStackLayout VerticalOptions="Center" Padding="40" Spacing="14">
+                    <Label Text="📖" FontSize="64" HorizontalOptions="Center" />
+                    <Label Text="Ainda não há matches por aqui..." FontSize="20" FontAttributes="Bold"
+                           TextColor="{StaticResource RoxoProfundo}" HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="Continue explorando e adicionando seus livros e interesses. Em breve você encontrará alguém especial!"
+                           FontSize="13" TextColor="{StaticResource TextoSecundario}"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center" />
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
+
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:MatchDto">
-                    <Border StrokeShape="RoundRectangle 16" Margin="0,6" Padding="18" BackgroundColor="White">
+                    <Border Style="{StaticResource Cartao}" Margin="0,5" Padding="12">
                         <Border.Shadow>
-                            <Shadow Brush="#6A1B9A" Opacity="0.1" Radius="10" Offset="0,4" />
+                            <Shadow Brush="{StaticResource RoxoProfundo}" Opacity="0.07" Radius="8" Offset="0,3" />
                         </Border.Shadow>
-                        <VerticalStackLayout Spacing="8">
-                            <HorizontalStackLayout Spacing="8">
-                                <Label Text="🔄" FontSize="18" />
-                                <Label Text="{Binding OutroLeitorNome, StringFormat='Match com {0}'}"
-                                       FontAttributes="Bold" FontSize="16" TextColor="#3D1461" />
-                            </HorizontalStackLayout>
+                        <Grid ColumnDefinitions="52,*,42,Auto">
 
-                            <Border StrokeShape="RoundRectangle 10" BackgroundColor="#F5EFFB" Padding="10">
-                                <VerticalStackLayout Spacing="4">
-                                    <Label Text="{Binding LivroQueEuGanho, StringFormat='🎁 Você ganha: {0}'}" FontSize="13" TextColor="#3D1461" />
-                                    <Label Text="{Binding LivroQueEuOfereco, StringFormat='📖 Você oferece: {0}'}" FontSize="13" TextColor="#3D1461" />
-                                </VerticalStackLayout>
+                            <Border Grid.Column="0" StrokeShape="RoundRectangle 26" WidthRequest="48" HeightRequest="48"
+                                    BackgroundColor="{StaticResource Lavanda}" Stroke="Transparent">
+                                <Image Source="{Binding OutroLeitorFotoUrl}" Aspect="AspectFill" />
                             </Border>
 
-                            <!-- Badges de status -->
-                            <Border StrokeShape="RoundRectangle 12" BackgroundColor="#FFF3D6" Padding="10,4" HorizontalOptions="Start"
-                                    IsVisible="{Binding Status, Converter={StaticResource StringEquals}, ConverterParameter=Pendente}">
-                                <Label Text="⏳ Aguardando resposta" FontSize="11" TextColor="#A16A00" FontAttributes="Bold" />
-                            </Border>
-                            <Border StrokeShape="RoundRectangle 12" BackgroundColor="#DFF5E1" Padding="10,4" HorizontalOptions="Start"
-                                    IsVisible="{Binding Status, Converter={StaticResource StringEquals}, ConverterParameter=Aceito}">
-                                <Label Text="✓ Aceito" FontSize="11" TextColor="#2E7D32" FontAttributes="Bold" />
-                            </Border>
-                            <Border StrokeShape="RoundRectangle 12" BackgroundColor="#FBE1E1" Padding="10,4" HorizontalOptions="Start"
-                                    IsVisible="{Binding Status, Converter={StaticResource StringEquals}, ConverterParameter=Recusado}">
-                                <Label Text="✕ Recusado" FontSize="11" TextColor="#C62828" FontAttributes="Bold" />
-                            </Border>
-                            <Border StrokeShape="RoundRectangle 12" BackgroundColor="#E8E8E8" Padding="10,4" HorizontalOptions="Start"
-                                    IsVisible="{Binding Status, Converter={StaticResource StringEquals}, ConverterParameter=Cancelado}">
-                                <Label Text="⊘ Cancelado" FontSize="11" TextColor="#616161" FontAttributes="Bold" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Padding="12,0" Spacing="2">
+                                <Label Text="{Binding OutroLeitorNome}" FontAttributes="Bold" FontSize="15"
+                                       TextColor="{StaticResource RoxoProfundo}" />
+                                <Label Text="{Binding Subtitulo}" FontSize="12"
+                                       TextColor="{StaticResource RoxoPrimario}" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding TempoRelativo, StringFormat='• {0}'}" FontSize="11"
+                                       TextColor="{StaticResource TextoSecundario}" />
+                            </VerticalStackLayout>
+
+                            <Border Grid.Column="2" StrokeShape="RoundRectangle 6" WidthRequest="34" HeightRequest="48"
+                                    Stroke="Transparent" VerticalOptions="Center">
+                                <Image Source="{Binding CapaLivroQueEuGanho}" Aspect="AspectFill" />
                             </Border>
 
-                            <!-- Ações conforme o status -->
-                            <HorizontalStackLayout Spacing="10" Margin="0,4,0,0"
-                                    IsVisible="{Binding Status, Converter={StaticResource StringEquals}, ConverterParameter=Pendente}">
-                                <Button Text="Aceitar" BackgroundColor="#4CAF50" TextColor="White" CornerRadius="18"
-                                        FontAttributes="Bold" Padding="20,0"
-                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MatchViewModel}}, Path=AceitarCommand}"
-                                        CommandParameter="{Binding .}" />
-                                <Button Text="Recusar" BackgroundColor="Transparent" TextColor="#E5484D"
-                                        BorderColor="#E5484D" BorderWidth="1.5" CornerRadius="18" Padding="20,0"
-                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MatchViewModel}}, Path=RecusarCommand}"
-                                        CommandParameter="{Binding .}" />
-                            </HorizontalStackLayout>
+                            <Label Grid.Column="3" Text="›" FontSize="24" TextColor="{StaticResource TextoSecundario}"
+                                   VerticalOptions="Center" Margin="8,0,4,0" />
+                        </Grid>
 
-                            <HorizontalStackLayout Spacing="10" Margin="0,4,0,0"
-                                    IsVisible="{Binding Status, Converter={StaticResource StringEquals}, ConverterParameter=Aceito}">
-                                <Button Text="💬 Conversar" BackgroundColor="#6A1B9A" TextColor="White"
-                                        CornerRadius="18" FontAttributes="Bold" Clicked="OnConversarClicked" />
-                                <Button Text="Cancelar" BackgroundColor="Transparent" TextColor="#E5484D"
-                                        BorderColor="#E5484D" BorderWidth="1.5" CornerRadius="18"
-                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MatchViewModel}}, Path=CancelarCommand}"
-                                        CommandParameter="{Binding .}" />
-                            </HorizontalStackLayout>
-                        </VerticalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MatchViewModel}}, Path=AbrirChatCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

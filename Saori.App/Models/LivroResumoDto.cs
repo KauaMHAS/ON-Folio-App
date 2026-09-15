@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Saori.App.Models.PontoTrocaModels
+namespace Saori.App.Models
 {
     public class LivroResumoDto
     {

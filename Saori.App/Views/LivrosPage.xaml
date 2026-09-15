@@ -6,7 +6,7 @@
              x:Class="Saori.App.Views.LivrosPage"
              x:DataType="vm:LivrosViewModel"
              Title="Meus Livros"
-             BackgroundColor="#F5EFFB">
+             BackgroundColor ="{StaticResource FundoClaro}">
     <Grid RowDefinitions="*,Auto" Padding="16" RowSpacing="12">
 
         <CollectionView Grid.Row="0" ItemsSource="{Binding Livros}">
@@ -24,7 +24,7 @@
                 <DataTemplate x:DataType="models:LivroDto">
                     <Border StrokeShape="RoundRectangle 14">
                         <Border.Shadow>
-                            <Shadow Brush="#6A1B9A" Opacity="0.15" Radius="8" Offset="0,4" />
+                            <Shadow Brush="{StaticResource RoxoPrimario}" Opacity="0.15" Radius="8" Offset="0,4" />
                         </Border.Shadow>
                         <Grid>
                             <Image Source="{Binding FotosUrls[0]}" Aspect="AspectFill" HeightRequest="150" />

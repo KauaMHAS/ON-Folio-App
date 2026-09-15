@@ -110,27 +110,54 @@ public class MatchController : ControllerBase
 
         var matches = await _db.Matches
             .Include(m => m.LeitorA).Include(m => m.LeitorB)
-            .Include(m => m.LivroA).Include(m => m.LivroB)
-            .Where(m => m.LeitorAId == meuId || m.LeitorBId == meuId)
+            .Include(m => m.LivroA).ThenInclude(l => l.Fotos)
+            .Include(m => m.LivroB).ThenInclude(l => l.Fotos)
+            .Where(m => (m.LeitorAId == meuId || m.LeitorBId == meuId) && m.Status == "Aceito")
             .OrderByDescending(m => m.DataCriacao)
+            .ToListAsync();
+
+        var idsComMensagem = await _db.MensagensChat
+            .Select(msg => msg.MatchId)
+            .Distinct()
             .ToListAsync();
 
         var dtos = matches.Select(m =>
         {
             bool souA = m.LeitorAId == meuId;
+            var outro = souA ? m.LeitorB : m.LeitorA;
+            var livroDele = souA ? m.LivroB : m.LivroA;
+            var meuLivro = souA ? m.LivroA : m.LivroB;
+
             return new MatchDto
             {
                 IdMatch = m.IdMatch,
                 Status = m.Status,
                 DataCriacao = m.DataCriacao,
-                OutroLeitorNome = souA ? m.LeitorB.Nome : m.LeitorA.Nome,
-                LivroQueEuOfereco = souA ? m.LivroA.Titulo : m.LivroB.Titulo,
-                LivroQueEuGanho = souA ? m.LivroB.Titulo : m.LivroA.Titulo
+                OutroLeitorId = outro.IdLeitor,
+                OutroLeitorNome = outro.Nome,
+                OutroLeitorFotoUrl = outro.FotoUrl is null ? null : UrlCompleta(outro.FotoUrl),
+                LivroQueEuOfereco = meuLivro.Titulo,
+                LivroQueEuGanho = livroDele.Titulo,
+                CapaLivroQueEuGanho = livroDele.Fotos.OrderBy(f => f.Ordem)
+                    .Select(f => UrlCompleta(f.Url)).FirstOrDefault(),
+                TemMensagens = idsComMensagem.Contains(m.IdMatch),
+                TempoRelativo = FormatarTempo(DateTime.UtcNow - m.DataCriacao)
             };
         });
 
         return Ok(dtos);
     }
+
+    private string UrlCompleta(string caminho) => $"{Request.Scheme}://{Request.Host}{caminho}";
+
+    private static string FormatarTempo(TimeSpan diff) => diff.TotalMinutes switch
+    {
+        < 1 => "agora",
+        < 60 => $"{(int)diff.TotalMinutes} min",
+        < 1440 => $"{(int)diff.TotalHours} h",
+        < 10080 => $"{(int)diff.TotalDays} d",
+        _ => $"{(int)(diff.TotalDays / 7)} sem"
+    };
 
     [HttpPut("{id}/responder")]
     public async Task<IActionResult> Responder(int id, ResponderMatchRequestDto dto)

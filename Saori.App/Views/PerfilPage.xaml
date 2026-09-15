@@ -11,14 +11,12 @@
         <Grid Grid.Row="0" Padding="20,50,20,40" ColumnDefinitions="*,Auto">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#6A1B9A" Offset="0.0" />
-                    <GradientStop Color="#8B3FC9" Offset="1.0" />
+                    <GradientStop Color="#4A1A7A" Offset="0.0" />
+                    <GradientStop Color="#2E0D52" Offset="1.0" />
                 </LinearGradientBrush>
             </Grid.Background>
-            <Label Grid.Column="0" Text="Editar Perfil" TextColor="White" FontSize="21" FontAttributes="Bold"
-                   VerticalOptions="Center" />
-            <Border Grid.Column="1" StrokeShape="RoundRectangle 16" BackgroundColor="#3D1461" Padding="14,8"
-                    VerticalOptions="Center">
+            <Label Grid.Column="0" Text="Editar Perfil" TextColor="White" FontSize="21" FontAttributes="Bold" VerticalOptions="Center" />
+            <Border Grid.Column="1" StrokeShape="RoundRectangle 16" BackgroundColor="#3B1265" Padding="14,8" VerticalOptions="Center">
                 <Label Text="SALVAR" TextColor="White" FontAttributes="Bold" FontSize="12">
                     <Label.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding SalvarCommand}" />
@@ -28,42 +26,52 @@
         </Grid>
 
         <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="24" Spacing="22">
+            <VerticalStackLayout Padding="24" Spacing="18">
 
                 <Border StrokeShape="RoundRectangle 58" WidthRequest="116" HeightRequest="116"
-                        BackgroundColor="White" HorizontalOptions="Center" Margin="0,-58,0,0">
+                        BackgroundColor="{StaticResource Lavanda}" HorizontalOptions="Center" Margin="0,-58,0,0"
+                        Stroke="White" StrokeThickness="3">
                     <Border.Shadow>
                         <Shadow Brush="Black" Opacity="0.15" Radius="14" Offset="0,6" />
                     </Border.Shadow>
-                    <Label Text="👤" FontSize="50" HorizontalOptions="Center" VerticalOptions="Center" TextColor="#B983E8" />
+                    <Image Source="{Binding FotoUrl}" Aspect="AspectFill" />
                 </Border>
 
-                <Border StrokeShape="RoundRectangle 16" BackgroundColor="#F5EFFB" Padding="16">
+                <Border StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource FundoClaro}" Padding="16">
                     <VerticalStackLayout Spacing="4">
-                        <Label Text="🧑  Nome" FontSize="12" TextColor="#8B6BA8" />
-                        <Entry Text="{Binding Nome}" TextColor="#3D1461" FontAttributes="Bold" BackgroundColor="Transparent" />
+                        <Label Text="🧑  Nome" FontSize="12" TextColor="{StaticResource TextoSecundario}" />
+                        <Entry Text="{Binding Nome}" TextColor="{StaticResource RoxoProfundo}" FontAttributes="Bold" BackgroundColor="Transparent" />
                     </VerticalStackLayout>
                 </Border>
 
-                <Border StrokeShape="RoundRectangle 16" BackgroundColor="#F5EFFB" Padding="16">
+                <Border StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource FundoClaro}" Padding="16">
                     <VerticalStackLayout Spacing="4">
-                        <Label Text="✉️  Email" FontSize="12" TextColor="#8B6BA8" />
-                        <Label Text="{Binding Email}" TextColor="#3D1461" FontAttributes="Bold" />
+                        <Label Text="✉️  Email" FontSize="12" TextColor="{StaticResource TextoSecundario}" />
+                        <Label Text="{Binding Email}" TextColor="{StaticResource RoxoProfundo}" FontAttributes="Bold" />
                     </VerticalStackLayout>
                 </Border>
 
-                <Border StrokeShape="RoundRectangle 16" BackgroundColor="#6A1B9A" Padding="16">
+                <Border StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource FundoClaro}" Padding="16">
                     <VerticalStackLayout Spacing="4">
-                        <Label Text="⭐  Pontos acumulados" FontSize="12" TextColor="#E0C9F5" />
+                        <Label Text="📝  Bio" FontSize="12" TextColor="{StaticResource TextoSecundario}" />
+                        <Editor Text="{Binding Bio}" AutoSize="TextChanges" MaxLength="500"
+                                Placeholder="Conte um pouco sobre você e seus gostos literários..."
+                                BackgroundColor="Transparent" TextColor="{StaticResource RoxoProfundo}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource RoxoPrimario}" Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="⭐  Pontos acumulados" FontSize="12" TextColor="{StaticResource Lavanda}" />
                         <Label Text="{Binding Pontos}" TextColor="White" FontAttributes="Bold" FontSize="24" />
                     </VerticalStackLayout>
                 </Border>
 
-                <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" Color="#6A1B9A" />
+                <Label Text="{Binding MensagemStatus}" TextColor="{StaticResource RoxoPrimario}" FontSize="12.5" HorizontalOptions="Center" />
+                <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" Color="{StaticResource RoxoPrimario}" />
 
-                <Button Text="Sair" Command="{Binding LogoutCommand}" BackgroundColor="Transparent"
-                        TextColor="#E5484D" BorderColor="#E5484D" BorderWidth="1.5" CornerRadius="22"
-                        Margin="0,20,0,0" />
+                <Button Text="Sair" Command="{Binding LogoutCommand}" Style="{StaticResource BotaoContorno}"
+                        TextColor="{StaticResource VermelhoAcao}" BorderColor="{StaticResource VermelhoAcao}" Margin="0,20,0,0" />
             </VerticalStackLayout>
         </ScrollView>
     </Grid>

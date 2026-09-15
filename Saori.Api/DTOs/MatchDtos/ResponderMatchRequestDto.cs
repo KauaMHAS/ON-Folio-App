@@ -2,6 +2,7 @@
 {
     public class ResponderMatchRequestDto
     {
-        public string Status { get; set; } = string.Empty; // "Aceito" ou "Recusado"
+        public string Status { get; set; } = string.Empty;
     }
+
 }

@@ -5,27 +5,81 @@
              xmlns:models="clr-namespace:Saori.App.Models"
              x:Class="Saori.App.Views.ChatPage"
              x:DataType="vm:ChatViewModel"
-             Title="Conversa">
-    <Grid RowDefinitions="*,Auto" Padding="16" RowSpacing="10">
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource FundoClaro}">
+    <Grid RowDefinitions="Auto,*,Auto">
 
-        <CollectionView Grid.Row="0" ItemsSource="{Binding Mensagens}">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="{StaticResource RoxoProfundo}" Padding="16,50,16,14"
+              ColumnDefinitions="Auto,Auto,*,Auto">
+            <Label Grid.Column="0" Text="‹" FontSize="28" TextColor="White" VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnVoltarTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Border Grid.Column="1" StrokeShape="RoundRectangle 19" WidthRequest="38" HeightRequest="38"
+                    BackgroundColor="{StaticResource Lavanda}" Stroke="Transparent" Margin="10,0,0,0">
+                <Image Source="{Binding Cabecalho.FotoUrl}" Aspect="AspectFill" />
+            </Border>
+
+            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Padding="10,0" Spacing="1">
+                <Label Text="{Binding Cabecalho.Nome}" FontAttributes="Bold" FontSize="15" TextColor="White" />
+                <HorizontalStackLayout Spacing="5">
+                    <Label Text="●" FontSize="8" TextColor="{StaticResource VerdeSucesso}" VerticalOptions="Center" />
+                    <Label Text="Online" FontSize="11" TextColor="#C4B0E8" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding VerPerfilCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+
+            <Label Grid.Column="3" Text="⋮" FontSize="22" TextColor="White" VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding VerPerfilCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+        </Grid>
+
+        <!-- Mensagens -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Mensagens}" Margin="16,12">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:MensagemChatDto">
                     <Grid Padding="0,4">
-                        <Border StrokeShape="RoundRectangle 14" Padding="12,8"
-                                BackgroundColor="#F5EFFB"
-                                HorizontalOptions="{Binding EnviadaPorMim, Converter={StaticResource BoolToAlignment}}"
-                                MaximumWidthRequest="260">
-                            <Label Text="{Binding Texto}" TextColor="Purple" />
-                        </Border>
+                        <VerticalStackLayout
+                            HorizontalOptions="{Binding EnviadaPorMim, Converter={StaticResource BoolToAlignment}}"
+                            MaximumWidthRequest="270" Spacing="3">
+                            <Border StrokeShape="RoundRectangle 16" Stroke="Transparent" Padding="14,10"
+                                    BackgroundColor="{Binding EnviadaPorMim, Converter={StaticResource BoolToBolha}}">
+                                <Label Text="{Binding Texto}"
+                                       TextColor="{Binding EnviadaPorMim, Converter={StaticResource BoolToTextoBolha}}"
+                                       FontSize="13.5" />
+                            </Border>
+                            <Label Text="{Binding HoraFormatada}" FontSize="10"
+                                   TextColor="{StaticResource TextoSecundario}"
+                                   HorizontalOptions="{Binding EnviadaPorMim, Converter={StaticResource BoolToAlignment}}" />
+                        </VerticalStackLayout>
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
-            <Entry Grid.Column="0" Placeholder="Digite uma mensagem..." Text="{Binding TextoNovo}" />
-            <Button Grid.Column="1" Text="Enviar" Command="{Binding EnviarCommand}" />
+        <!-- Campo de envio -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="10" Padding="16,10,16,20"
+              BackgroundColor="White">
+            <Border Grid.Column="0" StrokeShape="RoundRectangle 24" BackgroundColor="{StaticResource FundoClaro}"
+                    Stroke="Transparent" Padding="16,2">
+                <Entry Placeholder="Digite uma mensagem..." Text="{Binding TextoNovo}"
+                       BackgroundColor="Transparent" FontSize="13.5" />
+            </Border>
+            <Border Grid.Column="1" StrokeShape="RoundRectangle 23" WidthRequest="46" HeightRequest="46"
+                    BackgroundColor="{StaticResource RoxoPrimario}" Stroke="Transparent">
+                <Label Text="➤" FontSize="18" TextColor="White"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding EnviarCommand}" />
+                </Border.GestureRecognizers>
+            </Border>
         </Grid>
     </Grid>
 </ContentPage>

@@ -8,7 +8,15 @@
         ContentTemplate="{DataTemplate views:LoginPage}" 
         Route="login" />
 
-    <ShellContent Title="Início" ContentTemplate="{DataTemplate views:TelaInicialPage}" Route="inicio" />
+    <ShellContent Title="Boas-vindas" ContentTemplate="{DataTemplate views:BoasVindasPage}" Route="boasvindas" />
+
+    <TabBar Route="app">
+        <ShellContent Title="Início" Icon="🏠" ContentTemplate="{DataTemplate views:HomePage}" Route="home" />
+        <ShellContent Title="Match" Icon="♥" ContentTemplate="{DataTemplate views:DescobrirPage}" Route="descobrir" />
+        <ShellContent Title="Livros" Icon="📖" ContentTemplate="{DataTemplate views:LivrosPage}" Route="livros" />
+        <ShellContent Title="Trocas" Icon="🔁" ContentTemplate="{DataTemplate views:TrocasPage}" Route="trocas" />
+        <ShellContent Title="Perfil" Icon="👤" ContentTemplate="{DataTemplate views:PerfilPage}" Route="perfil" />
+    </TabBar>
 
     <Shell.Resources>
         <ResourceDictionary>
@@ -20,5 +28,7 @@
             </Style>
         </ResourceDictionary>
     </Shell.Resources>
+    
+    
 
 </Shell>

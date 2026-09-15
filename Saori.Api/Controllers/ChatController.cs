@@ -43,13 +43,16 @@ public class ChatController : ControllerBase
             IdMensagem = m.IdMensagem,
             Texto = m.Texto,
             DataEnvio = m.DataEnvio,
-            EnviadaPorMim = m.LeitorRemetenteId == meuId
+            EnviadaPorMim = m.LeitorRemetenteId == meuId,
+            HoraFormatada = m.DataEnvio.ToLocalTime().ToString("HH:mm")
         }));
     }
 
     [HttpPost]
     public async Task<IActionResult> Enviar(int idMatch, EnviarMensagemRequestDto dto)
     {
+
+
         if (await ObterMatchDoUsuarioAsync(idMatch) is null) return NotFound();
         if (string.IsNullOrWhiteSpace(dto.Texto)) return BadRequest(new { erro = "Mensagem vazia." });
 
@@ -69,7 +72,25 @@ public class ChatController : ControllerBase
             IdMensagem = mensagem.IdMensagem,
             Texto = mensagem.Texto,
             DataEnvio = mensagem.DataEnvio,
-            EnviadaPorMim = true
+            HoraFormatada = mensagem.DataEnvio.ToLocalTime().ToString("HH:mm")
+        });
+    }
+    [HttpGet("cabecalho")]
+    public async Task<IActionResult> Cabecalho(int idMatch)
+    {
+        var match = await ObterMatchDoUsuarioAsync(idMatch);
+        if (match is null) return NotFound();
+
+        var meuId = LeitorIdAtual;
+        var outroId = match.LeitorAId == meuId ? match.LeitorBId : match.LeitorAId;
+        var outro = await _db.Leitores.FindAsync(outroId);
+        if (outro is null) return NotFound();
+
+        return Ok(new
+        {
+            idLeitor = outro.IdLeitor,
+            nome = outro.Nome,
+            fotoUrl = outro.FotoUrl is null ? null : $"{Request.Scheme}://{Request.Host}{outro.FotoUrl}"
         });
     }
 }

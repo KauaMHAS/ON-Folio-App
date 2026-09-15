@@ -190,6 +190,15 @@ CREATE TABLE foto_livro (
         ON DELETE CASCADE
 );
 
+CREATE TABLE curtida (
+    id_curtida  INT IDENTITY(1,1) PRIMARY KEY,
+    tipo        VARCHAR(10) NOT NULL CHECK (tipo IN ('Like','Pass')),
+    data_acao   DATETIME NOT NULL DEFAULT GETDATE(),
+    id_leitor   INT NOT NULL REFERENCES leitor (id_leitor),
+    id_livro    INT NOT NULL REFERENCES livro (id_livro),
+    CONSTRAINT uq_curtida UNIQUE (id_leitor, id_livro)
+);
+
 -- A coluna antiga não é mais usada
 ALTER TABLE livro DROP COLUMN foto_url;
 
@@ -236,3 +245,15 @@ ALTER TABLE match_troca DROP CONSTRAINT CK__match_tro__statu__6383C8BA;
 -- Cria a nova, já incluindo 'Cancelado'
 ALTER TABLE match_troca ADD CONSTRAINT CK_match_troca_status
     CHECK (status IN ('Pendente','Aceito','Recusado','Cancelado'));
+
+
+
+    -- Perfil do leitor (pro card de perfil do mockup)
+ALTER TABLE leitor ADD bio VARCHAR(500) NULL;
+ALTER TABLE leitor ADD data_nascimento DATE NULL;
+ALTER TABLE leitor ADD foto_url VARCHAR(500) NULL;
+
+-- Descrição do livro
+ALTER TABLE livro ADD descricao VARCHAR(1000) NULL;
+
+SELECT * FROM curtida;

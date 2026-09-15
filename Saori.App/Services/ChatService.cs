@@ -31,4 +31,12 @@ public class ChatService
         if (!resposta.IsSuccessStatusCode) return null;
         return await resposta.Content.ReadFromJsonAsync<MensagemChatDto>();
     }
+
+    public async Task<CabecalhoChatDto?> ObterCabecalhoAsync(int idMatch)
+    {
+        await AnexarTokenAsync();
+        var resposta = await _http.GetAsync($"api/match/{idMatch}/mensagens/cabecalho");
+        if (!resposta.IsSuccessStatusCode) return null;
+        return await resposta.Content.ReadFromJsonAsync<CabecalhoChatDto>();
+    }
 }

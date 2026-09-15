@@ -25,4 +25,7 @@ public partial class ChatPage : ContentPage
         base.OnDisappearing();
         _vm.PararAtualizacaoAutomatica();
     }
+
+    private async void OnVoltarTapped(object sender, EventArgs e)
+    => await Shell.Current.GoToAsync("..");
 }

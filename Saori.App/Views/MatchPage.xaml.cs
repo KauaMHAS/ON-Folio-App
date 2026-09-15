@@ -4,17 +4,18 @@ namespace Saori.App.Views;
 
 public partial class MatchPage : ContentPage
 {
+    private readonly MatchViewModel _vm;
+
     public MatchPage(MatchViewModel vm)
     {
         InitializeComponent();
         BindingContext = vm;
-        Loaded += async (s, e) => await vm.CarregarCommand.ExecuteAsync(null);
+        _vm = vm;
     }
 
-    private async void OnConversarClicked(object sender, EventArgs e)
+    protected override async void OnAppearing()
     {
-        var match = (sender as Button)?.BindingContext as Saori.App.Models.MatchModels.MatchDto;
-        if (match is null) return;
-        await Shell.Current.GoToAsync($"chat?idMatch={match.IdMatch}");
+        base.OnAppearing();
+        await _vm.CarregarCommand.ExecuteAsync(null);
     }
 }

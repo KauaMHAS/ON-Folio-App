@@ -1,0 +1,35 @@
+﻿using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using Saori.App.Models;
+
+namespace Saori.App.Services;
+
+public class DescobrirService
+{
+    private readonly HttpClient _http;
+    public DescobrirService(HttpClient http) => _http = http;
+
+    private async Task AnexarTokenAsync()
+    {
+        var token = await SecureStorage.GetAsync("auth_token");
+        _http.DefaultRequestHeaders.Authorization =
+            string.IsNullOrEmpty(token) ? null : new AuthenticationHeaderValue("Bearer", token);
+    }
+
+    public async Task<List<CardLivroDto>> ObterFeedAsync()
+    {
+        await AnexarTokenAsync();
+        var resposta = await _http.GetAsync("api/descobrir/feed");
+        if (!resposta.IsSuccessStatusCode) return new();
+        return await resposta.Content.ReadFromJsonAsync<List<CardLivroDto>>() ?? new();
+    }
+
+    public async Task<CurtirResponse?> CurtirAsync(int idLivro, string tipo)
+    {
+        await AnexarTokenAsync();
+        var resposta = await _http.PostAsJsonAsync("api/descobrir/curtir",
+            new { idLivro, tipo });
+        if (!resposta.IsSuccessStatusCode) return null;
+        return await resposta.Content.ReadFromJsonAsync<CurtirResponse>();
+    }
+}

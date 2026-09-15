@@ -27,6 +27,28 @@
     <Color x:Key="Gray900">#212121</Color>
     <Color x:Key="Gray950">#141414</Color>
 
+    <Color x:Key="SaoriVerdeEscuro">#0E2A1F</Color>
+    <Color x:Key="SaoriVerdeCard">#14392A</Color>
+    <Color x:Key="SaoriVerdeBotao">#1B6B47</Color>
+    <Color x:Key="SaoriCreme">#F5F1E6</Color>
+    <Color x:Key="SaoriCremeEscuro">#E8E2D2</Color>
+    <Color x:Key="SaoriLaranja">#E8763A</Color>
+    <Color x:Key="SaoriVerdeClaro">#A8D5B5</Color>
+    <Color x:Key="SaoriVermelho">#E05252</Color>
+    <Color x:Key="SaoriTextoClaro">#D9D3C4</Color>
+
+    <Color x:Key="RoxoProfundo">#2E0D52</Color>
+    <Color x:Key="RoxoEscuro">#3B1265</Color>
+    <Color x:Key="RoxoPrimario">#7B3FBF</Color>
+    <Color x:Key="RoxoClaro">#A87DE8</Color>
+    <Color x:Key="Lavanda">#D9C8F5</Color>
+    <Color x:Key="LavandaSuave">#EDE4FA</Color>
+    <Color x:Key="FundoClaro">#F3EDFC</Color>
+    <Color x:Key="TextoSecundario">#8B7BA8</Color>
+    <Color x:Key="VerdeSucesso">#22A06B</Color>
+    <Color x:Key="AmareloAguardando">#F5C542</Color>
+    <Color x:Key="VermelhoAcao">#E05252</Color>
+
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
     <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>

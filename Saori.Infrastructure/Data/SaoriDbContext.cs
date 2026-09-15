@@ -29,6 +29,8 @@ namespace Saori.Infrastructure.Data
 
         public DbSet<FotoLivro> FotosLivro => Set<FotoLivro>();
 
+        public DbSet<Curtida> Curtidas => Set<Curtida>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             // ===== Nomes de tabela (batem com o script SQL, tudo minúsculo) =====
@@ -135,6 +137,25 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<FotoLivro>().Property(f => f.IdFoto).HasColumnName("id_foto");
             modelBuilder.Entity<FotoLivro>().Property(f => f.LivroId).HasColumnName("id_livro");
 
+            //curtida (e relacionado à)
+
+            modelBuilder.Entity<Leitor>().Property(l => l.DataNascimento).HasColumnName("data_nascimento");
+            modelBuilder.Entity<Leitor>().Property(l => l.FotoUrl).HasColumnName("foto_url");
+            modelBuilder.Entity<Livro>().Property(l => l.Descricao).HasColumnName("descricao");
+
+            modelBuilder.Entity<Curtida>().ToTable("curtida");
+            modelBuilder.Entity<Curtida>().HasKey(c => c.IdCurtida);
+            modelBuilder.Entity<Curtida>().Property(c => c.IdCurtida).HasColumnName("id_curtida");
+            modelBuilder.Entity<Curtida>().Property(c => c.DataAcao).HasColumnName("data_acao");
+            modelBuilder.Entity<Curtida>().Property(c => c.LeitorId).HasColumnName("id_leitor");
+            modelBuilder.Entity<Curtida>().Property(c => c.LivroId).HasColumnName("id_livro");
+
+            modelBuilder.Entity<Curtida>().HasOne(c => c.Leitor).WithMany(l => l.Curtidas)
+                .HasForeignKey(c => c.LeitorId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<Curtida>().HasOne(c => c.Livro).WithMany()
+                .HasForeignKey(c => c.LivroId).OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Curtida>().HasIndex(c => new { c.LeitorId, c.LivroId }).IsUnique();
 
 
 

@@ -27,5 +27,7 @@ namespace Saori.Domain.Entities
 
         public int? PontoTrocaId { get; set; }
         public PontoTroca? PontoTroca { get; set; }
+
+        public string? Descricao { get; set; }
     }
 }

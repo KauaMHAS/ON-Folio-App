@@ -32,6 +32,38 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Saori.Api.Controllers.DescobrirController",
+    "Method": "Curtir",
+    "RelativePath": "api/descobrir/curtir",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Saori.Api.DTOs.CurtirRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.DescobrirController",
+    "Method": "Feed",
+    "RelativePath": "api/descobrir/feed",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "limite",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Saori.Api.Controllers.InstituicoesController",
     "Method": "Criar",
     "RelativePath": "api/instituicoes",
@@ -88,6 +120,22 @@
     "Method": "Remover",
     "RelativePath": "api/interesses/{id}",
     "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.LeitoresController",
+    "Method": "PerfilPublico",
+    "RelativePath": "api/leitores/{id}/perfil-publico",
+    "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
@@ -266,6 +314,22 @@
       {
         "Name": "dto",
         "Type": "Saori.Api.DTOs.EnviarMensagemRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Saori.Api.Controllers.ChatController",
+    "Method": "Cabecalho",
+    "RelativePath": "api/match/{idMatch}/mensagens/cabecalho",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idMatch",
+        "Type": "System.Int32",
         "IsRequired": true
       }
     ],

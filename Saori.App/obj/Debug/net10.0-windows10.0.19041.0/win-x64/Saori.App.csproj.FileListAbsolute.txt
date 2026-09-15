@@ -2247,3 +2247,17 @@ C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-windows10.
 C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-windows10.0.19041.0\win-x64\qualifiers.txt
 C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-windows10.0.19041.0\win-x64\qualifiers.txt.intermediate
 C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-windows10.0.19041.0\win-x64\MultipleQualifiersPerDimensionFound.txt
+C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\OpenSans-Regular.ttf
+C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\OpenSans-Semibold.ttf
+C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\splashSplashScreen.scale-100.png
+C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\splashSplashScreen.scale-125.png
+C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\splashSplashScreen.scale-150.png
+C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\splashSplashScreen.scale-200.png
+C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\splashSplashScreen.scale-400.png
+C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-windows10.0.19041.0\win-x64\resizetizer\sp\splashSplashScreen.scale-100.png
+C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-windows10.0.19041.0\win-x64\resizetizer\sp\splashSplashScreen.scale-125.png
+C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-windows10.0.19041.0\win-x64\resizetizer\sp\splashSplashScreen.scale-150.png
+C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-windows10.0.19041.0\win-x64\resizetizer\sp\splashSplashScreen.scale-200.png
+C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-windows10.0.19041.0\win-x64\resizetizer\sp\splashSplashScreen.scale-400.png
+C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-windows10.0.19041.0\win-x64\resizetizer\f\OpenSans-Regular.ttf
+C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-windows10.0.19041.0\win-x64\resizetizer\f\OpenSans-Semibold.ttf

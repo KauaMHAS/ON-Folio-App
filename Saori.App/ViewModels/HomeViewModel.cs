@@ -20,6 +20,8 @@ public partial class HomeViewModel : ObservableObject
     [ObservableProperty] private string nome = "Leitor";
     [ObservableProperty] private int pontos;
 
+    [ObservableProperty] private string? fotoUrl;
+
     public ObservableCollection<LivroDto> MeusLivros { get; } = new();
 
     [RelayCommand]
@@ -30,6 +32,7 @@ public partial class HomeViewModel : ObservableObject
         {
             Nome = perfil.Nome;
             Pontos = perfil.Pontos;
+            FotoUrl = perfil.FotoUrl;
         }
 
         var livros = await _livroService.ObterMeusLivrosAsync();

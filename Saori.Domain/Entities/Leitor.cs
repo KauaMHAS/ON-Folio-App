@@ -17,5 +17,10 @@ namespace Saori.Domain.Entities
         public ICollection<Reserva> Reservas { get; set; } = new List<Reserva>();
         public ICollection<Notificacao> Notificacoes { get; set; } = new List<Notificacao>();
         public ICollection<Interesse> Interesses { get; set; } = new List<Interesse>();
+
+        public string? Bio { get; set; }
+        public DateTime? DataNascimento { get; set; }
+        public string? FotoUrl { get; set; }
+        public ICollection<Curtida> Curtidas { get; set; } = new List<Curtida>();
     }
 }

@@ -431,4 +431,48 @@
         <Setter Property="SelectedTabColor" Value="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource Gray200}}" />
     </Style>
 
+    <!-- Botão primário roxo -->
+    <Style x:Key="BotaoPrimario" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource RoxoPrimario}" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="CornerRadius" Value="26" />
+        <Setter Property="HeightRequest" Value="52" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+
+    <!-- Botão contornado (secundário) -->
+    <Style x:Key="BotaoContorno" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="BorderColor" Value="{StaticResource RoxoClaro}" />
+        <Setter Property="BorderWidth" Value="1.5" />
+        <Setter Property="CornerRadius" Value="26" />
+        <Setter Property="HeightRequest" Value="52" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+
+    <!-- Chip (tag de gênero) -->
+    <Style x:Key="Chip" TargetType="Border">
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="BackgroundColor" Value="{StaticResource LavandaSuave}" />
+        <Setter Property="Padding" Value="14,6" />
+        <Setter Property="Stroke" Value="Transparent" />
+    </Style>
+
+    <!-- Cartão branco com sombra -->
+    <Style x:Key="Cartao" TargetType="Border">
+        <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+        <Setter Property="BackgroundColor" Value="White" />
+        <Setter Property="Stroke" Value="Transparent" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <!-- Título de tela -->
+    <Style x:Key="TituloTela" TargetType="Label">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{StaticResource RoxoProfundo}" />
+    </Style>
+
 </ResourceDictionary>
