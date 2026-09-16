@@ -18,7 +18,6 @@ public partial class HomeViewModel : ObservableObject
     }
 
     [ObservableProperty] private string nome = "Leitor";
-    [ObservableProperty] private int pontos;
 
     [ObservableProperty] private string? fotoUrl;
 
@@ -31,7 +30,6 @@ public partial class HomeViewModel : ObservableObject
         if (perfil is not null)
         {
             Nome = perfil.Nome;
-            Pontos = perfil.Pontos;
             FotoUrl = perfil.FotoUrl;
         }
 

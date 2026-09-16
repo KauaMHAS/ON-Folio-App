@@ -12,7 +12,6 @@ use SaoriDb;
 CREATE TABLE leitor (
     id_leitor   INT IDENTITY(1,1) PRIMARY KEY,
     nome        VARCHAR(150),
-    pontos      INT,
     email       VARCHAR(150),
     senha       VARCHAR(255),
     bio             VARCHAR(500) NULL,

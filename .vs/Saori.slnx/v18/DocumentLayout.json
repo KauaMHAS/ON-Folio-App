@@ -3,12 +3,92 @@
   "WorkspaceRootPath": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\appshell.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\appshell.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\views\\homepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\homepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\viewmodels\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EF6B10A0-5334-071D-6803-D3EE2900209B}|Saori.Infrastructure\\Saori.Infrastructure.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.infrastructure\\data\\saoridbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EF6B10A0-5334-071D-6803-D3EE2900209B}|Saori.Infrastructure\\Saori.Infrastructure.csproj|solutionrelative:saori.infrastructure\\data\\saoridbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\viewmodels\\wishlistviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\wishlistviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\viewmodels\\pontostrocaviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\pontostrocaviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\viewmodels\\matchviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\matchviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\viewmodels\\cadastrolivroviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\cadastrolivroviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\viewmodels\\perfilviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\perfilviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.domain\\entities\\pontotroca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\pontotroca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.domain\\entities\\statustroca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\statustroca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.domain\\entities\\leitor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\leitor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.api\\controllers\\trocascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\controllers\\trocascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.api\\controllers\\leitorescontrolller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\controllers\\leitorescontrolller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.domain\\entities\\listadesejos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\listadesejos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\appshell.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\appshell.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\views\\pontostrocapage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\pontostrocapage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\views\\perfilpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\perfilpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.api\\dtos\\leitordto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\dtos\\leitordto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\views\\homepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\homepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -19,20 +99,12 @@
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\loginpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\appshell.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\appshell.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\resources\\styles\\styles.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
@@ -43,18 +115,6 @@
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\resources\\styles\\colors.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\views\\homepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\homepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\views\\homepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\homepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\viewmodels\\perfilviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\perfilviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\models\\leitor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\models\\leitor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -63,24 +123,8 @@
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\models\\leitordto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\viewmodels\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\views\\trocaspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\trocaspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\views\\perfilpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\perfilpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\views\\pontostrocapage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\pontostrocapage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\viewmodels\\pontostrocaviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\pontostrocaviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\viewmodels\\trocasviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -95,16 +139,8 @@
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\models\\atualizarperfilrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.api\\controllers\\leitorescontrolller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\controllers\\leitorescontrolller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.api\\dtos\\atualizarperfilrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\dtos\\atualizarperfilrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.api\\dtos\\leitordto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\dtos\\leitordto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\views\\matchpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
@@ -133,10 +169,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\viewmodels\\chatviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\chatviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\viewmodels\\matchviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\matchviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\converters\\booltobolhaconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -235,10 +267,6 @@
       "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\fotolivro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\viewmodels\\cadastrolivroviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\cadastrolivroviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\services\\livroservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\services\\livroservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -287,10 +315,6 @@
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\models\\trocadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.api\\controllers\\trocascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\controllers\\trocascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.api\\dtos\\trocadtos\\trocadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|solutionrelative:saori.api\\dtos\\trocadtos\\trocadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -309,10 +333,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.domain\\entities\\troca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\troca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.domain\\entities\\pontotroca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\pontotroca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\models\\pontotrocamodels\\pontotrocadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -375,10 +395,6 @@
       "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\instituicao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.domain\\entities\\listadesejos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\listadesejos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.domain\\entities\\match.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\match.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -393,10 +409,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\views\\wishlistpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\views\\wishlistpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\viewmodels\\wishlistviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\viewmodels\\wishlistviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\models\\interessedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -421,10 +433,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.app\\platforms\\android\\mainactivity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3DA25807-6391-F0E1-7FC8-456DCD37637A}|Saori.App\\Saori.App.csproj|solutionrelative:saori.app\\platforms\\android\\mainactivity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.domain\\entities\\statustroca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{20226D7F-E247-439F-DABB-B371B435DA55}|Saori.Domain\\Saori.Domain.csproj|solutionrelative:saori.domain\\entities\\statustroca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D9B22C15-A588-0BF2-CAD5-C45195298162}|Saori.Api\\Saori.Api.csproj|c:\\users\\acer_nitro\\onedrive\\documents\\projetos da escola\\tcc\\app\\on-folio-app\\saori.api\\saori.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
@@ -518,7 +526,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 10,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Bookmark",
@@ -534,59 +542,215 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "LoginPage.xaml",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\LoginPage.xaml",
-              "RelativeDocumentMoniker": "Saori.App\\Views\\LoginPage.xaml",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\LoginPage.xaml",
-              "RelativeToolTip": "Saori.App\\Views\\LoginPage.xaml",
-              "ViewState": "AgIAACoAAAAAAAAAAAAAACwAAABiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-08-19T19:28:10.108Z",
+              "DocumentIndex": 8,
+              "Title": "PontoTroca.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\PontoTroca.cs",
+              "RelativeDocumentMoniker": "Saori.Domain\\Entities\\PontoTroca.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\PontoTroca.cs",
+              "RelativeToolTip": "Saori.Domain\\Entities\\PontoTroca.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T12:31:25.332Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HomeViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\HomeViewModel.cs",
+              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\HomeViewModel.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\HomeViewModel.cs",
+              "RelativeToolTip": "Saori.App\\ViewModels\\HomeViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T22:11:08.784Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PerfilViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\PerfilViewModel.cs",
+              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\PerfilViewModel.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\PerfilViewModel.cs",
+              "RelativeToolTip": "Saori.App\\ViewModels\\PerfilViewModel.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAMwCQAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T14:39:33.029Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "AppShell.xaml",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\AppShell.xaml",
-              "RelativeDocumentMoniker": "Saori.App\\AppShell.xaml",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\AppShell.xaml",
-              "RelativeToolTip": "Saori.App\\AppShell.xaml",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-09-15T21:22:17.185Z",
+              "Title": "CadastroLivroViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\CadastroLivroViewModel.cs",
+              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\CadastroLivroViewModel.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\CadastroLivroViewModel.cs",
+              "RelativeToolTip": "Saori.App\\ViewModels\\CadastroLivroViewModel.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAnwB4AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-29T21:27:27.712Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "App.xaml",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\App.xaml",
-              "RelativeDocumentMoniker": "Saori.App\\App.xaml",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\App.xaml",
-              "RelativeToolTip": "Saori.App\\App.xaml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAdAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-09-15T21:47:20.328Z",
+              "Title": "MatchViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\MatchViewModel.cs",
+              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\MatchViewModel.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\MatchViewModel.cs",
+              "RelativeToolTip": "Saori.App\\ViewModels\\MatchViewModel.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAIA4wBsAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:54:02.763Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "App.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\App.xaml.cs",
-              "RelativeDocumentMoniker": "Saori.App\\App.xaml.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\App.xaml.cs",
-              "RelativeToolTip": "Saori.App\\App.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAuAAAAAAAAAA==",
+              "Title": "PontosTrocaViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\PontosTrocaViewModel.cs",
+              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\PontosTrocaViewModel.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\PontosTrocaViewModel.cs",
+              "RelativeToolTip": "Saori.App\\ViewModels\\PontosTrocaViewModel.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAnwBUAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-15T21:46:51.102Z",
+              "WhenOpened": "2026-09-01T20:09:31.262Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 0,
+              "Title": "HomePage.xaml",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\HomePage.xaml",
+              "RelativeDocumentMoniker": "Saori.App\\Views\\HomePage.xaml",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\HomePage.xaml",
+              "RelativeToolTip": "Saori.App\\Views\\HomePage.xaml",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAACMAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-08-30T22:10:20.191Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SaoriDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Infrastructure\\Data\\SaoriDbContext.cs",
+              "RelativeDocumentMoniker": "Saori.Infrastructure\\Data\\SaoriDbContext.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Infrastructure\\Data\\SaoriDbContext.cs",
+              "RelativeToolTip": "Saori.Infrastructure\\Data\\SaoriDbContext.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAA0wBUAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-16T02:25:45.319Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "StatusTroca.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\StatusTroca.cs",
+              "RelativeDocumentMoniker": "Saori.Domain\\Entities\\StatusTroca.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\StatusTroca.cs",
+              "RelativeToolTip": "Saori.Domain\\Entities\\StatusTroca.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T12:29:14.604Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "WishlistViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\WishlistViewModel.cs",
+              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\WishlistViewModel.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\WishlistViewModel.cs",
+              "RelativeToolTip": "Saori.App\\ViewModels\\WishlistViewModel.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAASwBAAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-30T21:37:55.866Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Leitor.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\Leitor.cs",
+              "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Leitor.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\Leitor.cs",
+              "RelativeToolTip": "Saori.Domain\\Entities\\Leitor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-16T02:16:10.005Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "TrocasController.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\TrocasController.cs",
+              "RelativeDocumentMoniker": "Saori.Api\\Controllers\\TrocasController.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\TrocasController.cs",
+              "RelativeToolTip": "Saori.Api\\Controllers\\TrocasController.cs",
+              "ViewState": "AgIAAJwAAAAAAAAAAAAhwLoAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-01T21:00:20.975Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "LeitoresControlller.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\LeitoresControlller.cs",
+              "RelativeDocumentMoniker": "Saori.Api\\Controllers\\LeitoresControlller.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\LeitoresControlller.cs",
+              "RelativeToolTip": "Saori.Api\\Controllers\\LeitoresControlller.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFkAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-15T21:56:00.4Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Saori.Api\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Saori.Api\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAFAAAAAAAAAAAIAwwGIAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T14:23:44.377Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "Saori.App\\Services\\AuthService.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Services\\AuthService.cs",
+              "RelativeToolTip": "Saori.App\\Services\\AuthService.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAmwBYAAABYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T14:37:33.713Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "AppShell.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\AppShell.xaml.cs",
+              "RelativeDocumentMoniker": "Saori.App\\AppShell.xaml.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\AppShell.xaml.cs",
+              "RelativeToolTip": "Saori.App\\AppShell.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-19T19:30:48.093Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
               "Title": "PontosTrocaPage.xaml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\PontosTrocaPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Views\\PontosTrocaPage.xaml",
@@ -594,101 +758,51 @@
               "RelativeToolTip": "Saori.App\\Views\\PontosTrocaPage.xaml",
               "ViewState": "AgIAAEkAAAAAAAAAAAAUwFcAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-09-01T20:09:58.76Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Program.cs",
-              "RelativeDocumentMoniker": "Saori.Api\\Program.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Program.cs",
-              "RelativeToolTip": "Saori.Api\\Program.cs",
-              "ViewState": "AgIAACkAAAAAAAAAAAAtwDwAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T12:35:07.007Z",
+              "WhenOpened": "2026-09-01T20:09:58.76Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "HomePage.xaml",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\HomePage.xaml",
-              "RelativeDocumentMoniker": "Saori.App\\Views\\HomePage.xaml",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\HomePage.xaml",
-              "RelativeToolTip": "Saori.App\\Views\\HomePage.xaml",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-08-30T22:10:20.191Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "AppShell.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\AppShell.xaml.cs",
-              "RelativeDocumentMoniker": "Saori.App\\AppShell.xaml.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\AppShell.xaml.cs",
-              "RelativeToolTip": "Saori.App\\AppShell.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-19T19:30:48.093Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AuthService.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Services\\AuthService.cs",
-              "RelativeDocumentMoniker": "Saori.App\\Services\\AuthService.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Services\\AuthService.cs",
-              "RelativeToolTip": "Saori.App\\Services\\AuthService.cs",
-              "ViewState": "AgIAACYAAAAAAAAAAAAxwDsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T14:37:33.713Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "PerfilViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\PerfilViewModel.cs",
-              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\PerfilViewModel.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\PerfilViewModel.cs",
-              "RelativeToolTip": "Saori.App\\ViewModels\\PerfilViewModel.cs",
-              "ViewState": "AgIAABoAAAAAAAAAAAAQwDIAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T14:39:33.029Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "PerfilPage.xaml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\PerfilPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Views\\PerfilPage.xaml",
               "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\PerfilPage.xaml",
               "RelativeToolTip": "Saori.App\\Views\\PerfilPage.xaml",
-              "ViewState": "AgIAADEAAAAAAAAAAAAkwE0AAAAOAAAAAAAAAA==",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAADgAAABbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-08-19T20:39:36.093Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "Saori.Api\\Controllers\\AuthController.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\AuthController.cs",
-              "RelativeToolTip": "Saori.Api\\Controllers\\AuthController.cs",
-              "ViewState": "AgIAAB8AAAAAAAAAAAAtwEAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T14:23:44.377Z",
+              "WhenOpened": "2026-08-19T20:39:36.093Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 19,
+              "Title": "LeitorDto.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\LeitorDto.cs",
+              "RelativeDocumentMoniker": "Saori.Api\\DTOs\\LeitorDto.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\LeitorDto.cs",
+              "RelativeToolTip": "Saori.Api\\DTOs\\LeitorDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T14:22:22.039Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ListaDesejos.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\ListaDesejos.cs",
+              "RelativeDocumentMoniker": "Saori.Domain\\Entities\\ListaDesejos.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\ListaDesejos.cs",
+              "RelativeToolTip": "Saori.Domain\\Entities\\ListaDesejos.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAgwBAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T12:27:51.113Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
               "Title": "HomePage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\HomePage.xaml.cs",
               "RelativeDocumentMoniker": "Saori.App\\Views\\HomePage.xaml.cs",
@@ -701,7 +815,69 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 21,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\App.xaml.cs",
+              "RelativeDocumentMoniker": "Saori.App\\App.xaml.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\App.xaml.cs",
+              "RelativeToolTip": "Saori.App\\App.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-15T21:46:51.102Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Program.cs",
+              "RelativeDocumentMoniker": "Saori.Api\\Program.cs",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Program.cs",
+              "RelativeToolTip": "Saori.Api\\Program.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAtwDwAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-17T12:35:07.007Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "App.xaml",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\App.xaml",
+              "RelativeDocumentMoniker": "Saori.App\\App.xaml",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\App.xaml",
+              "RelativeToolTip": "Saori.App\\App.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-09-15T21:47:20.328Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "AppShell.xaml",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\AppShell.xaml",
+              "RelativeDocumentMoniker": "Saori.App\\AppShell.xaml",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\AppShell.xaml",
+              "RelativeToolTip": "Saori.App\\AppShell.xaml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-09-15T21:22:17.185Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "LoginPage.xaml",
+              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\LoginPage.xaml",
+              "RelativeDocumentMoniker": "Saori.App\\Views\\LoginPage.xaml",
+              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\LoginPage.xaml",
+              "RelativeToolTip": "Saori.App\\Views\\LoginPage.xaml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAACwAAABiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-08-19T19:28:10.108Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
               "Title": "Styles.xaml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Resources\\Styles\\Styles.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Resources\\Styles\\Styles.xaml",
@@ -714,7 +890,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 27,
               "Title": "Colors.xaml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Resources\\Styles\\Colors.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Resources\\Styles\\Colors.xaml",
@@ -727,7 +903,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 28,
               "Title": "Leitor.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\Leitor.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\Leitor.cs",
@@ -739,7 +915,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 29,
               "Title": "LeitorDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\LeitorDto.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\LeitorDto.cs",
@@ -751,19 +927,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "HomeViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\HomeViewModel.cs",
-              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\HomeViewModel.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\HomeViewModel.cs",
-              "RelativeToolTip": "Saori.App\\ViewModels\\HomeViewModel.cs",
-              "ViewState": "AgIAABgAAAAAAAAAAAAmwCIAAAAdAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-30T22:11:08.784Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 30,
               "Title": "TrocasPage.xaml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\TrocasPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Views\\TrocasPage.xaml",
@@ -775,19 +939,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "PontosTrocaViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\PontosTrocaViewModel.cs",
-              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\PontosTrocaViewModel.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\PontosTrocaViewModel.cs",
-              "RelativeToolTip": "Saori.App\\ViewModels\\PontosTrocaViewModel.cs",
-              "ViewState": "AgIAACsAAAAAAAAAAAAkwEcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-01T20:09:31.262Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 31,
               "Title": "TrocasViewModel.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\TrocasViewModel.cs",
               "RelativeDocumentMoniker": "Saori.App\\ViewModels\\TrocasViewModel.cs",
@@ -799,7 +951,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 32,
               "Title": "LivrosPage.xaml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\LivrosPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Views\\LivrosPage.xaml",
@@ -811,31 +963,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "LeitoresControlller.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\LeitoresControlller.cs",
-              "RelativeDocumentMoniker": "Saori.Api\\Controllers\\LeitoresControlller.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\LeitoresControlller.cs",
-              "RelativeToolTip": "Saori.Api\\Controllers\\LeitoresControlller.cs",
-              "ViewState": "AgIAACAAAAAAAAAAAAAIwDIAAAAbAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-15T21:56:00.4Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "LeitorDto.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\LeitorDto.cs",
-              "RelativeDocumentMoniker": "Saori.Api\\DTOs\\LeitorDto.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\LeitorDto.cs",
-              "RelativeToolTip": "Saori.Api\\DTOs\\LeitorDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T14:22:22.039Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 38,
               "Title": "LivroResumoDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\LivroResumoDto.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\LivroResumoDto.cs",
@@ -847,7 +975,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 33,
               "Title": "AtualizarPerfilRequest.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\AtualizarPerfilRequest.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\AtualizarPerfilRequest.cs",
@@ -859,7 +987,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 35,
               "Title": "MatchPage.xaml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\MatchPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Views\\MatchPage.xaml",
@@ -871,7 +999,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 39,
               "Title": "AbaConverters.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Converters\\AbaConverters.cs",
               "RelativeDocumentMoniker": "Saori.App\\Converters\\AbaConverters.cs",
@@ -883,7 +1011,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 34,
               "Title": "AtualizarPerfilRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\AtualizarPerfilRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\AtualizarPerfilRequestDto.cs",
@@ -895,7 +1023,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 36,
               "Title": "MatchDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\MatchDto.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\MatchDto.cs",
@@ -907,7 +1035,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 40,
               "Title": "LoginViewModel.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\LoginViewModel.cs",
               "RelativeDocumentMoniker": "Saori.App\\ViewModels\\LoginViewModel.cs",
@@ -919,19 +1047,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
-              "Title": "MatchViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\MatchViewModel.cs",
-              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\MatchViewModel.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\MatchViewModel.cs",
-              "RelativeToolTip": "Saori.App\\ViewModels\\MatchViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD8AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-30T21:54:02.763Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 37,
               "Title": "PerfilPublicoPage.xaml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\PerfilPublicoPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Views\\PerfilPublicoPage.xaml",
@@ -943,7 +1059,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 42,
               "Title": "BoolToBolhaConverter.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Converters\\BoolToBolhaConverter.cs",
               "RelativeDocumentMoniker": "Saori.App\\Converters\\BoolToBolhaConverter.cs",
@@ -955,7 +1071,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 43,
               "Title": "StringEqualsConverter.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Converters\\StringEqualsConverter.cs",
               "RelativeDocumentMoniker": "Saori.App\\Converters\\StringEqualsConverter.cs",
@@ -967,7 +1083,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 44,
               "Title": "BoolToAlignmentConverter.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Converters\\BoolToAlignmentConverter.cs",
               "RelativeDocumentMoniker": "Saori.App\\Converters\\BoolToAlignmentConverter.cs",
@@ -979,7 +1095,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 41,
               "Title": "ChatViewModel.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\ChatViewModel.cs",
               "RelativeDocumentMoniker": "Saori.App\\ViewModels\\ChatViewModel.cs",
@@ -991,7 +1107,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 45,
               "Title": "MauiProgram.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\MauiProgram.cs",
               "RelativeDocumentMoniker": "Saori.App\\MauiProgram.cs",
@@ -1003,7 +1119,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 46,
               "Title": "ChatPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\ChatPage.xaml.cs",
               "RelativeDocumentMoniker": "Saori.App\\Views\\ChatPage.xaml.cs",
@@ -1015,7 +1131,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 47,
               "Title": "ChatPage.xaml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\ChatPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Views\\ChatPage.xaml",
@@ -1023,12 +1139,11 @@
               "RelativeToolTip": "Saori.App\\Views\\ChatPage.xaml",
               "ViewState": "AgIAADgAAAAAAAAAAAAkwFQAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-09-15T21:16:18.962Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-09-15T21:16:18.962Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 48,
               "Title": "PerfilPublicoPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\PerfilPublicoPage.xaml.cs",
               "RelativeDocumentMoniker": "Saori.App\\Views\\PerfilPublicoPage.xaml.cs",
@@ -1040,7 +1155,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 49,
               "Title": "PerfilPublicoViewModel.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\PerfilPublicoViewModel.cs",
               "RelativeDocumentMoniker": "Saori.App\\ViewModels\\PerfilPublicoViewModel.cs",
@@ -1052,7 +1167,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 51,
               "Title": "ChatService.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Services\\ChatService.cs",
               "RelativeDocumentMoniker": "Saori.App\\Services\\ChatService.cs",
@@ -1064,7 +1179,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 52,
               "Title": "CabecalhoChatDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\CabecalhoChatDto.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\CabecalhoChatDto.cs",
@@ -1076,7 +1191,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 53,
               "Title": "MatchService.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Services\\MatchService.cs",
               "RelativeDocumentMoniker": "Saori.App\\Services\\MatchService.cs",
@@ -1088,7 +1203,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 50,
               "Title": "MatchPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\MatchPage.xaml.cs",
               "RelativeDocumentMoniker": "Saori.App\\Views\\MatchPage.xaml.cs",
@@ -1100,7 +1215,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 54,
               "Title": "WishlistPage.xaml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\WishlistPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Views\\WishlistPage.xaml",
@@ -1112,7 +1227,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 56,
               "Title": "CadastroLivroPage.xaml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\CadastroLivroPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Views\\CadastroLivroPage.xaml",
@@ -1124,7 +1239,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 55,
               "Title": "CadastroPage.xaml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\CadastroPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Views\\CadastroPage.xaml",
@@ -1136,7 +1251,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 57,
               "Title": "TelaInicialPage.xaml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\TelaInicialPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\Views\\TelaInicialPage.xaml",
@@ -1148,7 +1263,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 58,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\appsettings.json",
               "RelativeDocumentMoniker": "Saori.Api\\appsettings.json",
@@ -1160,7 +1275,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 59,
               "Title": "LivrosController.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\LivrosController.cs",
               "RelativeDocumentMoniker": "Saori.Api\\Controllers\\LivrosController.cs",
@@ -1172,7 +1287,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 60,
               "Title": "App.g.i.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\obj\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\Platforms\\Windows\\App.g.i.cs",
               "RelativeDocumentMoniker": "Saori.App\\obj\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\Platforms\\Windows\\App.g.i.cs",
@@ -1184,7 +1299,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 55,
+              "DocumentIndex": 63,
               "Title": "LivrosViewModel.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\LivrosViewModel.cs",
               "RelativeDocumentMoniker": "Saori.App\\ViewModels\\LivrosViewModel.cs",
@@ -1196,7 +1311,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
+              "DocumentIndex": 61,
               "Title": "PerfilPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\PerfilPage.xaml.cs",
               "RelativeDocumentMoniker": "Saori.App\\Views\\PerfilPage.xaml.cs",
@@ -1208,7 +1323,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 54,
+              "DocumentIndex": 62,
               "Title": "LivrosPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\LivrosPage.xaml.cs",
               "RelativeDocumentMoniker": "Saori.App\\Views\\LivrosPage.xaml.cs",
@@ -1220,7 +1335,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 57,
+              "DocumentIndex": 65,
               "Title": "FotoLivro.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\FotoLivro.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\FotoLivro.cs",
@@ -1232,7 +1347,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 62,
+              "DocumentIndex": 69,
               "Title": "CadastrarLivroRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\LivroDtos\\CadastrarLivroRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\LivroDtos\\CadastrarLivroRequestDto.cs",
@@ -1244,7 +1359,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 56,
+              "DocumentIndex": 64,
               "Title": "CadastroLivroPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\CadastroLivroPage.xaml.cs",
               "RelativeDocumentMoniker": "Saori.App\\Views\\CadastroLivroPage.xaml.cs",
@@ -1256,7 +1371,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 59,
+              "DocumentIndex": 66,
               "Title": "LivroService.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Services\\LivroService.cs",
               "RelativeDocumentMoniker": "Saori.App\\Services\\LivroService.cs",
@@ -1268,19 +1383,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 58,
-              "Title": "CadastroLivroViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\CadastroLivroViewModel.cs",
-              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\CadastroLivroViewModel.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\CadastroLivroViewModel.cs",
-              "RelativeToolTip": "Saori.App\\ViewModels\\CadastroLivroViewModel.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAowC4AAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-29T21:27:27.712Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 60,
+              "DocumentIndex": 67,
               "Title": "LivroModels.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\LivroModels.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\LivroModels.cs",
@@ -1292,7 +1395,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 61,
+              "DocumentIndex": 68,
               "Title": "PontosTrocaController.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\PontosTrocaController.cs",
               "RelativeDocumentMoniker": "Saori.Api\\Controllers\\PontosTrocaController.cs",
@@ -1304,7 +1407,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 63,
+              "DocumentIndex": 70,
               "Title": "AtualizarDisponibilidadeRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\LivroDtos\\AtualizarDisponibilidadeRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\LivroDtos\\AtualizarDisponibilidadeRequestDto.cs",
@@ -1316,7 +1419,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 64,
+              "DocumentIndex": 71,
               "Title": "LivroDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\LivroDtos\\LivroDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\LivroDtos\\LivroDto.cs",
@@ -1328,7 +1431,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 65,
+              "DocumentIndex": 72,
               "Title": "CadastroRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\CadastroRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\CadastroRequestDto.cs",
@@ -1340,7 +1443,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 66,
+              "DocumentIndex": 73,
               "Title": "Saori.Domain.csproj",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Saori.Domain.csproj",
               "RelativeDocumentMoniker": "Saori.Domain\\Saori.Domain.csproj",
@@ -1352,7 +1455,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 67,
+              "DocumentIndex": 74,
               "Title": "EnviarMensagemRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\EnviarMensagemRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\EnviarMensagemRequestDto.cs",
@@ -1364,7 +1467,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 68,
+              "DocumentIndex": 75,
               "Title": "MensagemChat.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\MensagemChat.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\MensagemChat.cs",
@@ -1376,7 +1479,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 69,
+              "DocumentIndex": 76,
               "Title": "TrocaService.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Services\\TrocaService.cs",
               "RelativeDocumentMoniker": "Saori.App\\Services\\TrocaService.cs",
@@ -1388,7 +1491,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 70,
+              "DocumentIndex": 77,
               "Title": "TrocaDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\TrocaDto.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\TrocaDto.cs",
@@ -1400,19 +1503,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 71,
-              "Title": "TrocasController.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\TrocasController.cs",
-              "RelativeDocumentMoniker": "Saori.Api\\Controllers\\TrocasController.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\TrocasController.cs",
-              "RelativeToolTip": "Saori.Api\\Controllers\\TrocasController.cs",
-              "ViewState": "AgIAAKYAAAAAAAAAAAAkwMIAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-01T21:00:20.975Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 72,
+              "DocumentIndex": 78,
               "Title": "TrocaDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\TrocaDtos\\TrocaDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\TrocaDtos\\TrocaDto.cs",
@@ -1424,7 +1515,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 73,
+              "DocumentIndex": 79,
               "Title": "EscolherPontoTrocaRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\TrocaDtos\\EscolherPontoTrocaRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\TrocaDtos\\EscolherPontoTrocaRequestDto.cs",
@@ -1436,7 +1527,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 74,
+              "DocumentIndex": 80,
               "Title": "ResponderTrocaRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\TrocaDtos\\ResponderTrocaRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\TrocaDtos\\ResponderTrocaRequestDto.cs",
@@ -1448,7 +1539,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 75,
+              "DocumentIndex": 81,
               "Title": "SolicitarTrocaRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\TrocaDtos\\SolicitarTrocaRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\TrocaDtos\\SolicitarTrocaRequestDto.cs",
@@ -1460,19 +1551,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 77,
-              "Title": "PontoTroca.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\PontoTroca.cs",
-              "RelativeDocumentMoniker": "Saori.Domain\\Entities\\PontoTroca.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\PontoTroca.cs",
-              "RelativeToolTip": "Saori.Domain\\Entities\\PontoTroca.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABTAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T12:31:25.332Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 82,
+              "DocumentIndex": 87,
               "Title": "AdicionarInteresseRequest.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\AdicionarInteresseRequest.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\AdicionarInteresseRequest.cs",
@@ -1484,7 +1563,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 76,
+              "DocumentIndex": 82,
               "Title": "Troca.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\Troca.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Troca.cs",
@@ -1496,7 +1575,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 78,
+              "DocumentIndex": 83,
               "Title": "PontoTrocaDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\PontoTrocaModels\\PontoTrocaDto.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\PontoTrocaModels\\PontoTrocaDto.cs",
@@ -1508,7 +1587,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 80,
+              "DocumentIndex": 85,
               "Title": "InstituicaoDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\PontoTrocaModels\\InstituicaoDto.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\PontoTrocaModels\\InstituicaoDto.cs",
@@ -1520,7 +1599,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 79,
+              "DocumentIndex": 84,
               "Title": "launchSettings.json",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "Saori.Api\\Properties\\launchSettings.json",
@@ -1532,7 +1611,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 81,
+              "DocumentIndex": 86,
               "Title": "ResponderMatchRequest.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\MatchModels\\ResponderMatchRequest.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\MatchModels\\ResponderMatchRequest.cs",
@@ -1544,7 +1623,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 83,
+              "DocumentIndex": 88,
               "Title": "PontosTrocaPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\PontosTrocaPage.xaml.cs",
               "RelativeDocumentMoniker": "Saori.App\\Views\\PontosTrocaPage.xaml.cs",
@@ -1556,7 +1635,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 84,
+              "DocumentIndex": 89,
               "Title": "PontoTrocaService.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Services\\PontoTrocaService.cs",
               "RelativeDocumentMoniker": "Saori.App\\Services\\PontoTrocaService.cs",
@@ -1568,7 +1647,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 85,
+              "DocumentIndex": 90,
               "Title": "InstituicoesController.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\InstituicoesController.cs",
               "RelativeDocumentMoniker": "Saori.Api\\Controllers\\InstituicoesController.cs",
@@ -1580,7 +1659,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 86,
+              "DocumentIndex": 91,
               "Title": "DeixarLivroRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\PontoTrocaDtos\\DeixarLivroRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\PontoTrocaDtos\\DeixarLivroRequestDto.cs",
@@ -1592,7 +1671,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 87,
+              "DocumentIndex": 92,
               "Title": "LivroResumoDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\PontoTrocaDtos\\LivroResumoDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\PontoTrocaDtos\\LivroResumoDto.cs",
@@ -1604,7 +1683,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 88,
+              "DocumentIndex": 93,
               "Title": "PontoTrocaDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\PontoTrocaDtos\\PontoTrocaDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\PontoTrocaDtos\\PontoTrocaDto.cs",
@@ -1616,7 +1695,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 89,
+              "DocumentIndex": 94,
               "Title": "CriarPontoTrocaRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\PontoTrocaDtos\\CriarPontoTrocaRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\PontoTrocaDtos\\CriarPontoTrocaRequestDto.cs",
@@ -1628,7 +1707,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 90,
+              "DocumentIndex": 95,
               "Title": "InstituicaoDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\PontoTrocaDtos\\InstituicaoDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\PontoTrocaDtos\\InstituicaoDto.cs",
@@ -1640,7 +1719,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 91,
+              "DocumentIndex": 96,
               "Title": "CriarInstituicaoRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\PontoTrocaDtos\\CriarInstituicaoRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\PontoTrocaDtos\\CriarInstituicaoRequestDto.cs",
@@ -1652,7 +1731,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 94,
+              "DocumentIndex": 98,
               "Title": "Match.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\Match.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Match.cs",
@@ -1664,19 +1743,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 93,
-              "Title": "ListaDesejos.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\ListaDesejos.cs",
-              "RelativeDocumentMoniker": "Saori.Domain\\Entities\\ListaDesejos.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\ListaDesejos.cs",
-              "RelativeToolTip": "Saori.Domain\\Entities\\ListaDesejos.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAgwBAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T12:27:51.113Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 92,
+              "DocumentIndex": 97,
               "Title": "Instituicao.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\Instituicao.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Instituicao.cs",
@@ -1688,7 +1755,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 95,
+              "DocumentIndex": 99,
               "Title": "InteresseService.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Services\\InteresseService.cs",
               "RelativeDocumentMoniker": "Saori.App\\Services\\InteresseService.cs",
@@ -1700,7 +1767,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 96,
+              "DocumentIndex": 100,
               "Title": "InteressesController.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Controllers\\InteressesController.cs",
               "RelativeDocumentMoniker": "Saori.Api\\Controllers\\InteressesController.cs",
@@ -1712,7 +1779,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 97,
+              "DocumentIndex": 101,
               "Title": "WishlistPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\WishlistPage.xaml.cs",
               "RelativeDocumentMoniker": "Saori.App\\Views\\WishlistPage.xaml.cs",
@@ -1724,19 +1791,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 98,
-              "Title": "WishlistViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\WishlistViewModel.cs",
-              "RelativeDocumentMoniker": "Saori.App\\ViewModels\\WishlistViewModel.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\WishlistViewModel.cs",
-              "RelativeToolTip": "Saori.App\\ViewModels\\WishlistViewModel.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAqwEMAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-30T21:37:55.866Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 99,
+              "DocumentIndex": 102,
               "Title": "InteresseDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\InteresseDto.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\InteresseDto.cs",
@@ -1748,7 +1803,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 100,
+              "DocumentIndex": 103,
               "Title": "AdicionarInteresseRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\AdicionarInteresseRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\AdicionarInteresseRequestDto.cs",
@@ -1760,7 +1815,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 101,
+              "DocumentIndex": 104,
               "Title": "InteresseDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\InteresseDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\InteresseDto.cs",
@@ -1772,7 +1827,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 102,
+              "DocumentIndex": 105,
               "Title": "Interesse.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\Interesse.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Interesse.cs",
@@ -1784,7 +1839,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 103,
+              "DocumentIndex": 106,
               "Title": "AndroidManifest.xml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Platforms\\Android\\AndroidManifest.xml",
               "RelativeDocumentMoniker": "Saori.App\\Platforms\\Android\\AndroidManifest.xml",
@@ -1796,7 +1851,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 104,
+              "DocumentIndex": 107,
               "Title": "MainActivity.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Platforms\\Android\\MainActivity.cs",
               "RelativeDocumentMoniker": "Saori.App\\Platforms\\Android\\MainActivity.cs",
@@ -1808,19 +1863,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 105,
-              "Title": "StatusTroca.cs",
-              "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\StatusTroca.cs",
-              "RelativeDocumentMoniker": "Saori.Domain\\Entities\\StatusTroca.cs",
-              "ToolTip": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\StatusTroca.cs",
-              "RelativeToolTip": "Saori.Domain\\Entities\\StatusTroca.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-17T12:29:14.604Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 106,
+              "DocumentIndex": 108,
               "Title": "Saori.Api.csproj",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\Saori.Api.csproj",
               "RelativeDocumentMoniker": "Saori.Api\\Saori.Api.csproj",
@@ -1832,7 +1875,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 107,
+              "DocumentIndex": 109,
               "Title": "Saori.App.csproj",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
               "RelativeDocumentMoniker": "Saori.App\\Saori.App.csproj",
@@ -1844,7 +1887,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 108,
+              "DocumentIndex": 110,
               "Title": "Saori.App",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
               "RelativeDocumentMoniker": "Saori.App\\Saori.App.csproj",
@@ -1855,7 +1898,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 114,
+              "DocumentIndex": 116,
               "Title": "CadastroPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\CadastroPage.xaml.cs",
               "RelativeDocumentMoniker": "Saori.App\\Views\\CadastroPage.xaml.cs",
@@ -1867,7 +1910,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 112,
+              "DocumentIndex": 114,
               "Title": "ErroResponse.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\ErroResponse.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\ErroResponse.cs",
@@ -1879,7 +1922,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 110,
+              "DocumentIndex": 112,
               "Title": "LoginRequest.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\LoginRequest.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\LoginRequest.cs",
@@ -1891,7 +1934,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 109,
+              "DocumentIndex": 111,
               "Title": "LoginResponse.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\LoginResponse.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\LoginResponse.cs",
@@ -1903,7 +1946,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 111,
+              "DocumentIndex": 113,
               "Title": "CadastroRequest.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Models\\CadastroRequest.cs",
               "RelativeDocumentMoniker": "Saori.App\\Models\\CadastroRequest.cs",
@@ -1915,7 +1958,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 113,
+              "DocumentIndex": 115,
               "Title": "CadastroViewModel.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\ViewModels\\CadastroViewModel.cs",
               "RelativeDocumentMoniker": "Saori.App\\ViewModels\\CadastroViewModel.cs",
@@ -1927,7 +1970,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 115,
+              "DocumentIndex": 117,
               "Title": "MainPage.xaml",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\MainPage.xaml",
               "RelativeDocumentMoniker": "Saori.App\\MainPage.xaml",
@@ -1939,7 +1982,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 116,
+              "DocumentIndex": 118,
               "Title": "launchSettings.json",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "Saori.App\\Properties\\launchSettings.json",
@@ -1951,7 +1994,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 117,
+              "DocumentIndex": 119,
               "Title": "LoginResponseDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\LoginResponseDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\LoginResponseDto.cs",
@@ -1963,7 +2006,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 118,
+              "DocumentIndex": 120,
               "Title": "Saori.App.ViewModels.PerfilViewModel.g.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\AppData\\Local\\Temp\\VSGeneratedDocuments\\faf440d6-64ce-67fa-3f79-afda8f5b0e74\\Saori.App.ViewModels.PerfilViewModel.g.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\..\\AppData\\Local\\Temp\\VSGeneratedDocuments\\faf440d6-64ce-67fa-3f79-afda8f5b0e74\\Saori.App.ViewModels.PerfilViewModel.g.cs",
@@ -1975,7 +2018,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 119,
+              "DocumentIndex": 121,
               "Title": "Saori.App.ViewModels.PerfilViewModel.g.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\AppData\\Local\\Temp\\VSGeneratedDocuments\\2bf8f740-39aa-1fd5-e180-17ba2de19a87\\Saori.App.ViewModels.PerfilViewModel.g.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\..\\AppData\\Local\\Temp\\VSGeneratedDocuments\\2bf8f740-39aa-1fd5-e180-17ba2de19a87\\Saori.App.ViewModels.PerfilViewModel.g.cs",
@@ -1987,7 +2030,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 120,
+              "DocumentIndex": 122,
               "Title": "Saori.App.ViewModels.PerfilViewModel.g.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\AppData\\Local\\Temp\\VSGeneratedDocuments\\5c4ced37-6734-4ece-772e-7de2eba83371\\Saori.App.ViewModels.PerfilViewModel.g.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\..\\AppData\\Local\\Temp\\VSGeneratedDocuments\\5c4ced37-6734-4ece-772e-7de2eba83371\\Saori.App.ViewModels.PerfilViewModel.g.cs",
@@ -1999,7 +2042,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 121,
+              "DocumentIndex": 123,
               "Title": "__KnownINotifyPropertyChangedArgs.g.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\AppData\\Local\\Temp\\VSGeneratedDocuments\\9e9dd41a-c37a-c8b8-1045-f708b332d986\\__KnownINotifyPropertyChangedArgs.g.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\..\\AppData\\Local\\Temp\\VSGeneratedDocuments\\9e9dd41a-c37a-c8b8-1045-f708b332d986\\__KnownINotifyPropertyChangedArgs.g.cs",
@@ -2011,7 +2054,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 122,
+              "DocumentIndex": 124,
               "Title": "LoginRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\DTOs\\LoginRequestDto.cs",
               "RelativeDocumentMoniker": "Saori.Api\\DTOs\\LoginRequestDto.cs",
@@ -2023,7 +2066,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 123,
+              "DocumentIndex": 125,
               "Title": "LoginPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Views\\LoginPage.xaml.cs",
               "RelativeDocumentMoniker": "Saori.App\\Views\\LoginPage.xaml.cs",
@@ -2035,7 +2078,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 124,
+              "DocumentIndex": 126,
               "Title": "Reserva.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\Reserva.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Reserva.cs",
@@ -2047,7 +2090,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 125,
+              "DocumentIndex": 127,
               "Title": "StatusLivro.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\StatusLivro.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\StatusLivro.cs",
@@ -2059,7 +2102,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 126,
+              "DocumentIndex": 128,
               "Title": "Notificacao.cs",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Domain\\Entities\\Notificacao.cs",
               "RelativeDocumentMoniker": "Saori.Domain\\Entities\\Notificacao.cs",
@@ -2071,7 +2114,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 127,
+              "DocumentIndex": 129,
               "Title": "appsettings.Development.json",
               "DocumentMoniker": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.Api\\appsettings.Development.json",
               "RelativeDocumentMoniker": "Saori.Api\\appsettings.Development.json",

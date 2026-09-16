@@ -185,9 +185,6 @@
         <member name="P:Saori.App.ViewModels.HomeViewModel.Nome">
             <inheritdoc cref="F:Saori.App.ViewModels.HomeViewModel.nome"/>
         </member>
-        <member name="P:Saori.App.ViewModels.HomeViewModel.Pontos">
-            <inheritdoc cref="F:Saori.App.ViewModels.HomeViewModel.pontos"/>
-        </member>
         <member name="P:Saori.App.ViewModels.HomeViewModel.FotoUrl">
             <inheritdoc cref="F:Saori.App.ViewModels.HomeViewModel.fotoUrl"/>
         </member>
@@ -381,9 +378,6 @@
         </member>
         <member name="P:Saori.App.ViewModels.PerfilViewModel.FotoUrl">
             <inheritdoc cref="F:Saori.App.ViewModels.PerfilViewModel.fotoUrl"/>
-        </member>
-        <member name="P:Saori.App.ViewModels.PerfilViewModel.Pontos">
-            <inheritdoc cref="F:Saori.App.ViewModels.PerfilViewModel.pontos"/>
         </member>
         <member name="P:Saori.App.ViewModels.PerfilViewModel.Carregando">
             <inheritdoc cref="F:Saori.App.ViewModels.PerfilViewModel.carregando"/>
@@ -609,9 +603,6 @@
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.UltimoMatch">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "UltimoMatch" generated properties.</summary>
         </member>
-        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Pontos">
-            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Pontos" generated properties.</summary>
-        </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.FotoUrl">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "FotoUrl" generated properties.</summary>
         </member>
@@ -731,9 +722,6 @@
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.UltimoMatch">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "UltimoMatch" generated properties.</summary>
-        </member>
-        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Pontos">
-            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Pontos" generated properties.</summary>
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.FotoUrl">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "FotoUrl" generated properties.</summary>

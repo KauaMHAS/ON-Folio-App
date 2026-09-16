@@ -186,9 +186,6 @@ public class TrocasController : ControllerBase
             ? await _db.Leitores.FindAsync(troca.LeitorReceptorId.Value)
             : null;
 
-        if (leitorA is not null) leitorA.Pontos += 10;
-        if (leitorB is not null) leitorB.Pontos += 10;
-
         await _db.SaveChangesAsync();
         return NoContent();
     }

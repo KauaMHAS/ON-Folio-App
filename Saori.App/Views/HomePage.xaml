@@ -24,10 +24,6 @@
                 </Border>
                 <Label Text="{Binding Nome}" FontSize="20" FontAttributes="Bold" TextColor="White"
                        HorizontalOptions="Center" />
-                <Border StrokeShape="RoundRectangle 12" BackgroundColor="#3B1265" Padding="12,4"
-                        HorizontalOptions="Center">
-                    <Label Text="{Binding Pontos, StringFormat='⭐ {0} pontos'}" FontSize="12" TextColor="#D9C8F5" />
-                </Border>
             </VerticalStackLayout>
         </Grid>
 

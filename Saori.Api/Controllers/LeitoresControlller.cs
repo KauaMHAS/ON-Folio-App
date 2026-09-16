@@ -29,7 +29,6 @@ public class LeitoresController : ControllerBase
             IdLeitor = leitor.IdLeitor,
             Nome = leitor.Nome,
             Email = leitor.Email,
-            Pontos = leitor.Pontos,
             Bio = leitor.Bio,
             FotoUrl = leitor.FotoUrl is null ? null : $"{Request.Scheme}://{Request.Host}{leitor.FotoUrl}"
         });
@@ -89,7 +88,6 @@ public class LeitoresController : ControllerBase
             Bio = leitor.Bio,
             FotoUrl = leitor.FotoUrl is null ? null : $"{Request.Scheme}://{Request.Host}{leitor.FotoUrl}",
             Idade = idade,
-            Pontos = leitor.Pontos,
             LivrosQuePossui = livros.Select(l => new LivroResumoDto
             {
                 IdLivro = l.IdLivro,

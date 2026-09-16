@@ -60,13 +60,6 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Border StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource RoxoPrimario}" Padding="16">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="⭐  Pontos acumulados" FontSize="12" TextColor="{StaticResource Lavanda}" />
-                        <Label Text="{Binding Pontos}" TextColor="White" FontAttributes="Bold" FontSize="24" />
-                    </VerticalStackLayout>
-                </Border>
-
                 <Label Text="{Binding MensagemStatus}" TextColor="{StaticResource RoxoPrimario}" FontSize="12.5" HorizontalOptions="Center" />
                 <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" Color="{StaticResource RoxoPrimario}" />
 

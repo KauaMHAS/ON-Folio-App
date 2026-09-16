@@ -43,7 +43,6 @@ public class AuthController : ControllerBase
             Nome = dto.Nome.Trim(),
             Email = emailNormalizado,
             Senha = BCrypt.Net.BCrypt.HashPassword(dto.Senha), // guarda o HASH, nunca a senha em texto puro
-            Pontos = 0
         };
 
         _db.Leitores.Add(leitor);
@@ -97,8 +96,7 @@ public class AuthController : ControllerBase
             {
                 IdLeitor = leitor.IdLeitor,
                 Nome = leitor.Nome,
-                Email = leitor.Email,
-                Pontos = leitor.Pontos
+                Email = leitor.Email
             }
         });
     }

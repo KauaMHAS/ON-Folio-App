@@ -14,7 +14,6 @@ public partial class PerfilViewModel : ObservableObject
     [ObservableProperty] private string email = string.Empty;
     [ObservableProperty] private string? bio;
     [ObservableProperty] private string? fotoUrl;
-    [ObservableProperty] private int pontos;
     [ObservableProperty] private bool carregando;
     [ObservableProperty] private string mensagemStatus = string.Empty;
 
@@ -30,7 +29,6 @@ public partial class PerfilViewModel : ObservableObject
         Email = perfil.Email;
         Bio = perfil.Bio;
         FotoUrl = perfil.FotoUrl;
-        Pontos = perfil.Pontos;
     }
 
     [RelayCommand]

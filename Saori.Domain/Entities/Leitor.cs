@@ -8,7 +8,6 @@ namespace Saori.Domain.Entities
     {
         public int IdLeitor { get; set; }
         public string Nome { get; set; } = string.Empty;
-        public int Pontos { get; set; } = 0;
         public string Email { get; set; } = string.Empty;
         public string Senha { get; set; } = string.Empty; // hash da senha
 
