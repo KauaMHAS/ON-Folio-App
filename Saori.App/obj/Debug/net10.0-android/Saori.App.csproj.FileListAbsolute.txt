@@ -10625,3 +10625,18 @@ C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\st
 C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\stamp\_GenerateJavaStubs.stamp
 C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\stamp\_GeneratePackageManagerJava.stamp
 C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\stamp\_ResolveLibraryProjectImports.stamp
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.Maui.Controls.HotReload.Forms.dll
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.Maui.Controls.HotReload.Forms.jlo.xml
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.Maui.Controls.HotReload.Forms.typemap.xml
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.VisualStudio.DesignTools.MobileTapContracts.dll
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.VisualStudio.DesignTools.MobileTapContracts.jlo.xml
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.VisualStudio.DesignTools.MobileTapContracts.typemap.xml
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.VisualStudio.DesignTools.TapContract.dll
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.VisualStudio.DesignTools.TapContract.jlo.xml
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.VisualStudio.DesignTools.TapContract.typemap.xml
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.VisualStudio.DesignTools.XamlTapContract.dll
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.VisualStudio.DesignTools.XamlTapContract.jlo.xml
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.VisualStudio.DesignTools.XamlTapContract.typemap.xml
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\resizetizer\r\drawable\apple_icon.png
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\resizetizer\r\drawable\facebook_icon.png
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\obj\Debug\net10.0-android\resizetizer\r\drawable\google_icon.png

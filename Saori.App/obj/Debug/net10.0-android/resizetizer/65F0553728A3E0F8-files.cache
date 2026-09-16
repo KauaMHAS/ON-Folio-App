@@ -1,4 +1,7 @@
-﻿obj\Debug\net10.0-android\resizetizer\r\drawable-hdpi\dotnet_bot.png
+﻿obj\Debug\net10.0-android\resizetizer\r\drawable\apple_icon.png
+obj\Debug\net10.0-android\resizetizer\r\drawable\facebook_icon.png
+obj\Debug\net10.0-android\resizetizer\r\drawable\google_icon.png
+obj\Debug\net10.0-android\resizetizer\r\drawable-hdpi\dotnet_bot.png
 obj\Debug\net10.0-android\resizetizer\r\drawable-mdpi\dotnet_bot.png
 obj\Debug\net10.0-android\resizetizer\r\drawable-xhdpi\dotnet_bot.png
 obj\Debug\net10.0-android\resizetizer\r\drawable-xxhdpi\dotnet_bot.png

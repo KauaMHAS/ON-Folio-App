@@ -60,6 +60,42 @@
             </Button>
             <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" Color="#6A1B9A" />
 
+            <!-- Separador "Ou entrar com" -->
+            <Label Text="Ou entrar com" TextColor="#6A4A8C" FontSize="13"
+                   HorizontalOptions="Center" Margin="0,18,0,0" />
+
+            <!-- Ícones de login social -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="18" Margin="0,10,0,0">
+
+                <Border StrokeShape="RoundRectangle 24" WidthRequest="48" HeightRequest="48"
+                        BackgroundColor="White" Padding="0">
+                    <Border.Shadow>
+                        <Shadow Brush="#6A1B9A" Opacity="0.10" Radius="6" Offset="0,2" />
+                    </Border.Shadow>
+                    <Image Source="google_icon.png" WidthRequest="22" HeightRequest="22"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+
+                <Border StrokeShape="RoundRectangle 24" WidthRequest="48" HeightRequest="48"
+                        BackgroundColor="White" Padding="0">
+                    <Border.Shadow>
+                        <Shadow Brush="#6A1B9A" Opacity="0.10" Radius="6" Offset="0,2" />
+                    </Border.Shadow>
+                    <Image Source="facebook_icon.png" WidthRequest="22" HeightRequest="22"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+
+                <Border StrokeShape="RoundRectangle 24" WidthRequest="48" HeightRequest="48"
+                        BackgroundColor="White" Padding="0">
+                    <Border.Shadow>
+                        <Shadow Brush="#6A1B9A" Opacity="0.10" Radius="6" Offset="0,2" />
+                    </Border.Shadow>
+                    <Image Source="apple_icon.png" WidthRequest="22" HeightRequest="22"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+
+            </HorizontalStackLayout>
+
             <HorizontalStackLayout HorizontalOptions="Center" Spacing="4" Margin="0,20,0,0">
                 <Label Text="Não tem uma conta?" TextColor="#6A4A8C" FontSize="13" />
                 <Label Text="Criar conta" TextColor="#6A1B9A" FontAttributes="Bold" FontSize="13">
