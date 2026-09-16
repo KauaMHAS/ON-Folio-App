@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Saori.App" mvid="0344677c6fdb47caa1fc51e17dfefa0f">
+<api type="debug" assembly-name="Saori.App" mvid="6288e5c6b3ff4450b9bb87697d0796af">
   <java-to-managed>
     <entry java-name="crc64d594ecd0bf7b42ff/MainActivity" managed-name="Saori.App.MainActivity, Saori.App" managed-type-token-id="33554448" />
     <entry java-name="crc64d594ecd0bf7b42ff/MainApplication" managed-name="Saori.App.MainApplication, Saori.App" managed-type-token-id="33554449" />

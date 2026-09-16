@@ -829,3 +829,4 @@ C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.Api\obj\Debug\net10.0\Saori.Api.
 C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.Api\obj\Debug\net10.0\Saori.Api.genruntimeconfig.cache
 C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.Api\obj\Debug\net10.0\ref\Saori.Api.dll
 C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.Api\bin\Debug\net10.0\Saori.Api.staticwebassets.runtime.json
+C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.Api\bin\Debug\net10.0\Saori.Api.staticwebassets.runtime.json

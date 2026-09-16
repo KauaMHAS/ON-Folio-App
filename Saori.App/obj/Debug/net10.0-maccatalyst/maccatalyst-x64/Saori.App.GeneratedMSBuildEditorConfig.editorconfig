@@ -26,13 +26,13 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property.EntryPointFilePath = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = Saori.App
-build_property.ProjectDir = C:\Users\User\Downloads\aaa4\ON-Folio-App\Saori.App\
+build_property.ProjectDir = C:\Users\ACER_NITRO\OneDrive\Documents\Projetos da escola\TCC\App\ON-Folio-App\Saori.App\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/App.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/App.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.App.xaml
 build_metadata.AdditionalFiles.TargetPath = App.xaml
@@ -42,7 +42,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/AppShell.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/AppShell.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.AppShell.xaml
 build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
@@ -52,7 +52,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/MainPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/MainPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.MainPage.xaml
 build_metadata.AdditionalFiles.TargetPath = MainPage.xaml
@@ -62,7 +62,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Resources/Styles/Colors.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Resources/Styles/Colors.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Resources.Styles.Colors.xaml
 build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Colors.xaml
@@ -72,7 +72,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Resources/Styles/Styles.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Resources/Styles/Styles.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Resources.Styles.Styles.xaml
 build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml
@@ -82,7 +82,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/BoasVindasPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/BoasVindasPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.BoasVindasPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\BoasVindasPage.xaml
@@ -92,7 +92,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/CadastroLivroPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/CadastroLivroPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.CadastroLivroPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\CadastroLivroPage.xaml
@@ -102,7 +102,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/CadastroPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/CadastroPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.CadastroPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\CadastroPage.xaml
@@ -112,7 +112,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/ChatPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/ChatPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.ChatPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\ChatPage.xaml
@@ -122,7 +122,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/DescobrirPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/DescobrirPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.DescobrirPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\DescobrirPage.xaml
@@ -132,7 +132,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/HomePage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/HomePage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.HomePage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\HomePage.xaml
@@ -142,7 +142,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/LivrosPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/LivrosPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.LivrosPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\LivrosPage.xaml
@@ -152,7 +152,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/LoginPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/LoginPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.LoginPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\LoginPage.xaml
@@ -162,7 +162,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/MatchPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/MatchPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.MatchPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\MatchPage.xaml
@@ -172,7 +172,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/PerfilPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/PerfilPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.PerfilPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\PerfilPage.xaml
@@ -182,7 +182,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/PerfilPublicoPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/PerfilPublicoPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.PerfilPublicoPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\PerfilPublicoPage.xaml
@@ -192,7 +192,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/PontosTrocaPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/PontosTrocaPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.PontosTrocaPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\PontosTrocaPage.xaml
@@ -202,7 +202,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/TelaInicialPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/TelaInicialPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.TelaInicialPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\TelaInicialPage.xaml
@@ -212,7 +212,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/TrocasPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/TrocasPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.TrocasPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\TrocasPage.xaml
@@ -222,7 +222,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/User/Downloads/aaa4/ON-Folio-App/Saori.App/Views/WishlistPage.xaml]
+[C:/Users/ACER_NITRO/OneDrive/Documents/Projetos da escola/TCC/App/ON-Folio-App/Saori.App/Views/WishlistPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Saori.App.Views.WishlistPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\WishlistPage.xaml

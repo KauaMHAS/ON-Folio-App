@@ -8,6 +8,7 @@ namespace Saori.App
         {
             InitializeComponent();
             Routing.RegisterRoute("cadastro", typeof(CadastroPage));
+            Routing.RegisterRoute("login", typeof(LoginPage));
             Routing.RegisterRoute("perfil", typeof(PerfilPage));
             Routing.RegisterRoute("home", typeof(HomePage));
             Routing.RegisterRoute("cadastro-livro", typeof(CadastroLivroPage));

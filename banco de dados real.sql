@@ -14,7 +14,10 @@ CREATE TABLE leitor (
     nome        VARCHAR(150),
     pontos      INT,
     email       VARCHAR(150),
-    senha       VARCHAR(255)
+    senha       VARCHAR(255),
+    bio             VARCHAR(500) NULL,
+    data_nascimento DATE NULL,
+    foto_url        VARCHAR(500) NULL
 );
 
 -- ------------------------------------------------------------
@@ -40,7 +43,8 @@ CREATE TABLE status_livro (
 -- STATUS_TROCA
 -- ------------------------------------------------------------
 CREATE TABLE status_troca (
-    id_status_troca INT IDENTITY(1,1) PRIMARY KEY
+    id_status_troca INT IDENTITY(1,1) PRIMARY KEY,
+    descricao       VARCHAR(50) NOT NULL DEFAULT ''
 );
 
 -- ------------------------------------------------------------
@@ -82,14 +86,18 @@ CREATE TABLE lista_desejos (
 --  -> cada Troca tem exatamente 1 StatusTroca)
 -- ------------------------------------------------------------
 CREATE TABLE troca (
-    id_troca         INT IDENTITY(1,1) PRIMARY KEY,
-    pontos_gerados   INT,
-    data_retirada    DATE,
-    data_entrega     DATE,
-    id_status_troca  INT NOT NULL
+    id_troca            INT IDENTITY(1,1) PRIMARY KEY,
+    pontos_gerados      INT,
+    data_retirada       DATE,
+    data_entrega        DATE,
+    id_status_troca     INT NOT NULL
         REFERENCES status_troca (id_status_troca),
-    id_leitor        INT NOT NULL
-        REFERENCES leitor (id_leitor)
+    id_leitor           INT NOT NULL
+        REFERENCES leitor (id_leitor),
+    id_leitor_receptor  INT NULL
+        REFERENCES leitor (id_leitor),
+    id_ponto_troca      INT NULL
+        REFERENCES ponto_troca (id_ponto_troca)
 );
 
 -- ------------------------------------------------------------
@@ -114,7 +122,11 @@ CREATE TABLE livro (
     status_livro     VARCHAR(50) NOT NULL
         REFERENCES status_livro (status_livro),
     id_troca         INT
-        REFERENCES troca (id_troca)
+        REFERENCES troca (id_troca),
+    id_ponto_troca   INT NULL
+        REFERENCES ponto_troca (id_ponto_troca),
+    foto_url         VARCHAR(500) NULL,
+    descricao        VARCHAR(1000) NULL
 );
 
 -- ------------------------------------------------------------
@@ -162,7 +174,7 @@ CREATE TABLE interesse (
 CREATE TABLE match_troca (
     id_match      INT IDENTITY(1,1) PRIMARY KEY,
     status        VARCHAR(20) NOT NULL DEFAULT 'Pendente'
-        CHECK (status IN ('Pendente','Aceito','Recusado')),
+        CONSTRAINT CK_match_troca_status CHECK (status IN ('Pendente','Aceito','Recusado','Cancelado')),
     data_criacao  DATETIME NOT NULL DEFAULT GETDATE(),
     id_leitor_a   INT NOT NULL REFERENCES leitor (id_leitor),
     id_livro_a    INT NOT NULL REFERENCES livro (id_livro),
@@ -199,12 +211,7 @@ CREATE TABLE curtida (
     CONSTRAINT uq_curtida UNIQUE (id_leitor, id_livro)
 );
 
--- A coluna antiga não é mais usada
-ALTER TABLE livro DROP COLUMN foto_url;
-
    SELECT * FROM foto_livro ORDER BY id_livro, ordem;
--- Adiciona a coluna que faltava (necessária para o seed de status funcionar)
-ALTER TABLE status_troca ADD descricao VARCHAR(50) NOT NULL DEFAULT '';
 
 -- Insere os status manualmente (o "HasData" do EF só funciona com migrations,
 -- e como criamos as tabelas na mão via script, precisamos inserir na mão também)
@@ -223,37 +230,13 @@ INSERT INTO status_livro (status_livro) VALUES
 
 
 SELECT * FROM interesse;
-ALTER TABLE livro ADD id_ponto_troca INT NULL REFERENCES ponto_troca (id_ponto_troca);
-
-ALTER TABLE troca ADD id_leitor_receptor INT NULL REFERENCES leitor (id_leitor);
-ALTER TABLE troca ADD id_ponto_troca INT NULL REFERENCES ponto_troca (id_ponto_troca);
 
 SELECT * FROM status_troca;
 SELECT * FROM status_livro;
 
 SELECT name FROM sys.tables ORDER BY name;
 
-ALTER TABLE livro ADD foto_url VARCHAR(500) NULL;
-
 SELECT * FROM mensagem_chat ORDER BY id_mensagem DESC;
 SELECT id_match, id_leitor_a, id_leitor_b, id_livro_a, id_livro_b FROM match_troca;
-
--- Remove a constraint antiga (o nome pode ser um pouco diferente no seu banco,
--- confirme com a consulta abaixo antes de rodar o DROP)
-ALTER TABLE match_troca DROP CONSTRAINT CK__match_tro__statu__6383C8BA;
-
--- Cria a nova, já incluindo 'Cancelado'
-ALTER TABLE match_troca ADD CONSTRAINT CK_match_troca_status
-    CHECK (status IN ('Pendente','Aceito','Recusado','Cancelado'));
-
-
-
-    -- Perfil do leitor (pro card de perfil do mockup)
-ALTER TABLE leitor ADD bio VARCHAR(500) NULL;
-ALTER TABLE leitor ADD data_nascimento DATE NULL;
-ALTER TABLE leitor ADD foto_url VARCHAR(500) NULL;
-
--- Descrição do livro
-ALTER TABLE livro ADD descricao VARCHAR(1000) NULL;
 
 SELECT * FROM curtida;

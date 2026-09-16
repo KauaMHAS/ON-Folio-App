@@ -33,7 +33,7 @@
                 <Grid ColumnDefinitions="Auto,*">
                     <Label Grid.Column="0" Text="✉️" VerticalOptions="Center" Margin="0,0,10,0" />
                     <Entry Grid.Column="1" Placeholder="E-mail de usuário" Text="{Binding Email}"
-                           Keyboard="Email" BackgroundColor="Transparent" />
+                           Keyboard="Email" BackgroundColor="Transparent"/>
                 </Grid>
             </Border>
 
@@ -44,7 +44,7 @@
                 <Grid ColumnDefinitions="Auto,*">
                     <Label Grid.Column="0" Text="🔒" VerticalOptions="Center" Margin="0,0,10,0" />
                     <Entry Grid.Column="1" Placeholder="Senha" Text="{Binding Senha}" IsPassword="True"
-                           BackgroundColor="Transparent" />
+                           BackgroundColor="Transparent"/>
                 </Grid>
             </Border>
 
