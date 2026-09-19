@@ -14,6 +14,17 @@ public partial class CadastroViewModel : ObservableObject
     [ObservableProperty] private string email = string.Empty;
     [ObservableProperty] private string senha = string.Empty;
     [ObservableProperty] private string confirmarSenha = string.Empty;
+    [ObservableProperty] private bool aceitaTermos;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IconeSenha))]
+    private bool mostrarSenha;
+    public string IconeSenha => MostrarSenha ? "🙈" : "👁";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IconeConfirmarSenha))]
+    private bool mostrarConfirmarSenha;
+    public string IconeConfirmarSenha => MostrarConfirmarSenha ? "🙈" : "👁";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TemErro))]
@@ -23,6 +34,12 @@ public partial class CadastroViewModel : ObservableObject
     [ObservableProperty] private bool carregando;
 
     [RelayCommand]
+    private void AlternarSenha() => MostrarSenha = !MostrarSenha;
+
+    [RelayCommand]
+    private void AlternarConfirmarSenha() => MostrarConfirmarSenha = !MostrarConfirmarSenha;
+
+    [RelayCommand]
     private async Task CriarContaAsync()
     {
         MensagemErro = string.Empty;
@@ -30,6 +47,7 @@ public partial class CadastroViewModel : ObservableObject
         if (Nome.Length < 3) { MensagemErro = "Nome deve ter no mínimo 3 caracteres."; return; }
         if (Senha.Length < 6) { MensagemErro = "Senha deve ter no mínimo 6 caracteres."; return; }
         if (Senha != ConfirmarSenha) { MensagemErro = "As senhas não coincidem."; return; }
+        if (!AceitaTermos) { MensagemErro = "Você precisa aceitar os Termos de Uso para continuar."; return; }
 
         Carregando = true;
         var (sucesso, erro) = await _authService.CadastrarAsync(
@@ -38,6 +56,9 @@ public partial class CadastroViewModel : ObservableObject
 
         if (!sucesso) { MensagemErro = erro ?? "Erro ao criar conta."; return; }
 
-        await Shell.Current.GoToAsync("//login");
+        await Shell.Current.GoToAsync("//login?cadastro=sucesso");
     }
+
+    [RelayCommand]
+    private async Task VoltarParaLoginAsync() => await Shell.Current.GoToAsync("..");
 }

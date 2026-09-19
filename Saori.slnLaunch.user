@@ -5,7 +5,7 @@
       {
         "Path": "Saori.App\\Saori.App.csproj",
         "Action": "Start",
-        "DebugTarget": "Windows Machine"
+        "DebugTarget": "Simulador"
       },
       {
         "Path": "Saori.Api\\Saori.Api.csproj",

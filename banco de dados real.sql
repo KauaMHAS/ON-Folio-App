@@ -3,7 +3,7 @@
 -- SGBD alvo: Microsoft SQL Server (SSMS)
 -- Objetivo: apenas armazenamento de dados (sem regras/triggers)
 -- ============================================================
-
+drop database SaoriDb;
 -- ------------------------------------------------------------
 -- LEITOR
 -- ------------------------------------------------------------

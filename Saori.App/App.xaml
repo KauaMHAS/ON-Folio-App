@@ -17,6 +17,7 @@
             <converters:BoolToTextoConverter x:Key="BoolToTexto" />
             <converters:BoolToBolhaConverter x:Key="BoolToBolha" />
             <converters:BoolToTextoBolhaConverter x:Key="BoolToTextoBolha" />
+            <converters:InverterBoolConverter x:Key="InverterBool" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

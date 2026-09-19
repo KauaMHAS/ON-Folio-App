@@ -1,24 +1,24 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Saori.App.csproj": {}
+    "C:\\Users\\User\\Downloads\\a6666666666666\\ON-Folio-App\\Saori.App\\Saori.App.csproj": {}
   },
   "projects": {
-    "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Saori.App.csproj": {
+    "C:\\Users\\User\\Downloads\\a6666666666666\\ON-Folio-App\\Saori.App\\Saori.App.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
+        "projectUniqueName": "C:\\Users\\User\\Downloads\\a6666666666666\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
         "projectName": "Saori.App",
-        "projectPath": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
-        "packagesPath": "C:\\Users\\ACER_NITRO\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ACER_NITRO\\OneDrive\\Documents\\Projetos da escola\\TCC\\App\\ON-Folio-App\\Saori.App\\obj\\",
+        "projectPath": "C:\\Users\\User\\Downloads\\a6666666666666\\ON-Folio-App\\Saori.App\\Saori.App.csproj",
+        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\User\\Downloads\\a6666666666666\\ON-Folio-App\\Saori.App\\obj\\",
         "projectStyle": "PackageReference",
         "crossTargeting": true,
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\ACER_NITRO\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],

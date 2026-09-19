@@ -49,6 +49,10 @@
     <Color x:Key="AmareloAguardando">#F5C542</Color>
     <Color x:Key="VermelhoAcao">#E05252</Color>
 
+    <Color x:Key="RoxoBotaoEscuro">#5B2C8C</Color>
+    <Color x:Key="OndaDecorativa">#B99AE8</Color>
+    <Color x:Key="IconeContorno">#4A2470</Color>
+
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
     <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>

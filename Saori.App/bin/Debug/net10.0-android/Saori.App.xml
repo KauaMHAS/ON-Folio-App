@@ -56,6 +56,9 @@
         <member name="T:Saori.App.ViewModels.CadastroViewModel">
             <inheritdoc/>
             <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
         </member>
         <member name="P:Saori.App.ViewModels.CadastroViewModel.Nome">
             <inheritdoc cref="F:Saori.App.ViewModels.CadastroViewModel.nome"/>
@@ -69,17 +72,44 @@
         <member name="P:Saori.App.ViewModels.CadastroViewModel.ConfirmarSenha">
             <inheritdoc cref="F:Saori.App.ViewModels.CadastroViewModel.confirmarSenha"/>
         </member>
+        <member name="P:Saori.App.ViewModels.CadastroViewModel.AceitaTermos">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroViewModel.aceitaTermos"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroViewModel.MostrarSenha">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroViewModel.mostrarSenha"/>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroViewModel.MostrarConfirmarSenha">
+            <inheritdoc cref="F:Saori.App.ViewModels.CadastroViewModel.mostrarConfirmarSenha"/>
+        </member>
         <member name="P:Saori.App.ViewModels.CadastroViewModel.MensagemErro">
             <inheritdoc cref="F:Saori.App.ViewModels.CadastroViewModel.mensagemErro"/>
         </member>
         <member name="P:Saori.App.ViewModels.CadastroViewModel.Carregando">
             <inheritdoc cref="F:Saori.App.ViewModels.CadastroViewModel.carregando"/>
         </member>
+        <member name="F:Saori.App.ViewModels.CadastroViewModel.alternarSenhaCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.CadastroViewModel.AlternarSenhaCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroViewModel.AlternarSenhaCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.CadastroViewModel.AlternarSenha"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.CadastroViewModel.alternarConfirmarSenhaCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.CadastroViewModel.AlternarConfirmarSenhaCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroViewModel.AlternarConfirmarSenhaCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.CadastroViewModel.AlternarConfirmarSenha"/>.</summary>
+        </member>
         <member name="F:Saori.App.ViewModels.CadastroViewModel.criarContaCommand">
             <summary>The backing field for <see cref="P:Saori.App.ViewModels.CadastroViewModel.CriarContaCommand"/>.</summary>
         </member>
         <member name="P:Saori.App.ViewModels.CadastroViewModel.CriarContaCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.CadastroViewModel.CriarContaAsync"/>.</summary>
+        </member>
+        <member name="F:Saori.App.ViewModels.CadastroViewModel.voltarParaLoginCommand">
+            <summary>The backing field for <see cref="P:Saori.App.ViewModels.CadastroViewModel.VoltarParaLoginCommand"/>.</summary>
+        </member>
+        <member name="P:Saori.App.ViewModels.CadastroViewModel.VoltarParaLoginCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Saori.App.ViewModels.CadastroViewModel.VoltarParaLoginAsync"/>.</summary>
         </member>
         <member name="T:Saori.App.ViewModels.ChatViewModel">
             <inheritdoc/>
@@ -579,6 +609,21 @@
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ConfirmarSenha">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ConfirmarSenha" generated properties.</summary>
         </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AceitaTermos">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AceitaTermos" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.MostrarSenha">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "MostrarSenha" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IconeSenha">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IconeSenha" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.MostrarConfirmarSenha">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "MostrarConfirmarSenha" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IconeConfirmarSenha">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IconeConfirmarSenha" generated properties.</summary>
+        </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Cabecalho">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Cabecalho" generated properties.</summary>
         </member>
@@ -698,6 +743,21 @@
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ConfirmarSenha">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ConfirmarSenha" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AceitaTermos">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AceitaTermos" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.MostrarSenha">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "MostrarSenha" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IconeSenha">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IconeSenha" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.MostrarConfirmarSenha">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "MostrarConfirmarSenha" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IconeConfirmarSenha">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IconeConfirmarSenha" generated properties.</summary>
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Cabecalho">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Cabecalho" generated properties.</summary>
