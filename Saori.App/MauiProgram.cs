@@ -22,13 +22,24 @@ namespace Saori.App
             builder.Logging.AddDebug();
 #endif
 
-            builder.Services.AddSingleton(_ => new HttpClient
+            builder.Services.AddSingleton(_ =>
             {
-                // Emulador Android não enxerga "localhost" da sua máquina — usa 10.0.2.2 no lugar.
-                // No Windows Machine, use https://localhost:PORTA/ normalmente.
-                BaseAddress = new Uri(DeviceInfo.Platform == DevicePlatform.Android
-                    ? "https://10.0.2.2:7286/"
-                    : "https://localhost:7286/")
+                var handler = new HttpClientHandler();
+
+#if DEBUG && ANDROID
+                handler.ServerCertificateCustomValidationCallback =
+                    HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
+#endif
+
+                return new HttpClient(handler)
+                {
+                    BaseAddress = new Uri(
+                        DeviceInfo.Platform == DevicePlatform.Android
+                            ? "https://10.0.2.2:7286/"
+                            : "https://localhost:7286/"),
+
+                    Timeout = TimeSpan.FromSeconds(30)
+                };
             });
 
             builder.Services.AddSingleton<AuthService>();

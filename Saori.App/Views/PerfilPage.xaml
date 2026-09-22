@@ -8,7 +8,7 @@
              BackgroundColor="White">
     <Grid RowDefinitions="Auto,*">
 
-        <Grid Grid.Row="0" Padding="20,50,20,40" ColumnDefinitions="*,Auto">
+        <Grid Grid.Row="0" Padding="20,15" HeightRequest="65" ColumnDefinitions="*,Auto">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                     <GradientStop Color="#4A1A7A" Offset="0.0" />
@@ -29,7 +29,7 @@
             <VerticalStackLayout Padding="24" Spacing="18">
 
                 <Border StrokeShape="RoundRectangle 58" WidthRequest="116" HeightRequest="116"
-                        BackgroundColor="{StaticResource Lavanda}" HorizontalOptions="Center" Margin="0,-58,0,0"
+                        BackgroundColor="{StaticResource Lavanda}" HorizontalOptions="Center" Margin="0,10,0,0"
                         Stroke="White" StrokeThickness="3">
                     <Border.Shadow>
                         <Shadow Brush="Black" Opacity="0.15" Radius="14" Offset="0,6" />

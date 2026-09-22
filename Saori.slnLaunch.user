@@ -5,11 +5,12 @@
       {
         "Path": "Saori.App\\Saori.App.csproj",
         "Action": "Start",
-        "DebugTarget": "Simulador"
+        "DebugTarget": "Windows Machine"
       },
       {
         "Path": "Saori.Api\\Saori.Api.csproj",
-        "Action": "Start"
+        "Action": "Start",
+        "DebugTarget": "https"
       }
     ]
   }
