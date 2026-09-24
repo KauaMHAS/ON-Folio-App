@@ -1,0 +1,17 @@
+[
+  {
+    "Name": "WindowsMachine",
+    "Projects": [
+      {
+        "Path": "Saori.App\\Saori.App.csproj",
+        "Action": "Start",
+        "DebugTarget": "Windows Machine"
+      },
+      {
+        "Path": "Saori.Api\\Saori.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      }
+    ]
+  }
+]
