@@ -2,41 +2,84 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Saori.App.Views.BoasVindasPage"
-             Shell.NavBarIsVisible="False">
-    <ContentPage.Background>
-        <LinearGradientBrush StartPoint="0,0" EndPoint="0.4,1">
-            <GradientStop Color="#4A1A7A" Offset="0.0" />
-            <GradientStop Color="#2E0D52" Offset="1.0" />
-        </LinearGradientBrush>
-    </ContentPage.Background>
+             x:Name="Root"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource PretoProfundo}">
 
-    <Grid>
-        <!-- Decoração de fundo (livros esmaecidos) -->
-        <Label Text="📚" FontSize="120" Opacity="0.05" HorizontalOptions="Start"
-               VerticalOptions="Start" Margin="-20,80,0,0" />
-        <Label Text="📖" FontSize="100" Opacity="0.05" HorizontalOptions="End"
-               VerticalOptions="End" Margin="0,0,-10,120" />
-        <Label Text="✦" FontSize="28" Opacity="0.25" TextColor="White"
-               HorizontalOptions="End" VerticalOptions="Start" Margin="0,140,50,0" />
+    <Grid RowDefinitions="3*,2*" Padding="0" RowSpacing="0">
 
-        <VerticalStackLayout VerticalOptions="Center" Padding="40" Spacing="14">
+        <!-- ===== Composição de capas de livro (substitui a ilustração da referência) ===== -->
+        <Grid Grid.Row="0" Padding="40,70,40,20">
 
-            <Label Text="📖" FontSize="76" HorizontalOptions="Center" />
+            <Border StrokeShape="RoundRectangle 20" BackgroundColor="{StaticResource RoxoCapaLivro1}"
+                    Stroke="Transparent" WidthRequest="190" HeightRequest="260"
+                    HorizontalOptions="Center" VerticalOptions="Center"
+                    Rotation="-10" TranslationX="-30" TranslationY="10">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.5" Radius="20" Offset="0,10" />
+                </Border.Shadow>
+            </Border>
 
-            <Label Text="Saori" FontSize="52" FontAttributes="Bold" TextColor="White"
-                   HorizontalOptions="Center" Margin="0,-6,0,0" />
+            <Border StrokeShape="RoundRectangle 20" BackgroundColor="{StaticResource RoxoCapaLivro2}"
+                    Stroke="Transparent" WidthRequest="190" HeightRequest="260"
+                    HorizontalOptions="Center" VerticalOptions="Center"
+                    Rotation="8" TranslationX="26" TranslationY="4">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.5" Radius="20" Offset="0,10" />
+                </Border.Shadow>
+            </Border>
 
-            <Label Text="Troque livros, compartilhe histórias." FontSize="16"
-                   TextColor="#D9C8F5" HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center" Margin="0,4,0,0" />
+            <Border StrokeShape="RoundRectangle 20" BackgroundColor="{StaticResource RoxoVibrante}"
+                    Stroke="Transparent" WidthRequest="190" HeightRequest="260"
+                    HorizontalOptions="Center" VerticalOptions="Center" Rotation="-2">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.55" Radius="24" Offset="0,12" />
+                </Border.Shadow>
+                <Grid Padding="18" RowDefinitions="Auto,*,Auto">
+                    <Label Grid.Row="0" Text="SAORI" FontSize="12" FontAttributes="Bold"
+                           TextColor="#F3E9FF" Opacity="0.85" />
+                    <Label Grid.Row="1" Text="📖" FontSize="58" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <BoxView Grid.Row="2" HeightRequest="3" WidthRequest="46" CornerRadius="2"
+                             BackgroundColor="#F3E9FF" Opacity="0.6" HorizontalOptions="Start" />
+                </Grid>
+            </Border>
 
-            <Button Text="Começar" Style="{StaticResource BotaoPrimario}"
-                    BackgroundColor="{StaticResource Lavanda}" TextColor="{StaticResource RoxoProfundo}"
-                    Margin="0,50,0,0" Clicked="OnComecarClicked">
-                <Button.Shadow>
-                    <Shadow Brush="Black" Opacity="0.3" Radius="16" Offset="0,8" />
-                </Button.Shadow>
-            </Button>
+            <Label Text="✦" FontSize="16" TextColor="{StaticResource RoxoVibrante}"
+                   HorizontalOptions="End" VerticalOptions="Start" Margin="0,10,10,0" />
+            <Label Text="✦" FontSize="11" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                   HorizontalOptions="Start" VerticalOptions="End" Margin="16,0,0,20" />
+        </Grid>
+
+        <!-- ===== Conteúdo inferior ===== -->
+        <VerticalStackLayout Grid.Row="1" Padding="32,10,32,30" Spacing="16" VerticalOptions="Center">
+
+            <!-- Indicador de página (decorativo) -->
+            <HorizontalStackLayout Spacing="6" HorizontalOptions="Start">
+                <BoxView WidthRequest="20" HeightRequest="6" CornerRadius="3" BackgroundColor="{StaticResource RoxoVibrante}" />
+                <BoxView WidthRequest="6" HeightRequest="6" CornerRadius="3" BackgroundColor="{StaticResource CinzaCampo}" />
+                <BoxView WidthRequest="6" HeightRequest="6" CornerRadius="3" BackgroundColor="{StaticResource CinzaCampo}" />
+            </HorizontalStackLayout>
+
+            <Label Text="Tudo pronto!" FontSize="30" FontAttributes="Bold" TextColor="White" />
+            <Label Text="Descubra livros, encontre leitores e faça novas trocas."
+                   FontSize="14" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+
+            <!-- Botão principal (composto, com "ícones" nas pontas, feedback ao toque) -->
+            <Border x:Name="BotaoComecar" StrokeShape="RoundRectangle 28" BackgroundColor="{StaticResource RoxoVibrante}"
+                    Stroke="Transparent" HeightRequest="56" Margin="0,18,0,0">
+                <Border.Shadow>
+                    <Shadow Brush="{StaticResource RoxoVibrante}" Opacity="0.4" Radius="18" Offset="0,8" />
+                </Border.Shadow>
+                <Grid ColumnDefinitions="Auto,*,Auto" Padding="18,0">
+                    <Label Grid.Column="0" Text="»" FontSize="20" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="Começar a explorar" FontSize="16" FontAttributes="Bold"
+                           TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Grid.Column="2" Text="»" FontSize="20" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
+                </Grid>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnComecarTapped" />
+                </Border.GestureRecognizers>
+            </Border>
         </VerticalStackLayout>
     </Grid>
 </ContentPage>

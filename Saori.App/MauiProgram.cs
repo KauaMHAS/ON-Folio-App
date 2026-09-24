@@ -57,7 +57,6 @@ namespace Saori.App
             builder.Services.AddTransient<DescobrirPage>();
             builder.Services.AddTransient<LivrosViewModel>();
             builder.Services.AddTransient<LivrosPage>();
-            builder.Services.AddTransient<TelaInicialPage>();
             builder.Services.AddTransient<ChatViewModel>();
             builder.Services.AddTransient<ChatPage>();
             builder.Services.AddTransient<TrocasViewModel>();

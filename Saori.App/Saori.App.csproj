@@ -112,9 +112,6 @@
 	  <MauiXaml Update="Views\PontosTrocaPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Views\TelaInicialPage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
 	  <MauiXaml Update="Views\TrocasPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
