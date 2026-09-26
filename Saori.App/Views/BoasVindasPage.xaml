@@ -14,62 +14,96 @@
 
     <Grid RowDefinitions="*,Auto,Auto" Padding="28,30,28,35" RowSpacing="0">
 
+
+
         <!-- Cartões ilustrados -->
-        <Grid Grid.Row="0" HorizontalOptions="Fill" VerticalOptions="Fill">
+        <Grid Grid.Row="0"
+      HorizontalOptions="Fill"
+      VerticalOptions="Fill">
 
             <Grid.GestureRecognizers>
-                <SwipeGestureRecognizer Direction="Left" Command="{Binding ProximoCommand}" />
-                <SwipeGestureRecognizer Direction="Right" Command="{Binding AnteriorCommand}" />
+                <SwipeGestureRecognizer Direction="Left"
+                                Command="{Binding ProximoCommand}" />
+
+                <SwipeGestureRecognizer Direction="Right"
+                                Command="{Binding AnteriorCommand}" />
             </Grid.GestureRecognizers>
 
             <!-- Cartão esquerdo -->
-            <Border WidthRequest="205" HeightRequest="205"
-                    HorizontalOptions="Center" VerticalOptions="Center"
-                    TranslationX="-45" Rotation="-12" Scale="0.88"
-                    StrokeThickness="0" StrokeShape="RoundRectangle 22"
-                    BackgroundColor="{StaticResource RoxoCapaLivro1}"
-                    ZIndex="1">
+            <Border WidthRequest="245"
+            HeightRequest="330"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            TranslationX="-48"
+            TranslationY="-38"
+            Rotation="-8"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 18"
+            ZIndex="1">
 
                 <Border.Shadow>
-                    <Shadow Brush="Black" Opacity="0.4" Radius="16" Offset="0,8" />
+                    <Shadow Brush="Black"
+                    Opacity="0.4"
+                    Radius="16"
+                    Offset="0,8" />
                 </Border.Shadow>
 
-                <Image Source="{Binding ImagemEsquerda}" Aspect="AspectFill" />
+                <Image Source="{Binding ImagemEsquerda}"
+               Aspect="AspectFill" />
 
             </Border>
 
             <!-- Cartão direito -->
-            <Border WidthRequest="205" HeightRequest="205"
-                    HorizontalOptions="Center" VerticalOptions="Center"
-                    TranslationX="45" Rotation="12" Scale="0.88"
-                    StrokeThickness="0" StrokeShape="RoundRectangle 22"
-                    BackgroundColor="{StaticResource RoxoCapaLivro2}"
-                    ZIndex="2">
+            <Border WidthRequest="245"
+            HeightRequest="330"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            TranslationX="48"
+            TranslationY="18"
+            Rotation="15"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 18"
+            ZIndex="2">
 
                 <Border.Shadow>
-                    <Shadow Brush="Black" Opacity="0.4" Radius="16" Offset="0,8" />
+                    <Shadow Brush="Black"
+                    Opacity="0.4"
+                    Radius="16"
+                    Offset="0,8" />
                 </Border.Shadow>
 
-                <Image Source="{Binding ImagemDireita}" Aspect="AspectFill" />
+                <Image Source="{Binding ImagemDireita}"
+               Aspect="AspectFill" />
 
             </Border>
 
             <!-- Cartão central -->
-            <Border WidthRequest="215" HeightRequest="215"
-                    HorizontalOptions="Center" VerticalOptions="Center"
-                    StrokeThickness="0" StrokeShape="RoundRectangle 22"
-                    BackgroundColor="{StaticResource RoxoVibrante}"
-                    ZIndex="3">
+            <Border WidthRequest="245"
+            HeightRequest="330"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            TranslationX="-5"
+            TranslationY="0"
+            Rotation="-17"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 18"
+            ZIndex="3">
 
                 <Border.Shadow>
-                    <Shadow Brush="Black" Opacity="0.5" Radius="20" Offset="0,10" />
+                    <Shadow Brush="Black"
+                    Opacity="0.5"
+                    Radius="20"
+                    Offset="0,10" />
                 </Border.Shadow>
 
-                <Image Source="{Binding ImagemCentral}" Aspect="AspectFill" />
+                <Image Source="{Binding ImagemCentral}"
+               Aspect="AspectFill" />
 
             </Border>
 
         </Grid>
+
+
 
         <!-- Conteúdo de boas-vindas -->
         <VerticalStackLayout Grid.Row="1" Spacing="12" Margin="0,0,0,30">
@@ -87,7 +121,7 @@
                             <Style.Triggers>
                                 <DataTrigger TargetType="BoxView" Binding="{Binding PrimeiroSelecionado}" Value="True">
                                     <Setter Property="WidthRequest" Value="20" />
-                                    <Setter Property="BackgroundColor" Value="{StaticResource RoxoVibrante}" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource RoxoClaro}" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -104,7 +138,7 @@
                             <Style.Triggers>
                                 <DataTrigger TargetType="BoxView" Binding="{Binding SegundoSelecionado}" Value="True">
                                     <Setter Property="WidthRequest" Value="20" />
-                                    <Setter Property="BackgroundColor" Value="{StaticResource RoxoVibrante}" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource RoxoClaro}" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -121,7 +155,7 @@
                             <Style.Triggers>
                                 <DataTrigger TargetType="BoxView" Binding="{Binding TerceiroSelecionado}" Value="True">
                                     <Setter Property="WidthRequest" Value="20" />
-                                    <Setter Property="BackgroundColor" Value="{StaticResource RoxoVibrante}" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource RoxoClaro}" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -131,7 +165,7 @@
             </HorizontalStackLayout>
 
             <!-- Título -->
-            <Label Text="Tudo pronto!" FontSize="30" FontAttributes="Bold"
+            <Label Text="Sua próxima história começa aqui" FontSize="30" FontAttributes="Bold"
                    TextColor="White" HorizontalOptions="Start"
                    HorizontalTextAlignment="Start" />
 
@@ -145,7 +179,7 @@
 
         <!-- Botão começar -->
         <Border Grid.Row="2" x:Name="BotaoComecar"
-                BackgroundColor="{StaticResource RoxoVibrante}"
+                BackgroundColor="{StaticResource RoxoClaro}"
                 StrokeThickness="0" StrokeShape="RoundRectangle 28"
                 HeightRequest="56" HorizontalOptions="Fill">
 
