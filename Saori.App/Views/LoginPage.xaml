@@ -4,101 +4,183 @@
              xmlns:vm="clr-namespace:Saori.App.ViewModels"
              x:Class="Saori.App.Views.LoginPage"
              x:DataType="vm:LoginViewModel"
-             Shell.NavBarIsVisible="False">
-    <ContentPage.Background>
-        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#F3EBFB" Offset="0.0" />
-            <GradientStop Color="#DCC4F2" Offset="1.0" />
-        </LinearGradientBrush>
-    </ContentPage.Background>
-
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="Black">
     <ScrollView>
-        <VerticalStackLayout Padding="32" Spacing="16" VerticalOptions="Center">
+        <VerticalStackLayout Padding="24,16,24,32" Spacing="0">
 
-            <Border StrokeShape="RoundRectangle 55" WidthRequest="110" HeightRequest="110"
-                    BackgroundColor="White" HorizontalOptions="Center" Margin="0,0,0,10">
-                <Border.Shadow>
-                    <Shadow Brush="#6A1B9A" Opacity="0.2" Radius="16" Offset="0,6" />
-                </Border.Shadow>
-                <Label Text="👤" FontSize="44" HorizontalOptions="Center" VerticalOptions="Center" TextColor="#B983E8" />
+            <Border StrokeShape="RoundRectangle 20"
+                    WidthRequest="40"
+                    HeightRequest="40"
+                    BackgroundColor="#1A1A1A"
+                    Stroke="Transparent"
+                    HorizontalOptions="Start"
+                    Margin="0,8,0,20">
+                <Label Text="‹"
+                       FontSize="20"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding VoltarCommand}" />
+                </Border.GestureRecognizers>
             </Border>
 
-            <Label Text="Bem-vindo de volta" FontSize="22" FontAttributes="Bold" TextColor="#4A0F73"
-                   HorizontalOptions="Center" Margin="0,0,0,10" />
+            <Label Text="Entre agora na sua conta."
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   Margin="0,0,0,8" />
 
-            <Border StrokeShape="RoundRectangle 26" BackgroundColor="White" Padding="18,2">
-                <Border.Shadow>
-                    <Shadow Brush="#6A1B9A" Opacity="0.08" Radius="8" Offset="0,3" />
-                </Border.Shadow>
-                <Grid ColumnDefinitions="Auto,*">
-                    <Label Grid.Column="0" Text="✉️" VerticalOptions="Center" Margin="0,0,10,0" />
-                    <Entry Grid.Column="1" Placeholder="E-mail de usuário" Text="{Binding Email}"
-                           Keyboard="Email" BackgroundColor="Transparent"/>
+            <Label Text="Acesse sua conta para gerenciar configurações e explorar os recursos."
+                   FontSize="13"
+                   TextColor="#8B8B8B"
+                   Margin="0,0,0,28" />
+
+            <Label Text="Email"
+                   FontSize="13"
+                   TextColor="White"
+                   Margin="4,0,0,8" />
+            <Border StrokeShape="RoundRectangle 14"
+                    BackgroundColor="#1A1A1A"
+                    Stroke="Transparent"
+                    Padding="16,2"
+                    HeightRequest="52"
+                    Margin="0,0,0,18">
+                <Entry Placeholder="jameschleifer@gmail.com"
+                       PlaceholderColor="#6B6B6B"
+                       Text="{Binding Email}"
+                       Keyboard="Email"
+                       TextColor="White"
+                       BackgroundColor="Transparent" />
+            </Border>
+
+            <Label Text="Password"
+                   FontSize="13"
+                   TextColor="White"
+                   Margin="4,0,0,8" />
+            <Border StrokeShape="RoundRectangle 14"
+                    BackgroundColor="#1A1A1A"
+                    Stroke="Transparent"
+                    Padding="16,2"
+                    HeightRequest="52"
+                    Margin="0,0,0,18">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Entry Grid.Column="0"
+                           Placeholder="••••••••••"
+                           PlaceholderColor="#6B6B6B"
+                           Text="{Binding Senha}"
+                           IsPassword="{Binding MostrarSenha, Converter={StaticResource InverterBool}}"
+                           TextColor="White"
+                           BackgroundColor="Transparent" />
+                    <Label Grid.Column="1"
+                           Text="{Binding IconeSenha}"
+                           FontSize="16"
+                           TextColor="#8B8B8B"
+                           VerticalOptions="Center"
+                           Margin="8,0,4,0">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AlternarSenhaCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
                 </Grid>
             </Border>
 
-            <Border StrokeShape="RoundRectangle 26" BackgroundColor="White" Padding="18,2">
-                <Border.Shadow>
-                    <Shadow Brush="#6A1B9A" Opacity="0.08" Radius="8" Offset="0,3" />
-                </Border.Shadow>
-                <Grid ColumnDefinitions="Auto,*">
-                    <Label Grid.Column="0" Text="🔒" VerticalOptions="Center" Margin="0,0,10,0" />
-                    <Entry Grid.Column="1" Placeholder="Senha" Text="{Binding Senha}" IsPassword="True"
-                           BackgroundColor="Transparent"/>
-                </Grid>
+            <Border StrokeShape="RoundRectangle 28"
+                    BackgroundColor="#F5C400"
+                    Stroke="Transparent"
+                    HeightRequest="54"
+                    Margin="0,4,0,18">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding EntrarCommand}" />
+                </Border.GestureRecognizers>
+                <Label Text="Login"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="Black"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
             </Border>
 
-            <Label Text="{Binding MensagemErro}" TextColor="#E5484D" IsVisible="{Binding TemErro}"
-                   HorizontalOptions="Center" FontSize="13" />
+            <ActivityIndicator IsRunning="{Binding Carregando}"
+                               IsVisible="{Binding Carregando}"
+                               Color="#F5C400"
+                               Margin="0,0,0,8" />
 
-            <Button Text="Entrar" Command="{Binding EntrarCommand}" IsEnabled="{Binding PodeEnviar}"
-                    BackgroundColor="#6A1B9A" TextColor="White" CornerRadius="26" HeightRequest="50"
-                    FontAttributes="Bold" Margin="0,14,0,0">
-                <Button.Shadow>
-                    <Shadow Brush="#6A1B9A" Opacity="0.3" Radius="12" Offset="0,5" />
-                </Button.Shadow>
-            </Button>
-            <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" Color="#6A1B9A" />
+            <Label Text="{Binding MensagemErro}"
+                   TextColor="#E05252"
+                   IsVisible="{Binding TemErro}"
+                   HorizontalOptions="Center"
+                   FontSize="13"
+                   Margin="0,0,0,8" />
 
-            <!-- Separador "Ou entrar com" -->
-            <Label Text="Ou entrar com" TextColor="#6A4A8C" FontSize="13"
-                   HorizontalOptions="Center" Margin="0,18,0,0" />
+            <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,22">
+                <HorizontalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
+                    <Border StrokeShape="RoundRectangle 11"
+                            WidthRequest="22"
+                            HeightRequest="22"
+                            BackgroundColor="Transparent"
+                            Stroke="#6B6B6B"
+                            StrokeThickness="1.5">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AlternarLembrarCommand}" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Label Text="Remember me"
+                           FontSize="13"
+                           TextColor="White"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <Label Grid.Column="1"
+                       Text="Forgot password?"
+                       FontSize="13"
+                       TextColor="#F5C400"
+                       HorizontalOptions="End"
+                       VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding EsqueciSenhaCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
 
-            <!-- Ícones de login social -->
-            <HorizontalStackLayout HorizontalOptions="Center" Spacing="18" Margin="0,10,0,0">
+            <Grid ColumnDefinitions="*,Auto,*" Margin="0,4,0,22" VerticalOptions="Center">
+                <BoxView Grid.Column="0" HeightRequest="1" Color="#2A2A2A" VerticalOptions="Center" />
+                <Label Grid.Column="1"
+                       Text="OR"
+                       FontSize="12"
+                       FontAttributes="Bold"
+                       TextColor="#8B8B8B"
+                       Margin="12,0" />
+                <BoxView Grid.Column="2" HeightRequest="1" Color="#2A2A2A" VerticalOptions="Center" />
+            </Grid>
 
-                <Border StrokeShape="RoundRectangle 24" WidthRequest="48" HeightRequest="48"
-                        BackgroundColor="White" Padding="0">
-                    <Border.Shadow>
-                        <Shadow Brush="#6A1B9A" Opacity="0.10" Radius="6" Offset="0,2" />
-                    </Border.Shadow>
-                    <Image Source="google_icon.png" WidthRequest="22" HeightRequest="22"
-                           HorizontalOptions="Center" VerticalOptions="Center" />
-                </Border>
+            <Border StrokeShape="RoundRectangle 28"
+                    BackgroundColor="#141414"
+                    Stroke="#2A2A2A"
+                    StrokeThickness="1"
+                    HeightRequest="52"
+                    Margin="0,0,0,12">
+                <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
+                    <Label Text="G" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="Sign in with Google" FontSize="14" TextColor="White" />
+                </HorizontalStackLayout>
+            </Border>
 
-                <Border StrokeShape="RoundRectangle 24" WidthRequest="48" HeightRequest="48"
-                        BackgroundColor="White" Padding="0">
-                    <Border.Shadow>
-                        <Shadow Brush="#6A1B9A" Opacity="0.10" Radius="6" Offset="0,2" />
-                    </Border.Shadow>
-                    <Image Source="facebook_icon.png" WidthRequest="22" HeightRequest="22"
-                           HorizontalOptions="Center" VerticalOptions="Center" />
-                </Border>
+            <Border StrokeShape="RoundRectangle 28"
+                    BackgroundColor="#141414"
+                    Stroke="#2A2A2A"
+                    StrokeThickness="1"
+                    HeightRequest="52"
+                    Margin="0,0,0,22">
+                <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
+                    <Label Text="" FontSize="16" TextColor="White" />
+                    <Label Text="Continue with Apple" FontSize="14" TextColor="White" />
+                </HorizontalStackLayout>
+            </Border>
 
-                <Border StrokeShape="RoundRectangle 24" WidthRequest="48" HeightRequest="48"
-                        BackgroundColor="White" Padding="0">
-                    <Border.Shadow>
-                        <Shadow Brush="#6A1B9A" Opacity="0.10" Radius="6" Offset="0,2" />
-                    </Border.Shadow>
-                    <Image Source="apple_icon.png" WidthRequest="22" HeightRequest="22"
-                           HorizontalOptions="Center" VerticalOptions="Center" />
-                </Border>
-
-            </HorizontalStackLayout>
-
-            <HorizontalStackLayout HorizontalOptions="Center" Spacing="4" Margin="0,20,0,0">
-                <Label Text="Não tem uma conta?" TextColor="#6A4A8C" FontSize="13" />
-                <Label Text="Criar conta" TextColor="#6A1B9A" FontAttributes="Bold" FontSize="13">
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                <Label Text="Don't have an account?" FontSize="13" TextColor="#8B8B8B" />
+                <Label Text="Sign Up" FontSize="13" FontAttributes="Bold" TextColor="#F5C400">
                     <Label.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding IrParaCadastroCommand}" />
                     </Label.GestureRecognizers>
