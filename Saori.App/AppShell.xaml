@@ -3,13 +3,11 @@
        xmlns:views="clr-namespace:Saori.App.Views"
        x:Class="Saori.App.AppShell">
 
-    <ShellContent
-        Title="Login" 
-        ContentTemplate="{DataTemplate views:LoginPage}" 
-        Route="login" />
-    
+
     <ShellContent Title="Boas-vindas" ContentTemplate="{DataTemplate views:BoasVindasPage}" Route="boasvindas" />
-    
+
+    <ShellContent Title="Login" ContentTemplate="{DataTemplate views:LoginPage}" Route="login" />
+
     <TabBar Route="app">
         <ShellContent Title="Início" Icon="🏠" ContentTemplate="{DataTemplate views:HomePage}" Route="home" />
         <ShellContent Title="Match" Icon="♥" ContentTemplate="{DataTemplate views:DescobrirPage}" Route="descobrir" />

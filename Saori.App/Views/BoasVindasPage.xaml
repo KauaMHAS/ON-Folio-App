@@ -1,85 +1,185 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Saori.App.ViewModels"
              x:Class="Saori.App.Views.BoasVindasPage"
+             x:DataType="vm:BoasVindasViewModel"
              x:Name="Root"
              Shell.NavBarIsVisible="False"
              BackgroundColor="{StaticResource PretoProfundo}">
 
-    <Grid RowDefinitions="3*,2*" Padding="0" RowSpacing="0">
+    <ContentPage.BindingContext>
+        <vm:BoasVindasViewModel />
+    </ContentPage.BindingContext>
 
-        <!-- ===== Composição de capas de livro (substitui a ilustração da referência) ===== -->
-        <Grid Grid.Row="0" Padding="40,70,40,20">
+    <Grid RowDefinitions="*,Auto,Auto" Padding="28,30,28,35" RowSpacing="0">
 
-            <Border StrokeShape="RoundRectangle 20" BackgroundColor="{StaticResource RoxoCapaLivro1}"
-                    Stroke="Transparent" WidthRequest="190" HeightRequest="260"
+        <!-- Cartões ilustrados -->
+        <Grid Grid.Row="0" HorizontalOptions="Fill" VerticalOptions="Fill">
+
+            <Grid.GestureRecognizers>
+                <SwipeGestureRecognizer Direction="Left" Command="{Binding ProximoCommand}" />
+                <SwipeGestureRecognizer Direction="Right" Command="{Binding AnteriorCommand}" />
+            </Grid.GestureRecognizers>
+
+            <!-- Cartão esquerdo -->
+            <Border WidthRequest="205" HeightRequest="205"
                     HorizontalOptions="Center" VerticalOptions="Center"
-                    Rotation="-10" TranslationX="-30" TranslationY="10">
+                    TranslationX="-45" Rotation="-12" Scale="0.88"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 22"
+                    BackgroundColor="{StaticResource RoxoCapaLivro1}"
+                    ZIndex="1">
+
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.4" Radius="16" Offset="0,8" />
+                </Border.Shadow>
+
+                <Image Source="{Binding ImagemEsquerda}" Aspect="AspectFill" />
+
+            </Border>
+
+            <!-- Cartão direito -->
+            <Border WidthRequest="205" HeightRequest="205"
+                    HorizontalOptions="Center" VerticalOptions="Center"
+                    TranslationX="45" Rotation="12" Scale="0.88"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 22"
+                    BackgroundColor="{StaticResource RoxoCapaLivro2}"
+                    ZIndex="2">
+
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.4" Radius="16" Offset="0,8" />
+                </Border.Shadow>
+
+                <Image Source="{Binding ImagemDireita}" Aspect="AspectFill" />
+
+            </Border>
+
+            <!-- Cartão central -->
+            <Border WidthRequest="215" HeightRequest="215"
+                    HorizontalOptions="Center" VerticalOptions="Center"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 22"
+                    BackgroundColor="{StaticResource RoxoVibrante}"
+                    ZIndex="3">
+
                 <Border.Shadow>
                     <Shadow Brush="Black" Opacity="0.5" Radius="20" Offset="0,10" />
                 </Border.Shadow>
+
+                <Image Source="{Binding ImagemCentral}" Aspect="AspectFill" />
+
             </Border>
 
-            <Border StrokeShape="RoundRectangle 20" BackgroundColor="{StaticResource RoxoCapaLivro2}"
-                    Stroke="Transparent" WidthRequest="190" HeightRequest="260"
-                    HorizontalOptions="Center" VerticalOptions="Center"
-                    Rotation="8" TranslationX="26" TranslationY="4">
-                <Border.Shadow>
-                    <Shadow Brush="Black" Opacity="0.5" Radius="20" Offset="0,10" />
-                </Border.Shadow>
-            </Border>
-
-            <Border StrokeShape="RoundRectangle 20" BackgroundColor="{StaticResource RoxoVibrante}"
-                    Stroke="Transparent" WidthRequest="190" HeightRequest="260"
-                    HorizontalOptions="Center" VerticalOptions="Center" Rotation="-2">
-                <Border.Shadow>
-                    <Shadow Brush="Black" Opacity="0.55" Radius="24" Offset="0,12" />
-                </Border.Shadow>
-                <Grid Padding="18" RowDefinitions="Auto,*,Auto">
-                    <Label Grid.Row="0" Text="SAORI" FontSize="12" FontAttributes="Bold"
-                           TextColor="#F3E9FF" Opacity="0.85" />
-                    <Label Grid.Row="1" Text="📖" FontSize="58" HorizontalOptions="Center" VerticalOptions="Center" />
-                    <BoxView Grid.Row="2" HeightRequest="3" WidthRequest="46" CornerRadius="2"
-                             BackgroundColor="#F3E9FF" Opacity="0.6" HorizontalOptions="Start" />
-                </Grid>
-            </Border>
-
-            <Label Text="✦" FontSize="16" TextColor="{StaticResource RoxoVibrante}"
-                   HorizontalOptions="End" VerticalOptions="Start" Margin="0,10,10,0" />
-            <Label Text="✦" FontSize="11" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                   HorizontalOptions="Start" VerticalOptions="End" Margin="16,0,0,20" />
         </Grid>
 
-        <!-- ===== Conteúdo inferior ===== -->
-        <VerticalStackLayout Grid.Row="1" Padding="32,10,32,30" Spacing="16" VerticalOptions="Center">
+        <!-- Conteúdo de boas-vindas -->
+        <VerticalStackLayout Grid.Row="1" Spacing="12" Margin="0,0,0,30">
 
-            <!-- Indicador de página (decorativo) -->
-            <HorizontalStackLayout Spacing="6" HorizontalOptions="Start">
-                <BoxView WidthRequest="20" HeightRequest="6" CornerRadius="3" BackgroundColor="{StaticResource RoxoVibrante}" />
-                <BoxView WidthRequest="6" HeightRequest="6" CornerRadius="3" BackgroundColor="{StaticResource CinzaCampo}" />
-                <BoxView WidthRequest="6" HeightRequest="6" CornerRadius="3" BackgroundColor="{StaticResource CinzaCampo}" />
+            <!-- Indicadores dos cartões -->
+            <HorizontalStackLayout Spacing="6" HorizontalOptions="Center" Margin="0,0,0,18">
+
+                <!-- Primeiro indicador -->
+                <BoxView HeightRequest="6" CornerRadius="3">
+                    <BoxView.Style>
+                        <Style TargetType="BoxView">
+                            <Setter Property="WidthRequest" Value="6" />
+                            <Setter Property="BackgroundColor" Value="{StaticResource CinzaCampo}" />
+
+                            <Style.Triggers>
+                                <DataTrigger TargetType="BoxView" Binding="{Binding PrimeiroSelecionado}" Value="True">
+                                    <Setter Property="WidthRequest" Value="20" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource RoxoVibrante}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </BoxView.Style>
+                </BoxView>
+
+                <!-- Segundo indicador -->
+                <BoxView HeightRequest="6" CornerRadius="3">
+                    <BoxView.Style>
+                        <Style TargetType="BoxView">
+                            <Setter Property="WidthRequest" Value="6" />
+                            <Setter Property="BackgroundColor" Value="{StaticResource CinzaCampo}" />
+
+                            <Style.Triggers>
+                                <DataTrigger TargetType="BoxView" Binding="{Binding SegundoSelecionado}" Value="True">
+                                    <Setter Property="WidthRequest" Value="20" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource RoxoVibrante}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </BoxView.Style>
+                </BoxView>
+
+                <!-- Terceiro indicador -->
+                <BoxView HeightRequest="6" CornerRadius="3">
+                    <BoxView.Style>
+                        <Style TargetType="BoxView">
+                            <Setter Property="WidthRequest" Value="6" />
+                            <Setter Property="BackgroundColor" Value="{StaticResource CinzaCampo}" />
+
+                            <Style.Triggers>
+                                <DataTrigger TargetType="BoxView" Binding="{Binding TerceiroSelecionado}" Value="True">
+                                    <Setter Property="WidthRequest" Value="20" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource RoxoVibrante}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </BoxView.Style>
+                </BoxView>
+
             </HorizontalStackLayout>
 
-            <Label Text="Tudo pronto!" FontSize="30" FontAttributes="Bold" TextColor="White" />
-            <Label Text="Descubra livros, encontre leitores e faça novas trocas."
-                   FontSize="14" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+            <!-- Título -->
+            <Label Text="Tudo pronto!" FontSize="30" FontAttributes="Bold"
+                   TextColor="White" HorizontalOptions="Start"
+                   HorizontalTextAlignment="Start" />
 
-            <!-- Botão principal (composto, com "ícones" nas pontas, feedback ao toque) -->
-            <Border x:Name="BotaoComecar" StrokeShape="RoundRectangle 28" BackgroundColor="{StaticResource RoxoVibrante}"
-                    Stroke="Transparent" HeightRequest="56" Margin="0,18,0,0">
-                <Border.Shadow>
-                    <Shadow Brush="{StaticResource RoxoVibrante}" Opacity="0.4" Radius="18" Offset="0,8" />
-                </Border.Shadow>
-                <Grid ColumnDefinitions="Auto,*,Auto" Padding="18,0">
-                    <Label Grid.Column="0" Text="»" FontSize="20" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
-                    <Label Grid.Column="1" Text="Começar a explorar" FontSize="16" FontAttributes="Bold"
-                           TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
-                    <Label Grid.Column="2" Text="»" FontSize="20" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
-                </Grid>
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnComecarTapped" />
-                </Border.GestureRecognizers>
-            </Border>
+            <!-- Descrição -->
+            <Label Text="Descubra novos livros, conheça leitores e compartilhe histórias através de novas trocas."
+                   FontSize="14" LineHeight="1.4"
+                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                   HorizontalOptions="Start" HorizontalTextAlignment="Start" />
+
         </VerticalStackLayout>
+
+        <!-- Botão começar -->
+        <Border Grid.Row="2" x:Name="BotaoComecar"
+                BackgroundColor="{StaticResource RoxoVibrante}"
+                StrokeThickness="0" StrokeShape="RoundRectangle 28"
+                HeightRequest="56" HorizontalOptions="Fill">
+
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnComecarTapped" />
+            </Border.GestureRecognizers>
+
+            <Grid ColumnDefinitions="44,*,44" Padding="8,0">
+
+                <!-- Ícone esquerdo -->
+                <Border Grid.Column="0" WidthRequest="40" HeightRequest="40"
+                        StrokeThickness="0" StrokeShape="RoundRectangle 20"
+                        BackgroundColor="{StaticResource PretoProfundo}"
+                        VerticalOptions="Center" HorizontalOptions="Start">
+
+                    <Label Text="›" FontSize="30" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           TranslationY="-2" />
+
+                </Border>
+
+                <!-- Texto do botão -->
+                <Label Grid.Column="1" Text="Começar a explorar"
+                       FontSize="15" FontAttributes="Bold" TextColor="White"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+
+                <!-- Setas direitas -->
+                <Label Grid.Column="2" Text="››" FontSize="26" TextColor="White"
+                       HorizontalOptions="Center" VerticalOptions="Center"
+                       TranslationY="-2" />
+
+            </Grid>
+
+        </Border>
+
     </Grid>
 </ContentPage>
