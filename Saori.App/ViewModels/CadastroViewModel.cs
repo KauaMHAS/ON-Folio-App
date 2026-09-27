@@ -9,6 +9,9 @@ public partial class CadastroViewModel : ObservableObject
 {
     private readonly AuthService _authService;
     public CadastroViewModel(AuthService authService) => _authService = authService;
+    public string IconeGoogle => "google_icon.png";
+    public string IconeApple => "apple_icon.png";
+    public string IconeFacebook => "facebook_icon.png";
 
     [ObservableProperty] private string nome = string.Empty;
     [ObservableProperty] private string email = string.Empty;
@@ -19,12 +22,19 @@ public partial class CadastroViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IconeSenha))]
     private bool mostrarSenha;
-    public string IconeSenha => MostrarSenha ? "🙈" : "👁";
+
+    public string IconeSenha => MostrarSenha
+        ? "olho_aberto.png"
+        : "olho_fechado.png";
+
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IconeConfirmarSenha))]
     private bool mostrarConfirmarSenha;
-    public string IconeConfirmarSenha => MostrarConfirmarSenha ? "🙈" : "👁";
+
+    public string IconeConfirmarSenha => MostrarConfirmarSenha
+        ? "olho_aberto.png"
+        : "olho_fechado.png";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TemErro))]

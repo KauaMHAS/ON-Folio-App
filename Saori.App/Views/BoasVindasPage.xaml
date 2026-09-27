@@ -6,14 +6,13 @@
              x:DataType="vm:BoasVindasViewModel"
              x:Name="Root"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="{StaticResource PretoProfundo}">
+             BackgroundColor="{StaticResource CorDeFundo}">
 
     <ContentPage.BindingContext>
         <vm:BoasVindasViewModel />
     </ContentPage.BindingContext>
 
     <Grid RowDefinitions="*,Auto,Auto" Padding="28,30,28,35" RowSpacing="0">
-
 
 
         <!-- Cartões ilustrados -->
@@ -37,16 +36,10 @@
             TranslationX="-48"
             TranslationY="-38"
             Rotation="-8"
+            BackgroundColor="Transparent"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 18"
             ZIndex="1">
-
-                <Border.Shadow>
-                    <Shadow Brush="Black"
-                    Opacity="0.4"
-                    Radius="16"
-                    Offset="0,8" />
-                </Border.Shadow>
 
                 <Image Source="{Binding ImagemEsquerda}"
                Aspect="AspectFill" />
@@ -61,16 +54,10 @@
             TranslationX="48"
             TranslationY="18"
             Rotation="15"
+            BackgroundColor="Transparent"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 18"
             ZIndex="2">
-
-                <Border.Shadow>
-                    <Shadow Brush="Black"
-                    Opacity="0.4"
-                    Radius="16"
-                    Offset="0,8" />
-                </Border.Shadow>
 
                 <Image Source="{Binding ImagemDireita}"
                Aspect="AspectFill" />
@@ -85,16 +72,10 @@
             TranslationX="-5"
             TranslationY="0"
             Rotation="-17"
+            BackgroundColor="Transparent"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 18"
             ZIndex="3">
-
-                <Border.Shadow>
-                    <Shadow Brush="Black"
-                    Opacity="0.5"
-                    Radius="20"
-                    Offset="0,10" />
-                </Border.Shadow>
 
                 <Image Source="{Binding ImagemCentral}"
                Aspect="AspectFill" />
@@ -184,7 +165,7 @@
                 HeightRequest="56" HorizontalOptions="Fill">
 
             <Border.GestureRecognizers>
-                <TapGestureRecognizer Tapped="OnComecarTapped" />
+                <TapGestureRecognizer Command="{Binding ComecarCommand}" />
             </Border.GestureRecognizers>
 
             <Grid ColumnDefinitions="44,*,44" Padding="8,0">
@@ -192,7 +173,7 @@
                 <!-- Ícone esquerdo -->
                 <Border Grid.Column="0" WidthRequest="40" HeightRequest="40"
                         StrokeThickness="0" StrokeShape="RoundRectangle 20"
-                        BackgroundColor="{StaticResource PretoProfundo}"
+                        BackgroundColor="{StaticResource CorDeFundo}"
                         VerticalOptions="Center" HorizontalOptions="Start">
 
                     <Label Text="›" FontSize="30" TextColor="White"

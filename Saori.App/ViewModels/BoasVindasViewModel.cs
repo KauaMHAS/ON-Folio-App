@@ -1,5 +1,4 @@
-﻿
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace Saori.App.ViewModels;
@@ -71,5 +70,12 @@ public partial class BoasVindasViewModel : ObservableObject
         OnPropertyChanged(nameof(PrimeiroSelecionado));
         OnPropertyChanged(nameof(SegundoSelecionado));
         OnPropertyChanged(nameof(TerceiroSelecionado));
+    }
+
+    // Navegar para o LoginPage
+    [RelayCommand]
+    private async Task ComecarAsync()
+    {
+        await Shell.Current.GoToAsync("login");
     }
 }

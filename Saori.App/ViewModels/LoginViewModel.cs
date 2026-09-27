@@ -8,18 +8,41 @@ public partial class LoginViewModel : ObservableObject
 {
     private readonly AuthService _authService;
     public LoginViewModel(AuthService authService) => _authService = authService;
+    public string IconeGoogle => "google_icon.png";
+    public string IconeApple => "apple_icon.png";
+    public string IconeFacebook => "facebook_icon.png";
 
     [ObservableProperty] private string email = string.Empty;
     [ObservableProperty] private string senha = string.Empty;
 
+    // Controle de visibilidade da senha
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IconeSenha))]
+    private bool mostrarSenha;
+
+    public string IconeSenha => MostrarSenha
+        ? "olho_aberto.png"
+        : "olho_fechado.png";
+
+    [RelayCommand]
+    private void AlternarSenha() => MostrarSenha = !MostrarSenha;
+
+    [RelayCommand]
+    private async Task VoltarAsync()
+    {
+        await Shell.Current.GoToAsync("..");
+    }
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TemErro))]
     private string mensagemErro = string.Empty;
+
     public bool TemErro => !string.IsNullOrEmpty(MensagemErro);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(PodeEnviar))]
     private bool carregando;
+
     public bool PodeEnviar => !Carregando;
 
     [RelayCommand]
@@ -37,11 +60,16 @@ public partial class LoginViewModel : ObservableObject
         var (sucesso, erro) = await _authService.LoginAsync(Email, Senha);
         Carregando = false;
 
-        if (!sucesso) { MensagemErro = erro ?? "Erro ao fazer login."; return; }
+        if (!sucesso)
+        {
+            MensagemErro = erro ?? "Erro ao fazer login.";
+            return;
+        }
 
         await Shell.Current.GoToAsync("//app/home");
-    } 
+    }
 
     [RelayCommand]
-    private async Task IrParaCadastroAsync() => await Shell.Current.GoToAsync("cadastro");
+    private async Task IrParaCadastroAsync() =>
+        await Shell.Current.GoToAsync("cadastro");
 }

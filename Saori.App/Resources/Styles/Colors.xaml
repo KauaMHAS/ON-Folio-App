@@ -7,7 +7,7 @@
 
     <Color x:Key="RoxoClaroFraco">#E0AAFF</Color>
     <Color x:Key="RoxoClaro">#C77DFF</Color>
-    <Color x:Key="PretoProfundo">#000000</Color>
+    <Color x:Key="CorDeFundo">#121212</Color>
     <Color x:Key="CinzaCampo">#1E1B26</Color>
     <Color x:Key="RoxoVibrante">#9D4EDD</Color>
     <Color x:Key="RoxoVibranteEscuro">#7B2CBF</Color>
