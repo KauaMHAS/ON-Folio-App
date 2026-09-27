@@ -53,10 +53,10 @@
 
                     <VerticalStackLayout Padding="22" Spacing="10" VerticalOptions="Center" HorizontalOptions="Start">
                         <Label Text="LIVROS CONECTAM PESSOAS" FontSize="11" FontAttributes="Bold"
-                               TextColor="#F5C400" CharacterSpacing="1.5" MaximumWidthRequest="150" LineBreakMode="WordWrap" />
+                               TextColor="{StaticResource RoxoClaro}" CharacterSpacing="1.5" MaximumWidthRequest="150" LineBreakMode="WordWrap" />
                         <Label Text="Dê um novo destino às suas histórias." FontSize="22" FontAttributes="Bold"
                                TextColor="White" MaximumWidthRequest="190" LineBreakMode="WordWrap" />
-                        <Border StrokeShape="RoundRectangle 24" BackgroundColor="#F5C400" Stroke="Transparent"
+                        <Border StrokeShape="RoundRectangle 24" BackgroundColor="{StaticResource RoxoClaro}" Stroke="Transparent"
                                 HeightRequest="46" Margin="0,6,0,0">
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding IrParaCadastroLivroCommand}" />
@@ -73,7 +73,7 @@
             </Border>
 
             <HorizontalStackLayout Spacing="6" HorizontalOptions="Center">
-                <BoxView WidthRequest="18" HeightRequest="6" CornerRadius="3" BackgroundColor="#F5C400" />
+                <BoxView WidthRequest="18" HeightRequest="6" CornerRadius="3" BackgroundColor="{StaticResource RoxoClaro}" />
                 <BoxView WidthRequest="6" HeightRequest="6" CornerRadius="3" BackgroundColor="#3A3A3A" />
                 <BoxView WidthRequest="6" HeightRequest="6" CornerRadius="3" BackgroundColor="#3A3A3A" />
             </HorizontalStackLayout>

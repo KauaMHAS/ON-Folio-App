@@ -123,7 +123,7 @@
             </Border>
 
             <Border StrokeShape="RoundRectangle 28"
-                    BackgroundColor="#F5C400"
+                    BackgroundColor="{StaticResource RoxoClaro}"
                     Stroke="Transparent"
                     HeightRequest="54"
                     Margin="0,4,0,18">
@@ -140,7 +140,7 @@
 
             <ActivityIndicator IsRunning="{Binding Carregando}"
                                IsVisible="{Binding Carregando}"
-                               Color="#F5C400"
+                               Color="{StaticResource RoxoClaro}"
                                Margin="0,0,0,8" />
 
             <Label Text="{Binding MensagemErro}"
@@ -152,7 +152,7 @@
 
             <HorizontalStackLayout Spacing="8" Margin="0,0,0,22">
                 <CheckBox IsChecked="{Binding AceitaTermos}"
-                          Color="#F5C400"
+                          Color="{StaticResource RoxoClaro}"
                           WidthRequest="22"
                           HeightRequest="22" />
                 <Label Text="Remember me"
@@ -198,7 +198,7 @@
 
             <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
                 <Label Text="Don't have an account?" FontSize="13" TextColor="#8B8B8B" />
-                <Label Text="Login" FontSize="13" FontAttributes="Bold" TextColor="#F5C400">
+                <Label Text="Login" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource RoxoClaro}">
                     <Label.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding VoltarParaLoginCommand}" />
                     </Label.GestureRecognizers>
