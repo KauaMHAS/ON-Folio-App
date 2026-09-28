@@ -7,10 +7,14 @@
     x:Class="Saori.App.AppShell"
 
     Shell.NavBarIsVisible="False"
-    Shell.TabBarBackgroundColor="#0D0D0D"
+
+    Shell.BackgroundColor="{StaticResource CorDeFundo}"
+    Shell.ForegroundColor="White"
+
+    Shell.TabBarBackgroundColor="#161218"
     Shell.TabBarForegroundColor="{StaticResource RoxoClaro}"
     Shell.TabBarTitleColor="{StaticResource RoxoClaro}"
-    Shell.TabBarUnselectedColor="#777777">
+    Shell.TabBarUnselectedColor="#77727C">
 
 
     <!-- ================================= -->
@@ -74,12 +78,11 @@
             ContentTemplate="{DataTemplate views:PerfilPage}"
             Route="perfil" />
 
-
     </TabBar>
 
 
     <!-- ================================= -->
-    <!-- ESTILO -->
+    <!-- ESTILOS DO SHELL -->
     <!-- ================================= -->
 
     <Shell.Resources>
@@ -106,9 +109,11 @@
                     Property="Shell.NavBarHasShadow"
                     Value="False" />
 
+                <!-- TAB BAR -->
+
                 <Setter
                     Property="Shell.TabBarBackgroundColor"
-                    Value="#0D0D0D" />
+                    Value="#161218" />
 
                 <Setter
                     Property="Shell.TabBarForegroundColor"
@@ -120,7 +125,7 @@
 
                 <Setter
                     Property="Shell.TabBarUnselectedColor"
-                    Value="#777777" />
+                    Value="#77727C" />
 
             </Style>
 

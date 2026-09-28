@@ -44,6 +44,6 @@ public partial class PerfilViewModel : ObservableObject
     private async Task LogoutAsync()
     {
         _authService.Logout();
-        await Shell.Current.GoToAsync("//boasvindas");
+        await Shell.Current.GoToAsync("boas-vindas");
     }
 }

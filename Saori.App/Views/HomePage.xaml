@@ -112,49 +112,20 @@
             </Grid>
 
 
-
-            <!-- ================================================= -->
-            <!-- HERO CARD -->
-            <!-- ================================================= -->
-
             <Border
                 HeightRequest="235"
+                BackgroundColor="#171717"
                 Stroke="#3B2B47"
                 StrokeThickness="1"
-                Padding="0">
+                Padding="0">    
 
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="22"/>
                 </Border.StrokeShape>
 
-
-                <Border.Background>
-
-                    <LinearGradientBrush
-                        StartPoint="0,0"
-                        EndPoint="1,1">
-
-                        <GradientStop
-                            Color="#191919"
-                            Offset="0"/>
-
-                        <GradientStop
-                            Color="#19171B"
-                            Offset="0.58"/>
-
-                        <GradientStop
-                            Color="#211729"
-                            Offset="1"/>
-
-                    </LinearGradientBrush>
-
-                </Border.Background>
-
-
                 <Grid
-                    ColumnDefinitions="1.45*,0.75*"
+                    ColumnDefinitions="1.4*,0.8*"
                     IsClippedToBounds="True">
-
 
                     <!-- ========================================= -->
                     <!-- TEXTO -->
@@ -167,108 +138,100 @@
                         Spacing="12"
                         ZIndex="2">
 
-
                         <!-- Título -->
                         <VerticalStackLayout Spacing="-5">
 
                             <Label
-                                Text="Dê um novo"
-                                FontSize="24"
-                                FontAttributes="Bold"
-                                TextColor="White"/>
+                    Text="Dê um novo"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="White"/>
 
                             <Label
-                                Text="destino às"
-                                FontSize="24"
-                                FontAttributes="Bold"
-                                TextColor="White"/>
+                    Text="destino às"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="White"/>
 
                             <Label
-                                Text="suas histórias."
-                                FontSize="24"
-                                FontAttributes="Bold"
-                                TextColor="{StaticResource RoxoClaro}"/>
+                    Text="suas histórias."
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource RoxoClaro}"/>
 
                         </VerticalStackLayout>
 
-
                         <!-- Descrição -->
                         <Label
-                            Text="Cadastre livros, encontre trocas e faça suas histórias irem mais longe."
-                            FontSize="12.5"
-                            TextColor="#A2A2A2"
-                            MaximumWidthRequest="205"
-                            LineBreakMode="WordWrap"/>
-
+                Text="Cadastre livros, encontre trocas e faça suas histórias irem mais longe."
+                FontSize="12.5"
+                TextColor="#A2A2A2"
+                MaximumWidthRequest="205"
+                LineBreakMode="WordWrap"/>
 
                         <!-- Botão -->
                         <Border
-                            Margin="0,2,0,0"
-                            WidthRequest="170"
-                            HeightRequest="43"
-                            HorizontalOptions="Start"
-                            BackgroundColor="{StaticResource RoxoClaro}"
-                            Stroke="Transparent">
+                Margin="0,2,0,0"
+                WidthRequest="170"
+                HeightRequest="43"
+                HorizontalOptions="Start"
+                BackgroundColor="{StaticResource RoxoClaro}"
+                Stroke="Transparent">
 
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="22"/>
                             </Border.StrokeShape>
 
                             <Border.GestureRecognizers>
-
                                 <TapGestureRecognizer
-                                    Command="{Binding IrParaCadastroLivroCommand}"/>
-
+                        Command="{Binding IrParaCadastroLivroCommand}"/>
                             </Border.GestureRecognizers>
 
-
-                            <Grid
-                                Padding="18,0"
-                                ColumnDefinitions="*,Auto">
-
-                                <Label
-                                    Text="Cadastrar livro"
-                                    FontSize="13.5"
-                                    FontAttributes="Bold"
-                                    TextColor="#111111"
-                                    VerticalOptions="Center"/>
+                            <HorizontalStackLayout
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Spacing="14">
 
                                 <Label
-                                    Grid.Column="1"
-                                    Text="→"
-                                    FontSize="17"
-                                    FontAttributes="Bold"
-                                    TextColor="#111111"
-                                    VerticalOptions="Center"/>
+                        Text="Cadastrar livro"
+                        FontSize="13.5"
+                        FontAttributes="Bold"
+                        TextColor="#111111"
+                        VerticalTextAlignment="Center"/>
 
-                            </Grid>
+                                <Label
+                        Text="→"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#111111"
+                        VerticalTextAlignment="Center"
+                        TranslationY="-1"/>
+
+                            </HorizontalStackLayout>
 
                         </Border>
 
                     </VerticalStackLayout>
-
-
 
                     <!-- ========================================= -->
                     <!-- PNG DOS LIVROS -->
                     <!-- ========================================= -->
 
                     <Image
-                        Grid.Column="1"
-                        Source="{Binding ImagemLivros}"
-                        Aspect="AspectFit"
-                        WidthRequest="165"
-                        HeightRequest="215"
-                        HorizontalOptions="End"
-                        VerticalOptions="End"
-                        TranslationX="13"
-                        TranslationY="10"
-                        ZIndex="1"/>
+            Grid.Column="1"
+            Source="{Binding ImagemLivros}"
+            Aspect="AspectFit"
+            WidthRequest="225"
+            HeightRequest="245"
+            HorizontalOptions="End"
+            VerticalOptions="End"
+            TranslationX="28"
+            TranslationY="12"
+            ZIndex="1"/>
 
                 </Grid>
 
             </Border>
-
 
 
             <!-- ================================================= -->
