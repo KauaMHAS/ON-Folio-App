@@ -50,6 +50,13 @@ namespace Saori.App
             builder.Services.AddSingleton<TrocaService>();
             builder.Services.AddSingleton<ChatService>();
             builder.Services.AddSingleton<DescobrirService>();
+            builder.Services.AddSingleton<PreferenciasService>();
+            builder.Services.AddTransient<ConfiguracoesViewModel>();
+            builder.Services.AddTransient<ConfiguracoesPage>();
+            builder.Services.AddTransient<AlterarSenhaViewModel>();
+            builder.Services.AddTransient<AlterarSenhaPage>();
+            builder.Services.AddTransient<PreferenciasLiterariasViewModel>();
+            builder.Services.AddTransient<PreferenciasLiterariasPage>();
             builder.Services.AddTransient<PerfilPublicoViewModel>();
             builder.Services.AddTransient<PerfilPublicoPage>();
             builder.Services.AddTransient<BoasVindasPage>();

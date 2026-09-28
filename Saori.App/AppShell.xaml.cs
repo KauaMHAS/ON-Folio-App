@@ -20,6 +20,9 @@ namespace Saori.App
             Routing.RegisterRoute("livros", typeof(LivrosPage));
             Routing.RegisterRoute("perfil-publico", typeof(PerfilPublicoPage));
             Routing.RegisterRoute("boas-vindas", typeof(BoasVindasPage));
+            Routing.RegisterRoute("configuracoes", typeof(ConfiguracoesPage));
+            Routing.RegisterRoute("alterar-senha", typeof(AlterarSenhaPage));
+            Routing.RegisterRoute("preferencias-literarias", typeof(PreferenciasLiterariasPage));
         }
     }
 }

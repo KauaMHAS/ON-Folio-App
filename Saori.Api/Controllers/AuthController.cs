@@ -1,12 +1,13 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
 using Saori.Api.DTOs;
 using Saori.Domain.Entities;
 using Saori.Infrastructure.Data;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
 
 namespace Saori.Api.Controllers;
 
@@ -99,5 +100,24 @@ public class AuthController : ControllerBase
                 Email = leitor.Email
             }
         });
+    }
+
+    [Authorize]
+    [HttpPost("alterar-senha")]
+    public async Task<IActionResult> AlterarSenha(AlterarSenhaRequestDto dto)
+    {
+        var meuId = int.Parse(User.FindFirstValue(System.Security.Claims.ClaimTypes.NameIdentifier)!);
+        var leitor = await _db.Leitores.FindAsync(meuId);
+        if (leitor is null) return NotFound();
+
+        if (!BCrypt.Net.BCrypt.Verify(dto.SenhaAtual, leitor.Senha))
+            return BadRequest(new { erro = "Senha atual incorreta." });
+
+        if (dto.NovaSenha.Length < 6)
+            return BadRequest(new { erro = "A nova senha deve ter no mínimo 6 caracteres." });
+
+        leitor.Senha = BCrypt.Net.BCrypt.HashPassword(dto.NovaSenha);
+        await _db.SaveChangesAsync();
+        return NoContent();
     }
 }

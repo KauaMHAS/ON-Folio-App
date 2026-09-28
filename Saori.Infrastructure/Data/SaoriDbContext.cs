@@ -31,6 +31,11 @@ namespace Saori.Infrastructure.Data
 
         public DbSet<Curtida> Curtidas => Set<Curtida>();
 
+        public DbSet<PreferenciaGenero> PreferenciaGeneros => Set<PreferenciaGenero>();
+        public DbSet<PreferenciaAutor> PreferenciaAutores => Set<PreferenciaAutor>();
+        public DbSet<PreferenciaIdioma> PreferenciaIdiomas => Set<PreferenciaIdioma>();
+        public DbSet<Bloqueio> Bloqueios => Set<Bloqueio>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             // ===== Nomes de tabela (batem com o script SQL, tudo minúsculo) =====
@@ -156,6 +161,40 @@ namespace Saori.Infrastructure.Data
                 .HasForeignKey(c => c.LivroId).OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Curtida>().HasIndex(c => new { c.LeitorId, c.LivroId }).IsUnique();
+
+
+            //configurações 
+            modelBuilder.Entity<Leitor>().Property(l => l.FaixaEtariaPreferida).HasColumnName("faixa_etaria_preferida");
+            modelBuilder.Entity<Livro>().Property(l => l.Idioma).HasColumnName("idioma");
+            modelBuilder.Entity<Livro>().Property(l => l.FaixaEtaria).HasColumnName("faixa_etaria");
+
+            modelBuilder.Entity<PreferenciaGenero>().ToTable("preferencia_genero");
+            modelBuilder.Entity<PreferenciaGenero>().HasKey(p => p.IdPreferenciaGenero);
+            modelBuilder.Entity<PreferenciaGenero>().Property(p => p.IdPreferenciaGenero).HasColumnName("id_preferencia_genero");
+            modelBuilder.Entity<PreferenciaGenero>().Property(p => p.LeitorId).HasColumnName("id_leitor");
+            modelBuilder.Entity<PreferenciaGenero>().HasOne(p => p.Leitor).WithMany(l => l.PreferenciaGeneros)
+                .HasForeignKey(p => p.LeitorId).OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<PreferenciaAutor>().ToTable("preferencia_autor");
+            modelBuilder.Entity<PreferenciaAutor>().HasKey(p => p.IdPreferenciaAutor);
+            modelBuilder.Entity<PreferenciaAutor>().Property(p => p.IdPreferenciaAutor).HasColumnName("id_preferencia_autor");
+            modelBuilder.Entity<PreferenciaAutor>().Property(p => p.LeitorId).HasColumnName("id_leitor");
+            modelBuilder.Entity<PreferenciaAutor>().HasOne(p => p.Leitor).WithMany(l => l.PreferenciaAutores)
+                .HasForeignKey(p => p.LeitorId).OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<PreferenciaIdioma>().ToTable("preferencia_idioma");
+            modelBuilder.Entity<PreferenciaIdioma>().HasKey(p => p.IdPreferenciaIdioma);
+            modelBuilder.Entity<PreferenciaIdioma>().Property(p => p.IdPreferenciaIdioma).HasColumnName("id_preferencia_idioma");
+            modelBuilder.Entity<PreferenciaIdioma>().Property(p => p.LeitorId).HasColumnName("id_leitor");
+            modelBuilder.Entity<PreferenciaIdioma>().HasOne(p => p.Leitor).WithMany(l => l.PreferenciaIdiomas)
+                .HasForeignKey(p => p.LeitorId).OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Bloqueio>().ToTable("bloqueio");
+            modelBuilder.Entity<Bloqueio>().HasKey(b => b.IdBloqueio);
+            modelBuilder.Entity<Bloqueio>().Property(b => b.IdBloqueio).HasColumnName("id_bloqueio");
+            modelBuilder.Entity<Bloqueio>().Property(b => b.LeitorId).HasColumnName("id_leitor");
+            modelBuilder.Entity<Bloqueio>().HasOne(b => b.Leitor).WithMany(l => l.Bloqueios)
+                .HasForeignKey(b => b.LeitorId).OnDelete(DeleteBehavior.Cascade);
 
 
 

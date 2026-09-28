@@ -2,70 +2,171 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Saori.App.ViewModels"
+             xmlns:models="clr-namespace:Saori.App.Models"
              x:Class="Saori.App.Views.PerfilPage"
              x:DataType="vm:PerfilViewModel"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="White">
-    <Grid RowDefinitions="Auto,*">
+             BackgroundColor="{StaticResource CorDeFundo}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,55,24,30" Spacing="20">
 
-        <Grid Grid.Row="0" Padding="20,15" HeightRequest="65" ColumnDefinitions="*,Auto">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#4A1A7A" Offset="0.0" />
-                    <GradientStop Color="#2E0D52" Offset="1.0" />
-                </LinearGradientBrush>
-            </Grid.Background>
-            <Label Grid.Column="0" Text="Editar Perfil" TextColor="White" FontSize="21" FontAttributes="Bold" VerticalOptions="Center" />
-            <Border Grid.Column="1" StrokeShape="RoundRectangle 16" BackgroundColor="#3B1265" Padding="14,8" VerticalOptions="Center">
-                <Label Text="SALVAR" TextColor="White" FontAttributes="Bold" FontSize="12">
+            <!-- Cabeçalho -->
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Grid.Column="1" Text="⚙" FontSize="22" TextColor="White" VerticalOptions="Start">
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding SalvarCommand}" />
+                        <TapGestureRecognizer Command="{Binding IrParaEditarPerfilCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                <Grid Grid.Column="0">
+                    <Border StrokeShape="RoundRectangle 34" WidthRequest="68" HeightRequest="68"
+                            BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent">
+                        <Image Source="{Binding FotoUrl}" Aspect="AspectFill" />
+                    </Border>
+                    <Border StrokeShape="RoundRectangle 12" WidthRequest="24" HeightRequest="24"
+                            BackgroundColor="{StaticResource RoxoVibrante}" Stroke="{StaticResource CorDeFundo}"
+                            StrokeThickness="2" HorizontalOptions="End" VerticalOptions="End">
+                        <Label Text="✎" FontSize="11" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding IrParaEditarPerfilCommand}" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                    <Label Text="{Binding Nome}" FontSize="20" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="{Binding Usuario}" FontSize="12.5" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="{Binding Bio}" FontSize="13.5" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+
+            <!-- Estatísticas -->
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                <Border Grid.Column="0" StrokeShape="RoundRectangle 14" BackgroundColor="{StaticResource CinzaCampo}"
+                        Stroke="Transparent" Padding="10">
+                    <VerticalStackLayout Spacing="6">
+                        <Border StrokeShape="RoundRectangle 8" WidthRequest="28" HeightRequest="28"
+                                BackgroundColor="#264C8DFF" Stroke="Transparent">
+                            <Label Text="📘" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label Text="{Binding TotalLivros}" FontSize="17" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="Livros" FontSize="10.5" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" StrokeShape="RoundRectangle 14" BackgroundColor="{StaticResource CinzaCampo}"
+                        Stroke="Transparent" Padding="10">
+                    <VerticalStackLayout Spacing="6">
+                        <Border StrokeShape="RoundRectangle 8" WidthRequest="28" HeightRequest="28"
+                                BackgroundColor="#26FF8A3D" Stroke="Transparent">
+                            <Label Text="🔄" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label Text="{Binding TotalTrocas}" FontSize="17" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="Trocas" FontSize="10.5" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="2" StrokeShape="RoundRectangle 14" BackgroundColor="{StaticResource CinzaCampo}"
+                        Stroke="Transparent" Padding="10">
+                    <VerticalStackLayout Spacing="6">
+                        <Border StrokeShape="RoundRectangle 8" WidthRequest="28" HeightRequest="28"
+                                BackgroundColor="#26F5C542" Stroke="Transparent">
+                            <Label Text="⭐" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label Text="{Binding TotalWishlist}" FontSize="17" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="Na wishlist" FontSize="10.5" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="3" StrokeShape="RoundRectangle 14" BackgroundColor="{StaticResource CinzaCampo}"
+                        Stroke="Transparent" Padding="10">
+                    <VerticalStackLayout Spacing="6">
+                        <Border StrokeShape="RoundRectangle 8" WidthRequest="28" HeightRequest="28"
+                                BackgroundColor="#26FF5C7A" Stroke="Transparent">
+                            <Label Text="🏆" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label Text="{Binding Pontos}" FontSize="17" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="Pontos" FontSize="10.5" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Meus livros para troca -->
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0" Text="Meus livros para troca" FontSize="15.5" FontAttributes="Bold" TextColor="White" />
+                <Label Grid.Column="1" Text="Ver todos  →" FontSize="12" TextColor="{StaticResource RoxoVibrante}"
+                       FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding IrParaLivrosCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+
+            <CollectionView ItemsSource="{Binding MeusLivros}" HeightRequest="170" ItemsLayout="HorizontalList">
+                <CollectionView.EmptyView>
+                    <Label Text="Você ainda não cadastrou livros." FontSize="12.5"
+                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:LivroDto">
+                        <VerticalStackLayout WidthRequest="108" Margin="0,0,12,0" Spacing="4">
+                            <Border StrokeShape="RoundRectangle 12" HeightRequest="130" Stroke="Transparent">
+                                <Border.Shadow>
+                                    <Shadow Brush="Black" Opacity="0.4" Radius="8" Offset="0,4" />
+                                </Border.Shadow>
+                                <Image Source="{Binding FotosUrls[0]}" Aspect="AspectFill" />
+                            </Border>
+                            <Label Text="{Binding Titulo}" FontSize="11.5" FontAttributes="Bold" TextColor="White"
+                                   LineBreakMode="TailTruncation" />
+                            <Label Text="{Binding Autor}" FontSize="10" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                   LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Minha Wishlist -->
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0" Text="Minha Wishlist" FontSize="15.5" FontAttributes="Bold" TextColor="White" />
+                <Label Grid.Column="1" Text="Ver todos  →" FontSize="12" TextColor="{StaticResource RoxoVibrante}"
+                       FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding IrParaWishlistCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+
+            <CollectionView ItemsSource="{Binding MinhaWishlist}" HeightRequest="110" ItemsLayout="HorizontalList">
+                <CollectionView.EmptyView>
+                    <Label Text="Sua wishlist está vazia." FontSize="12.5"
+                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:InteresseDto">
+                        <Border StrokeShape="RoundRectangle 12" BackgroundColor="{StaticResource CinzaCampo}"
+                                Stroke="Transparent" WidthRequest="88" Margin="0,0,10,0" Padding="10">
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="4">
+                                <Label Text="📖" FontSize="18" HorizontalOptions="Center" />
+                                <Label Text="{Binding Titulo}" FontSize="10.5" FontAttributes="Bold" TextColor="White"
+                                       HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" MaxLines="2" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Border StrokeShape="RoundRectangle 12" BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
+                    Padding="12" IsVisible="{Binding TemWishlistExtra}">
+                <Label Text="{Binding WishlistExtra, StringFormat='+ {0} livros na sua wishlist'}"
+                       FontSize="12" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" HorizontalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding IrParaWishlistCommand}" />
                     </Label.GestureRecognizers>
                 </Label>
             </Border>
-        </Grid>
-
-        <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="24" Spacing="18">
-
-                <Border StrokeShape="RoundRectangle 58" WidthRequest="116" HeightRequest="116"
-                        BackgroundColor="{StaticResource Lavanda}" HorizontalOptions="Center" Margin="0,10,0,0"
-                        Stroke="White" StrokeThickness="3">
-                    <Border.Shadow>
-                        <Shadow Brush="Black" Opacity="0.15" Radius="14" Offset="0,6" />
-                    </Border.Shadow>
-                    <Image Source="{Binding FotoUrl}" Aspect="AspectFill" />
-                </Border>
-
-                <Border StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource FundoClaro}" Padding="16">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="🧑  Nome" FontSize="12" TextColor="{StaticResource TextoSecundario}" />
-                        <Entry Text="{Binding Nome}" TextColor="{StaticResource RoxoProfundo}" FontAttributes="Bold" BackgroundColor="Transparent" />
-                    </VerticalStackLayout>
-                </Border>
-
-                <Border StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource FundoClaro}" Padding="16">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="✉️  Email" FontSize="12" TextColor="{StaticResource TextoSecundario}" />
-                        <Label Text="{Binding Email}" TextColor="{StaticResource RoxoProfundo}" FontAttributes="Bold" />
-                    </VerticalStackLayout>
-                </Border>
-
-                <Border StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource FundoClaro}" Padding="16">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="📝  Bio" FontSize="12" TextColor="{StaticResource TextoSecundario}" />
-                        <Editor Text="{Binding Bio}" AutoSize="TextChanges" MaxLength="500"
-                                Placeholder="Conte um pouco sobre você e seus gostos literários..."
-                                BackgroundColor="Transparent" TextColor="{StaticResource RoxoProfundo}" />
-                    </VerticalStackLayout>
-                </Border>
-
-                <Label Text="{Binding MensagemStatus}" TextColor="{StaticResource RoxoPrimario}" FontSize="12.5" HorizontalOptions="Center" />
-                <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" Color="{StaticResource RoxoPrimario}" />
-
-                <Button Text="Sair" Command="{Binding LogoutCommand}" Style="{StaticResource BotaoContorno}"
-                        TextColor="{StaticResource VermelhoAcao}" BorderColor="{StaticResource VermelhoAcao}" Margin="0,20,0,0" />
-            </VerticalStackLayout>
-        </ScrollView>
-    </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

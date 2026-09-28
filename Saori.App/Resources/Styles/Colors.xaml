@@ -62,6 +62,12 @@
     <Color x:Key="OndaDecorativa">#B99AE8</Color>
     <Color x:Key="IconeContorno">#4A2470</Color>
 
+    <!-- cores adicionadas kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk talvez possa ser alteradas-->
+    <Color x:Key="AcentoAzul">#4C8DFF</Color>
+    <Color x:Key="AcentoLaranja">#FF8A3D</Color>
+    <Color x:Key="AcentoAmarelo">#F5C542</Color>
+    <Color x:Key="AcentoCoral">#FF5C7A</Color>
+
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
     <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>

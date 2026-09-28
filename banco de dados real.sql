@@ -210,6 +210,35 @@ CREATE TABLE curtida (
     CONSTRAINT uq_curtida UNIQUE (id_leitor, id_livro)
 );
 
+CREATE TABLE preferencia_genero (
+    id_preferencia_genero INT IDENTITY(1,1) PRIMARY KEY,
+    genero VARCHAR(50) NOT NULL,
+    id_leitor INT NOT NULL REFERENCES leitor(id_leitor) ON DELETE CASCADE
+);
+
+CREATE TABLE preferencia_autor (
+    id_preferencia_autor INT IDENTITY(1,1) PRIMARY KEY,
+    autor VARCHAR(150) NOT NULL,
+    id_leitor INT NOT NULL REFERENCES leitor(id_leitor) ON DELETE CASCADE
+);
+
+CREATE TABLE preferencia_idioma (
+    id_preferencia_idioma INT IDENTITY(1,1) PRIMARY KEY,
+    idioma VARCHAR(50) NOT NULL,
+    id_leitor INT NOT NULL REFERENCES leitor(id_leitor) ON DELETE CASCADE
+);
+
+CREATE TABLE bloqueio (
+    id_bloqueio INT IDENTITY(1,1) PRIMARY KEY,
+    titulo VARCHAR(255) NOT NULL,
+    autor VARCHAR(150) NULL,
+    id_leitor INT NOT NULL REFERENCES leitor(id_leitor) ON DELETE CASCADE
+);
+
+ALTER TABLE leitor ADD faixa_etaria_preferida VARCHAR(30) NULL;
+ALTER TABLE livro ADD idioma VARCHAR(50) NULL;
+ALTER TABLE livro ADD faixa_etaria VARCHAR(30) NULL;
+
    SELECT * FROM foto_livro ORDER BY id_livro, ordem;
 
 -- Insere os status manualmente (o "HasData" do EF só funciona com migrations,

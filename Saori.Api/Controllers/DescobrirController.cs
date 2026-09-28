@@ -22,19 +22,21 @@ public class DescobrirController : ControllerBase
 
     /// <summary>Retorna a pilha de livros para deslizar (os da wishlist vêm primeiro).</summary>
     [HttpGet("feed")]
+ 
     public async Task<IActionResult> Feed([FromQuery] int limite = 10)
     {
         var meuId = LeitorIdAtual;
 
-        var jaAvaliados = await _db.Curtidas
-            .Where(c => c.LeitorId == meuId)
-            .Select(c => c.LivroId)
-            .ToListAsync();
+        var jaAvaliados = await _db.Curtidas.Where(c => c.LeitorId == meuId).Select(c => c.LivroId).ToListAsync();
+        var meusInteresses = await _db.Interesses.Where(i => i.LeitorId == meuId).Select(i => i.Titulo.ToLower()).ToListAsync();
 
-        var meusInteresses = await _db.Interesses
-            .Where(i => i.LeitorId == meuId)
-            .Select(i => i.Titulo.ToLower())
-            .ToListAsync();
+        var generosPreferidos = await _db.PreferenciaGeneros.Where(p => p.LeitorId == meuId).Select(p => p.Genero.ToLower()).ToListAsync();
+        var autoresPreferidos = await _db.PreferenciaAutores.Where(p => p.LeitorId == meuId).Select(p => p.Autor.ToLower()).ToListAsync();
+        var idiomasPreferidos = await _db.PreferenciaIdiomas.Where(p => p.LeitorId == meuId).Select(p => p.Idioma.ToLower()).ToListAsync();
+        var meuLeitor = await _db.Leitores.FindAsync(meuId);
+        var faixaEtariaPreferida = meuLeitor?.FaixaEtariaPreferida?.ToLower();
+
+        var bloqueios = await _db.Bloqueios.Where(b => b.LeitorId == meuId).ToListAsync();
 
         var candidatos = await _db.Livros
             .Include(l => l.Fotos)
@@ -45,24 +47,44 @@ public class DescobrirController : ControllerBase
                         && !jaAvaliados.Contains(l.IdLivro))
             .ToListAsync();
 
-        var cards = candidatos
-            .Select(l => new CardLivroDto
-            {
-                IdLivro = l.IdLivro,
-                Titulo = l.Titulo,
-                Autor = l.Autor,
-                Genero = l.Genero,
-                Estado = l.Estado,
-                Descricao = l.Descricao,
-                FotosUrls = l.Fotos.OrderBy(f => f.Ordem).Select(f => UrlCompleta(f.Url)).ToList(),
-                DonoId = l.ListaDesejos.LeitorId,
-                DonoNome = l.ListaDesejos.Leitor.Nome,
-                EstaNaMinhaWishlist = meusInteresses.Contains(l.Titulo.ToLower())
-            })
-            // Livros que você procura aparecem primeiro na pilha
-            .OrderByDescending(c => c.EstaNaMinhaWishlist)
-            .ThenBy(_ => Guid.NewGuid())
+        // Filtro rígido: remove livros bloqueados (título ou autor combinando)
+        candidatos = candidatos.Where(l => !bloqueios.Any(b =>
+            string.Equals(b.Titulo, l.Titulo, StringComparison.OrdinalIgnoreCase) ||
+            (b.Autor is not null && string.Equals(b.Autor, l.Autor, StringComparison.OrdinalIgnoreCase))
+        )).ToList();
+
+        // Pontuação: cada atributo que bate soma 1 ponto — sem preferências, todos ficam com 0
+        // (ordem final cai no aleatório, igual ao comportamento "tipo Tinder" que você pediu)
+        var pontuados = candidatos.Select(l =>
+        {
+            int pontos = 0;
+            if (meusInteresses.Contains(l.Titulo.ToLower())) pontos += 3; // wishlist pesa mais
+            if (generosPreferidos.Contains(l.Genero?.ToLower() ?? "")) pontos += 1;
+            if (autoresPreferidos.Contains(l.Autor?.ToLower() ?? "")) pontos += 1;
+            if (l.Idioma is not null && idiomasPreferidos.Contains(l.Idioma.ToLower())) pontos += 1;
+            if (faixaEtariaPreferida is not null && faixaEtariaPreferida != "todas"
+                && l.FaixaEtaria is not null && l.FaixaEtaria.ToLower() == faixaEtariaPreferida) pontos += 1;
+
+            return (Livro: l, Pontos: pontos);
+        }).ToList();
+
+        var cards = pontuados
+            .OrderByDescending(p => p.Pontos)
+            .ThenBy(_ => Guid.NewGuid()) // dentro do mesmo score, ordem aleatória
             .Take(limite)
+            .Select(p => new CardLivroDto
+            {
+                IdLivro = p.Livro.IdLivro,
+                Titulo = p.Livro.Titulo,
+                Autor = p.Livro.Autor,
+                Genero = p.Livro.Genero,
+                Estado = p.Livro.Estado,
+                Descricao = p.Livro.Descricao,
+                FotosUrls = p.Livro.Fotos.OrderBy(f => f.Ordem).Select(f => UrlCompleta(f.Url)).ToList(),
+                DonoId = p.Livro.ListaDesejos.LeitorId,
+                DonoNome = p.Livro.ListaDesejos.Leitor.Nome,
+                EstaNaMinhaWishlist = meusInteresses.Contains(p.Livro.Titulo.ToLower())
+            })
             .ToList();
 
         return Ok(cards);

@@ -14,6 +14,9 @@ namespace Saori.Domain.Entities
         public string Edicao { get; set; } = string.Empty;
         public string Genero { get; set; } = string.Empty;
 
+        public string? Idioma { get; set; }
+        public string? FaixaEtaria { get; set; }
+
         public ICollection<FotoLivro> Fotos { get; set; } = new List<FotoLivro>(); // ← trocou FotoUrl por isso
 
         public int ListaDesejosId { get; set; }

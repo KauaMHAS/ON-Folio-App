@@ -71,4 +71,21 @@ public class AuthService
             new AtualizarPerfilRequest { Nome = nome, Bio = bio });
         return resposta.IsSuccessStatusCode;
     }
+    public async Task<(bool sucesso, string? erro)> AlterarSenhaAsync(string senhaAtual, string novaSenha)
+    {
+        await AnexarTokenAsync();
+        var resposta = await _http.PostAsJsonAsync("api/auth/alterar-senha", new { senhaAtual, novaSenha });
+        if (resposta.IsSuccessStatusCode) return (true, null);
+
+        var erro = await resposta.Content.ReadFromJsonAsync<ErroResponse>();
+        return (false, erro?.Erro ?? "Não foi possível alterar a senha.");
+    }
+
+    public async Task<bool> ExcluirContaAsync()
+    {
+        await AnexarTokenAsync();
+        var resposta = await _http.DeleteAsync("api/leitores/conta");
+        return resposta.IsSuccessStatusCode;
+    }
+
 }

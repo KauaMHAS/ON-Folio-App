@@ -30,6 +30,11 @@ public partial class CadastroLivroViewModel : ObservableObject
     [ObservableProperty] private string genero = "Romance";
     [ObservableProperty] private string estado = "Usado";
 
+    [ObservableProperty] private string idioma = "Português";
+    [ObservableProperty] private string faixaEtaria = "Adulto";
+
+    public List<string> IdiomasDisponiveis { get; } = new() { "Português", "Inglês", "Espanhol", "Francês", "Alemão", "Italiano", "Japonês" };
+    public List<string> FaixasEtariasDisponiveis { get; } = new() { "Infantil", "Juvenil", "Adulto" };
     public List<string> GenerosDisponiveis { get; } = new()
     {
         "Romance", "Ficção Científica", "Fantasia", "Terror", "Suspense",

@@ -43,6 +43,8 @@ public class LivrosController : ControllerBase
             Autor = dto.Autor.Trim(),
             Genero = dto.Genero?.Trim() ?? string.Empty,
             Estado = dto.Estado?.Trim() ?? string.Empty,
+            Idioma = dto.Idioma,
+            FaixaEtaria = dto.FaixaEtaria,
             Status = string.Empty,
             StatusLivroId = "Disponivel",
             ListaDesejosId = listaDesejos.Id

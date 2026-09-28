@@ -103,4 +103,51 @@ public class LeitoresController : ControllerBase
             }).ToList()
         });
     }
+
+    [HttpDelete("conta")]
+    public async Task<IActionResult> ExcluirConta()
+    {
+        var meuId = LeitorIdAtual;
+
+        // Ordem importa: algumas FKs são "Restrict" (não apagam em cascata sozinhas),
+        // então limpamos manualmente antes de remover o Leitor.
+        var meusMatches = await _db.Matches.Where(m => m.LeitorAId == meuId || m.LeitorBId == meuId).ToListAsync();
+        var idsMatches = meusMatches.Select(m => m.IdMatch).ToList();
+
+        var mensagens = await _db.MensagensChat
+            .Where(msg => msg.LeitorRemetenteId == meuId || idsMatches.Contains(msg.MatchId))
+            .ToListAsync();
+        _db.MensagensChat.RemoveRange(mensagens);
+
+        _db.Matches.RemoveRange(meusMatches);
+
+        var curtidas = await _db.Curtidas.Where(c => c.LeitorId == meuId).ToListAsync();
+        _db.Curtidas.RemoveRange(curtidas);
+
+        var trocas = await _db.Trocas
+            .Include(t => t.Livros)
+            .Where(t => t.LeitorId == meuId || t.LeitorReceptorId == meuId)
+            .ToListAsync();
+        foreach (var troca in trocas)
+            foreach (var livro in troca.Livros) livro.TrocaId = null;
+        _db.Trocas.RemoveRange(trocas);
+        await _db.SaveChangesAsync();
+
+        var listaDesejos = await _db.ListasDesejos
+            .Include(ld => ld.Livros)
+            .FirstOrDefaultAsync(ld => ld.LeitorId == meuId);
+
+        if (listaDesejos is not null)
+        {
+            _db.Livros.RemoveRange(listaDesejos.Livros);
+            await _db.SaveChangesAsync();
+            _db.ListasDesejos.Remove(listaDesejos);
+        }
+
+        var leitor = await _db.Leitores.FindAsync(meuId);
+        if (leitor is not null) _db.Leitores.Remove(leitor);
+
+        await _db.SaveChangesAsync();
+        return NoContent();
+    }
 }
