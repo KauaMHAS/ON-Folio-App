@@ -1,36 +1,131 @@
-<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-       xmlns:views="clr-namespace:Saori.App.Views"
-       x:Class="Saori.App.AppShell">
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Shell
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Saori.App.Views"
+    x:Class="Saori.App.AppShell"
+
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarBackgroundColor="#0D0D0D"
+    Shell.TabBarForegroundColor="{StaticResource RoxoClaro}"
+    Shell.TabBarTitleColor="{StaticResource RoxoClaro}"
+    Shell.TabBarUnselectedColor="#777777">
 
 
-    <ShellContent Title="Boas-vindas" ContentTemplate="{DataTemplate views:BoasVindasPage}" Route="boasvindas" />
+    <!-- ================================= -->
+    <!-- TELAS FORA DA TABBAR -->
+    <!-- ================================= -->
 
-    <ShellContent Title="Login" ContentTemplate="{DataTemplate views:LoginPage}" Route="login" />
+    <ShellContent
+        Title="Boas-vindas"
+        ContentTemplate="{DataTemplate views:BoasVindasPage}"
+        Route="boas-vindas" />
+
+    <ShellContent
+        Title="Login"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Route="login" />
+
+
+    <!-- ================================= -->
+    <!-- BARRA INFERIOR -->
+    <!-- ================================= -->
 
     <TabBar Route="app">
-        <ShellContent Title="Início" Icon="🏠" ContentTemplate="{DataTemplate views:HomePage}" Route="home" />
-        <ShellContent Title="Match" Icon="♥" ContentTemplate="{DataTemplate views:DescobrirPage}" Route="descobrir" />
-        <ShellContent Title="Livros" Icon="📖" ContentTemplate="{DataTemplate views:LivrosPage}" Route="livros" />
-        <ShellContent Title="Trocas" Icon="🔁" ContentTemplate="{DataTemplate views:TrocasPage}" Route="trocas" />
-        <ShellContent Title="Perfil" Icon="👤" ContentTemplate="{DataTemplate views:PerfilPage}" Route="perfil" />
+
+
+        <!-- INÍCIO -->
+        <ShellContent
+            Title="Início"
+            Icon="icone_inicio.png"
+            ContentTemplate="{DataTemplate views:HomePage}"
+            Route="home" />
+
+
+        <!-- MATCH -->
+        <ShellContent
+            Title="Match"
+            Icon="icone_match_roxo.png"
+            ContentTemplate="{DataTemplate views:MatchPage}"
+            Route="match" />
+
+
+        <!-- LIVROS -->
+        <ShellContent
+            Title="Livros"
+            Icon="icone_livro_roxo.png"
+            ContentTemplate="{DataTemplate views:LivrosPage}"
+            Route="livros" />
+
+
+        <!-- TROCAS -->
+        <ShellContent
+            Title="Trocas"
+            Icon="icone_trocas_roxo.png"
+            ContentTemplate="{DataTemplate views:TrocasPage}"
+            Route="trocas" />
+
+
+        <!-- PERFIL -->
+        <ShellContent
+            Title="Perfil"
+            Icon="icone_perfil_roxo.png"
+            ContentTemplate="{DataTemplate views:PerfilPage}"
+            Route="perfil" />
+
+
     </TabBar>
 
+
+    <!-- ================================= -->
+    <!-- ESTILO -->
+    <!-- ================================= -->
+
     <Shell.Resources>
+
         <ResourceDictionary>
-            <Style TargetType="Page" ApplyToDerivedTypes="True">
-                <Setter Property="Shell.BackgroundColor" Value="#6A1B9A" />
-                <Setter Property="Shell.ForegroundColor" Value="White" />
-                <Setter Property="Shell.TitleColor" Value="White" />
-                <Setter Property="Shell.NavBarHasShadow" Value="True" />
-                <Setter Property="Shell.TabBarBackgroundColor" Value="Black" />
-                <Setter Property="Shell.TabBarForegroundColor" Value="#F5C400" />
-                <Setter Property="Shell.TabBarTitleColor" Value="#F5C400" />
-                <Setter Property="Shell.TabBarUnselectedColor" Value="#6B6B6B" />
+
+            <Style
+                TargetType="Page"
+                ApplyToDerivedTypes="True">
+
+                <Setter
+                    Property="Shell.BackgroundColor"
+                    Value="{StaticResource CorDeFundo}" />
+
+                <Setter
+                    Property="Shell.ForegroundColor"
+                    Value="White" />
+
+                <Setter
+                    Property="Shell.TitleColor"
+                    Value="White" />
+
+                <Setter
+                    Property="Shell.NavBarHasShadow"
+                    Value="False" />
+
+                <Setter
+                    Property="Shell.TabBarBackgroundColor"
+                    Value="#0D0D0D" />
+
+                <Setter
+                    Property="Shell.TabBarForegroundColor"
+                    Value="{StaticResource RoxoClaro}" />
+
+                <Setter
+                    Property="Shell.TabBarTitleColor"
+                    Value="{StaticResource RoxoClaro}" />
+
+                <Setter
+                    Property="Shell.TabBarUnselectedColor"
+                    Value="#777777" />
+
             </Style>
+
         </ResourceDictionary>
+
     </Shell.Resources>
-
-
 
 </Shell>

@@ -17,16 +17,47 @@ public partial class HomeViewModel : ObservableObject
         _livroService = livroService;
     }
 
-    [ObservableProperty] private string nome = "Leitor";
+    [ObservableProperty]
+    private string nome = "Leitor";
 
-    [ObservableProperty] private string? fotoUrl;
+    [ObservableProperty]
+    private string? fotoUrl;
+
+
+    // =========================
+    // IMAGENS DA HOME
+    // =========================
+
+    [ObservableProperty]
+    private string imagemLivros = "livros_roxos.png";
+
+    [ObservableProperty]
+    private string iconeMeusLivros = "icone_livros.png";
+
+    [ObservableProperty]
+    private string iconeWishlist = "icone_wishlist.png";
+
+    [ObservableProperty]
+    private string iconeMatch = "icone_match.png";
+
+    [ObservableProperty]
+    private string iconeTrocas = "icone_trocas.png";
+
+    [ObservableProperty]
+    private string iconePontosTroca = "icone_localizacao.png";
+
+    [ObservableProperty]
+    private string iconePerfil = "icone_perfil.png";
+
 
     public ObservableCollection<LivroDto> MeusLivros { get; } = new();
+
 
     [RelayCommand]
     private async Task CarregarAsync()
     {
         var perfil = await _authService.ObterPerfilAsync();
+
         if (perfil is not null)
         {
             Nome = perfil.Nome;
@@ -34,28 +65,39 @@ public partial class HomeViewModel : ObservableObject
         }
 
         var livros = await _livroService.ObterMeusLivrosAsync();
+
         MeusLivros.Clear();
-        foreach (var l in livros) MeusLivros.Add(l);
+
+        foreach (var l in livros)
+            MeusLivros.Add(l);
     }
 
-    [RelayCommand]
-    private async Task IrParaCadastroLivroAsync() => await Shell.Current.GoToAsync("cadastro-livro");
 
     [RelayCommand]
-    private async Task IrParaLivrosAsync() => await Shell.Current.GoToAsync("livros");
+    private async Task IrParaCadastroLivroAsync()
+        => await Shell.Current.GoToAsync("cadastro-livro");
 
     [RelayCommand]
-    private async Task IrParaWishlistAsync() => await Shell.Current.GoToAsync("wishlist");
+    private async Task IrParaLivrosAsync()
+        => await Shell.Current.GoToAsync("livros");
 
     [RelayCommand]
-    private async Task IrParaMatchAsync() => await Shell.Current.GoToAsync("match");
+    private async Task IrParaWishlistAsync()
+        => await Shell.Current.GoToAsync("wishlist");
 
     [RelayCommand]
-    private async Task IrParaTrocasAsync() => await Shell.Current.GoToAsync("trocas");
+    private async Task IrParaMatchAsync()
+        => await Shell.Current.GoToAsync("match");
 
     [RelayCommand]
-    private async Task IrParaPontosTrocaAsync() => await Shell.Current.GoToAsync("pontos-troca");
+    private async Task IrParaTrocasAsync()
+        => await Shell.Current.GoToAsync("trocas");
 
     [RelayCommand]
-    private async Task IrParaPerfilAsync() => await Shell.Current.GoToAsync("perfil");
+    private async Task IrParaPontosTrocaAsync()
+        => await Shell.Current.GoToAsync("pontos-troca");
+
+    [RelayCommand]
+    private async Task IrParaPerfilAsync()
+        => await Shell.Current.GoToAsync("perfil");
 }
