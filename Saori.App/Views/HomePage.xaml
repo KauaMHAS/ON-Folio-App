@@ -66,11 +66,6 @@
                             FontAttributes="Bold"
                             TextColor="White"/>
 
-                        <Label
-                            Text="👋"
-                            FontSize="17"
-                            VerticalOptions="Center"/>
-
                     </HorizontalStackLayout>
 
                 </VerticalStackLayout>
@@ -90,9 +85,11 @@
                             <RoundRectangle CornerRadius="22"/>
                         </Border.StrokeShape>
 
-                        <Label
-                            Text="🔔"
-                            FontSize="18"
+                        <Image
+                            Source="{Binding IconeNotificacao}"
+                            WidthRequest="21"
+                            HeightRequest="21"
+                            Aspect="AspectFit"
                             HorizontalOptions="Center"
                             VerticalOptions="Center"/>
 
@@ -112,74 +109,99 @@
             </Grid>
 
 
+            <!-- ================================================= -->
+            <!-- HERO / BANNER -->
+            <!-- ================================================= -->
+
             <Border
-                HeightRequest="235"
-                BackgroundColor="#171717"
-                Stroke="#3B2B47"
-                StrokeThickness="1"
-                Padding="0">    
+    HeightRequest="220"
+    BackgroundColor="#171717"
+    Stroke="#3A3A3A"
+    StrokeThickness="1"
+    Padding="0">
 
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="22"/>
                 </Border.StrokeShape>
 
-                <Grid
-                    ColumnDefinitions="1.4*,0.8*"
-                    IsClippedToBounds="True">
+                <Grid IsClippedToBounds="True">
 
-                    <!-- ========================================= -->
-                    <!-- TEXTO -->
-                    <!-- ========================================= -->
+                    <!-- ================================================= -->
+                    <!-- PNG DOS LIVROS -->
+                    <!-- ================================================= -->
+
+                    <Image
+            Source="{Binding ImagemLivros}"
+            WidthRequest="145"
+            HeightRequest="190"
+            Aspect="AspectFit"
+            HorizontalOptions="End"
+            VerticalOptions="End"
+            TranslationX="-1"
+            TranslationY="0"
+            ZIndex="0"/>
+
+
+                    <!-- ================================================= -->
+                    <!-- CONTEÚDO -->
+                    <!-- ================================================= -->
 
                     <VerticalStackLayout
-                        Grid.Column="0"
-                        Padding="22,20,0,20"
-                        VerticalOptions="Center"
-                        Spacing="12"
-                        ZIndex="2">
+            Margin="22,18,0,0"
+            WidthRequest="215"
+            HorizontalOptions="Start"
+            VerticalOptions="Start"
+            Spacing="9"
+            ZIndex="1">
 
-                        <!-- Título -->
-                        <VerticalStackLayout Spacing="-5">
+                        <!-- TÍTULO -->
+
+                        <VerticalStackLayout Spacing="-4">
 
                             <Label
                     Text="Dê um novo"
-                    FontSize="24"
+                    FontSize="22"
                     FontAttributes="Bold"
                     TextColor="White"/>
 
                             <Label
                     Text="destino às"
-                    FontSize="24"
+                    FontSize="22"
                     FontAttributes="Bold"
                     TextColor="White"/>
 
                             <Label
                     Text="suas histórias."
-                    FontSize="24"
+                    FontSize="22"
                     FontAttributes="Bold"
                     TextColor="{StaticResource RoxoClaro}"/>
 
                         </VerticalStackLayout>
 
-                        <!-- Descrição -->
-                        <Label
-                Text="Cadastre livros, encontre trocas e faça suas histórias irem mais longe."
-                FontSize="12.5"
-                TextColor="#A2A2A2"
-                MaximumWidthRequest="205"
-                LineBreakMode="WordWrap"/>
 
-                        <!-- Botão -->
+                        <!-- DESCRIÇÃO -->
+
+                        <Label
+                Text="Cadastre livros, troque e descubra novas histórias."
+                FontSize="12"
+                TextColor="#AAAAAA"
+                WidthRequest="190"
+                LineBreakMode="WordWrap"
+                TranslationX="-8"/>
+
+
+                        <!-- BOTÃO -->
+
                         <Border
-                Margin="0,2,0,0"
-                WidthRequest="170"
+                Margin="0,4,0,0"
+                WidthRequest="125"
                 HeightRequest="43"
                 HorizontalOptions="Start"
                 BackgroundColor="{StaticResource RoxoClaro}"
                 Stroke="Transparent">
 
                             <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="22"/>
+                                <RoundRectangle CornerRadius="20"/>
                             </Border.StrokeShape>
 
                             <Border.GestureRecognizers>
@@ -187,47 +209,23 @@
                         Command="{Binding IrParaCadastroLivroCommand}"/>
                             </Border.GestureRecognizers>
 
-                            <HorizontalStackLayout
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center"
-                    Spacing="14">
+                            <Grid
+                    Padding="16,0"
+                    ColumnDefinitions="*,Auto">
 
                                 <Label
+                        Grid.Column="0"
                         Text="Cadastrar livro"
-                        FontSize="13.5"
+                        FontSize="13"
                         FontAttributes="Bold"
                         TextColor="#111111"
-                        VerticalTextAlignment="Center"/>
+                        VerticalOptions="Center"/>
 
-                                <Label
-                        Text="→"
-                        FontSize="17"
-                        FontAttributes="Bold"
-                        TextColor="#111111"
-                        VerticalTextAlignment="Center"
-                        TranslationY="-1"/>
-
-                            </HorizontalStackLayout>
+                            </Grid>
 
                         </Border>
 
                     </VerticalStackLayout>
-
-                    <!-- ========================================= -->
-                    <!-- PNG DOS LIVROS -->
-                    <!-- ========================================= -->
-
-                    <Image
-            Grid.Column="1"
-            Source="{Binding ImagemLivros}"
-            Aspect="AspectFit"
-            WidthRequest="225"
-            HeightRequest="245"
-            HorizontalOptions="End"
-            VerticalOptions="End"
-            TranslationX="28"
-            TranslationY="12"
-            ZIndex="1"/>
 
                 </Grid>
 
@@ -238,20 +236,32 @@
             <!-- ACESSO RÁPIDO -->
             <!-- ================================================= -->
 
-            <Label
-                Text="Acesso rápido"
-                FontSize="18"
-                FontAttributes="Bold"
-                TextColor="White"
-                Margin="0,3,0,-4"/>
+            <Grid
+    ColumnDefinitions="*,Auto"
+    Margin="0,3,0,-2">
+
+                <Label
+        Grid.Column="0"
+        Text="Acesso rápido"
+        FontSize="18"
+        FontAttributes="Bold"
+        TextColor="White"/>
+
+                <Label
+        Grid.Column="1"
+        Text="Ver tudo"
+        FontSize="13"
+        TextColor="{StaticResource RoxoClaro}"
+        VerticalOptions="Center"/>
+
+            </Grid>
 
 
             <Grid
-                ColumnDefinitions="*,*"
-                RowDefinitions="Auto,Auto,Auto"
-                ColumnSpacing="12"
-                RowSpacing="12">
-
+    ColumnDefinitions="*,*"
+    RowDefinitions="Auto,Auto,Auto"
+    ColumnSpacing="12"
+    RowSpacing="12">
 
 
                 <!-- ================================================= -->
@@ -259,71 +269,68 @@
                 <!-- ================================================= -->
 
                 <Border
-                    Grid.Row="0"
-                    Grid.Column="0"
-                    HeightRequest="112"
-                    Padding="15"
-                    BackgroundColor="#1A1A1A"
-                    Stroke="#242424"
-                    StrokeThickness="1">
+        Grid.Row="0"
+        Grid.Column="0"
+        HeightRequest="112"
+        Padding="11,12"
+        BackgroundColor="#1A1A1A"
+        Stroke="#252525"
+        StrokeThickness="1">
 
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="17"/>
+                        <RoundRectangle CornerRadius="18"/>
                     </Border.StrokeShape>
 
                     <Border.GestureRecognizers>
-
                         <TapGestureRecognizer
-                            Command="{Binding IrParaLivrosCommand}"/>
-
+                Command="{Binding IrParaLivrosCommand}"/>
                     </Border.GestureRecognizers>
 
-
                     <Grid
-                        RowDefinitions="Auto,*"
-                        ColumnDefinitions="*,Auto">
-
+            ColumnDefinitions="48,*,12"
+            ColumnSpacing="8">
 
                         <Image
-                            Source="{Binding IconeMeusLivros}"
-                            WidthRequest="26"
-                            HeightRequest="26"
-                            Aspect="AspectFit"
-                            HorizontalOptions="Start"
-                            VerticalOptions="Start"/>
-
-
-                        <Label
-                            Grid.Column="1"
-                            Text="›"
-                            FontSize="22"
-                            TextColor="#686868"/>
-
+                Grid.Column="0"
+                Source="{Binding IconeMeusLivros}"
+                WidthRequest="36"
+                HeightRequest="36"
+                Aspect="AspectFit"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
 
                         <VerticalStackLayout
-                            Grid.Row="1"
-                            Grid.ColumnSpan="2"
-                            VerticalOptions="End"
-                            Spacing="2">
+                Grid.Column="1"
+                VerticalOptions="Center"
+                Spacing="3">
 
                             <Label
-                                Text="Meus Livros"
-                                FontSize="14"
-                                FontAttributes="Bold"
-                                TextColor="White"/>
+                    Text="Meus Livros"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    LineBreakMode="NoWrap"/>
 
                             <Label
-                                Text="Veja e gerencie seus livros"
-                                FontSize="11"
-                                TextColor="#858585"
-                                LineBreakMode="TailTruncation"/>
+                    Text="Gerencie seus livros"
+                    FontSize="11.5"
+                    TextColor="#999999"
+                    LineBreakMode="WordWrap"
+                    MaxLines="2"/>
 
                         </VerticalStackLayout>
+
+                        <Label
+                Grid.Column="2"
+                Text="›"
+                FontSize="18"
+                TextColor="#686868"
+                HorizontalOptions="End"
+                VerticalOptions="Center"/>
 
                     </Grid>
 
                 </Border>
-
 
 
                 <!-- ================================================= -->
@@ -331,71 +338,69 @@
                 <!-- ================================================= -->
 
                 <Border
-                    Grid.Row="0"
-                    Grid.Column="1"
-                    HeightRequest="112"
-                    Padding="15"
-                    BackgroundColor="#1A1A1A"
-                    Stroke="#242424"
-                    StrokeThickness="1">
+        Grid.Row="0"
+        Grid.Column="1"
+        HeightRequest="112"
+        Padding="11,12"
+        BackgroundColor="#1A1A1A"
+        Stroke="#252525"
+        StrokeThickness="1">
 
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="17"/>
+                        <RoundRectangle CornerRadius="18"/>
                     </Border.StrokeShape>
 
                     <Border.GestureRecognizers>
-
                         <TapGestureRecognizer
-                            Command="{Binding IrParaWishlistCommand}"/>
-
+                Command="{Binding IrParaWishlistCommand}"/>
                     </Border.GestureRecognizers>
 
-
                     <Grid
-                        RowDefinitions="Auto,*"
-                        ColumnDefinitions="*,Auto">
-
+            ColumnDefinitions="48,*,12"
+            ColumnSpacing="8">
 
                         <Image
-                            Source="{Binding IconeWishlist}"
-                            WidthRequest="26"
-                            HeightRequest="26"
-                            Aspect="AspectFit"
-                            HorizontalOptions="Start"
-                            VerticalOptions="Start"/>
-
-
-                        <Label
-                            Grid.Column="1"
-                            Text="›"
-                            FontSize="22"
-                            TextColor="#686868"/>
-
+                Grid.Column="0"
+                Source="{Binding IconeWishlist}"
+                WidthRequest="36"
+                HeightRequest="36"
+                Aspect="AspectFit"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
 
                         <VerticalStackLayout
-                            Grid.Row="1"
-                            Grid.ColumnSpan="2"
-                            VerticalOptions="End"
-                            Spacing="2">
+                Grid.Column="1"
+                VerticalOptions="Center"
+                Spacing="3">
 
                             <Label
-                                Text="Wishlist"
-                                FontSize="14"
-                                FontAttributes="Bold"
-                                TextColor="White"/>
+                    Text="Lista de Desejos"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    LineBreakMode="WordWrap"
+                    MaxLines="2"/>
 
                             <Label
-                                Text="Livros que quero ler ou trocar"
-                                FontSize="11"
-                                TextColor="#858585"
-                                LineBreakMode="TailTruncation"/>
+                    Text="Livros que quero"
+                    FontSize="11.5"
+                    TextColor="#999999"
+                    LineBreakMode="WordWrap"
+                    MaxLines="2"/>
 
                         </VerticalStackLayout>
+
+                        <Label
+                Grid.Column="2"
+                Text="›"
+                FontSize="18"
+                TextColor="#686868"
+                HorizontalOptions="End"
+                VerticalOptions="Center"/>
 
                     </Grid>
 
                 </Border>
-
 
 
                 <!-- ================================================= -->
@@ -403,71 +408,68 @@
                 <!-- ================================================= -->
 
                 <Border
-                    Grid.Row="1"
-                    Grid.Column="0"
-                    HeightRequest="112"
-                    Padding="15"
-                    BackgroundColor="#1A1A1A"
-                    Stroke="#242424"
-                    StrokeThickness="1">
+        Grid.Row="1"
+        Grid.Column="0"
+        HeightRequest="112"
+        Padding="11,12"
+        BackgroundColor="#1A1A1A"
+        Stroke="#252525"
+        StrokeThickness="1">
 
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="17"/>
+                        <RoundRectangle CornerRadius="18"/>
                     </Border.StrokeShape>
 
                     <Border.GestureRecognizers>
-
                         <TapGestureRecognizer
-                            Command="{Binding IrParaMatchCommand}"/>
-
+                Command="{Binding IrParaMatchCommand}"/>
                     </Border.GestureRecognizers>
 
-
                     <Grid
-                        RowDefinitions="Auto,*"
-                        ColumnDefinitions="*,Auto">
-
+            ColumnDefinitions="48,*,12"
+            ColumnSpacing="8">
 
                         <Image
-                            Source="{Binding IconeMatch}"
-                            WidthRequest="26"
-                            HeightRequest="26"
-                            Aspect="AspectFit"
-                            HorizontalOptions="Start"
-                            VerticalOptions="Start"/>
-
-
-                        <Label
-                            Grid.Column="1"
-                            Text="›"
-                            FontSize="22"
-                            TextColor="#686868"/>
-
+                Grid.Column="0"
+                Source="{Binding IconeMatch}"
+                WidthRequest="36"
+                HeightRequest="36"
+                Aspect="AspectFit"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
 
                         <VerticalStackLayout
-                            Grid.Row="1"
-                            Grid.ColumnSpan="2"
-                            VerticalOptions="End"
-                            Spacing="2">
+                Grid.Column="1"
+                VerticalOptions="Center"
+                Spacing="3">
 
                             <Label
-                                Text="Match"
-                                FontSize="14"
-                                FontAttributes="Bold"
-                                TextColor="White"/>
+                    Text="Match"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    LineBreakMode="NoWrap"/>
 
                             <Label
-                                Text="Encontre trocas compatíveis"
-                                FontSize="11"
-                                TextColor="#858585"
-                                LineBreakMode="TailTruncation"/>
+                    Text="Encontre trocas compatíveis"
+                    FontSize="11.5"
+                    TextColor="#999999"
+                    LineBreakMode="WordWrap"
+                    MaxLines="2"/>
 
                         </VerticalStackLayout>
+
+                        <Label
+                Grid.Column="2"
+                Text="›"
+                FontSize="18"
+                TextColor="#686868"
+                HorizontalOptions="End"
+                VerticalOptions="Center"/>
 
                     </Grid>
 
                 </Border>
-
 
 
                 <!-- ================================================= -->
@@ -475,71 +477,68 @@
                 <!-- ================================================= -->
 
                 <Border
-                    Grid.Row="1"
-                    Grid.Column="1"
-                    HeightRequest="112"
-                    Padding="15"
-                    BackgroundColor="#1A1A1A"
-                    Stroke="#242424"
-                    StrokeThickness="1">
+        Grid.Row="1"
+        Grid.Column="1"
+        HeightRequest="112"
+        Padding="11,12"
+        BackgroundColor="#1A1A1A"
+        Stroke="#252525"
+        StrokeThickness="1">
 
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="17"/>
+                        <RoundRectangle CornerRadius="18"/>
                     </Border.StrokeShape>
 
                     <Border.GestureRecognizers>
-
                         <TapGestureRecognizer
-                            Command="{Binding IrParaTrocasCommand}"/>
-
+                Command="{Binding IrParaTrocasCommand}"/>
                     </Border.GestureRecognizers>
 
-
                     <Grid
-                        RowDefinitions="Auto,*"
-                        ColumnDefinitions="*,Auto">
-
+            ColumnDefinitions="48,*,12"
+            ColumnSpacing="8">
 
                         <Image
-                            Source="{Binding IconeTrocas}"
-                            WidthRequest="26"
-                            HeightRequest="26"
-                            Aspect="AspectFit"
-                            HorizontalOptions="Start"
-                            VerticalOptions="Start"/>
-
-
-                        <Label
-                            Grid.Column="1"
-                            Text="›"
-                            FontSize="22"
-                            TextColor="#686868"/>
-
+                Grid.Column="0"
+                Source="{Binding IconeTrocas}"
+                WidthRequest="36"
+                HeightRequest="36"
+                Aspect="AspectFit"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
 
                         <VerticalStackLayout
-                            Grid.Row="1"
-                            Grid.ColumnSpan="2"
-                            VerticalOptions="End"
-                            Spacing="2">
+                Grid.Column="1"
+                VerticalOptions="Center"
+                Spacing="3">
 
                             <Label
-                                Text="Trocas"
-                                FontSize="14"
-                                FontAttributes="Bold"
-                                TextColor="White"/>
+                    Text="Trocas"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    LineBreakMode="NoWrap"/>
 
                             <Label
-                                Text="Minhas trocas e solicitações"
-                                FontSize="11"
-                                TextColor="#858585"
-                                LineBreakMode="TailTruncation"/>
+                    Text="Minhas trocas e solicitações"
+                    FontSize="11.5"
+                    TextColor="#999999"
+                    LineBreakMode="WordWrap"
+                    MaxLines="2"/>
 
                         </VerticalStackLayout>
+
+                        <Label
+                Grid.Column="2"
+                Text="›"
+                FontSize="18"
+                TextColor="#686868"
+                HorizontalOptions="End"
+                VerticalOptions="Center"/>
 
                     </Grid>
 
                 </Border>
-
 
 
                 <!-- ================================================= -->
@@ -547,71 +546,69 @@
                 <!-- ================================================= -->
 
                 <Border
-                    Grid.Row="2"
-                    Grid.Column="0"
-                    HeightRequest="112"
-                    Padding="15"
-                    BackgroundColor="#1A1A1A"
-                    Stroke="#242424"
-                    StrokeThickness="1">
+        Grid.Row="2"
+        Grid.Column="0"
+        HeightRequest="112"
+        Padding="11,12"
+        BackgroundColor="#1A1A1A"
+        Stroke="#252525"
+        StrokeThickness="1">
 
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="17"/>
+                        <RoundRectangle CornerRadius="18"/>
                     </Border.StrokeShape>
 
                     <Border.GestureRecognizers>
-
                         <TapGestureRecognizer
-                            Command="{Binding IrParaPontosTrocaCommand}"/>
-
+                Command="{Binding IrParaPontosTrocaCommand}"/>
                     </Border.GestureRecognizers>
 
-
                     <Grid
-                        RowDefinitions="Auto,*"
-                        ColumnDefinitions="*,Auto">
-
+            ColumnDefinitions="48,*,12"
+            ColumnSpacing="8">
 
                         <Image
-                            Source="{Binding IconePontosTroca}"
-                            WidthRequest="26"
-                            HeightRequest="26"
-                            Aspect="AspectFit"
-                            HorizontalOptions="Start"
-                            VerticalOptions="Start"/>
-
-
-                        <Label
-                            Grid.Column="1"
-                            Text="›"
-                            FontSize="22"
-                            TextColor="#686868"/>
-
+                Grid.Column="0"
+                Source="{Binding IconePontosTroca}"
+                WidthRequest="36"
+                HeightRequest="36"
+                Aspect="AspectFit"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
 
                         <VerticalStackLayout
-                            Grid.Row="1"
-                            Grid.ColumnSpan="2"
-                            VerticalOptions="End"
-                            Spacing="2">
+                Grid.Column="1"
+                VerticalOptions="Center"
+                Spacing="3">
 
                             <Label
-                                Text="Pontos de Troca"
-                                FontSize="14"
-                                FontAttributes="Bold"
-                                TextColor="White"/>
+                    Text="Pontos de Troca"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    LineBreakMode="WordWrap"
+                    MaxLines="2"/>
 
                             <Label
-                                Text="Veja locais perto de você"
-                                FontSize="11"
-                                TextColor="#858585"
-                                LineBreakMode="TailTruncation"/>
+                    Text="Veja locais perto de você"
+                    FontSize="11.5"
+                    TextColor="#999999"
+                    LineBreakMode="WordWrap"
+                    MaxLines="2"/>
 
                         </VerticalStackLayout>
+
+                        <Label
+                Grid.Column="2"
+                Text="›"
+                FontSize="18"
+                TextColor="#686868"
+                HorizontalOptions="End"
+                VerticalOptions="Center"/>
 
                     </Grid>
 
                 </Border>
-
 
 
                 <!-- ================================================= -->
@@ -619,71 +616,68 @@
                 <!-- ================================================= -->
 
                 <Border
-                    Grid.Row="2"
-                    Grid.Column="1"
-                    HeightRequest="112"
-                    Padding="15"
-                    BackgroundColor="#1A1A1A"
-                    Stroke="#242424"
-                    StrokeThickness="1">
+        Grid.Row="2"
+        Grid.Column="1"
+        HeightRequest="112"
+        Padding="11,12"
+        BackgroundColor="#1A1A1A"
+        Stroke="#252525"
+        StrokeThickness="1">
 
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="17"/>
+                        <RoundRectangle CornerRadius="18"/>
                     </Border.StrokeShape>
 
                     <Border.GestureRecognizers>
-
                         <TapGestureRecognizer
-                            Command="{Binding IrParaPerfilCommand}"/>
-
+                Command="{Binding IrParaPerfilCommand}"/>
                     </Border.GestureRecognizers>
 
-
                     <Grid
-                        RowDefinitions="Auto,*"
-                        ColumnDefinitions="*,Auto">
-
+            ColumnDefinitions="48,*,12"
+            ColumnSpacing="8">
 
                         <Image
-                            Source="{Binding IconePerfil}"
-                            WidthRequest="26"
-                            HeightRequest="26"
-                            Aspect="AspectFit"
-                            HorizontalOptions="Start"
-                            VerticalOptions="Start"/>
-
-
-                        <Label
-                            Grid.Column="1"
-                            Text="›"
-                            FontSize="22"
-                            TextColor="#686868"/>
-
+                Grid.Column="0"
+                Source="{Binding IconePerfil}"
+                WidthRequest="36"
+                HeightRequest="36"
+                Aspect="AspectFit"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
 
                         <VerticalStackLayout
-                            Grid.Row="1"
-                            Grid.ColumnSpan="2"
-                            VerticalOptions="End"
-                            Spacing="2">
+                Grid.Column="1"
+                VerticalOptions="Center"
+                Spacing="3">
 
                             <Label
-                                Text="Perfil"
-                                FontSize="14"
-                                FontAttributes="Bold"
-                                TextColor="White"/>
+                    Text="Perfil"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    LineBreakMode="NoWrap"/>
 
                             <Label
-                                Text="Minha conta e preferências"
-                                FontSize="11"
-                                TextColor="#858585"
-                                LineBreakMode="TailTruncation"/>
+                    Text="Minha conta e preferências"
+                    FontSize="11.5"
+                    TextColor="#999999"
+                    LineBreakMode="WordWrap"
+                    MaxLines="2"/>
 
                         </VerticalStackLayout>
+
+                        <Label
+                Grid.Column="2"
+                Text="›"
+                FontSize="18"
+                TextColor="#686868"
+                HorizontalOptions="End"
+                VerticalOptions="Center"/>
 
                     </Grid>
 
                 </Border>
-
 
             </Grid>
 

@@ -49,6 +49,9 @@ public partial class HomeViewModel : ObservableObject
     [ObservableProperty]
     private string iconePerfil = "icone_perfil.png";
 
+    [ObservableProperty]
+    private string iconeNotificacao = "icone_notificacao.png";
+
 
     public ObservableCollection<LivroDto> MeusLivros { get; } = new();
 
