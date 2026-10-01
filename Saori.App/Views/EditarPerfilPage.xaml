@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Saori.App.ViewModels"
+             x:Class="Saori.App.Views.EditarPerfilPage"
+             x:DataType="vm:EditarPerfilViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource CorDeFundo}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,55,24,30" Spacing="18">
+
+            <Grid ColumnDefinitions="Auto,*">
+                <Label Grid.Column="0" Text="‹" FontSize="28" TextColor="White">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnVoltarTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Editar Perfil" FontSize="20" FontAttributes="Bold" TextColor="White"
+                       HorizontalOptions="Center" Margin="0,0,28,0" />
+            </Grid>
+
+            <Border StrokeShape="RoundRectangle 14" BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent" Padding="16">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Nome" FontSize="12" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+                    <Entry Text="{Binding Nome}" TextColor="White" BackgroundColor="Transparent" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 14" BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent" Padding="16">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="E-mail" FontSize="12" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+                    <Label Text="{Binding Email}" TextColor="White" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 14" BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent" Padding="16">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Bio" FontSize="12" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+                    <Editor Text="{Binding Bio}" AutoSize="TextChanges" MaxLength="500" TextColor="White" BackgroundColor="Transparent"
+                            Placeholder="Conte um pouco sobre você..." PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+                </VerticalStackLayout>
+            </Border>
+
+         
+
+            <Label Text="{Binding MensagemStatus}" TextColor="{StaticResource RoxoVibrante}" FontSize="12.5" HorizontalOptions="Center" />
+            <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" Color="{StaticResource RoxoVibrante}" />
+
+            <Button Text="Salvar" Command="{Binding SalvarCommand}" BackgroundColor="{StaticResource RoxoVibrante}"
+                    TextColor="White" CornerRadius="24" HeightRequest="50" FontAttributes="Bold" />
+            <Button Text="Sair" Command="{Binding LogoutCommand}" BackgroundColor="Transparent"
+                    TextColor="{StaticResource VermelhoAcao}" BorderColor="{StaticResource VermelhoAcao}" BorderWidth="1.5"
+                    CornerRadius="24" HeightRequest="50" Margin="0,10,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

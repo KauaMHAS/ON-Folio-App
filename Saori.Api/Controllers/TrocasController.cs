@@ -161,30 +161,20 @@ public class TrocasController : ControllerBase
         return NoContent();
     }
 
+   
     [HttpPut("{id}/concluir")]
     public async Task<IActionResult> Concluir(int id)
     {
         var meuId = LeitorIdAtual;
-        var troca = await _db.Trocas
-            .Include(t => t.StatusTroca)
-            .FirstOrDefaultAsync(t => t.IdTroca == id);
+        var troca = await _db.Trocas.Include(t => t.StatusTroca).FirstOrDefaultAsync(t => t.IdTroca == id);
 
         if (troca is null) return NotFound();
-        if (troca.LeitorId != meuId && troca.LeitorReceptorId != meuId)
-            return Forbid();
-
+        if (troca.LeitorId != meuId && troca.LeitorReceptorId != meuId) return Forbid();
         if (troca.StatusTroca.Descricao != "EmAndamento")
             return BadRequest(new { erro = "A troca precisa estar em andamento para ser concluída." });
 
         troca.IdStatusTroca = await IdStatusPorDescricaoAsync("Concluida");
         troca.DataEntrega = DateTime.UtcNow;
-        troca.PontosGerados = 10;
-
-        // Recompensa simples: 10 pontos pra cada participante
-        var leitorA = await _db.Leitores.FindAsync(troca.LeitorId);
-        var leitorB = troca.LeitorReceptorId.HasValue
-            ? await _db.Leitores.FindAsync(troca.LeitorReceptorId.Value)
-            : null;
 
         await _db.SaveChangesAsync();
         return NoContent();

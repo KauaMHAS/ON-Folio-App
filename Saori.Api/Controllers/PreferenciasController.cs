@@ -43,32 +43,44 @@ public class PreferenciasController : ControllerBase
 
     [HttpPut("generos")]
     public async Task<IActionResult> AtualizarGeneros(AtualizarListaRequestDto dto)
-        => await SubstituirLista(dto.Itens, g => new PreferenciaGenero { Genero = g, LeitorId = LeitorIdAtual },
-            _db.PreferenciaGeneros, p => p.LeitorId);
+    {
+        var meuId = LeitorIdAtual;
+
+        var existentes = await _db.PreferenciaGeneros.Where(p => p.LeitorId == meuId).ToListAsync();
+        _db.PreferenciaGeneros.RemoveRange(existentes);
+
+        foreach (var item in dto.Itens.Where(i => !string.IsNullOrWhiteSpace(i)).Distinct())
+            _db.PreferenciaGeneros.Add(new PreferenciaGenero { Genero = item.Trim(), LeitorId = meuId });
+
+        await _db.SaveChangesAsync();
+        return NoContent();
+    }
 
     [HttpPut("autores")]
     public async Task<IActionResult> AtualizarAutores(AtualizarListaRequestDto dto)
-        => await SubstituirLista(dto.Itens, a => new PreferenciaAutor { Autor = a, LeitorId = LeitorIdAtual },
-            _db.PreferenciaAutores, p => p.LeitorId);
+    {
+        var meuId = LeitorIdAtual;
+
+        var existentes = await _db.PreferenciaAutores.Where(p => p.LeitorId == meuId).ToListAsync();
+        _db.PreferenciaAutores.RemoveRange(existentes);
+
+        foreach (var item in dto.Itens.Where(i => !string.IsNullOrWhiteSpace(i)).Distinct())
+            _db.PreferenciaAutores.Add(new PreferenciaAutor { Autor = item.Trim(), LeitorId = meuId });
+
+        await _db.SaveChangesAsync();
+        return NoContent();
+    }
 
     [HttpPut("idiomas")]
     public async Task<IActionResult> AtualizarIdiomas(AtualizarListaRequestDto dto)
-        => await SubstituirLista(dto.Itens, i => new PreferenciaIdioma { Idioma = i, LeitorId = LeitorIdAtual },
-            _db.PreferenciaIdiomas, p => p.LeitorId);
-
-    private async Task<IActionResult> SubstituirLista<T>(
-        List<string> itens, Func<string, T> criar, DbSet<T> conjunto, Func<T, int> pegarLeitorId) where T : class
     {
         var meuId = LeitorIdAtual;
-        var existentes = conjunto.Local.AsQueryable().Any()
-            ? conjunto.Where(x => pegarLeitorId(x) == meuId)
-            : conjunto.Where(x => pegarLeitorId(x) == meuId);
 
-        var paraRemover = await conjunto.Where(x => pegarLeitorId(x) == meuId).ToListAsync();
-        conjunto.RemoveRange(paraRemover);
+        var existentes = await _db.PreferenciaIdiomas.Where(p => p.LeitorId == meuId).ToListAsync();
+        _db.PreferenciaIdiomas.RemoveRange(existentes);
 
-        foreach (var item in itens.Where(i => !string.IsNullOrWhiteSpace(i)).Distinct())
-            conjunto.Add(criar(item.Trim()));
+        foreach (var item in dto.Itens.Where(i => !string.IsNullOrWhiteSpace(i)).Distinct())
+            _db.PreferenciaIdiomas.Add(new PreferenciaIdioma { Idioma = item.Trim(), LeitorId = meuId });
 
         await _db.SaveChangesAsync();
         return NoContent();

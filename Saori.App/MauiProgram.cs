@@ -10,6 +10,24 @@ namespace Saori.App
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
+
+
+            AppDomain.CurrentDomain.UnhandledException += (sender, args) =>
+            {
+                var ex = args.ExceptionObject as Exception;
+                System.Diagnostics.Debug.WriteLine("========== ERRO GLOBAL CAPTURADO ==========");
+                System.Diagnostics.Debug.WriteLine(ex?.ToString());
+                System.Diagnostics.Debug.WriteLine("============================================");
+            };
+
+            TaskScheduler.UnobservedTaskException += (sender, args) =>
+            {
+                System.Diagnostics.Debug.WriteLine("========== ERRO DE TASK CAPTURADO ==========");
+                System.Diagnostics.Debug.WriteLine(args.Exception.ToString());
+                System.Diagnostics.Debug.WriteLine("=============================================");
+                args.SetObserved();
+            };
+
             builder
                 .UseMauiApp<App>()
                 .ConfigureFonts(fonts =>
@@ -51,6 +69,8 @@ namespace Saori.App
             builder.Services.AddSingleton<ChatService>();
             builder.Services.AddSingleton<DescobrirService>();
             builder.Services.AddSingleton<PreferenciasService>();
+            builder.Services.AddTransient<EditarPerfilViewModel>();
+            builder.Services.AddTransient<EditarPerfilPage>();
             builder.Services.AddTransient<ConfiguracoesViewModel>();
             builder.Services.AddTransient<ConfiguracoesPage>();
             builder.Services.AddTransient<AlterarSenhaViewModel>();

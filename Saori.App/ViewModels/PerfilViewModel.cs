@@ -30,7 +30,6 @@ public partial class PerfilViewModel : ObservableObject
     [ObservableProperty] private int totalLivros;
     [ObservableProperty] private int totalTrocas;
     [ObservableProperty] private int totalWishlist;
-    [ObservableProperty] private int pontos;
 
     [ObservableProperty] private bool carregando;
 
@@ -67,7 +66,6 @@ public partial class PerfilViewModel : ObservableObject
             Nome = perfil.Nome;
             Bio = perfil.Bio;
             FotoUrl = perfil.FotoUrl;
-            Pontos = perfil.Pontos;
             Usuario = "@" + Nome.ToLower().Replace(" ", "");
         }
 
