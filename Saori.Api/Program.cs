@@ -13,7 +13,9 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<SaoriDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("SaoriDb")));
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("SaoriDb"))
+    .UseSnakeCaseNamingConvention());
 
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("Configuração 'Jwt:Key' não encontrada no appsettings.json.");

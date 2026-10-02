@@ -16,7 +16,8 @@ CREATE TABLE leitor (
     senha       VARCHAR(255),
     bio             VARCHAR(500) NULL,
     data_nascimento DATE NULL,
-    foto_url        VARCHAR(500) NULL
+    foto_url        VARCHAR(500) NULL,
+    faixa_etaria_preferida VARCHAR(30) NULL
 );
 
 -- ------------------------------------------------------------
@@ -125,7 +126,9 @@ CREATE TABLE livro (
     id_ponto_troca   INT NULL
         REFERENCES ponto_troca (id_ponto_troca),
     foto_url         VARCHAR(500) NULL,
-    descricao        VARCHAR(1000) NULL
+    descricao        VARCHAR(1000) NULL,
+    idioma VARCHAR(50) NULL,
+    faixa_etaria VARCHAR(30) NULL
 );
 
 -- ------------------------------------------------------------
@@ -234,10 +237,6 @@ CREATE TABLE bloqueio (
     autor VARCHAR(150) NULL,
     id_leitor INT NOT NULL REFERENCES leitor(id_leitor) ON DELETE CASCADE
 );
-
-ALTER TABLE leitor ADD faixa_etaria_preferida VARCHAR(30) NULL;
-ALTER TABLE livro ADD idioma VARCHAR(50) NULL;
-ALTER TABLE livro ADD faixa_etaria VARCHAR(30) NULL;
 
    SELECT * FROM foto_livro ORDER BY id_livro, ordem;
 
