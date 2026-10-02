@@ -1,19 +1,42 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Saori.App.Services;
 
-namespace Saori.App
+namespace Saori.App;
+
+public partial class App : Application
 {
-    public partial class App : Application
+    private readonly AuthService _authService;
+
+    public App(IServiceProvider services)
     {
-        public App()
-        {
-            InitializeComponent();
+        InitializeComponent();
 
-            UserAppTheme = AppTheme.Light;
-        }
+        UserAppTheme = AppTheme.Light;
 
-        protected override Window CreateWindow(IActivationState? activationState)
+        _authService =
+            services.GetRequiredService<AuthService>();
+    }
+
+    protected override Window CreateWindow(
+        IActivationState? activationState)
+    {
+        var shell = new AppShell();
+
+        bool verificouSessao = false;
+
+        shell.Loaded += async (_, _) =>
         {
-            return new Window(new AppShell());
-        }
+            if (verificouSessao)
+                return;
+
+            verificouSessao = true;
+
+            if (await _authService.EstaLogadoAsync())
+            {
+                await shell.GoToAsync("//app/home");
+            }
+        };
+
+        return new Window(shell);
     }
 }

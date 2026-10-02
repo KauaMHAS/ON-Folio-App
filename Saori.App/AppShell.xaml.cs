@@ -16,6 +16,7 @@ namespace Saori.App
             Routing.RegisterRoute("wishlist", typeof(WishlistPage));
             Routing.RegisterRoute("pontos-troca", typeof(PontosTrocaPage));
             Routing.RegisterRoute("chat", typeof(ChatPage));
+            Routing.RegisterRoute("home", typeof(HomePage));
             Routing.RegisterRoute("perfil-publico", typeof(PerfilPublicoPage));
             Routing.RegisterRoute("configuracoes", typeof(ConfiguracoesPage));
             Routing.RegisterRoute("editar-perfil", typeof(EditarPerfilPage));

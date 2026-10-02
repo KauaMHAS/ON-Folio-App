@@ -7,15 +7,27 @@ namespace Saori.App.ViewModels;
 public partial class LoginViewModel : ObservableObject
 {
     private readonly AuthService _authService;
-    public LoginViewModel(AuthService authService) => _authService = authService;
+
+    public LoginViewModel(AuthService authService)
+    {
+        _authService = authService;
+    }
+
     public string IconeGoogle => "google_icon.png";
     public string IconeApple => "apple_icon.png";
     public string IconeFacebook => "facebook_icon.png";
 
-    [ObservableProperty] private string email = string.Empty;
-    [ObservableProperty] private string senha = string.Empty;
+    [ObservableProperty]
+    private string email = string.Empty;
 
-    // Controle de visibilidade da senha
+    [ObservableProperty]
+    private string senha = string.Empty;
+
+    // Lembrar de mim
+    [ObservableProperty]
+    private bool lembrarDeMim;
+
+    // Controle da visibilidade da senha
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IconeSenha))]
     private bool mostrarSenha;
@@ -25,7 +37,10 @@ public partial class LoginViewModel : ObservableObject
         : "olho_fechado.png";
 
     [RelayCommand]
-    private void AlternarSenha() => MostrarSenha = !MostrarSenha;
+    private void AlternarSenha()
+    {
+        MostrarSenha = !MostrarSenha;
+    }
 
     [RelayCommand]
     private async Task VoltarAsync()
@@ -37,7 +52,8 @@ public partial class LoginViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(TemErro))]
     private string mensagemErro = string.Empty;
 
-    public bool TemErro => !string.IsNullOrEmpty(MensagemErro);
+    public bool TemErro =>
+        !string.IsNullOrEmpty(MensagemErro);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(PodeEnviar))]
@@ -50,26 +66,47 @@ public partial class LoginViewModel : ObservableObject
     {
         MensagemErro = string.Empty;
 
-        if (string.IsNullOrWhiteSpace(Email) || string.IsNullOrWhiteSpace(Senha))
+        if (string.IsNullOrWhiteSpace(Email) ||
+            string.IsNullOrWhiteSpace(Senha))
         {
             MensagemErro = "Preencha e-mail e senha.";
             return;
         }
 
         Carregando = true;
-        var (sucesso, erro) = await _authService.LoginAsync(Email, Senha);
-        Carregando = false;
 
-        if (!sucesso)
+        try
         {
-            MensagemErro = erro ?? "Erro ao fazer login.";
-            return;
-        }
+            var (sucesso, erro) =
+                await _authService.LoginAsync(
+                    Email,
+                    Senha,
+                    LembrarDeMim);
 
-        await Shell.Current.GoToAsync("//app/home");
+            if (!sucesso)
+            {
+                MensagemErro =
+                    erro ?? "Erro ao fazer login.";
+
+                return;
+            }
+
+            await Shell.Current.GoToAsync("//app/home");
+        }
+        catch (Exception)
+        {
+            MensagemErro =
+                "Não foi possível conectar. Tente novamente.";
+        }
+        finally
+        {
+            Carregando = false;
+        }
     }
 
     [RelayCommand]
-    private async Task IrParaCadastroAsync() =>
+    private async Task IrParaCadastroAsync()
+    {
         await Shell.Current.GoToAsync("cadastro");
+    }
 }

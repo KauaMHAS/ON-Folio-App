@@ -115,33 +115,59 @@
                    FontSize="13"
                    Margin="0,0,0,8" />
 
-            <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,22">
-                <HorizontalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
-                    <Border StrokeShape="RoundRectangle 11"
-                            WidthRequest="22"
-                            HeightRequest="22"
-                            BackgroundColor="Transparent"
-                            Stroke="#6B6B6B"
-                            StrokeThickness="1.5">
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding AlternarLembrarCommand}" />
-                        </Border.GestureRecognizers>
+            <Grid ColumnDefinitions="Auto,*"
+      Margin="0,0,0,22">
+
+                <HorizontalStackLayout Grid.Column="0"
+                           Spacing="8"
+                           VerticalOptions="Center">
+
+                    <HorizontalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="AoTocarLembrar" />
+                    </HorizontalStackLayout.GestureRecognizers>
+
+                    <!-- Círculo de seleção -->
+                    <Border x:Name="BordaLembrar"
+                StrokeShape="RoundRectangle 12"
+                WidthRequest="22"
+                HeightRequest="22"
+                BackgroundColor="Transparent"
+                Stroke="#6B6B6B"
+                StrokeThickness="1.5">
+
+                        <!-- Círculo roxo que será animado -->
+                        <BoxView x:Name="PontoLembrar"
+                     WidthRequest="12"
+                     HeightRequest="12"
+                     CornerRadius="6"
+                     BackgroundColor="{StaticResource RoxoClaro}"
+                     HorizontalOptions="Center"
+                     VerticalOptions="Center"
+                     Scale="0.5"
+                     Opacity="0"
+                     InputTransparent="True" />
                     </Border>
+
                     <Label Text="Lembrar de mim"
-                           FontSize="13"
-                           TextColor="White"
-                           VerticalOptions="Center" />
+               FontSize="13"
+               TextColor="White"
+               VerticalOptions="Center" />
+
                 </HorizontalStackLayout>
+
                 <Label Grid.Column="1"
-                       Text="Esqueceu a senha?"
-                       FontSize="13"
-                       TextColor="{StaticResource RoxoClaro}"
-                       HorizontalOptions="End"
-                       VerticalOptions="Center">
+           Text="Esqueceu a senha?"
+           FontSize="13"
+           TextColor="{StaticResource RoxoClaro}"
+           HorizontalOptions="End"
+           VerticalOptions="Center">
+
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding EsqueciSenhaCommand}" />
+                        <TapGestureRecognizer
+                Command="{Binding EsqueciSenhaCommand}" />
                     </Label.GestureRecognizers>
                 </Label>
+
             </Grid>
 
             <Grid ColumnDefinitions="*,Auto,*" Margin="0,4,0,22" VerticalOptions="Center">
