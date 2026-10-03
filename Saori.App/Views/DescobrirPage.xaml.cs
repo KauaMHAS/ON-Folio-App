@@ -4,10 +4,18 @@ namespace Saori.App.Views;
 
 public partial class DescobrirPage : ContentPage
 {
+    private readonly DescobrirViewModel _vm;
+
     public DescobrirPage(DescobrirViewModel vm)
     {
         InitializeComponent();
         BindingContext = vm;
-        Loaded += async (s, e) => await vm.CarregarCommand.ExecuteAsync(null);
+        _vm = vm;
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await _vm.CarregarCommand.ExecuteAsync(null);
     }
 }

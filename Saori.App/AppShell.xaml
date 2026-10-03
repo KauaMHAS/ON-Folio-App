@@ -24,7 +24,7 @@
     <ShellContent
         Title="Boas-vindas"
         ContentTemplate="{DataTemplate views:BoasVindasPage}"
-        Route="boas-vindas" />
+        Route="boasvindas" />
 
     <ShellContent
         Title="Login"
@@ -38,7 +38,6 @@
 
     <TabBar Route="app">
 
-
         <!-- INÍCIO -->
         <ShellContent
             Title="Início"
@@ -46,14 +45,12 @@
             ContentTemplate="{DataTemplate views:HomePage}"
             Route="home" />
 
-
-        <!-- MATCH -->
+        <!-- MATCH (feed de deslizar livros) -->
         <ShellContent
             Title="Match"
             Icon="icone_match_roxo.png"
-            ContentTemplate="{DataTemplate views:MatchPage}"
-            Route="match" />
-
+            ContentTemplate="{DataTemplate views:DescobrirPage}"
+            Route="descobrir" />
 
         <!-- LIVROS -->
         <ShellContent
@@ -62,14 +59,12 @@
             ContentTemplate="{DataTemplate views:LivrosPage}"
             Route="livros" />
 
-
         <!-- TROCAS -->
         <ShellContent
             Title="Trocas"
             Icon="icone_trocas_roxo.png"
             ContentTemplate="{DataTemplate views:TrocasPage}"
             Route="trocas" />
-
 
         <!-- PERFIL -->
         <ShellContent

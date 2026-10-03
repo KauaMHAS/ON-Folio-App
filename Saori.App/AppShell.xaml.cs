@@ -1,6 +1,5 @@
 ﻿using Saori.App.Views;
 
-
 namespace Saori.App
 {
     public partial class AppShell : Shell
@@ -8,15 +7,15 @@ namespace Saori.App
         public AppShell()
         {
             InitializeComponent();
-            Routing.RegisterRoute("boasvindas", typeof(BoasVindasPage));
+
+            // "match" é a lista de matches confirmados (aberta pelo ícone 💬).
+            // A aba Match da barra inferior usa a rota "descobrir".
             Routing.RegisterRoute("match", typeof(MatchPage));
-            Routing.RegisterRoute("login", typeof(LoginPage));
             Routing.RegisterRoute("cadastro", typeof(CadastroPage));
             Routing.RegisterRoute("cadastro-livro", typeof(CadastroLivroPage));
             Routing.RegisterRoute("wishlist", typeof(WishlistPage));
             Routing.RegisterRoute("pontos-troca", typeof(PontosTrocaPage));
             Routing.RegisterRoute("chat", typeof(ChatPage));
-            Routing.RegisterRoute("home", typeof(HomePage));
             Routing.RegisterRoute("perfil-publico", typeof(PerfilPublicoPage));
             Routing.RegisterRoute("configuracoes", typeof(ConfiguracoesPage));
             Routing.RegisterRoute("editar-perfil", typeof(EditarPerfilPage));

@@ -92,9 +92,8 @@ public partial class HomeViewModel : ObservableObject
     private async Task IrParaWishlistAsync()
         => await Shell.Current.GoToAsync("wishlist");
 
-    [RelayCommand]
-    private async Task IrParaMatchAsync()
-        => await Shell.Current.GoToAsync("match");
+    [RelayCommand] private async Task IrParaMatchAsync() 
+        => await Shell.Current.GoToAsync("//app/descobrir");
 
     [RelayCommand]
     private async Task IrParaTrocasAsync()

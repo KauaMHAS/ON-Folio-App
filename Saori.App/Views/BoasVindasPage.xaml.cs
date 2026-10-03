@@ -5,5 +5,6 @@ public partial class BoasVindasPage : ContentPage
     public BoasVindasPage()
     {
         InitializeComponent();
+
     }
 }
