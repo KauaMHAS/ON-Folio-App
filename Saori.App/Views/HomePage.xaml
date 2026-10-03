@@ -111,6 +111,7 @@
             <!-- ===== HERO / BANNER ===== -->
             <Border
                 HeightRequest="220"
+                Margin="0,15,0,20"
                 BackgroundColor="#171717"
                 Stroke="#3A3A3A"
                 StrokeThickness="1"
@@ -216,31 +217,12 @@
             </Border>
 
             <!-- ===== ACESSO RÁPIDO ===== -->
-            <Grid
-                ColumnDefinitions="*,Auto"
-                Margin="0,3,0,-2">
-
-                <Label
-                    Grid.Column="0"
-                    Text="Acesso rápido"
-                    FontSize="18"
-                    FontAttributes="Bold"
-                    TextColor="White"/>
-
-                <Label
-                    Grid.Column="1"
-                    Text="Ver tudo"
-                    FontSize="13"
-                    TextColor="{StaticResource RoxoClaro}"
-                    VerticalOptions="Center"/>
-
-            </Grid>
 
             <Grid
                 ColumnDefinitions="*,*"
                 RowDefinitions="Auto,Auto,Auto"
                 ColumnSpacing="12"
-                RowSpacing="12">
+                RowSpacing="14">
 
                 <!-- Meus Livros -->
                 <Border
