@@ -107,7 +107,7 @@
                                 <Border.Shadow>
                                     <Shadow Brush="Black" Opacity="0.4" Radius="8" Offset="0,4" />
                                 </Border.Shadow>
-                                <Image Source="{Binding FotosUrls[0]}" Aspect="AspectFill" />
+                                <Image Source="{Binding FotoCapa}" Aspect="AspectFill" />
                             </Border>
                             <Label Text="{Binding Titulo}" FontSize="11.5" FontAttributes="Bold" TextColor="White"
                                    LineBreakMode="TailTruncation" />

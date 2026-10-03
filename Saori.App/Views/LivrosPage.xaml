@@ -1,54 +1,132 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:Saori.App.ViewModels"
-             xmlns:models="clr-namespace:Saori.App.Models"
-             x:Class="Saori.App.Views.LivrosPage"
-             x:DataType="vm:LivrosViewModel"
-             Title="Meus Livros"
-             BackgroundColor ="{StaticResource FundoClaro}">
-    <Grid RowDefinitions="*,Auto" Padding="16" RowSpacing="12">
 
-        <CollectionView Grid.Row="0" ItemsSource="{Binding Livros}">
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    xmlns:models="clr-namespace:Saori.App.Models"
+    x:Class="Saori.App.Views.LivrosPage"
+    x:DataType="vm:LivrosViewModel"
+    Title="Meus Livros"
+    BackgroundColor="{StaticResource FundoClaro}">
+
+    <Grid
+        RowDefinitions="*,Auto"
+        Padding="16"
+        RowSpacing="12">
+
+        <CollectionView
+            Grid.Row="0"
+            ItemsSource="{Binding Livros}">
+
             <CollectionView.ItemsLayout>
-                <GridItemsLayout Orientation="Vertical" Span="3" HorizontalItemSpacing="12" VerticalItemSpacing="12" />
+                <GridItemsLayout
+                    Orientation="Vertical"
+                    Span="3"
+                    HorizontalItemSpacing="12"
+                    VerticalItemSpacing="12" />
             </CollectionView.ItemsLayout>
+
             <CollectionView.EmptyView>
-                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8" Padding="40">
-                    <Label Text="📚" FontSize="48" HorizontalOptions="Center" />
-                    <Label Text="Você ainda não cadastrou nenhum livro" TextColor="#6A4A8C"
-                           HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                <VerticalStackLayout
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    Spacing="8"
+                    Padding="40">
+
+                    <Label
+                        Text="📚"
+                        FontSize="48"
+                        HorizontalOptions="Center" />
+
+                    <Label
+                        Text="Você ainda não cadastrou nenhum livro"
+                        TextColor="#6A4A8C"
+                        HorizontalOptions="Center"
+                        HorizontalTextAlignment="Center" />
+
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
+
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:LivroDto">
+
                     <Border StrokeShape="RoundRectangle 14">
+
                         <Border.Shadow>
-                            <Shadow Brush="{StaticResource RoxoPrimario}" Opacity="0.15" Radius="8" Offset="0,4" />
+                            <Shadow
+                                Brush="{StaticResource RoxoPrimario}"
+                                Opacity="0.15"
+                                Radius="8"
+                                Offset="0,4" />
                         </Border.Shadow>
+
                         <Grid>
-                            <Image Source="{Binding FotosUrls[0]}" Aspect="AspectFill" HeightRequest="150" />
-                            <VerticalStackLayout VerticalOptions="End">
+
+                            <!-- FOTO DO LIVRO -->
+                            <Image
+                                Source="{Binding FotoCapa}"
+                                Aspect="AspectFill"
+                                HeightRequest="150" />
+
+                            <!-- TÍTULO -->
+                            <VerticalStackLayout
+                                VerticalOptions="End">
+
                                 <VerticalStackLayout.Background>
-                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                        <GradientStop Color="Transparent" Offset="0.0" />
-                                        <GradientStop Color="#CC000000" Offset="1.0" />
+                                    <LinearGradientBrush
+                                        StartPoint="0,0"
+                                        EndPoint="0,1">
+
+                                        <GradientStop
+                                            Color="Transparent"
+                                            Offset="0.0" />
+
+                                        <GradientStop
+                                            Color="#CC000000"
+                                            Offset="1.0" />
+
                                     </LinearGradientBrush>
                                 </VerticalStackLayout.Background>
-                                <Label Text="{Binding Titulo}" TextColor="White" FontSize="11"
-                                       FontAttributes="Bold" LineBreakMode="TailTruncation" Padding="8,10,8,8" />
+
+                                <Label
+                                    Text="{Binding Titulo}"
+                                    TextColor="White"
+                                    FontSize="11"
+                                    FontAttributes="Bold"
+                                    LineBreakMode="TailTruncation"
+                                    Padding="8,10,8,8" />
+
                             </VerticalStackLayout>
+
                         </Grid>
+
                     </Border>
+
                 </DataTemplate>
             </CollectionView.ItemTemplate>
+
         </CollectionView>
 
-        <Button Grid.Row="1" Text="+  Cadastrar novo livro" BackgroundColor="#6A1B9A" TextColor="White"
-                CornerRadius="22" FontAttributes="Bold" Command="{Binding AdicionarCommand}">
+        <Button
+            Grid.Row="1"
+            Text="+  Cadastrar novo livro"
+            BackgroundColor="#6A1B9A"
+            TextColor="White"
+            CornerRadius="22"
+            FontAttributes="Bold"
+            Command="{Binding AdicionarCommand}">
+
             <Button.Shadow>
-                <Shadow Brush="#6A1B9A" Opacity="0.3" Radius="10" Offset="0,4" />
+                <Shadow
+                    Brush="#6A1B9A"
+                    Opacity="0.3"
+                    Radius="10"
+                    Offset="0,4" />
             </Button.Shadow>
+
         </Button>
+
     </Grid>
+
 </ContentPage>
