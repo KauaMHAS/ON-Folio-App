@@ -78,6 +78,7 @@ namespace Saori.App
             builder.Services.AddSingleton<ChatService>();
             builder.Services.AddSingleton<DescobrirService>();
             builder.Services.AddSingleton<PreferenciasService>();
+            builder.Services.AddSingleton<FotoPerfilService>();
             builder.Services.AddTransient<EditarPerfilViewModel>();
             builder.Services.AddTransient<EditarPerfilPage>();
             builder.Services.AddTransient<ConfiguracoesViewModel>();

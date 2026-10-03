@@ -13,6 +13,8 @@ public class AuthService
     // Token da sessão atual
     private static string? _tokenEmMemoria;
 
+    
+
     public AuthService(HttpClient http)
     {
         _http = http;
@@ -249,5 +251,54 @@ public class AuthService
             Logout();
 
         return resposta.IsSuccessStatusCode;
+    }
+
+    public async Task<(bool sucesso, string? url, string? erro)> AtualizarFotoAsync(FileResult foto)
+    {
+        await AnexarTokenAsync();
+
+        using var content = new MultipartFormDataContent();
+        await using var stream = await foto.OpenReadAsync();
+        var fotoContent = new StreamContent(stream);
+        fotoContent.Headers.ContentType = new MediaTypeHeaderValue(foto.ContentType ?? "image/jpeg");
+        content.Add(fotoContent, "foto", foto.FileName);
+
+        var resposta = await _http.PostAsync("api/leitores/foto", content);
+        var corpo = await resposta.Content.ReadAsStringAsync();
+
+        if (!resposta.IsSuccessStatusCode)
+        {
+            // Tenta ler como {"erro": "..."}; se não for JSON, mostra o texto cru da API
+            try
+            {
+                var erro = System.Text.Json.JsonSerializer.Deserialize<ErroResponse>(corpo,
+                    new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                if (!string.IsNullOrWhiteSpace(erro?.Erro)) return (false, null, erro.Erro);
+            }
+            catch { /* não era JSON */ }
+
+            var resumo = corpo.Length > 350 ? corpo[..350] + "..." : corpo;
+            return (false, null, $"HTTP {(int)resposta.StatusCode}: {resumo}");
+        }
+
+        var dados = System.Text.Json.JsonSerializer.Deserialize<FotoResponse>(corpo,
+            new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        return (true, dados?.FotoUrl, null);
+    }
+    public async Task<ImageSource?> BaixarImagemAsync(string? url)
+    {
+        if (string.IsNullOrWhiteSpace(url) || !Uri.TryCreate(url, UriKind.Absolute, out var endereco))
+            return null;
+
+        try
+        {
+            var bytes = await _http.GetByteArrayAsync(endereco);
+            return ImageSource.FromStream(() => new MemoryStream(bytes));
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[FOTO PERFIL] Falha ao baixar {url}: {ex.Message}");
+            return null;
+        }
     }
 }

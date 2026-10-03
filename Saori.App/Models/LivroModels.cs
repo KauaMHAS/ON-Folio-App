@@ -14,7 +14,7 @@ public class LivroDto
 
     public List<string> FotosUrls { get; set; } = new();
 
-    // Imagem baixada pelo LivroService.
+    // Imagem baixada pelo LivroService (não vem do JSON da API).
     [JsonIgnore]
     public ImageSource? FotoCapa { get; set; }
 }

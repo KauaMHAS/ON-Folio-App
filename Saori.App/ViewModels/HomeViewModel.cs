@@ -11,6 +11,7 @@ public partial class HomeViewModel : ObservableObject
     private readonly AuthService _authService;
     private readonly LivroService _livroService;
 
+    
     public HomeViewModel(AuthService authService, LivroService livroService)
     {
         _authService = authService;
@@ -55,6 +56,8 @@ public partial class HomeViewModel : ObservableObject
 
     public ObservableCollection<LivroDto> MeusLivros { get; } = new();
 
+    [ObservableProperty] private ImageSource? fotoPerfil;
+
 
     [RelayCommand]
     private async Task CarregarAsync()
@@ -65,6 +68,7 @@ public partial class HomeViewModel : ObservableObject
         {
             Nome = perfil.Nome;
             FotoUrl = perfil.FotoUrl;
+            FotoPerfil = await _authService.BaixarImagemAsync(perfil.FotoUrl);
         }
 
         var livros = await _livroService.ObterMeusLivrosAsync();
@@ -94,7 +98,7 @@ public partial class HomeViewModel : ObservableObject
 
     [RelayCommand]
     private async Task IrParaTrocasAsync()
-        => await Shell.Current.GoToAsync("trocas");
+        => await Shell.Current.GoToAsync("//app/trocas");
 
     [RelayCommand]
     private async Task IrParaPontosTrocaAsync()
@@ -102,5 +106,5 @@ public partial class HomeViewModel : ObservableObject
 
     [RelayCommand]
     private async Task IrParaPerfilAsync()
-        => await Shell.Current.GoToAsync("perfil");
+        => await Shell.Current.GoToAsync("//app/perfil");
 }

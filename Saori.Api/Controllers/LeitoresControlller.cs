@@ -14,9 +14,18 @@ namespace Saori.Api.Controllers;
 public class LeitoresController : ControllerBase
 {
     private readonly SaoriDbContext _db;
-    public LeitoresController(SaoriDbContext db) => _db = db;
+
+    private readonly IWebHostEnvironment _env;
+   
+
 
     private int LeitorIdAtual => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+    public LeitoresController(SaoriDbContext db, IWebHostEnvironment env)
+    {
+        _db = db;
+        _env = env;
+    }
 
     [HttpGet("perfil")]
     public async Task<IActionResult> ObterPerfil()
@@ -149,5 +158,46 @@ public class LeitoresController : ControllerBase
 
         await _db.SaveChangesAsync();
         return NoContent();
+    }
+
+    [HttpPost("foto")]
+    [Consumes("multipart/form-data")]
+    public async Task<IActionResult> AtualizarFoto([FromForm] IFormFile foto)
+    {
+        if (foto is null || foto.Length == 0)
+            return BadRequest(new { erro = "Nenhuma imagem foi enviada." });
+
+        if (foto.Length > 10 * 1024 * 1024)
+            return BadRequest(new { erro = "A imagem deve ter no máximo 10 MB." });
+
+        var extensoesPermitidas = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+        var extensao = Path.GetExtension(foto.FileName).ToLowerInvariant();
+        if (!extensoesPermitidas.Contains(extensao) || !foto.ContentType.StartsWith("image/"))
+            return BadRequest(new { erro = "Formato inválido. Use JPG, PNG ou WEBP." });
+
+        var leitor = await _db.Leitores.FindAsync(LeitorIdAtual);
+        if (leitor is null) return NotFound();
+
+        var webRoot = _env.WebRootPath ?? Path.Combine(_env.ContentRootPath, "wwwroot");
+        var pasta = Path.Combine(webRoot, "uploads", "perfis");
+        Directory.CreateDirectory(pasta);
+
+        // Apaga a foto anterior pra não acumular arquivos órfãos no servidor
+        if (!string.IsNullOrEmpty(leitor.FotoUrl))
+        {
+            var caminhoAntigo = Path.Combine(webRoot, leitor.FotoUrl.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
+            if (System.IO.File.Exists(caminhoAntigo)) System.IO.File.Delete(caminhoAntigo);
+        }
+
+        var nomeArquivo = $"{Guid.NewGuid()}{extensao}";
+        using (var stream = new FileStream(Path.Combine(pasta, nomeArquivo), FileMode.Create))
+        {
+            await foto.CopyToAsync(stream);
+        }
+
+        leitor.FotoUrl = $"/uploads/perfis/{nomeArquivo}";
+        await _db.SaveChangesAsync();
+
+        return Ok(new { fotoUrl = $"{Request.Scheme}://{Request.Host}{leitor.FotoUrl}" });
     }
 }
