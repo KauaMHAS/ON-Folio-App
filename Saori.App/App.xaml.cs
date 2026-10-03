@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿
+using Microsoft.Extensions.DependencyInjection;
 using Saori.App.Services;
 
 namespace Saori.App;
@@ -31,9 +32,28 @@ public partial class App : Application
 
             verificouSessao = true;
 
-            if (await _authService.EstaLogadoAsync())
+            bool estaLogado = false;
+
+            try
             {
+                estaLogado =
+                    await _authService.EstaLogadoAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(
+                    $"Erro ao verificar sessão: {ex.Message}");
+            }
+
+            if (estaLogado)
+            {
+                // Usuário possui uma sessão salva.
                 await shell.GoToAsync("//app/home");
+            }
+            else
+            {
+                // Usuário não possui sessão salva.
+                await shell.GoToAsync("//boas-vindas");
             }
         };
 

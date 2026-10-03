@@ -82,7 +82,7 @@ public partial class HomeViewModel : ObservableObject
 
     [RelayCommand]
     private async Task IrParaLivrosAsync()
-        => await Shell.Current.GoToAsync("livros");
+        => await Shell.Current.GoToAsync("//app/livros");
 
     [RelayCommand]
     private async Task IrParaWishlistAsync()

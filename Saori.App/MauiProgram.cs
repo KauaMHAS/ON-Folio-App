@@ -35,6 +35,15 @@ namespace Saori.App
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
+            // NAVEGAÇÃO DA BARRA INFERIOR
+            builder.ConfigureMauiHandlers(handlers =>
+            {
+
+#if ANDROID
+                handlers.AddHandler<Shell,
+                    Saori.App.Platforms.Android.SaoriShellRenderer>();
+#endif
+            });
 
 #if DEBUG
             builder.Logging.AddDebug();
