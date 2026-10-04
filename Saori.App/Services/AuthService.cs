@@ -301,4 +301,82 @@ public class AuthService
             return null;
         }
     }
+    private static readonly System.Text.Json.JsonSerializerOptions OpcoesJson =
+    new() { PropertyNameCaseInsensitive = true };
+
+    private static string ObterMime(string nomeArquivo) =>
+        Path.GetExtension(nomeArquivo).ToLowerInvariant() switch
+        {
+            ".png" => "image/png",
+            ".gif" => "image/gif",
+            ".webp" => "image/webp",
+            _ => "image/jpeg"
+        };
+
+    private static string ExtrairErro(HttpResponseMessage resposta, string corpo)
+    {
+        try
+        {
+            var erro = System.Text.Json.JsonSerializer.Deserialize<ErroResponse>(corpo, OpcoesJson);
+            if (!string.IsNullOrWhiteSpace(erro?.Erro)) return erro.Erro!;
+        }
+        catch (System.Text.Json.JsonException) { /* não era JSON */ }
+
+        var resumo = corpo.Length > 200 ? corpo[..200] + "..." : corpo;
+        return $"HTTP {(int)resposta.StatusCode}: {resumo}";
+    }
+
+    public async Task<(bool sucesso, string? url, string? erro)> AtualizarBannerAsync(FileResult arquivo)
+    {
+        await AnexarTokenAsync();
+
+        using var content = new MultipartFormDataContent();
+        await using var stream = await arquivo.OpenReadAsync();
+        var conteudo = new StreamContent(stream);
+        conteudo.Headers.ContentType = new MediaTypeHeaderValue(ObterMime(arquivo.FileName));
+        content.Add(conteudo, "banner", arquivo.FileName);
+
+        var resposta = await _http.PostAsync("api/leitores/banner", content);
+        var corpo = await resposta.Content.ReadAsStringAsync();
+
+        if (!resposta.IsSuccessStatusCode)
+            return (false, null, ExtrairErro(resposta, corpo));
+
+        var dados = System.Text.Json.JsonSerializer.Deserialize<BannerResponse>(corpo, OpcoesJson);
+        return (true, dados?.BannerUrl, null);
+    }
+
+    public async Task<bool> RemoverBannerAsync()
+    {
+        await AnexarTokenAsync();
+        var resposta = await _http.DeleteAsync("api/leitores/banner");
+        return resposta.IsSuccessStatusCode;
+    }
+
+    /// <summary>Baixa pelo HttpClient do app (evita o problema de certificado do Android) e guarda em cache.
+    /// Usa arquivo em vez de stream para o GIF animar no Android.</summary>
+    public async Task<ImageSource?> BaixarImagemParaCacheAsync(string? url)
+    {
+        if (string.IsNullOrWhiteSpace(url) || !Uri.TryCreate(url, UriKind.Absolute, out var endereco))
+            return null;
+
+        try
+        {
+            // O servidor grava com nome GUID, então cada upload novo gera um arquivo de cache novo
+            var caminho = Path.Combine(FileSystem.CacheDirectory, "banner_" + Path.GetFileName(endereco.LocalPath));
+
+            if (!File.Exists(caminho))
+            {
+                var bytes = await _http.GetByteArrayAsync(endereco);
+                await File.WriteAllBytesAsync(caminho, bytes);
+            }
+
+            return ImageSource.FromFile(caminho);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[BANNER] Falha ao baixar {url}: {ex.Message}");
+            return null;
+        }
+    }
 }

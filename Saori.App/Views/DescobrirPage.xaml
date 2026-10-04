@@ -24,18 +24,7 @@
                            HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="20,0" />
                 </VerticalStackLayout>
 
-                <!-- Atalho para a lista de matches confirmados -->
-                <Border StrokeShape="RoundRectangle 20" WidthRequest="40" HeightRequest="40"
-                        BackgroundColor="White" Stroke="Transparent"
-                        HorizontalOptions="End" VerticalOptions="Start" Margin="0,-6,-6,0">
-                    <Border.Shadow>
-                        <Shadow Brush="{StaticResource RoxoProfundo}" Opacity="0.12" Radius="6" Offset="0,2" />
-                    </Border.Shadow>
-                    <Label Text="💬" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" />
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding IrParaMatchesCommand}" />
-                    </Border.GestureRecognizers>
-                </Border>
+              
 
             </Grid>
 

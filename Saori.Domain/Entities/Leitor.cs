@@ -13,6 +13,10 @@ namespace Saori.Domain.Entities
 
         public string? FaixaEtariaPreferida { get; set; }
 
+        public string? BannerUrl { get; set; }
+
+        public DateTime? UltimoAcesso { get; set; }
+
         public ListaDesejos? ListaDesejos { get; set; }
         public ICollection<Troca> Trocas { get; set; } = new List<Troca>();
         public ICollection<Reserva> Reservas { get; set; } = new List<Reserva>();

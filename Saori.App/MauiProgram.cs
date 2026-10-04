@@ -12,6 +12,8 @@ namespace Saori.App
             var builder = MauiApp.CreateBuilder();
 
 
+
+
             AppDomain.CurrentDomain.UnhandledException += (sender, args) =>
             {
                 var ex = args.ExceptionObject as Exception;
@@ -34,6 +36,10 @@ namespace Saori.App
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                    fonts.AddFont("Manrope-Regular.ttf", "ManropeRegular");
+                    fonts.AddFont("Manrope-SemiBold.ttf", "ManropeSemiBold");
+                    fonts.AddFont("Manrope-ExtraBold.ttf", "ManropeExtraBold");
+                    fonts.AddFont("PlayfairDisplay-Bold.ttf", "PlayfairBold");
                 });
             // NAVEGAÇÃO DA BARRA INFERIOR
             builder.ConfigureMauiHandlers(handlers =>
@@ -69,6 +75,8 @@ namespace Saori.App
                 };
             });
 
+
+
             builder.Services.AddSingleton<AuthService>();
             builder.Services.AddSingleton<LivroService>();
             builder.Services.AddSingleton<InteresseService>();
@@ -79,6 +87,7 @@ namespace Saori.App
             builder.Services.AddSingleton<DescobrirService>();
             builder.Services.AddSingleton<PreferenciasService>();
             builder.Services.AddSingleton<FotoPerfilService>();
+            builder.Services.AddSingleton<BannerPerfilService>();
             builder.Services.AddTransient<EditarPerfilViewModel>();
             builder.Services.AddTransient<EditarPerfilPage>();
             builder.Services.AddTransient<ConfiguracoesViewModel>();

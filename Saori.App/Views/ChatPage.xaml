@@ -20,14 +20,20 @@
 
             <Border Grid.Column="1" StrokeShape="RoundRectangle 19" WidthRequest="38" HeightRequest="38"
                     BackgroundColor="{StaticResource Lavanda}" Stroke="Transparent" Margin="10,0,0,0">
-                <Image Source="{Binding Cabecalho.FotoUrl}" Aspect="AspectFill" />
+                <Image Source="{Binding FotoOutro}" Aspect="AspectFill" />
             </Border>
 
             <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Padding="10,0" Spacing="1">
                 <Label Text="{Binding Cabecalho.Nome}" FontAttributes="Bold" FontSize="15" TextColor="White" />
                 <HorizontalStackLayout Spacing="5">
-                    <Label Text="●" FontSize="8" TextColor="{StaticResource VerdeSucesso}" VerticalOptions="Center" />
-                    <Label Text="Online" FontSize="11" TextColor="#C4B0E8" VerticalOptions="Center" />
+                    <Label Text="●" FontSize="8" VerticalOptions="Center" TextColor="#8B7BA8">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding Cabecalho.Online}" Value="True">
+                                <Setter Property="TextColor" Value="{StaticResource VerdeSucesso}" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                    <Label Text="{Binding Cabecalho.StatusPresenca}" FontSize="11" TextColor="#C4B0E8" VerticalOptions="Center" />
                 </HorizontalStackLayout>
                 <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding VerPerfilCommand}" />

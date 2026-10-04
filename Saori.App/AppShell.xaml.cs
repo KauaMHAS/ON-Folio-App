@@ -10,6 +10,8 @@ namespace Saori.App
 
             // "match" é a lista de matches confirmados (aberta pelo ícone 💬).
             // A aba Match da barra inferior usa a rota "descobrir".
+            Routing.RegisterRoute("boas-vindas", typeof(BoasVindasPage));
+            Routing.RegisterRoute("login", typeof(LoginPage));
             Routing.RegisterRoute("match", typeof(MatchPage));
             Routing.RegisterRoute("cadastro", typeof(CadastroPage));
             Routing.RegisterRoute("cadastro-livro", typeof(CadastroLivroPage));

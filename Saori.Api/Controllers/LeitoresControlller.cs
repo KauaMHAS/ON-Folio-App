@@ -16,11 +16,22 @@ public class LeitoresController : ControllerBase
     private readonly SaoriDbContext _db;
 
     private readonly IWebHostEnvironment _env;
-   
+
+    private const long LimiteBannerBytes = 5 * 1024 * 1024;
+    private static readonly string[] ExtensoesBanner = { ".jpg", ".jpeg", ".png", ".webp", ".gif" };
+
+    private string RaizWeb => _env.WebRootPath ?? Path.Combine(_env.ContentRootPath, "wwwroot");
+
 
 
     private int LeitorIdAtual => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
+    private void ApagarArquivo(string? caminhoRelativo)
+    {
+        if (string.IsNullOrEmpty(caminhoRelativo)) return;
+        var completo = Path.Combine(RaizWeb, caminhoRelativo.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
+        if (System.IO.File.Exists(completo)) System.IO.File.Delete(completo);
+    }
     public LeitoresController(SaoriDbContext db, IWebHostEnvironment env)
     {
         _db = db;
@@ -39,7 +50,8 @@ public class LeitoresController : ControllerBase
             Nome = leitor.Nome,
             Email = leitor.Email,
             Bio = leitor.Bio,
-            FotoUrl = leitor.FotoUrl is null ? null : $"{Request.Scheme}://{Request.Host}{leitor.FotoUrl}"
+            FotoUrl = leitor.FotoUrl is null ? null : $"{Request.Scheme}://{Request.Host}{leitor.FotoUrl}",
+            BannerUrl = leitor.BannerUrl is null ? null : $"{Request.Scheme}://{Request.Host}{leitor.BannerUrl}"
         });
     }
 
@@ -97,6 +109,9 @@ public class LeitoresController : ControllerBase
             Bio = leitor.Bio,
             FotoUrl = leitor.FotoUrl is null ? null : $"{Request.Scheme}://{Request.Host}{leitor.FotoUrl}",
             Idade = idade,
+            BannerUrl = leitor.BannerUrl is null ? null : $"{Request.Scheme}://{Request.Host}{leitor.BannerUrl}",
+            Online = Presenca.EstaOnline(leitor.UltimoAcesso),
+            StatusPresenca = Presenca.Texto(leitor.UltimoAcesso),
             LivrosQuePossui = livros.Select(l => new LivroResumoDto
             {
                 IdLivro = l.IdLivro,
@@ -199,5 +214,54 @@ public class LeitoresController : ControllerBase
         await _db.SaveChangesAsync();
 
         return Ok(new { fotoUrl = $"{Request.Scheme}://{Request.Host}{leitor.FotoUrl}" });
+    }
+
+    [HttpPost("banner")]
+    [Consumes("multipart/form-data")]
+    [RequestSizeLimit(8 * 1024 * 1024)]
+    public async Task<IActionResult> AtualizarBanner([FromForm] IFormFile banner)
+    {
+        if (banner is null || banner.Length == 0)
+            return BadRequest(new { erro = "Nenhuma imagem foi enviada." });
+
+        if (banner.Length > LimiteBannerBytes)
+            return BadRequest(new { erro = "O banner deve ter no máximo 5 MB." });
+
+        var extensao = Path.GetExtension(banner.FileName).ToLowerInvariant();
+        if (!ExtensoesBanner.Contains(extensao) || !banner.ContentType.StartsWith("image/"))
+            return BadRequest(new { erro = "Formato inválido. Use JPG, PNG, WEBP ou GIF." });
+
+        var leitor = await _db.Leitores.FindAsync(LeitorIdAtual);
+        if (leitor is null) return NotFound();
+
+        var pasta = Path.Combine(RaizWeb, "uploads", "banners");
+        Directory.CreateDirectory(pasta);
+
+        var nome = $"{Guid.NewGuid()}{extensao}";
+        await using (var stream = new FileStream(Path.Combine(pasta, nome), FileMode.Create))
+        {
+            await banner.CopyToAsync(stream);
+        }
+
+        var antigo = leitor.BannerUrl;
+        leitor.BannerUrl = $"/uploads/banners/{nome}";
+        await _db.SaveChangesAsync();
+        ApagarArquivo(antigo); // só apaga o antigo depois de salvar o novo
+
+        return Ok(new { bannerUrl = $"{Request.Scheme}://{Request.Host}{leitor.BannerUrl}" });
+    }
+
+    [HttpDelete("banner")]
+    public async Task<IActionResult> RemoverBanner()
+    {
+        var leitor = await _db.Leitores.FindAsync(LeitorIdAtual);
+        if (leitor is null) return NotFound();
+
+        var antigo = leitor.BannerUrl;
+        leitor.BannerUrl = null;
+        await _db.SaveChangesAsync();
+        ApagarArquivo(antigo);
+
+        return NoContent();
     }
 }

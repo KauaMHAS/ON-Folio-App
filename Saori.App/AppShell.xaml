@@ -24,7 +24,7 @@
     <ShellContent
         Title="Boas-vindas"
         ContentTemplate="{DataTemplate views:BoasVindasPage}"
-        Route="boasvindas" />
+        Route="boas-vindas" />
 
     <ShellContent
         Title="Login"

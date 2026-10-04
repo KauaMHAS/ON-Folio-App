@@ -36,6 +36,8 @@ namespace Saori.Infrastructure.Data
         public DbSet<PreferenciaIdioma> PreferenciaIdiomas => Set<PreferenciaIdioma>();
         public DbSet<Bloqueio> Bloqueios => Set<Bloqueio>();
 
+
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             // ===== Nomes de tabela (batem com o script SQL, tudo minúsculo) =====
@@ -54,6 +56,8 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Leitor>().HasKey(l => l.IdLeitor);
             modelBuilder.Entity<Leitor>().Property(l => l.IdLeitor).HasColumnName("id_leitor");
             modelBuilder.Entity<Leitor>().HasIndex(l => l.Email).IsUnique();
+            modelBuilder.Entity<Leitor>().Property(l => l.BannerUrl).HasColumnName("banner_url");
+            modelBuilder.Entity<Leitor>().Property(l => l.UltimoAcesso).HasColumnName("ultimo_acesso");
 
             modelBuilder.Entity<Livro>().HasKey(l => l.IdLivro);
             modelBuilder.Entity<Livro>().Property(l => l.IdLivro).HasColumnName("id_livro");

@@ -18,6 +18,4 @@ public partial class EditarPerfilPage : ContentPage
         base.OnAppearing();
         await _vm.CarregarCommand.ExecuteAsync(null);
     }
-
-    private async void OnVoltarTapped(object sender, EventArgs e) => await Shell.Current.GoToAsync("..");
 }

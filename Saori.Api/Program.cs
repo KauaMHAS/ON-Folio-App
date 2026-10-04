@@ -58,6 +58,30 @@ app.UseStaticFiles();
 app.UseAuthentication(); // confirma QUEM é o usuário
 app.UseAuthorization();  // confirma O QUE ele pode fazer
 
+// Registra "visto por último": no máximo 1 gravação a cada 30 s por usuário
+var ultimosRegistros = new System.Collections.Concurrent.ConcurrentDictionary<int, DateTime>();
+
+app.Use(async (context, next) =>
+{
+    await next();
+
+    var claim = context.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+    if (!int.TryParse(claim, out var leitorId)) return;
+
+    var agora = DateTime.UtcNow;
+    if (ultimosRegistros.TryGetValue(leitorId, out var ultimo) && agora - ultimo < TimeSpan.FromSeconds(30))
+        return;
+    ultimosRegistros[leitorId] = agora;
+
+    try
+    {
+        var db = context.RequestServices.GetRequiredService<SaoriDbContext>();
+        await db.Leitores.Where(l => l.IdLeitor == leitorId)
+            .ExecuteUpdateAsync(s => s.SetProperty(l => l.UltimoAcesso, (DateTime?)agora));
+    }
+    catch { /* presença é secundária: nunca derruba a requisição */ }
+});
+
 app.MapControllers();
 
 app.Run();

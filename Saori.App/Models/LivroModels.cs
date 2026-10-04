@@ -15,6 +15,8 @@ public class LivroDto
     public List<string> FotosUrls { get; set; } = new();
 
     // Imagem baixada pelo LivroService (não vem do JSON da API).
-    [JsonIgnore]
-    public ImageSource? FotoCapa { get; set; }
+    [JsonIgnore] public ImageSource? FotoCapa { get; set; }
+    [JsonIgnore] public bool TemFoto => FotoCapa is not null;
+    [JsonIgnore] public bool SemFoto => FotoCapa is null;
+    [JsonIgnore] public string AutorMaiusculo => Autor.ToUpperInvariant();
 }

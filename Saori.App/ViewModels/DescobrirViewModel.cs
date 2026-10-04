@@ -65,8 +65,7 @@ public partial class DescobrirViewModel : ObservableObject
         }
     }
 
-    [RelayCommand]
-    private async Task IrParaMatchesAsync() => await Shell.Current.GoToAsync("match");
+
 
     [RelayCommand]
     private async Task PassarAsync()

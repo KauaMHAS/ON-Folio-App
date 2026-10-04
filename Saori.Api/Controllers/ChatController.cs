@@ -90,7 +90,9 @@ public class ChatController : ControllerBase
         {
             idLeitor = outro.IdLeitor,
             nome = outro.Nome,
-            fotoUrl = outro.FotoUrl is null ? null : $"{Request.Scheme}://{Request.Host}{outro.FotoUrl}"
+            fotoUrl = outro.FotoUrl is null ? null : $"{Request.Scheme}://{Request.Host}{outro.FotoUrl}",
+            online = Presenca.EstaOnline(outro.UltimoAcesso),
+            statusPresenca = Presenca.Texto(outro.UltimoAcesso)
         });
     }
 }

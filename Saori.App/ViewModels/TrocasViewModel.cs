@@ -1,28 +1,34 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Saori.App.Models;
 using Saori.App.Services;
-using System.Collections.ObjectModel;
 
 namespace Saori.App.ViewModels;
 
 public partial class TrocasViewModel : ObservableObject
 {
     private readonly TrocaService _trocaService;
-    public TrocasViewModel(TrocaService trocaService) => _trocaService = trocaService;
+    private readonly MatchService _matchService;
 
-    private List<TrocaDto> _todas = new();
+    public TrocasViewModel(TrocaService trocaService, MatchService matchService)
+    {
+        _trocaService = trocaService;
+        _matchService = matchService;
+    }
+
     private static readonly string[] EmAndamentoStatus = { "Agendada", "EmAndamento" };
 
-    public ObservableCollection<TrocaDto> Trocas { get; } = new();
+    public ObservableCollection<MatchDto> Conversas { get; } = new();
+    public ObservableCollection<TrocaDto> Finalizadas { get; } = new();
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(AbaAndamentoAtiva))]
+    [NotifyPropertyChangedFor(nameof(AbaConversasAtiva))]
     [NotifyPropertyChangedFor(nameof(AbaFinalizadasAtiva))]
-    private bool mostrandoAndamento = true;
+    private bool mostrandoConversas = true;
 
-    public bool AbaAndamentoAtiva => MostrandoAndamento;
-    public bool AbaFinalizadasAtiva => !MostrandoAndamento;
+    public bool AbaConversasAtiva => MostrandoConversas;
+    public bool AbaFinalizadasAtiva => !MostrandoConversas;
 
     [ObservableProperty] private bool carregando;
 
@@ -30,45 +36,41 @@ public partial class TrocasViewModel : ObservableObject
     private async Task CarregarAsync()
     {
         Carregando = true;
-        _todas = await _trocaService.ListarAsync();
+        var matches = await _matchService.ListarAsync();
+        var trocas = await _trocaService.ListarAsync();
         Carregando = false;
-        AplicarFiltro();
+
+        Conversas.Clear();
+        foreach (var m in matches) Conversas.Add(m);
+
+        Finalizadas.Clear();
+        foreach (var t in trocas.Where(t => !EmAndamentoStatus.Contains(t.Status)))
+            Finalizadas.Add(t);
     }
 
-    private void AplicarFiltro()
-    {
-        var filtradas = MostrandoAndamento
-            ? _todas.Where(t => EmAndamentoStatus.Contains(t.Status)).ToList()
-            : _todas.Where(t => !EmAndamentoStatus.Contains(t.Status)).ToList();
-
-        Trocas.Clear();
-        foreach (var t in filtradas) Trocas.Add(t);
-    }
+    [RelayCommand] private void MostrarConversas() => MostrandoConversas = true;
+    [RelayCommand] private void MostrarFinalizadas() => MostrandoConversas = false;
 
     [RelayCommand]
-    private void MostrarAndamento() { MostrandoAndamento = true; AplicarFiltro(); }
+    private async Task AbrirChatAsync(MatchDto match)
+        => await Shell.Current.GoToAsync($"chat?idMatch={match.IdMatch}");
 
-    [RelayCommand]
-    private void MostrarFinalizadas() { MostrandoAndamento = false; AplicarFiltro(); }
-
+    // Mantidos para quando você quiser trazer de volta o fluxo de troca em andamento
     [RelayCommand]
     private async Task AceitarAsync(TrocaDto troca)
     {
-        var sucesso = await _trocaService.ResponderAsync(troca.IdTroca, true);
-        if (sucesso) await CarregarAsync();
+        if (await _trocaService.ResponderAsync(troca.IdTroca, true)) await CarregarAsync();
     }
 
     [RelayCommand]
     private async Task RecusarAsync(TrocaDto troca)
     {
-        var sucesso = await _trocaService.ResponderAsync(troca.IdTroca, false);
-        if (sucesso) await CarregarAsync();
+        if (await _trocaService.ResponderAsync(troca.IdTroca, false)) await CarregarAsync();
     }
 
     [RelayCommand]
     private async Task ConcluirAsync(TrocaDto troca)
     {
-        var sucesso = await _trocaService.ConcluirAsync(troca.IdTroca);
-        if (sucesso) await CarregarAsync();
+        if (await _trocaService.ConcluirAsync(troca.IdTroca)) await CarregarAsync();
     }
 }

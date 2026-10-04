@@ -13,6 +13,8 @@ namespace Saori.App.Models
 
         public string? Bio { get; set; }        // ← adicione
         public string? FotoUrl { get; set; }    // ← adicione
+
+        public string? BannerUrl { get; set; }
     }
 
 }

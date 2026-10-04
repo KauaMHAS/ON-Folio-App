@@ -8,7 +8,8 @@
         public string? Bio { get; set; }
         public string? FotoUrl { get; set; }
 
-        
+        public string? BannerUrl { get; set; }
+
     }
 
 
