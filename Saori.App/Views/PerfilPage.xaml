@@ -1,162 +1,547 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:Saori.App.ViewModels"
-             xmlns:models="clr-namespace:Saori.App.Models"
-             x:Class="Saori.App.Views.PerfilPage"
-             x:DataType="vm:PerfilViewModel"
-             Shell.NavBarIsVisible="False"
-             BackgroundColor="{StaticResource CorDeFundo}">
-    <ScrollView>
-        <VerticalStackLayout Padding="20,50,20,24" Spacing="18">
 
-            <!-- Cabeçalho: título + engrenagem -->
-            <Grid ColumnDefinitions="*,Auto">
-                <Label Grid.Column="0" Text="Perfil" FontSize="22" FontAttributes="Bold" TextColor="White" />
-                <Label Grid.Column="1" Text="⚙" FontSize="22" TextColor="White" VerticalOptions="Center">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding IrParaConfiguracoesCommand}" />
-                    </Label.GestureRecognizers>
-                </Label>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    xmlns:models="clr-namespace:Saori.App.Models"
+    x:Class="Saori.App.Views.PerfilPage"
+    x:DataType="vm:PerfilViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource CorDeFundo}">
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+
+        <VerticalStackLayout
+            Padding="20,0,20,32"
+            Spacing="0">
+
+
+            <!-- ================================= -->
+            <!-- CABEÇALHO -->
+            <!-- ================================= -->
+
+            <Grid
+                ColumnDefinitions="*,Auto"
+                Margin="0,0,0,22">
+                
+                <Border
+                    Grid.Column="1"
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    BackgroundColor="{StaticResource CinzaCampo}"
+                    Stroke="#1A1A1A"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="21"/>
+                    </Border.StrokeShape>
+
+                    <Image
+                        Source="{Binding IconeConfiguracoes}"
+                        WidthRequest="19"
+                        HeightRequest="19"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"/>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Command="{Binding IrParaConfiguracoesCommand}"/>
+                    </Border.GestureRecognizers>
+
+                </Border>
+
             </Grid>
 
-            <!-- Avatar com anel roxo e selo de câmera -->
-            <Grid HorizontalOptions="Center" Margin="0,8,0,0">
-                <Border StrokeShape="RoundRectangle 48" WidthRequest="96" HeightRequest="96"
-                        BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="{StaticResource RoxoVibrante}" StrokeThickness="3">
+
+            <!-- ================================= -->
+            <!-- FOTO -->
+            <!-- ================================= -->
+
+            <Grid
+    WidthRequest="162"
+    HeightRequest="162"
+    HorizontalOptions="Center"
+    Margin="0,0,0,14">
+
+                <Border
+        WidthRequest="150"
+        HeightRequest="150"
+        HorizontalOptions="Center"
+        VerticalOptions="Start"
+        BackgroundColor="{StaticResource CinzaCampo}"
+        Stroke="#1A1A1A"
+        StrokeThickness="1"
+        Padding="0">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="75"/>
+                    </Border.StrokeShape>
+
                     <Grid>
-                        <Label Text="👤" FontSize="38" HorizontalOptions="Center" VerticalOptions="Center" Opacity="0.45" />
-                        <Image Source="{Binding FotoPerfil}" Aspect="AspectFill" />
+
+                        <!-- Caso ainda não tenha foto -->
+
+                        <Label
+                Text="Perfil"
+                FontSize="14"
+                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
+
+
+                        <!-- Foto do usuário -->
+
+                        <Image
+                Source="{Binding FotoPerfil}"
+                WidthRequest="150"
+                HeightRequest="150"
+                Aspect="AspectFill">
+
+                            <Image.Clip>
+
+                                <EllipseGeometry
+                        Center="75,75"
+                        RadiusX="75"
+                        RadiusY="75"/>
+
+                            </Image.Clip>
+
+                        </Image>
+
                     </Grid>
+
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding AlterarFotoCommand}" />
+                        <TapGestureRecognizer
+                Command="{Binding AlterarFotoCommand}"/>
                     </Border.GestureRecognizers>
+
                 </Border>
 
-                <Border StrokeShape="RoundRectangle 13" WidthRequest="26" HeightRequest="26"
-                        BackgroundColor="{StaticResource RoxoVibrante}"
-                        Stroke="{StaticResource CorDeFundo}" StrokeThickness="2"
-                        HorizontalOptions="End" VerticalOptions="End" Margin="0,0,-2,-2">
-                    <Label Text="📷" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center" />
+
+                <!-- Câmera -->
+
+                <Border
+        WidthRequest="38"
+        HeightRequest="38"
+        HorizontalOptions="End"
+        VerticalOptions="End"
+        Margin="0,0,3,3"
+        BackgroundColor="{StaticResource RoxoVibrante}"
+        Stroke="{StaticResource CorDeFundo}"
+        StrokeThickness="3">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="19"/>
+                    </Border.StrokeShape>
+
+                    <Image
+            Source="{Binding IconeCamera}"
+            WidthRequest="17"
+            HeightRequest="17"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"/>
+
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding AlterarFotoCommand}" />
+                        <TapGestureRecognizer
+                Command="{Binding AlterarFotoCommand}"/>
                     </Border.GestureRecognizers>
+
                 </Border>
+
             </Grid>
 
-            <!-- Nome e usuário -->
-            <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
-                <Label Text="{Binding Nome}" FontSize="19" FontAttributes="Bold" TextColor="White"
-                       HorizontalOptions="Center" />
-                <Label Text="{Binding Usuario}" FontSize="12.5"
-                       TextColor="{StaticResource CinzaTextoSecundarioEscuro}" HorizontalOptions="Center" />
-            </VerticalStackLayout>
 
-            <!-- Botão Editar perfil -->
-            <Border StrokeShape="RoundRectangle 20" BackgroundColor="{StaticResource CinzaCampo}"
-                    Stroke="#2E2A38" StrokeThickness="1" Padding="20,10" HorizontalOptions="Center">
-                <Label Text="✎   Editar perfil" FontSize="13" FontAttributes="Bold" TextColor="White" />
+            <!-- ================================= -->
+            <!-- NOME -->
+            <!-- ================================= -->
+
+            <Label
+                Text="{Binding Nome}"
+                FontSize="22"
+                FontAttributes="Bold"
+                TextColor="White"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"/>
+
+
+            <!-- ================================= -->
+            <!-- USUÁRIO -->
+            <!-- ================================= -->
+
+            <Label
+                Text="{Binding Usuario}"
+                FontSize="13"
+                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                Margin="0,3,0,0"/>
+
+
+            <!-- ================================= -->
+            <!-- BIO -->
+            <!-- ================================= -->
+
+            <!-- ================================= -->
+            <!-- EDITAR PERFIL -->
+            <!-- ================================= -->
+
+            <Border
+                HorizontalOptions="Center"
+                BackgroundColor="{StaticResource CinzaCampo}"
+                Stroke="#1A1A1A"
+                StrokeThickness="1"
+                Padding="24,10"
+                Margin="0,18,0,27">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18"/>
+                </Border.StrokeShape>
+
+                <Label
+                    Text="Editar Perfil"
+                    FontSize="13"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
+
                 <Border.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding IrParaEditarPerfilCommand}" />
+                    <TapGestureRecognizer
+                        Command="{Binding IrParaEditarPerfilCommand}"/>
                 </Border.GestureRecognizers>
+
             </Border>
 
-            <!-- Estatísticas -->
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,4,0,0">
-                <Border Grid.Column="0" StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="Transparent" Padding="14">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
-                        <Border Grid.Column="0" StrokeShape="RoundRectangle 10" WidthRequest="38" HeightRequest="38"
-                                BackgroundColor="#269D4EDD" Stroke="Transparent">
-                            <Label Text="⇄" FontSize="17" TextColor="{StaticResource RoxoClaro}"
-                                   HorizontalOptions="Center" VerticalOptions="Center" />
-                        </Border>
-                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
-                            <Label Text="{Binding TotalTrocas}" FontSize="18" FontAttributes="Bold" TextColor="White" />
-                            <Label Text="Trocas" FontSize="11" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+
+            <!-- ================================= -->
+            <!-- TROCAS E WISHLIST -->
+            <!-- ================================= -->
+
+            <Grid
+                ColumnDefinitions="*,*"
+                ColumnSpacing="12"
+                Margin="0,0,0,30">
+
+
+                <!-- TROCAS -->
+
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="{StaticResource CinzaCampo}"
+                    Stroke="#1A1A1A"
+                    StrokeThickness="1"
+                    Padding="15,15">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16"/>
+                    </Border.StrokeShape>
+
+                    <Grid
+                        ColumnDefinitions="36,*"
+                        ColumnSpacing="11">
+
+                        <Image
+                            Grid.Column="0"
+                            Source="{Binding IconeTrocas}"
+                            WidthRequest="24"
+                            HeightRequest="24"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"/>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            VerticalOptions="Center"
+                            Spacing="1">
+
+                            <Label
+                                Text="{Binding TotalTrocas}"
+                                FontSize="19"
+                                FontAttributes="Bold"
+                                TextColor="White"/>
+
+                            <Label
+                                Text="Trocas"
+                                FontSize="11.5"
+                                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+
                         </VerticalStackLayout>
+
                     </Grid>
+
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding IrParaTrocasCommand}" />
+
+                        <TapGestureRecognizer
+                            Command="{Binding IrParaTrocasCommand}"/>
+
                     </Border.GestureRecognizers>
+
                 </Border>
 
-                <Border Grid.Column="1" StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="Transparent" Padding="14">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
-                        <Border Grid.Column="0" StrokeShape="RoundRectangle 10" WidthRequest="38" HeightRequest="38"
-                                BackgroundColor="#26F5C542" Stroke="Transparent">
-                            <Label Text="☆" FontSize="19" TextColor="{StaticResource AmareloAguardando}"
-                                   HorizontalOptions="Center" VerticalOptions="Center" />
-                        </Border>
-                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
-                            <Label Text="{Binding TotalWishlist}" FontSize="18" FontAttributes="Bold" TextColor="White" />
-                            <Label Text="Na wishlist" FontSize="11" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+
+                <!-- WISHLIST -->
+
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="{StaticResource CinzaCampo}"
+                    Stroke="#1A1A1A"
+                    StrokeThickness="1"
+                    Padding="15,15">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16"/>
+                    </Border.StrokeShape>
+
+                    <Grid
+                        ColumnDefinitions="36,*"
+                        ColumnSpacing="11">
+
+                        <Image
+                            Grid.Column="0"
+                            Source="{Binding IconeWishlist}"
+                            WidthRequest="24"
+                            HeightRequest="24"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"/>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            VerticalOptions="Center"
+                            Spacing="1">
+
+                            <Label
+                                Text="{Binding TotalWishlist}"
+                                FontSize="19"
+                                FontAttributes="Bold"
+                                TextColor="White"/>
+
+                            <Label
+                                Text="Desejos"
+                                FontSize="11.5"
+                                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+
                         </VerticalStackLayout>
+
                     </Grid>
+
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding IrParaWishlistCommand}" />
+
+                        <TapGestureRecognizer
+                            Command="{Binding IrParaWishlistCommand}"/>
+
                     </Border.GestureRecognizers>
+
                 </Border>
+
             </Grid>
 
-            <!-- Meus livros para troca -->
-            <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,0">
-                <Label Grid.Column="0" Text="Meus livros para troca" FontSize="15.5" FontAttributes="Bold" TextColor="White" />
-                <Label Grid.Column="1" Text="Ver todos →" FontSize="12" FontAttributes="Bold"
-                       TextColor="{StaticResource RoxoClaro}" VerticalOptions="Center">
+
+            <!-- ================================= -->
+            <!-- CABEÇALHO DOS LIVROS -->
+            <!-- ================================= -->
+
+            <Grid
+                ColumnDefinitions="*,Auto"
+                Margin="0,0,0,15">
+
+                <VerticalStackLayout
+                    Grid.Column="0"
+                    Spacing="2">
+
+                    <Label
+                        Text="Meus livros para troca"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Label
+                        Text="Livros disponíveis no seu perfil"
+                        FontSize="11"
+                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+
+                </VerticalStackLayout>
+
+
+                <Label
+                    Grid.Column="1"
+                    Text="Ver todos"
+                    FontSize="12.5"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource RoxoClaro}"
+                    VerticalOptions="Center">
+
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding IrParaLivrosCommand}" />
+
+                        <TapGestureRecognizer
+                            Command="{Binding IrParaLivrosCommand}"/>
+
                     </Label.GestureRecognizers>
+
                 </Label>
+
             </Grid>
 
-            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-                <HorizontalStackLayout Spacing="12">
 
-                    <!-- Livros cadastrados -->
-                    <HorizontalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding MeusLivros}">
+            <!-- ================================= -->
+            <!-- LIVROS -->
+            <!-- ================================= -->
+
+            <ScrollView
+                Orientation="Horizontal"
+                HorizontalScrollBarVisibility="Never">
+
+                <HorizontalStackLayout Spacing="14">
+
+
+                    <!-- LIVROS CADASTRADOS -->
+
+                    <HorizontalStackLayout
+                        Spacing="14"
+                        BindableLayout.ItemsSource="{Binding MeusLivros}">
+
                         <BindableLayout.ItemTemplate>
+
                             <DataTemplate x:DataType="models:LivroDto">
-                                <VerticalStackLayout WidthRequest="100" Spacing="5">
-                                    <Border StrokeShape="RoundRectangle 12" HeightRequest="130"
-                                            BackgroundColor="{StaticResource RoxoCapaLivro1}" Stroke="Transparent">
+
+                                <VerticalStackLayout
+                                    WidthRequest="108"
+                                    Spacing="6">
+
+
+                                    <!-- CAPA -->
+
+                                    <Border
+                                        WidthRequest="108"
+                                        HeightRequest="148"
+                                        BackgroundColor="{StaticResource CinzaCampo}"
+                                        Stroke="#1A1A1A"
+                                        StrokeThickness="1"
+                                        Padding="0">
+
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="11"/>
+                                        </Border.StrokeShape>
+
                                         <Grid>
-                                            <Label Text="📖" FontSize="28" HorizontalOptions="Center"
-                                                   VerticalOptions="Center" Opacity="0.45" />
-                                            <Image Source="{Binding FotoCapa}" Aspect="AspectFill" />
+
+                                            <!-- Caso não tenha capa -->
+
+                                            <Label
+                                                Text="Sem capa"
+                                                FontSize="11"
+                                                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"/>
+
+
+                                            <!-- Imagem da capa -->
+
+                                            <Image
+                                                Source="{Binding FotoCapa}"
+                                                WidthRequest="108"
+                                                HeightRequest="148"
+                                                Aspect="AspectFill">
+
+                                                <Image.Clip>
+
+                                                    <RoundRectangleGeometry
+                                                        Rect="0,0,108,148"
+                                                        CornerRadius="11"/>
+
+                                                </Image.Clip>
+
+                                            </Image>
+
                                         </Grid>
+
                                     </Border>
-                                    <Label Text="{Binding Titulo}" FontSize="12" FontAttributes="Bold" TextColor="White"
-                                           LineBreakMode="TailTruncation" />
-                                    <Label Text="{Binding Autor}" FontSize="10.5"
-                                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                                           LineBreakMode="TailTruncation" />
+
+
+                                    <!-- TÍTULO -->
+
+                                    <Label
+                                        Text="{Binding Titulo}"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        TextColor="White"
+                                        MaxLines="1"
+                                        LineBreakMode="TailTruncation"/>
+
+
+                                    <!-- AUTOR -->
+
+                                    <Label
+                                        Text="{Binding Autor}"
+                                        FontSize="10.5"
+                                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                        MaxLines="1"
+                                        LineBreakMode="TailTruncation"/>
+
                                 </VerticalStackLayout>
+
                             </DataTemplate>
+
                         </BindableLayout.ItemTemplate>
+
                     </HorizontalStackLayout>
 
-                    <!-- Card tracejado "Adicionar livro" -->
-                    <VerticalStackLayout VerticalOptions="Start">
-                        <Border StrokeShape="RoundRectangle 12" WidthRequest="100" HeightRequest="130"
-                                BackgroundColor="Transparent" Stroke="#3A3645" StrokeThickness="1.2"
-                                StrokeDashArray="4,3">
-                            <VerticalStackLayout VerticalOptions="Center" Spacing="6">
-                                <Label Text="+" FontSize="24" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                                       HorizontalOptions="Center" />
-                                <Label Text="Adicionar livro" FontSize="11" FontAttributes="Bold"
-                                       TextColor="{StaticResource Gray300}" HorizontalOptions="Center"
-                                       HorizontalTextAlignment="Center" />
+
+                    <!-- ================================= -->
+                    <!-- ADICIONAR LIVRO -->
+                    <!-- ================================= -->
+
+                    <VerticalStackLayout
+                        WidthRequest="108">
+
+                        <Border
+                            WidthRequest="108"
+                            HeightRequest="148"
+                            BackgroundColor="{StaticResource CinzaCampo}"
+                            Stroke="#1A1A1A"
+                            StrokeThickness="1">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="11"/>
+                            </Border.StrokeShape>
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="7">
+
+                                <Label
+                                    Text="+"
+                                    FontSize="27"
+                                    TextColor="{StaticResource RoxoClaro}"
+                                    HorizontalOptions="Center"/>
+
+                                <Label
+                                    Text="Adicionar livro"
+                                    FontSize="11"
+                                    FontAttributes="Bold"
+                                    TextColor="#C7C2CA"
+                                    HorizontalOptions="Center"
+                                    HorizontalTextAlignment="Center"/>
+
                             </VerticalStackLayout>
+
                             <Border.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding IrParaCadastroLivroCommand}" />
+
+                                <TapGestureRecognizer
+                                    Command="{Binding IrParaCadastroLivroCommand}"/>
+
                             </Border.GestureRecognizers>
+
                         </Border>
+
                     </VerticalStackLayout>
+
                 </HorizontalStackLayout>
+
             </ScrollView>
+
         </VerticalStackLayout>
+
     </ScrollView>
+
 </ContentPage>
