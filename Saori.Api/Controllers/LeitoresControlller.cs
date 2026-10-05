@@ -14,29 +14,17 @@ namespace Saori.Api.Controllers;
 public class LeitoresController : ControllerBase
 {
     private readonly SaoriDbContext _db;
+    private readonly SupabaseStorageService _storage;
 
-    private readonly IWebHostEnvironment _env;
-
-    private const long LimiteBannerBytes = 5 * 1024 * 1024;
-    private static readonly string[] ExtensoesBanner = { ".jpg", ".jpeg", ".png", ".webp", ".gif" };
-
-    private string RaizWeb => _env.WebRootPath ?? Path.Combine(_env.ContentRootPath, "wwwroot");
-
-
+    public LeitoresController(SaoriDbContext db, SupabaseStorageService storage)
+    {
+        _db = db;
+        _storage = storage;
+    }
 
     private int LeitorIdAtual => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-    private void ApagarArquivo(string? caminhoRelativo)
-    {
-        if (string.IsNullOrEmpty(caminhoRelativo)) return;
-        var completo = Path.Combine(RaizWeb, caminhoRelativo.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
-        if (System.IO.File.Exists(completo)) System.IO.File.Delete(completo);
-    }
-    public LeitoresController(SaoriDbContext db, IWebHostEnvironment env)
-    {
-        _db = db;
-        _env = env;
-    }
+    // ===== Perfil =====
 
     [HttpGet("perfil")]
     public async Task<IActionResult> ObterPerfil()
@@ -50,11 +38,10 @@ public class LeitoresController : ControllerBase
             Nome = leitor.Nome,
             Email = leitor.Email,
             Bio = leitor.Bio,
-            FotoUrl = leitor.FotoUrl is null ? null : $"{Request.Scheme}://{Request.Host}{leitor.FotoUrl}",
-            BannerUrl = leitor.BannerUrl is null ? null : $"{Request.Scheme}://{Request.Host}{leitor.BannerUrl}"
+            FotoUrl = Request.Absoluta(leitor.FotoUrl),
+            BannerUrl = Request.Absoluta(leitor.BannerUrl)
         });
     }
-
 
     [HttpPut("perfil")]
     public async Task<IActionResult> AtualizarPerfil(AtualizarPerfilRequestDto dto)
@@ -62,7 +49,7 @@ public class LeitoresController : ControllerBase
         var leitor = await _db.Leitores.FindAsync(LeitorIdAtual);
         if (leitor is null) return NotFound();
 
-        if (string.IsNullOrWhiteSpace(dto.Nome) || dto.Nome.Length < 3)
+        if (string.IsNullOrWhiteSpace(dto.Nome) || dto.Nome.Trim().Length < 3)
             return BadRequest(new { erro = "Nome deve ter no mínimo 3 caracteres." });
 
         leitor.Nome = dto.Nome.Trim();
@@ -70,12 +57,13 @@ public class LeitoresController : ControllerBase
         await _db.SaveChangesAsync();
         return NoContent();
     }
+
     [HttpGet("{id}/perfil-publico")]
     public async Task<IActionResult> PerfilPublico(int id)
     {
         var meuId = LeitorIdAtual;
 
-        // Só dá pra ver o perfil de quem você tem match
+        // Só dá para ver o perfil de quem você tem match (ou o seu próprio)
         var temMatch = await _db.Matches.AnyAsync(m =>
             (m.LeitorAId == meuId && m.LeitorBId == id) ||
             (m.LeitorBId == meuId && m.LeitorAId == id));
@@ -87,7 +75,8 @@ public class LeitoresController : ControllerBase
         if (leitor is null) return NotFound();
 
         var livros = await _db.Livros
-            .Include(l => l.Fotos).Include(l => l.ListaDesejos)
+            .Include(l => l.Fotos)
+            .Include(l => l.ListaDesejos)
             .Where(l => l.ListaDesejos.LeitorId == id && l.StatusLivroId == "Disponivel")
             .Take(9)
             .ToListAsync();
@@ -107,9 +96,9 @@ public class LeitoresController : ControllerBase
             IdLeitor = leitor.IdLeitor,
             Nome = leitor.Nome,
             Bio = leitor.Bio,
-            FotoUrl = leitor.FotoUrl is null ? null : $"{Request.Scheme}://{Request.Host}{leitor.FotoUrl}",
+            FotoUrl = Request.Absoluta(leitor.FotoUrl),
+            BannerUrl = Request.Absoluta(leitor.BannerUrl),
             Idade = idade,
-            BannerUrl = leitor.BannerUrl is null ? null : $"{Request.Scheme}://{Request.Host}{leitor.BannerUrl}",
             Online = Presenca.EstaOnline(leitor.UltimoAcesso),
             StatusPresenca = Presenca.Texto(leitor.UltimoAcesso),
             LivrosQuePossui = livros.Select(l => new LivroResumoDto
@@ -117,8 +106,7 @@ public class LeitoresController : ControllerBase
                 IdLivro = l.IdLivro,
                 Titulo = l.Titulo,
                 Autor = l.Autor,
-                FotoUrl = l.Fotos.OrderBy(f => f.Ordem)
-                    .Select(f => $"{Request.Scheme}://{Request.Host}{f.Url}").FirstOrDefault()
+                FotoUrl = Request.Absoluta(l.Fotos.OrderBy(f => f.Ordem).Select(f => f.Url).FirstOrDefault())
             }).ToList(),
             LivrosQueProcura = interesses.Select(i => new InteresseResumoDto
             {
@@ -128,52 +116,7 @@ public class LeitoresController : ControllerBase
         });
     }
 
-    [HttpDelete("conta")]
-    public async Task<IActionResult> ExcluirConta()
-    {
-        var meuId = LeitorIdAtual;
-
-        // Ordem importa: algumas FKs são "Restrict" (não apagam em cascata sozinhas),
-        // então limpamos manualmente antes de remover o Leitor.
-        var meusMatches = await _db.Matches.Where(m => m.LeitorAId == meuId || m.LeitorBId == meuId).ToListAsync();
-        var idsMatches = meusMatches.Select(m => m.IdMatch).ToList();
-
-        var mensagens = await _db.MensagensChat
-            .Where(msg => msg.LeitorRemetenteId == meuId || idsMatches.Contains(msg.MatchId))
-            .ToListAsync();
-        _db.MensagensChat.RemoveRange(mensagens);
-
-        _db.Matches.RemoveRange(meusMatches);
-
-        var curtidas = await _db.Curtidas.Where(c => c.LeitorId == meuId).ToListAsync();
-        _db.Curtidas.RemoveRange(curtidas);
-
-        var trocas = await _db.Trocas
-            .Include(t => t.Livros)
-            .Where(t => t.LeitorId == meuId || t.LeitorReceptorId == meuId)
-            .ToListAsync();
-        foreach (var troca in trocas)
-            foreach (var livro in troca.Livros) livro.TrocaId = null;
-        _db.Trocas.RemoveRange(trocas);
-        await _db.SaveChangesAsync();
-
-        var listaDesejos = await _db.ListasDesejos
-            .Include(ld => ld.Livros)
-            .FirstOrDefaultAsync(ld => ld.LeitorId == meuId);
-
-        if (listaDesejos is not null)
-        {
-            _db.Livros.RemoveRange(listaDesejos.Livros);
-            await _db.SaveChangesAsync();
-            _db.ListasDesejos.Remove(listaDesejos);
-        }
-
-        var leitor = await _db.Leitores.FindAsync(meuId);
-        if (leitor is not null) _db.Leitores.Remove(leitor);
-
-        await _db.SaveChangesAsync();
-        return NoContent();
-    }
+    // ===== Foto de perfil =====
 
     [HttpPost("foto")]
     [Consumes("multipart/form-data")]
@@ -185,36 +128,26 @@ public class LeitoresController : ControllerBase
         if (foto.Length > 10 * 1024 * 1024)
             return BadRequest(new { erro = "A imagem deve ter no máximo 10 MB." });
 
-        var extensoesPermitidas = new[] { ".jpg", ".jpeg", ".png", ".webp" };
         var extensao = Path.GetExtension(foto.FileName).ToLowerInvariant();
-        if (!extensoesPermitidas.Contains(extensao) || !foto.ContentType.StartsWith("image/"))
+        if (!new[] { ".jpg", ".jpeg", ".png", ".webp" }.Contains(extensao) || !foto.ContentType.StartsWith("image/"))
             return BadRequest(new { erro = "Formato inválido. Use JPG, PNG ou WEBP." });
 
         var leitor = await _db.Leitores.FindAsync(LeitorIdAtual);
         if (leitor is null) return NotFound();
 
-        var webRoot = _env.WebRootPath ?? Path.Combine(_env.ContentRootPath, "wwwroot");
-        var pasta = Path.Combine(webRoot, "uploads", "perfis");
-        Directory.CreateDirectory(pasta);
+        string novaUrl;
+        try { novaUrl = await _storage.UploadAsync(foto, "perfis"); }
+        catch (Exception ex) { return StatusCode(502, new { erro = $"Não foi possível enviar a foto: {ex.Message}" }); }
 
-        // Apaga a foto anterior pra não acumular arquivos órfãos no servidor
-        if (!string.IsNullOrEmpty(leitor.FotoUrl))
-        {
-            var caminhoAntigo = Path.Combine(webRoot, leitor.FotoUrl.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
-            if (System.IO.File.Exists(caminhoAntigo)) System.IO.File.Delete(caminhoAntigo);
-        }
-
-        var nomeArquivo = $"{Guid.NewGuid()}{extensao}";
-        using (var stream = new FileStream(Path.Combine(pasta, nomeArquivo), FileMode.Create))
-        {
-            await foto.CopyToAsync(stream);
-        }
-
-        leitor.FotoUrl = $"/uploads/perfis/{nomeArquivo}";
+        var antiga = leitor.FotoUrl;
+        leitor.FotoUrl = novaUrl;
         await _db.SaveChangesAsync();
+        await _storage.ApagarAsync(antiga); // só apaga a antiga depois de salvar a nova
 
-        return Ok(new { fotoUrl = $"{Request.Scheme}://{Request.Host}{leitor.FotoUrl}" });
+        return Ok(new { fotoUrl = novaUrl });
     }
+
+    // ===== Banner (foto ou GIF) =====
 
     [HttpPost("banner")]
     [Consumes("multipart/form-data")]
@@ -224,31 +157,26 @@ public class LeitoresController : ControllerBase
         if (banner is null || banner.Length == 0)
             return BadRequest(new { erro = "Nenhuma imagem foi enviada." });
 
-        if (banner.Length > LimiteBannerBytes)
+        if (banner.Length > 5 * 1024 * 1024)
             return BadRequest(new { erro = "O banner deve ter no máximo 5 MB." });
 
         var extensao = Path.GetExtension(banner.FileName).ToLowerInvariant();
-        if (!ExtensoesBanner.Contains(extensao) || !banner.ContentType.StartsWith("image/"))
+        if (!new[] { ".jpg", ".jpeg", ".png", ".webp", ".gif" }.Contains(extensao) || !banner.ContentType.StartsWith("image/"))
             return BadRequest(new { erro = "Formato inválido. Use JPG, PNG, WEBP ou GIF." });
 
         var leitor = await _db.Leitores.FindAsync(LeitorIdAtual);
         if (leitor is null) return NotFound();
 
-        var pasta = Path.Combine(RaizWeb, "uploads", "banners");
-        Directory.CreateDirectory(pasta);
+        string novaUrl;
+        try { novaUrl = await _storage.UploadAsync(banner, "banners"); }
+        catch (Exception ex) { return StatusCode(502, new { erro = $"Não foi possível enviar o banner: {ex.Message}" }); }
 
-        var nome = $"{Guid.NewGuid()}{extensao}";
-        await using (var stream = new FileStream(Path.Combine(pasta, nome), FileMode.Create))
-        {
-            await banner.CopyToAsync(stream);
-        }
-
-        var antigo = leitor.BannerUrl;
-        leitor.BannerUrl = $"/uploads/banners/{nome}";
+        var antiga = leitor.BannerUrl;
+        leitor.BannerUrl = novaUrl;
         await _db.SaveChangesAsync();
-        ApagarArquivo(antigo); // só apaga o antigo depois de salvar o novo
+        await _storage.ApagarAsync(antiga);
 
-        return Ok(new { bannerUrl = $"{Request.Scheme}://{Request.Host}{leitor.BannerUrl}" });
+        return Ok(new { bannerUrl = novaUrl });
     }
 
     [HttpDelete("banner")]
@@ -257,10 +185,79 @@ public class LeitoresController : ControllerBase
         var leitor = await _db.Leitores.FindAsync(LeitorIdAtual);
         if (leitor is null) return NotFound();
 
-        var antigo = leitor.BannerUrl;
+        var antiga = leitor.BannerUrl;
         leitor.BannerUrl = null;
         await _db.SaveChangesAsync();
-        ApagarArquivo(antigo);
+        await _storage.ApagarAsync(antiga);
+
+        return NoContent();
+    }
+
+    // ===== Excluir conta =====
+
+    [HttpDelete("conta")]
+    public async Task<IActionResult> ExcluirConta()
+    {
+        var meuId = LeitorIdAtual;
+        var leitor = await _db.Leitores.FindAsync(meuId);
+        if (leitor is null) return NotFound();
+
+        await using var transacao = await _db.Database.BeginTransactionAsync();
+
+        // Guarda o que existe no Storage para limpar depois
+        var lista = await _db.ListasDesejos
+            .Include(ld => ld.Livros).ThenInclude(l => l.Fotos)
+            .FirstOrDefaultAsync(ld => ld.LeitorId == meuId);
+
+        var urlsParaApagar = new List<string?> { leitor.FotoUrl, leitor.BannerUrl };
+        if (lista is not null)
+            urlsParaApagar.AddRange(lista.Livros.SelectMany(l => l.Fotos.Select(f => f.Url)));
+
+        var idsLivros = lista?.Livros.Select(l => l.IdLivro).ToList() ?? new List<int>();
+
+        // Matches e o que depende deles
+        var meusMatches = await _db.Matches
+            .Where(m => m.LeitorAId == meuId || m.LeitorBId == meuId)
+            .ToListAsync();
+        var idsMatches = meusMatches.Select(m => m.IdMatch).ToList();
+
+        _db.MensagensChat.RemoveRange(await _db.MensagensChat
+            .Where(msg => msg.LeitorRemetenteId == meuId || idsMatches.Contains(msg.MatchId))
+            .ToListAsync());
+        _db.Matches.RemoveRange(meusMatches);
+
+        // Curtidas minhas e as que outras pessoas deram nos meus livros
+        _db.Curtidas.RemoveRange(await _db.Curtidas
+            .Where(c => c.LeitorId == meuId || idsLivros.Contains(c.LivroId))
+            .ToListAsync());
+
+        // Trocas do fluxo antigo
+        var trocas = await _db.Trocas
+            .Include(t => t.Livros)
+            .Where(t => t.LeitorId == meuId || t.LeitorReceptorId == meuId)
+            .ToListAsync();
+        foreach (var troca in trocas)
+            foreach (var livro in troca.Livros) livro.TrocaId = null;
+        _db.Trocas.RemoveRange(trocas);
+
+        await _db.SaveChangesAsync();
+
+        // Livros (as fotos saem em cascata) e depois a lista
+        if (lista is not null)
+        {
+            _db.Livros.RemoveRange(lista.Livros);
+            await _db.SaveChangesAsync();
+
+            _db.ListasDesejos.Remove(lista);
+        }
+
+        // Interesses, preferências, bloqueios e notificações saem em cascata
+        _db.Leitores.Remove(leitor);
+        await _db.SaveChangesAsync();
+
+        await transacao.CommitAsync();
+
+        foreach (var url in urlsParaApagar) await _storage.ApagarAsync(url);
 
         return NoContent();
     }

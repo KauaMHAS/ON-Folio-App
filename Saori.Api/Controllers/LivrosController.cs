@@ -16,12 +16,12 @@ namespace Saori.Api.Controllers;
 public class LivrosController : ControllerBase
 {
     private readonly SaoriDbContext _db;
-    private readonly IWebHostEnvironment _env;
+    private readonly SupabaseStorageService _storage;
 
-    public LivrosController(SaoriDbContext db, IWebHostEnvironment env)
+    public LivrosController(SaoriDbContext db, SupabaseStorageService storage)
     {
         _db = db;
-        _env = env;
+        _storage = storage;
     }
 
     private int LeitorIdAtual => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
@@ -51,36 +51,26 @@ public class LivrosController : ControllerBase
         };
 
         _db.Livros.Add(livro);
-        await _db.SaveChangesAsync(); // salva primeiro pra ter o IdLivro gerado
+        await _db.SaveChangesAsync(); // salva primeiro para ter o IdLivro
 
         if (dto.Fotos is not null && dto.Fotos.Count > 0)
         {
-            var pastaUploads = Path.Combine(_env.WebRootPath, "uploads", "livros");
-            Directory.CreateDirectory(pastaUploads);
-
-            for (int i = 0; i < dto.Fotos.Count; i++)
+            try
             {
-                var arquivo = dto.Fotos[i];
-                if (arquivo.Length == 0) continue;
-
-                var extensao = Path.GetExtension(arquivo.FileName);
-                var nomeArquivo = $"{Guid.NewGuid()}{extensao}";
-                var caminhoCompleto = Path.Combine(pastaUploads, nomeArquivo);
-
-                using (var stream = new FileStream(caminhoCompleto, FileMode.Create))
+                for (int i = 0; i < dto.Fotos.Count; i++)
                 {
-                    await arquivo.CopyToAsync(stream);
+                    var arquivo = dto.Fotos[i];
+                    if (arquivo.Length == 0) continue;
+
+                    var url = await _storage.UploadAsync(arquivo, "livros");
+                    _db.FotosLivro.Add(new FotoLivro { Url = url, Ordem = i, LivroId = livro.IdLivro });
                 }
-
-                _db.FotosLivro.Add(new FotoLivro
-                {
-                    Url = $"/uploads/livros/{nomeArquivo}",
-                    Ordem = i,
-                    LivroId = livro.IdLivro
-                });
+                await _db.SaveChangesAsync();
             }
-
-            await _db.SaveChangesAsync();
+            catch (Exception ex)
+            {
+                return StatusCode(502, new { erro = $"Livro salvo, mas não foi possível enviar as fotos: {ex.Message}" });
+            }
         }
 
         var livroCompleto = await _db.Livros
@@ -105,8 +95,9 @@ public class LivrosController : ControllerBase
     [HttpPut("{id}/disponibilidade")]
     public async Task<IActionResult> AtualizarDisponibilidade(int id, AtualizarDisponibilidadeRequestDto dto)
     {
-        var livro = await _db.Livros.FindAsync(id);
+        var livro = await _db.Livros.Include(l => l.ListaDesejos).FirstOrDefaultAsync(l => l.IdLivro == id);
         if (livro is null) return NotFound();
+        if (livro.ListaDesejos.LeitorId != LeitorIdAtual) return Forbid();
 
         var statusValido = await _db.StatusLivros.AnyAsync(s => s.StatusLivroId == dto.StatusLivroId);
         if (!statusValido) return BadRequest(new { erro = "Status de disponibilidade inválido." });
@@ -147,7 +138,7 @@ public class LivrosController : ControllerBase
         StatusLivroId = l.StatusLivroId,
         FotosUrls = l.Fotos
             .OrderBy(f => f.Ordem)
-            .Select(f => $"{Request.Scheme}://{Request.Host}{f.Url}")
+            .Select(f => Request.Absoluta(f.Url)!)
             .ToList()
     };
 }

@@ -1,5 +1,4 @@
-﻿
-using System.Net.Http.Headers;
+﻿using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using Saori.App.Models;
 
@@ -31,7 +30,9 @@ public class LivroService
         string autor,
         string genero,
         string estado,
-        List<FileResult> fotos)
+        List<FileResult> fotos,
+        string? idioma = null,
+        string? faixaEtaria = null)
     {
         await AnexarTokenAsync();
 
@@ -43,34 +44,52 @@ public class LivroService
             { new StringContent(estado ?? ""), "Estado" }
         };
 
-        foreach (var foto in fotos)
+        if (!string.IsNullOrWhiteSpace(idioma))
+            content.Add(new StringContent(idioma), "Idioma");
+
+        if (!string.IsNullOrWhiteSpace(faixaEtaria))
+            content.Add(new StringContent(faixaEtaria), "FaixaEtaria");
+
+        // Os streams ficam abertos até o PostAsync terminar
+        var streams = new List<Stream>();
+        try
         {
-            var stream = await foto.OpenReadAsync();
-            var fotoContent = new StreamContent(stream);
+            foreach (var foto in fotos)
+            {
+                var stream = await foto.OpenReadAsync();
+                streams.Add(stream);
 
-            fotoContent.Headers.ContentType =
-                new MediaTypeHeaderValue(
-                    foto.ContentType ?? "image/jpeg");
+                var fotoContent = new StreamContent(stream);
+                fotoContent.Headers.ContentType =
+                    new MediaTypeHeaderValue(foto.ContentType ?? "image/jpeg");
 
-            content.Add(
-                fotoContent,
-                "Fotos",
-                foto.FileName);
+                content.Add(fotoContent, "Fotos", foto.FileName);
+            }
+
+            var resposta = await _http.PostAsync("api/livros", content);
+            var corpo = await resposta.Content.ReadAsStringAsync();
+
+            if (resposta.IsSuccessStatusCode)
+                return (true, null);
+
+            // A API devolve {"erro": "..."}; se vier outra coisa, mostra o texto cru
+            try
+            {
+                var erro = System.Text.Json.JsonSerializer.Deserialize<ErroResponse>(
+                    corpo, new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+                if (!string.IsNullOrWhiteSpace(erro?.Erro))
+                    return (false, erro.Erro);
+            }
+            catch (System.Text.Json.JsonException) { /* não era JSON */ }
+
+            var resumo = corpo.Length > 250 ? corpo[..250] + "..." : corpo;
+            return (false, $"HTTP {(int)resposta.StatusCode}: {resumo}");
         }
-
-        var resposta = await _http.PostAsync(
-            "api/livros", content);
-
-        if (resposta.IsSuccessStatusCode)
-            return (true, null);
-
-        var erro = await resposta.Content
-            .ReadFromJsonAsync<ErroResponse>();
-
-        return (
-            false,
-            erro?.Erro ?? "Não foi possível cadastrar o livro."
-        );
+        finally
+        {
+            foreach (var s in streams) s.Dispose();
+        }
     }
 
     public async Task<List<LivroDto>> ObterMeusLivrosAsync()
@@ -86,8 +105,7 @@ public class LivroService
             .ReadFromJsonAsync<List<LivroDto>>() ?? new();
 
         // Carrega a primeira foto de cada livro.
-        await Task.WhenAll(
-            livros.Select(CarregarCapaAsync));
+        await Task.WhenAll(livros.Select(CarregarCapaAsync));
 
         return livros;
     }
@@ -97,24 +115,16 @@ public class LivroService
         if (livro.FotosUrls.Count == 0)
             return;
 
-        var url = livro.FotosUrls[0];
-
-        if (!Uri.TryCreate(
-            url,
-            UriKind.Absolute,
-            out var endereco))
-        {
+        if (!Uri.TryCreate(livro.FotosUrls[0], UriKind.Absolute, out var endereco))
             return;
-        }
 
         try
         {
-            // Utiliza o HttpClient configurado no MauiProgram.
-            var bytes = await _http.GetByteArrayAsync(endereco);
+            // Nossa API usa o HttpClient do app; imagens do Supabase vão sem o token de login
+            var bytes = await _authService.BaixarBytesAsync(endereco);
 
             // Cria um novo stream sempre que a imagem solicitar.
-            livro.FotoCapa = ImageSource.FromStream(
-                () => new MemoryStream(bytes));
+            livro.FotoCapa = ImageSource.FromStream(() => new MemoryStream(bytes));
         }
         catch (Exception ex)
         {

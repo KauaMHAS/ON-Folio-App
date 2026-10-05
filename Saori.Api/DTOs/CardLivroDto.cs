@@ -1,4 +1,6 @@
-﻿namespace Saori.Api.DTOs
+﻿using System.Text.Json.Serialization;
+
+namespace Saori.Api.DTOs
 {
     public class CardLivroDto
     {

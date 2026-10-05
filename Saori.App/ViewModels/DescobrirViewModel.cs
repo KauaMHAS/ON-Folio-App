@@ -30,9 +30,51 @@ public partial class DescobrirViewModel : ObservableObject
     public bool PilhaVazia => CardAtual is null && !Carregando;
 
     [ObservableProperty] private bool carregando;
-
     [ObservableProperty] private bool mostrandoMatch;
     [ObservableProperty] private CurtirResponse? ultimoMatch;
+
+    // ===== Carrossel de imagens do card =====
+
+    [ObservableProperty] private int indiceImagem;
+
+    public ImageSource? ImagemAtual => CardAtual?.Imagens.ElementAtOrDefault(IndiceImagem);
+    public int TotalImagens => CardAtual?.Imagens.Count ?? 0;
+    public bool TemVariasImagens => TotalImagens > 1;
+    public bool TemImagemAnterior => IndiceImagem > 0;
+    public bool TemProximaImagem => IndiceImagem < TotalImagens - 1;
+    public string ContadorImagens => $"{IndiceImagem + 1}/{TotalImagens}";
+
+    partial void OnCardAtualChanged(CardLivroDto? value)
+    {
+        IndiceImagem = 0;
+        NotificarImagem();
+    }
+
+    partial void OnIndiceImagemChanged(int value) => NotificarImagem();
+
+    private void NotificarImagem()
+    {
+        OnPropertyChanged(nameof(ImagemAtual));
+        OnPropertyChanged(nameof(TotalImagens));
+        OnPropertyChanged(nameof(TemVariasImagens));
+        OnPropertyChanged(nameof(TemImagemAnterior));
+        OnPropertyChanged(nameof(TemProximaImagem));
+        OnPropertyChanged(nameof(ContadorImagens));
+    }
+
+    [RelayCommand]
+    private void ProximaImagem()
+    {
+        if (TemProximaImagem) IndiceImagem++;
+    }
+
+    [RelayCommand]
+    private void ImagemAnterior()
+    {
+        if (TemImagemAnterior) IndiceImagem--;
+    }
+
+    // ===== Feed =====
 
     [RelayCommand]
     private async Task CarregarAsync()
@@ -40,8 +82,12 @@ public partial class DescobrirViewModel : ObservableObject
         Carregando = true;
         var feed = await _service.ObterFeedAsync();
 
-        // Baixa todas as capas em paralelo, pelo HttpClient do app
-        await Task.WhenAll(feed.Select(async c => c.Capa = await _authService.BaixarImagemAsync(c.CapaUrl)));
+        // Baixa TODAS as fotos de cada livro pelo HttpClient do app, em paralelo
+        await Task.WhenAll(feed.Select(async c =>
+        {
+            var baixadas = await Task.WhenAll(c.FotosUrls.Select(u => _authService.BaixarImagemAsync(u)));
+            c.Imagens = baixadas.Where(i => i is not null).Select(i => i!).ToList();
+        }));
         Carregando = false;
 
         Pilha.Clear();
@@ -68,7 +114,6 @@ public partial class DescobrirViewModel : ObservableObject
 
         if (resposta?.DeuMatch == true)
         {
-            // Baixa as duas capas antes de abrir a tela "Deu Match!"
             var minha = _authService.BaixarImagemAsync(resposta.MinhaFotoLivroUrl);
             var dele = _authService.BaixarImagemAsync(resposta.FotoLivroDeleUrl);
             await Task.WhenAll(minha, dele);

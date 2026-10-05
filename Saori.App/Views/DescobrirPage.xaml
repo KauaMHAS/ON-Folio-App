@@ -48,11 +48,23 @@
 
                     <Grid RowDefinitions="*,Auto">
 
-                        <!-- Capa: placeholder + imagem baixada pelo app -->
-                        <Label Grid.Row="0" Text="📖" FontSize="64" Opacity="0.3"
-                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <!-- Sem imagem: placeholder com o motivo -->
+                        <VerticalStackLayout Grid.Row="0" VerticalOptions="Center" Spacing="8" Padding="30,0">
+                            <Label Text="📖" FontSize="64" Opacity="0.3" HorizontalOptions="Center"/>
 
-                        <Image Grid.Row="0" Source="{Binding CardAtual.Capa}" Aspect="AspectFill"/>
+                            <Label Text="Este livro não tem fotos" FontSize="12"
+                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                   HorizontalOptions="Center" HorizontalTextAlignment="Center"
+                                   IsVisible="{Binding CardAtual.SemFotos}"/>
+
+                            <Label Text="Não foi possível carregar a imagem" FontSize="12"
+                                   TextColor="#D56A6A"
+                                   HorizontalOptions="Center" HorizontalTextAlignment="Center"
+                                   IsVisible="{Binding CardAtual.FalhouImagens}"/>
+                        </VerticalStackLayout>
+
+                        <!-- Imagem atual do carrossel -->
+                        <Image Grid.Row="0" Source="{Binding ImagemAtual}" Aspect="AspectFill"/>
 
                         <!-- Está na lista de desejos -->
                         <Border Grid.Row="0" Style="{StaticResource Chip}"
@@ -61,6 +73,39 @@
                                 IsVisible="{Binding CardAtual.EstaNaMinhaWishlist}">
                             <Label Text="⭐ Está na sua lista de desejos" FontSize="10"
                                    TextColor="White" FontAttributes="Bold"/>
+                        </Border>
+
+                        <!-- Contador de imagens (1/3) -->
+                        <Border Grid.Row="0" StrokeShape="RoundRectangle 12" Padding="10,4"
+                                BackgroundColor="#99000000" Stroke="Transparent"
+                                Margin="14" HorizontalOptions="End" VerticalOptions="Start"
+                                IsVisible="{Binding TemVariasImagens}">
+                            <Label Text="{Binding ContadorImagens}" FontSize="11"
+                                   FontAttributes="Bold" TextColor="White"/>
+                        </Border>
+
+                        <!-- Seta: imagem anterior -->
+                        <Border Grid.Row="0" Style="{StaticResource BotaoCirculoBanner}"
+                                HorizontalOptions="Start" VerticalOptions="Center" Margin="10,0,0,0"
+                                IsVisible="{Binding TemImagemAnterior}"
+                                SemanticProperties.Description="Foto anterior">
+                            <Label Text="‹" FontSize="28" TextColor="White"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ImagemAnteriorCommand}"/>
+                            </Border.GestureRecognizers>
+                        </Border>
+
+                        <!-- Seta: próxima imagem -->
+                        <Border Grid.Row="0" Style="{StaticResource BotaoCirculoBanner}"
+                                HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,10,0"
+                                IsVisible="{Binding TemProximaImagem}"
+                                SemanticProperties.Description="Próxima foto">
+                            <Label Text="›" FontSize="28" TextColor="White"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ProximaImagemCommand}"/>
+                            </Border.GestureRecognizers>
                         </Border>
 
                         <!-- Informações do livro -->
