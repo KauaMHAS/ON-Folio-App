@@ -11,176 +11,88 @@
 
     <Grid>
 
-        <Grid
-            RowDefinitions="Auto,*,Auto"
-            Padding="20,50,20,24"
-            RowSpacing="14">
+        <Grid RowDefinitions="Auto,*,Auto" Padding="20,50,20,24" RowSpacing="14">
+
+            <!-- ===== CABEÇALHO ===== -->
+            <VerticalStackLayout Grid.Row="0" Spacing="6">
+
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                    <Label Text="🔥" FontSize="20"/>
+                    <Label Text="Match de Livros" FontSize="20" FontAttributes="Bold" TextColor="White"/>
+                </HorizontalStackLayout>
+
+                <Label
+                    Text="Descubra pessoas que têm os livros que você procura e que também procuram os seus."
+                    FontSize="12.5"
+                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    Margin="20,0"/>
+
+            </VerticalStackLayout>
 
 
-            <!-- ================================= -->
-            <!-- CABEÇALHO                         -->
-            <!-- ================================= -->
-
-            <Grid Grid.Row="0">
-
-                <VerticalStackLayout Spacing="6">
-
-                    <HorizontalStackLayout
-                        HorizontalOptions="Center"
-                        Spacing="8">
-
-                        <Label
-                            Text="🔥"
-                            FontSize="20"/>
-
-                        <Label
-                            Text="Match de Livros"
-                            FontSize="20"
-                            FontAttributes="Bold"
-                            TextColor="White"/>
-
-                    </HorizontalStackLayout>
-
-                    <Label
-                        Text="Descubra pessoas que têm os livros que você procura e que também procuram os seus."
-                        FontSize="12.5"
-                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                        HorizontalOptions="Center"
-                        HorizontalTextAlignment="Center"
-                        Margin="20,0"/>
-
-                </VerticalStackLayout>
-
-            </Grid>
-
-
-            <!-- ================================= -->
-            <!-- PILHA DE CARDS                    -->
-            <!-- ================================= -->
-
-            <Grid
-                Grid.Row="1"
-                IsVisible="{Binding TemCard}">
-
+            <!-- ===== PILHA DE CARDS ===== -->
+            <Grid Grid.Row="1" IsVisible="{Binding TemCard}">
 
                 <!-- Cards de trás -->
-                <Border
-                    StrokeShape="RoundRectangle 22"
-                    BackgroundColor="#242424"
-                    Stroke="#2A2A2A"
-                    StrokeThickness="1"
-                    Margin="22,14,22,0"/>
+                <Border StrokeShape="RoundRectangle 22" BackgroundColor="#242424" Stroke="#2A2A2A"
+                        StrokeThickness="1" Margin="22,14,22,0"/>
 
-                <Border
-                    StrokeShape="RoundRectangle 22"
-                    BackgroundColor="#1F1F1F"
-                    Stroke="#2A2A2A"
-                    StrokeThickness="1"
-                    Margin="12,7,12,0"/>
+                <Border StrokeShape="RoundRectangle 22" BackgroundColor="#1F1F1F" Stroke="#2A2A2A"
+                        StrokeThickness="1" Margin="12,7,12,0"/>
 
-
-                <!-- ================================= -->
-                <!-- CARD PRINCIPAL                    -->
-                <!-- ================================= -->
-
-                <Border
-                    StrokeShape="RoundRectangle 22"
-                    BackgroundColor="{StaticResource CinzaCampo}"
-                    Stroke="#1A1A1A"
-                    StrokeThickness="1"
-                    Padding="0">
+                <!-- Card principal -->
+                <Border StrokeShape="RoundRectangle 22" BackgroundColor="{StaticResource CinzaCampo}"
+                        Stroke="#1A1A1A" StrokeThickness="1" Padding="0">
 
                     <Grid RowDefinitions="*,Auto">
 
+                        <!-- Capa: placeholder + imagem baixada pelo app -->
+                        <Label Grid.Row="0" Text="📖" FontSize="64" Opacity="0.3"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
 
-                        <!-- CAPA -->
-                        <Image
-                            Grid.Row="0"
-                            Source="{Binding CardAtual.CapaUrl}"
-                            Aspect="AspectFill"/>
+                        <Image Grid.Row="0" Source="{Binding CardAtual.Capa}" Aspect="AspectFill"/>
 
-
-                        <!-- ESTÁ NA LISTA DE DESEJOS -->
-                        <Border
-                            Grid.Row="0"
-                            Style="{StaticResource Chip}"
-                            BackgroundColor="{StaticResource RoxoVibrante}"
-                            Margin="14"
-                            HorizontalOptions="Start"
-                            VerticalOptions="Start"
-                            IsVisible="{Binding CardAtual.EstaNaMinhaWishlist}">
-
-                            <Label
-                                Text="⭐ Está na sua lista de desejos"
-                                FontSize="10"
-                                TextColor="White"
-                                FontAttributes="Bold"/>
-
+                        <!-- Está na lista de desejos -->
+                        <Border Grid.Row="0" Style="{StaticResource Chip}"
+                                BackgroundColor="{StaticResource RoxoVibrante}"
+                                Margin="14" HorizontalOptions="Start" VerticalOptions="Start"
+                                IsVisible="{Binding CardAtual.EstaNaMinhaWishlist}">
+                            <Label Text="⭐ Está na sua lista de desejos" FontSize="10"
+                                   TextColor="White" FontAttributes="Bold"/>
                         </Border>
 
+                        <!-- Informações do livro -->
+                        <VerticalStackLayout Grid.Row="1" BackgroundColor="{StaticResource CinzaCampo}"
+                                             Padding="20,16" Spacing="8">
 
-                        <!-- INFORMAÇÕES DO LIVRO -->
-                        <VerticalStackLayout
-                            Grid.Row="1"
-                            BackgroundColor="{StaticResource CinzaCampo}"
-                            Padding="20,16"
-                            Spacing="8">
+                            <Label Text="{Binding CardAtual.Titulo}" FontSize="19"
+                                   FontAttributes="Bold" TextColor="White"/>
 
-                            <Label
-                                Text="{Binding CardAtual.Titulo}"
-                                FontSize="19"
-                                FontAttributes="Bold"
-                                TextColor="White"/>
+                            <Label Text="{Binding CardAtual.Autor}" FontSize="13.5"
+                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
 
-                            <Label
-                                Text="{Binding CardAtual.Autor}"
-                                FontSize="13.5"
-                                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                            <Label Text="{Binding CardAtual.Descricao}" FontSize="12"
+                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                   MaxLines="2" LineBreakMode="TailTruncation"/>
 
-                            <Label
-                                Text="{Binding CardAtual.Descricao}"
-                                FontSize="12"
-                                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                                MaxLines="2"
-                                LineBreakMode="TailTruncation"/>
+                            <HorizontalStackLayout Spacing="8" Margin="0,4,0,0">
 
-
-                            <!-- GÊNERO E ESTADO -->
-                            <HorizontalStackLayout
-                                Spacing="8"
-                                Margin="0,4,0,0">
-
-                                <Border
-                                    Style="{StaticResource Chip}"
-                                    BackgroundColor="#1A1A1A">
-
-                                    <Label
-                                        Text="{Binding CardAtual.Genero}"
-                                        FontSize="11.5"
-                                        TextColor="White"/>
-
+                                <Border Style="{StaticResource Chip}" BackgroundColor="#1A1A1A">
+                                    <Label Text="{Binding CardAtual.Genero}" FontSize="11.5" TextColor="White"/>
                                 </Border>
 
-                                <Border
-                                    Style="{StaticResource Chip}"
-                                    BackgroundColor="#1A1A1A">
-
-                                    <Label
-                                        Text="{Binding CardAtual.Estado}"
-                                        FontSize="11.5"
-                                        TextColor="White"/>
-
+                                <Border Style="{StaticResource Chip}" BackgroundColor="#1A1A1A">
+                                    <Label Text="{Binding CardAtual.Estado}" FontSize="11.5" TextColor="White"/>
                                 </Border>
 
                             </HorizontalStackLayout>
 
-
-                            <!-- DONO -->
-                            <Label
-                                Text="{Binding CardAtual.DonoNome, StringFormat='de {0}'}"
-                                FontSize="11"
-                                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                                Margin="0,2,0,0"/>
+                            <Label Text="{Binding CardAtual.DonoNome, StringFormat='de {0}'}"
+                                   FontSize="11"
+                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                   Margin="0,2,0,0"/>
 
                         </VerticalStackLayout>
 
@@ -191,131 +103,59 @@
             </Grid>
 
 
-            <!-- ================================= -->
-            <!-- ESTADO VAZIO                     -->
-            <!-- ================================= -->
+            <!-- ===== ESTADO VAZIO ===== -->
+            <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" Spacing="14"
+                                 IsVisible="{Binding PilhaVazia}">
 
-            <VerticalStackLayout
-                Grid.Row="1"
-                VerticalOptions="Center"
-                Spacing="14"
-                IsVisible="{Binding PilhaVazia}">
+                <Label Text="📖" FontSize="68" HorizontalOptions="Center"/>
 
-                <Label
-                    Text="📖"
-                    FontSize="68"
-                    HorizontalOptions="Center"/>
+                <Label Text="Ainda não há livros por aqui..." FontSize="21" FontAttributes="Bold"
+                       TextColor="White" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
 
-                <Label
-                    Text="Ainda não há livros por aqui..."
-                    FontSize="21"
-                    FontAttributes="Bold"
-                    TextColor="White"
-                    HorizontalOptions="Center"
-                    HorizontalTextAlignment="Center"/>
+                <Label Text="Continue explorando e adicionando seus livros e interesses. Em breve você encontrará alguém especial!"
+                       FontSize="13" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                       HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="24,0"/>
 
-                <Label
-                    Text="Continue explorando e adicionando seus livros e interesses. Em breve você encontrará alguém especial!"
-                    FontSize="13"
-                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                    HorizontalOptions="Center"
-                    HorizontalTextAlignment="Center"
-                    Margin="24,0"/>
-
-                <Button
-                    Text="Atualizar"
-                    Command="{Binding CarregarCommand}"
-                    BackgroundColor="{StaticResource RoxoVibrante}"
-                    TextColor="White"
-                    FontAttributes="Bold"
-                    CornerRadius="16"
-                    HeightRequest="48"
-                    Margin="50,20,50,0"/>
+                <Button Text="Atualizar" Command="{Binding CarregarCommand}"
+                        BackgroundColor="{StaticResource RoxoVibrante}" TextColor="White"
+                        FontAttributes="Bold" CornerRadius="16" HeightRequest="48" Margin="50,20,50,0"/>
 
             </VerticalStackLayout>
 
 
-            <!-- ================================= -->
-            <!-- BOTÕES DE AÇÃO                   -->
-            <!-- ================================= -->
+            <!-- ===== BOTÕES DE AÇÃO ===== -->
+            <HorizontalStackLayout Grid.Row="2" Spacing="28" HorizontalOptions="Center"
+                                   IsVisible="{Binding TemCard}">
 
-            <HorizontalStackLayout
-                Grid.Row="2"
-                Spacing="28"
-                HorizontalOptions="Center"
-                IsVisible="{Binding TemCard}">
-
-
-                <!-- PASSAR -->
-                <Border
-                    StrokeShape="RoundRectangle 34"
-                    WidthRequest="68"
-                    HeightRequest="68"
-                    BackgroundColor="{StaticResource CinzaCampo}"
-                    Stroke="#1A1A1A"
-                    StrokeThickness="1">
-
-                    <Label
-                        Text="✕"
-                        FontSize="26"
-                        FontAttributes="Bold"
-                        TextColor="#D56A6A"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"/>
-
+                <!-- Passar -->
+                <Border StrokeShape="RoundRectangle 34" WidthRequest="68" HeightRequest="68"
+                        BackgroundColor="{StaticResource CinzaCampo}" Stroke="#1A1A1A" StrokeThickness="1">
+                    <Label Text="✕" FontSize="26" FontAttributes="Bold" TextColor="#D56A6A"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer
-                            Command="{Binding PassarCommand}"/>
+                        <TapGestureRecognizer Command="{Binding PassarCommand}"/>
                     </Border.GestureRecognizers>
-
                 </Border>
 
-
-                <!-- VOLTAR -->
-                <Border
-                    StrokeShape="RoundRectangle 26"
-                    WidthRequest="52"
-                    HeightRequest="52"
-                    BackgroundColor="{StaticResource CinzaCampo}"
-                    Stroke="#1A1A1A"
-                    StrokeThickness="1"
-                    VerticalOptions="Center">
-
-                    <Label
-                        Text="↺"
-                        FontSize="20"
-                        TextColor="White"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"/>
-
+                <!-- Voltar -->
+                <Border StrokeShape="RoundRectangle 26" WidthRequest="52" HeightRequest="52"
+                        BackgroundColor="{StaticResource CinzaCampo}" Stroke="#1A1A1A"
+                        StrokeThickness="1" VerticalOptions="Center">
+                    <Label Text="↺" FontSize="20" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer
-                            Command="{Binding VoltarCommand}"/>
+                        <TapGestureRecognizer Command="{Binding VoltarCommand}"/>
                     </Border.GestureRecognizers>
-
                 </Border>
 
-
-                <!-- CURTIR -->
-                <Border
-                    StrokeShape="RoundRectangle 34"
-                    WidthRequest="68"
-                    HeightRequest="68"
-                    BackgroundColor="{StaticResource RoxoVibrante}"
-                    Stroke="Transparent">
-
-                    <Label
-                        Text="♥"
-                        FontSize="27"
-                        TextColor="White"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"/>
-
+                <!-- Curtir -->
+                <Border StrokeShape="RoundRectangle 34" WidthRequest="68" HeightRequest="68"
+                        BackgroundColor="{StaticResource RoxoVibrante}" Stroke="Transparent">
+                    <Label Text="♥" FontSize="27" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer
-                            Command="{Binding CurtirCommand}"/>
+                        <TapGestureRecognizer Command="{Binding CurtirCommand}"/>
                     </Border.GestureRecognizers>
-
                 </Border>
 
             </HorizontalStackLayout>
@@ -323,186 +163,77 @@
         </Grid>
 
 
-        <!-- ================================= -->
-        <!-- OVERLAY: DEU MATCH!               -->
-        <!-- ================================= -->
-
-        <Grid
-            IsVisible="{Binding MostrandoMatch}"
-            BackgroundColor="{StaticResource CorDeFundo}">
-
+        <!-- ===== OVERLAY: DEU MATCH! ===== -->
+        <Grid IsVisible="{Binding MostrandoMatch}" BackgroundColor="{StaticResource CorDeFundo}">
 
             <!-- Confetes decorativos -->
-            <Label
-                Text="✦"
-                FontSize="18"
-                TextColor="{StaticResource RoxoVibrante}"
-                Opacity="0.7"
-                HorizontalOptions="Start"
-                VerticalOptions="Start"
-                Margin="50,110,0,0"/>
+            <Label Text="✦" FontSize="18" TextColor="{StaticResource RoxoVibrante}" Opacity="0.7"
+                   HorizontalOptions="Start" VerticalOptions="Start" Margin="50,110,0,0"/>
 
-            <Label
-                Text="✦"
-                FontSize="14"
-                TextColor="White"
-                Opacity="0.5"
-                HorizontalOptions="End"
-                VerticalOptions="Start"
-                Margin="0,150,60,0"/>
+            <Label Text="✦" FontSize="14" TextColor="White" Opacity="0.5"
+                   HorizontalOptions="End" VerticalOptions="Start" Margin="0,150,60,0"/>
 
-            <Label
-                Text="✦"
-                FontSize="16"
-                TextColor="{StaticResource RoxoVibrante}"
-                Opacity="0.5"
-                HorizontalOptions="Start"
-                VerticalOptions="Center"
-                Margin="30,0,0,0"/>
+            <Label Text="✦" FontSize="16" TextColor="{StaticResource RoxoVibrante}" Opacity="0.5"
+                   HorizontalOptions="Start" VerticalOptions="Center" Margin="30,0,0,0"/>
 
+            <VerticalStackLayout VerticalOptions="Center" Padding="30" Spacing="14">
 
-            <VerticalStackLayout
-                VerticalOptions="Center"
-                Padding="30"
-                Spacing="14">
+                <Label Text="Deu Match!" FontSize="42" FontAttributes="Bold" TextColor="White"
+                       HorizontalOptions="Center"/>
 
+                <!-- Livros do match -->
+                <Grid HorizontalOptions="Center" Margin="0,16,0,0">
 
-                <!-- TÍTULO -->
-                <Label
-                    Text="Deu Match!"
-                    FontSize="42"
-                    FontAttributes="Bold"
-                    TextColor="White"
-                    HorizontalOptions="Center"/>
+                    <HorizontalStackLayout Spacing="18" HorizontalOptions="Center">
 
-
-                <!-- ================================= -->
-                <!-- LIVROS DO MATCH                   -->
-                <!-- ================================= -->
-
-                <Grid
-                    HorizontalOptions="Center"
-                    Margin="0,16,0,0">
-
-                    <HorizontalStackLayout
-                        Spacing="18"
-                        HorizontalOptions="Center">
-
-
-                        <!-- MEU LIVRO -->
-                        <Border
-                            StrokeShape="RoundRectangle 10"
-                            WidthRequest="112"
-                            HeightRequest="166"
-                            Stroke="Transparent"
-                            Rotation="-6">
-
+                        <!-- Meu livro -->
+                        <Border StrokeShape="RoundRectangle 10" WidthRequest="112" HeightRequest="166"
+                                BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
+                                Rotation="-6">
                             <Border.Shadow>
-                                <Shadow
-                                    Brush="Black"
-                                    Opacity="0.4"
-                                    Radius="12"
-                                    Offset="0,6"/>
+                                <Shadow Brush="Black" Opacity="0.4" Radius="12" Offset="0,6"/>
                             </Border.Shadow>
-
-                            <Image
-                                Source="{Binding UltimoMatch.MinhaFotoLivroUrl}"
-                                Aspect="AspectFill"/>
-
+                            <Image Source="{Binding UltimoMatch.MinhaCapa}" Aspect="AspectFill"/>
                         </Border>
 
-
-                        <!-- LIVRO DA OUTRA PESSOA -->
-                        <Border
-                            StrokeShape="RoundRectangle 10"
-                            WidthRequest="112"
-                            HeightRequest="166"
-                            Stroke="Transparent"
-                            Rotation="6">
-
+                        <!-- Livro da outra pessoa -->
+                        <Border StrokeShape="RoundRectangle 10" WidthRequest="112" HeightRequest="166"
+                                BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
+                                Rotation="6">
                             <Border.Shadow>
-                                <Shadow
-                                    Brush="Black"
-                                    Opacity="0.4"
-                                    Radius="12"
-                                    Offset="0,6"/>
+                                <Shadow Brush="Black" Opacity="0.4" Radius="12" Offset="0,6"/>
                             </Border.Shadow>
-
-                            <Image
-                                Source="{Binding UltimoMatch.FotoLivroDeleUrl}"
-                                Aspect="AspectFill"/>
-
+                            <Image Source="{Binding UltimoMatch.LivroDeleCapa}" Aspect="AspectFill"/>
                         </Border>
 
                     </HorizontalStackLayout>
 
-
-                    <!-- CORAÇÃO -->
-                    <Border
-                        StrokeShape="RoundRectangle 22"
-                        WidthRequest="44"
-                        HeightRequest="44"
-                        BackgroundColor="{StaticResource RoxoVibrante}"
-                        Stroke="White"
-                        StrokeThickness="3"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center">
-
-                        <Label
-                            Text="♥"
-                            FontSize="20"
-                            TextColor="White"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center"/>
-
+                    <!-- Coração -->
+                    <Border StrokeShape="RoundRectangle 22" WidthRequest="44" HeightRequest="44"
+                            BackgroundColor="{StaticResource RoxoVibrante}" Stroke="White"
+                            StrokeThickness="3" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label Text="♥" FontSize="20" TextColor="White"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
                     </Border>
 
                 </Grid>
 
+                <Label Text="{Binding UltimoMatch.OutroLeitorNome, StringFormat='Você e {0} têm interesses em comum!'}"
+                       FontSize="15" FontAttributes="Bold" TextColor="White"
+                       HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="0,26,0,0"/>
 
-                <!-- TEXTO -->
-                <Label
-                    Text="{Binding UltimoMatch.OutroLeitorNome, StringFormat='Você e {0} têm interesses em comum!'}"
-                    FontSize="15"
-                    FontAttributes="Bold"
-                    TextColor="White"
-                    HorizontalOptions="Center"
-                    HorizontalTextAlignment="Center"
-                    Margin="0,26,0,0"/>
+                <Label Text="Agora é só conversar e combinar a troca no ponto de troca mais próximo."
+                       FontSize="13" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                       HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="10,0"/>
 
-                <Label
-                    Text="Agora é só conversar e combinar a troca no ponto de troca mais próximo."
-                    FontSize="13"
-                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                    HorizontalOptions="Center"
-                    HorizontalTextAlignment="Center"
-                    Margin="10,0"/>
+                <Button Text="💬  Conversar" Command="{Binding ConversarCommand}"
+                        BackgroundColor="{StaticResource RoxoVibrante}" TextColor="White"
+                        CornerRadius="16" HeightRequest="52" FontAttributes="Bold" Margin="16,26,16,0"/>
 
-
-                <!-- CONVERSAR -->
-                <Button
-                    Text="💬  Conversar"
-                    Command="{Binding ConversarCommand}"
-                    BackgroundColor="{StaticResource RoxoVibrante}"
-                    TextColor="White"
-                    CornerRadius="16"
-                    HeightRequest="52"
-                    FontAttributes="Bold"
-                    Margin="16,26,16,0"/>
-
-
-                <!-- CONTINUAR -->
-                <Button
-                    Text="Continuar deslizando"
-                    Command="{Binding FecharMatchCommand}"
-                    BackgroundColor="{StaticResource CinzaCampo}"
-                    TextColor="White"
-                    BorderColor="#2A2A2A"
-                    BorderWidth="1"
-                    CornerRadius="16"
-                    HeightRequest="50"
-                    FontAttributes="Bold"
-                    Margin="16,0"/>
+                <Button Text="Continuar deslizando" Command="{Binding FecharMatchCommand}"
+                        BackgroundColor="{StaticResource CinzaCampo}" TextColor="White"
+                        BorderColor="#2A2A2A" BorderWidth="1" CornerRadius="16"
+                        HeightRequest="50" FontAttributes="Bold" Margin="16,0"/>
 
             </VerticalStackLayout>
 

@@ -9,7 +9,13 @@ namespace Saori.App.ViewModels;
 public partial class DescobrirViewModel : ObservableObject
 {
     private readonly DescobrirService _service;
-    public DescobrirViewModel(DescobrirService service) => _service = service;
+    private readonly AuthService _authService;
+
+    public DescobrirViewModel(DescobrirService service, AuthService authService)
+    {
+        _service = service;
+        _authService = authService;
+    }
 
     private readonly Stack<CardLivroDto> _historico = new();
 
@@ -25,7 +31,6 @@ public partial class DescobrirViewModel : ObservableObject
 
     [ObservableProperty] private bool carregando;
 
-    // Estado da tela "Deu Match!"
     [ObservableProperty] private bool mostrandoMatch;
     [ObservableProperty] private CurtirResponse? ultimoMatch;
 
@@ -34,6 +39,9 @@ public partial class DescobrirViewModel : ObservableObject
     {
         Carregando = true;
         var feed = await _service.ObterFeedAsync();
+
+        // Baixa todas as capas em paralelo, pelo HttpClient do app
+        await Task.WhenAll(feed.Select(async c => c.Capa = await _authService.BaixarImagemAsync(c.CapaUrl)));
         Carregando = false;
 
         Pilha.Clear();
@@ -60,12 +68,17 @@ public partial class DescobrirViewModel : ObservableObject
 
         if (resposta?.DeuMatch == true)
         {
+            // Baixa as duas capas antes de abrir a tela "Deu Match!"
+            var minha = _authService.BaixarImagemAsync(resposta.MinhaFotoLivroUrl);
+            var dele = _authService.BaixarImagemAsync(resposta.FotoLivroDeleUrl);
+            await Task.WhenAll(minha, dele);
+            resposta.MinhaCapa = minha.Result;
+            resposta.LivroDeleCapa = dele.Result;
+
             UltimoMatch = resposta;
             MostrandoMatch = true;
         }
     }
-
-
 
     [RelayCommand]
     private async Task PassarAsync()
@@ -85,7 +98,7 @@ public partial class DescobrirViewModel : ObservableObject
         var anterior = _historico.Pop();
         if (CardAtual is not null) Pilha.Insert(0, CardAtual);
         CardAtual = anterior;
-        // Nota: a curtida já foi registrada no servidor — isso é só uma volta visual.
+        // A curtida já foi registrada no servidor: isto é só uma volta visual.
     }
 
     [RelayCommand]
@@ -98,6 +111,4 @@ public partial class DescobrirViewModel : ObservableObject
 
     [RelayCommand]
     private void FecharMatch() => MostrandoMatch = false;
-
-
 }
