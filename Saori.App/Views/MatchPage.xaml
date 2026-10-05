@@ -1,101 +1,313 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:Saori.App.ViewModels"
-             xmlns:models="clr-namespace:Saori.App.Models"
-             x:Class="Saori.App.Views.MatchPage"
-             x:DataType="vm:MatchViewModel"
-             Shell.NavBarIsVisible="False"
-             BackgroundColor="{StaticResource FundoClaro}">
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    xmlns:models="clr-namespace:Saori.App.Models"
+    x:Class="Saori.App.Views.MatchPage"
+    x:DataType="vm:MatchViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource CorDeFundo}">
+
     <Grid RowDefinitions="Auto,Auto,*">
 
-        <!-- Header roxo -->
-        <Grid Grid.Row="0" BackgroundColor="{StaticResource RoxoProfundo}" Padding="20,52,20,18">
+        <!-- CABEÇALHO -->
+        <Grid
+            Grid.Row="0"
+            BackgroundColor="{StaticResource CorDeFundo}"
+            Padding="20,52,20,18">
+
             <HorizontalStackLayout Spacing="10">
-                <Label Text="🔥" FontSize="22" VerticalOptions="Center" />
-                <Label Text="Match" FontSize="24" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
+
+                <Label
+                    Text="🔥"
+                    FontSize="22"
+                    VerticalOptions="Center"/>
+
+                <Label
+                    Text="Match"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    VerticalOptions="Center"/>
+
             </HorizontalStackLayout>
+
         </Grid>
 
-        <!-- Abas -->
-        <Border Grid.Row="1" StrokeShape="RoundRectangle 22" BackgroundColor="{StaticResource LavandaSuave}"
-                Stroke="Transparent" Margin="20,-18,20,10" Padding="4">
+
+        <!-- ABAS -->
+        <Border
+            Grid.Row="1"
+            StrokeShape="RoundRectangle 22"
+            BackgroundColor="{StaticResource CinzaCampo}"
+            Stroke="#1A1A1A"
+            StrokeThickness="1"
+            Margin="20,0,20,10"
+            Padding="4">
+
             <Grid ColumnDefinitions="*,*">
-                <Border Grid.Column="0" StrokeShape="RoundRectangle 18" Stroke="Transparent"
-                        BackgroundColor="{Binding AbaNovosAtiva, Converter={StaticResource BoolToColor}}"
-                        Padding="0,9">
-                    <Label Text="Novos matches" FontSize="13" HorizontalOptions="Center"
-                           FontAttributes="Bold"
-                           TextColor="{Binding AbaNovosAtiva, Converter={StaticResource BoolToTexto}}" />
+
+                <!-- NOVOS MATCHES -->
+                <Border
+                    Grid.Column="0"
+                    StrokeShape="RoundRectangle 18"
+                    Stroke="Transparent"
+                    BackgroundColor="Transparent"
+                    Padding="0,9">
+
+                    <Border.Triggers>
+
+                        <DataTrigger
+                            TargetType="Border"
+                            Binding="{Binding AbaNovosAtiva}"
+                            Value="True">
+
+                            <Setter
+                                Property="BackgroundColor"
+                                Value="{StaticResource RoxoVibrante}"/>
+
+                        </DataTrigger>
+
+                    </Border.Triggers>
+
+                    <Label
+                        Text="Novos matches"
+                        FontSize="13"
+                        HorizontalOptions="Center"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+
+                        <Label.Triggers>
+
+                            <DataTrigger
+                                TargetType="Label"
+                                Binding="{Binding AbaNovosAtiva}"
+                                Value="True">
+
+                                <Setter
+                                    Property="TextColor"
+                                    Value="White"/>
+
+                            </DataTrigger>
+
+                        </Label.Triggers>
+
+                    </Label>
+
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding MostrarNovosCommand}" />
+                        <TapGestureRecognizer
+                            Command="{Binding MostrarNovosCommand}"/>
                     </Border.GestureRecognizers>
+
                 </Border>
-                <Border Grid.Column="1" StrokeShape="RoundRectangle 18" Stroke="Transparent"
-                        BackgroundColor="{Binding AbaTodosAtiva, Converter={StaticResource BoolToColor}}"
-                        Padding="0,9">
-                    <Label Text="Todos" FontSize="13" HorizontalOptions="Center" FontAttributes="Bold"
-                           TextColor="{Binding AbaTodosAtiva, Converter={StaticResource BoolToTexto}}" />
+
+
+                <!-- TODOS -->
+                <Border
+                    Grid.Column="1"
+                    StrokeShape="RoundRectangle 18"
+                    Stroke="Transparent"
+                    BackgroundColor="Transparent"
+                    Padding="0,9">
+
+                    <Border.Triggers>
+
+                        <DataTrigger
+                            TargetType="Border"
+                            Binding="{Binding AbaTodosAtiva}"
+                            Value="True">
+
+                            <Setter
+                                Property="BackgroundColor"
+                                Value="{StaticResource RoxoVibrante}"/>
+
+                        </DataTrigger>
+
+                    </Border.Triggers>
+
+                    <Label
+                        Text="Todos"
+                        FontSize="13"
+                        HorizontalOptions="Center"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+
+                        <Label.Triggers>
+
+                            <DataTrigger
+                                TargetType="Label"
+                                Binding="{Binding AbaTodosAtiva}"
+                                Value="True">
+
+                                <Setter
+                                    Property="TextColor"
+                                    Value="White"/>
+
+                            </DataTrigger>
+
+                        </Label.Triggers>
+
+                    </Label>
+
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding MostrarTodosCommand}" />
+                        <TapGestureRecognizer
+                            Command="{Binding MostrarTodosCommand}"/>
                     </Border.GestureRecognizers>
+
                 </Border>
+
             </Grid>
+
         </Border>
 
-        <!-- Lista -->
-        <CollectionView Grid.Row="2" ItemsSource="{Binding Matches}" Margin="16,0,16,16">
+
+        <!-- LISTA -->
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding Matches}"
+            Margin="16,0,16,16"
+            VerticalScrollBarVisibility="Never">
+
+            <!-- SEM MATCHES -->
             <CollectionView.EmptyView>
-                <VerticalStackLayout VerticalOptions="Center" Padding="40" Spacing="14">
-                    <Label Text="📖" FontSize="64" HorizontalOptions="Center" />
-                    <Label Text="Ainda não há matches por aqui..." FontSize="20" FontAttributes="Bold"
-                           TextColor="{StaticResource RoxoProfundo}" HorizontalOptions="Center"
-                           HorizontalTextAlignment="Center" />
-                    <Label Text="Continue explorando e adicionando seus livros e interesses. Em breve você encontrará alguém especial!"
-                           FontSize="13" TextColor="{StaticResource TextoSecundario}"
-                           HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+
+                <VerticalStackLayout
+                    VerticalOptions="Center"
+                    Padding="40"
+                    Spacing="14">
+
+                    <Label
+                        Text="📖"
+                        FontSize="64"
+                        HorizontalOptions="Center"/>
+
+                    <Label
+                        Text="Ainda não há matches por aqui..."
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HorizontalOptions="Center"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        Text="Continue explorando e adicionando seus livros e interesses. Em breve você encontrará alguém especial!"
+                        FontSize="13"
+                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                        HorizontalOptions="Center"
+                        HorizontalTextAlignment="Center"/>
+
                 </VerticalStackLayout>
+
             </CollectionView.EmptyView>
 
+
+            <!-- MATCHES -->
             <CollectionView.ItemTemplate>
+
                 <DataTemplate x:DataType="models:MatchDto">
-                    <Border Style="{StaticResource Cartao}" Margin="0,5" Padding="12">
-                        <Border.Shadow>
-                            <Shadow Brush="{StaticResource RoxoProfundo}" Opacity="0.07" Radius="8" Offset="0,3" />
-                        </Border.Shadow>
+
+                    <Border
+                        Style="{StaticResource Cartao}"
+                        Margin="0,5"
+                        Padding="12"
+                        BackgroundColor="{StaticResource CinzaCampo}"
+                        Stroke="#1A1A1A"
+                        StrokeThickness="1">
+
                         <Grid ColumnDefinitions="52,*,42,Auto">
 
-                            <Border Grid.Column="0" StrokeShape="RoundRectangle 26" WidthRequest="48" HeightRequest="48"
-                                    BackgroundColor="{StaticResource Lavanda}" Stroke="Transparent">
-                                <Image Source="{Binding OutroLeitorFotoUrl}" Aspect="AspectFill" />
+
+                            <!-- FOTO DO USUÁRIO -->
+                            <!-- Estrutura original mantida -->
+                            <Border
+                                Grid.Column="0"
+                                StrokeShape="RoundRectangle 26"
+                                WidthRequest="48"
+                                HeightRequest="48"
+                                BackgroundColor="{StaticResource CinzaCampo}"
+                                Stroke="Transparent">
+
+                                <Image
+                                    Source="{Binding OutroLeitorFotoUrl}"
+                                    Aspect="AspectFill"/>
+
                             </Border>
 
-                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Padding="12,0" Spacing="2">
-                                <Label Text="{Binding OutroLeitorNome}" FontAttributes="Bold" FontSize="15"
-                                       TextColor="{StaticResource RoxoProfundo}" />
-                                <Label Text="{Binding Subtitulo}" FontSize="12"
-                                       TextColor="{StaticResource RoxoPrimario}" LineBreakMode="TailTruncation" />
-                                <Label Text="{Binding TempoRelativo, StringFormat='• {0}'}" FontSize="11"
-                                       TextColor="{StaticResource TextoSecundario}" />
+
+                            <!-- INFORMAÇÕES -->
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                VerticalOptions="Center"
+                                Padding="12,0"
+                                Spacing="2">
+
+                                <Label
+                                    Text="{Binding OutroLeitorNome}"
+                                    FontAttributes="Bold"
+                                    FontSize="15"
+                                    TextColor="White"/>
+
+                                <Label
+                                    Text="{Binding Subtitulo}"
+                                    FontSize="12"
+                                    TextColor="{StaticResource RoxoVibrante}"
+                                    LineBreakMode="TailTruncation"/>
+
+                                <Label
+                                    Text="{Binding TempoRelativo, StringFormat='• {0}'}"
+                                    FontSize="11"
+                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+
                             </VerticalStackLayout>
 
-                            <Border Grid.Column="2" StrokeShape="RoundRectangle 6" WidthRequest="34" HeightRequest="48"
-                                    Stroke="Transparent" VerticalOptions="Center">
-                                <Image Source="{Binding CapaLivroQueEuGanho}" Aspect="AspectFill" />
+
+                            <!-- CAPA DO LIVRO -->
+                            <!-- Estrutura original mantida -->
+                            <Border
+                                Grid.Column="2"
+                                StrokeShape="RoundRectangle 6"
+                                WidthRequest="34"
+                                HeightRequest="48"
+                                Stroke="Transparent"
+                                VerticalOptions="Center">
+
+                                <Image
+                                    Source="{Binding CapaLivroQueEuGanho}"
+                                    Aspect="AspectFill"/>
+
                             </Border>
 
-                            <Label Grid.Column="3" Text="›" FontSize="24" TextColor="{StaticResource TextoSecundario}"
-                                   VerticalOptions="Center" Margin="8,0,4,0" />
+
+                            <!-- SETA -->
+                            <Label
+                                Grid.Column="3"
+                                Text="›"
+                                FontSize="24"
+                                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                VerticalOptions="Center"
+                                Margin="8,0,4,0"/>
+
                         </Grid>
 
+
                         <Border.GestureRecognizers>
+
                             <TapGestureRecognizer
                                 Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MatchViewModel}}, Path=AbrirChatCommand}"
-                                CommandParameter="{Binding .}" />
+                                CommandParameter="{Binding .}"/>
+
                         </Border.GestureRecognizers>
+
                     </Border>
+
                 </DataTemplate>
+
             </CollectionView.ItemTemplate>
+
         </CollectionView>
+
     </Grid>
+
 </ContentPage>

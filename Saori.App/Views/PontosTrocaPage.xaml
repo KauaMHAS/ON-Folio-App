@@ -6,7 +6,7 @@
              x:Class="Saori.App.Views.PontosTrocaPage"
              x:DataType="vm:PontosTrocaViewModel"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="{StaticResource FundoClaro}">
+             BackgroundColor="{StaticResource CorDeFundo}">
     <Grid RowDefinitions="Auto,Auto,Auto,*">
 
         <Grid Grid.Row="0" BackgroundColor="{StaticResource RoxoProfundo}" Padding="20,52,20,18">

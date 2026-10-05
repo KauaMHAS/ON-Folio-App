@@ -1,148 +1,488 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:Saori.App.ViewModels"
-             xmlns:models="clr-namespace:Saori.App.Models"
-             x:Class="Saori.App.Views.TrocasPage"
-             x:DataType="vm:TrocasViewModel"
-             Shell.NavBarIsVisible="False"
-             BackgroundColor="{StaticResource FundoClaro}">
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    xmlns:models="clr-namespace:Saori.App.Models"
+    x:Class="Saori.App.Views.TrocasPage"
+    x:DataType="vm:TrocasViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource CorDeFundo}">
+
     <Grid RowDefinitions="Auto,Auto,*">
 
-        <!-- Cabeçalho -->
-        <Grid Grid.Row="0" BackgroundColor="{StaticResource RoxoProfundo}" Padding="20,52,20,18">
-            <Label Text="Minhas Trocas" FontSize="24" FontAttributes="Bold" TextColor="White" />
+
+        <!-- ================================= -->
+        <!-- CABEÇALHO                         -->
+        <!-- ================================= -->
+
+        <Grid
+            Grid.Row="0"
+            BackgroundColor="{StaticResource CorDeFundo}"
+            Padding="20,52,20,18">
+
+            <Label
+                Text="Minhas Trocas"
+                FontSize="24"
+                FontAttributes="Bold"
+                TextColor="White"/>
+
         </Grid>
 
-        <!-- Abas: Conversas | Finalizadas -->
-        <Border Grid.Row="1" StrokeShape="RoundRectangle 22" BackgroundColor="{StaticResource LavandaSuave}"
-                Stroke="Transparent" Margin="20,-18,20,10" Padding="4">
+
+        <!-- ================================= -->
+        <!-- ABAS                              -->
+        <!-- ================================= -->
+
+        <Border
+            Grid.Row="1"
+            BackgroundColor="{StaticResource CinzaCampo}"
+            Stroke="#1A1A1A"
+            StrokeThickness="1"
+            Margin="20,0,20,14"
+            Padding="4">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="18"/>
+            </Border.StrokeShape>
+
             <Grid ColumnDefinitions="*,*">
-                <Border Grid.Column="0" StrokeShape="RoundRectangle 18" Stroke="Transparent" Padding="0,9"
-                        BackgroundColor="{Binding AbaConversasAtiva, Converter={StaticResource BoolToColor}}">
-                    <Label Text="Conversas" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center"
-                           TextColor="{Binding AbaConversasAtiva, Converter={StaticResource BoolToTexto}}" />
+
+
+                <!-- CONVERSAS -->
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="Transparent"
+                    Stroke="Transparent"
+                    Padding="0,9">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14"/>
+                    </Border.StrokeShape>
+
+                    <Border.Triggers>
+
+                        <DataTrigger
+                            TargetType="Border"
+                            Binding="{Binding AbaConversasAtiva}"
+                            Value="True">
+
+                            <Setter
+                                Property="BackgroundColor"
+                                Value="{StaticResource RoxoVibrante}"/>
+
+                        </DataTrigger>
+
+                    </Border.Triggers>
+
+                    <Label
+                        Text="Conversas"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center"
+                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+
+                        <Label.Triggers>
+
+                            <DataTrigger
+                                TargetType="Label"
+                                Binding="{Binding AbaConversasAtiva}"
+                                Value="True">
+
+                                <Setter
+                                    Property="TextColor"
+                                    Value="White"/>
+
+                            </DataTrigger>
+
+                        </Label.Triggers>
+
+                    </Label>
+
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding MostrarConversasCommand}" />
+                        <TapGestureRecognizer
+                            Command="{Binding MostrarConversasCommand}"/>
                     </Border.GestureRecognizers>
+
                 </Border>
 
-                <Border Grid.Column="1" StrokeShape="RoundRectangle 18" Stroke="Transparent" Padding="0,9"
-                        BackgroundColor="{Binding AbaFinalizadasAtiva, Converter={StaticResource BoolToColor}}">
-                    <Label Text="Finalizadas" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center"
-                           TextColor="{Binding AbaFinalizadasAtiva, Converter={StaticResource BoolToTexto}}" />
+
+                <!-- FINALIZADAS -->
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="Transparent"
+                    Stroke="Transparent"
+                    Padding="0,9">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14"/>
+                    </Border.StrokeShape>
+
+                    <Border.Triggers>
+
+                        <DataTrigger
+                            TargetType="Border"
+                            Binding="{Binding AbaFinalizadasAtiva}"
+                            Value="True">
+
+                            <Setter
+                                Property="BackgroundColor"
+                                Value="{StaticResource RoxoVibrante}"/>
+
+                        </DataTrigger>
+
+                    </Border.Triggers>
+
+                    <Label
+                        Text="Finalizadas"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center"
+                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+
+                        <Label.Triggers>
+
+                            <DataTrigger
+                                TargetType="Label"
+                                Binding="{Binding AbaFinalizadasAtiva}"
+                                Value="True">
+
+                                <Setter
+                                    Property="TextColor"
+                                    Value="White"/>
+
+                            </DataTrigger>
+
+                        </Label.Triggers>
+
+                    </Label>
+
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding MostrarFinalizadasCommand}" />
+                        <TapGestureRecognizer
+                            Command="{Binding MostrarFinalizadasCommand}"/>
                     </Border.GestureRecognizers>
+
                 </Border>
+
             </Grid>
+
         </Border>
+
+
+        <!-- ================================= -->
+        <!-- CONTEÚDO                          -->
+        <!-- ================================= -->
 
         <Grid Grid.Row="2">
 
-            <!-- ===== CONVERSAS (antigo "Todos" do Match) ===== -->
-            <CollectionView ItemsSource="{Binding Conversas}" Margin="16,0,16,16"
-                            IsVisible="{Binding AbaConversasAtiva}">
+
+            <!-- ================================= -->
+            <!-- CONVERSAS                         -->
+            <!-- ================================= -->
+
+            <CollectionView
+                ItemsSource="{Binding Conversas}"
+                Margin="16,0,16,16"
+                IsVisible="{Binding AbaConversasAtiva}"
+                VerticalScrollBarVisibility="Never">
+
+                <!-- SEM CONVERSAS -->
                 <CollectionView.EmptyView>
-                    <VerticalStackLayout VerticalOptions="Center" Padding="40" Spacing="14">
-                        <Label Text="📖" FontSize="64" HorizontalOptions="Center" />
-                        <Label Text="Ainda não há conversas por aqui..." FontSize="20" FontAttributes="Bold"
-                               TextColor="{StaticResource RoxoProfundo}" HorizontalOptions="Center"
-                               HorizontalTextAlignment="Center" />
-                        <Label Text="Quando você der match com alguém, a conversa aparece aqui."
-                               FontSize="13" TextColor="{StaticResource TextoSecundario}"
-                               HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+
+                    <VerticalStackLayout
+                        VerticalOptions="Center"
+                        Padding="40"
+                        Spacing="14">
+
+                        <Label
+                            Text="📖"
+                            FontSize="64"
+                            HorizontalOptions="Center"/>
+
+                        <Label
+                            Text="Ainda não há conversas por aqui..."
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="White"
+                            HorizontalOptions="Center"
+                            HorizontalTextAlignment="Center"/>
+
+                        <Label
+                            Text="Quando você der match com alguém, a conversa aparece aqui."
+                            FontSize="13"
+                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                            HorizontalOptions="Center"
+                            HorizontalTextAlignment="Center"/>
+
                     </VerticalStackLayout>
+
                 </CollectionView.EmptyView>
 
+
+                <!-- LISTA DE CONVERSAS -->
                 <CollectionView.ItemTemplate>
+
                     <DataTemplate x:DataType="models:MatchDto">
-                        <Border Style="{StaticResource Cartao}" Margin="0,5" Padding="12">
-                            <Border.Shadow>
-                                <Shadow Brush="{StaticResource RoxoProfundo}" Opacity="0.07" Radius="8" Offset="0,3" />
-                            </Border.Shadow>
+
+                        <Border
+                            Margin="0,5"
+                            Padding="12"
+                            BackgroundColor="{StaticResource CinzaCampo}"
+                            Stroke="#1A1A1A"
+                            StrokeThickness="1">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16"/>
+                            </Border.StrokeShape>
+
+
                             <Grid ColumnDefinitions="52,*,42,Auto">
 
-                                <Border Grid.Column="0" StrokeShape="RoundRectangle 26" WidthRequest="48" HeightRequest="48"
-                                        BackgroundColor="{StaticResource Lavanda}" Stroke="Transparent">
-                                    <Image Source="{Binding OutroLeitorFotoUrl}" Aspect="AspectFill" />
+
+                                <!-- FOTO DO USUÁRIO -->
+                                <!-- Mantida no formato original -->
+                                <Border
+                                    Grid.Column="0"
+                                    StrokeShape="RoundRectangle 26"
+                                    WidthRequest="48"
+                                    HeightRequest="48"
+                                    BackgroundColor="{StaticResource CinzaCampo}"
+                                    Stroke="Transparent">
+
+                                    <Image
+                                        Source="{Binding OutroLeitorFotoUrl}"
+                                        Aspect="AspectFill"/>
+
                                 </Border>
 
-                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Padding="12,0" Spacing="2">
-                                    <Label Text="{Binding OutroLeitorNome}" FontAttributes="Bold" FontSize="15"
-                                           TextColor="{StaticResource RoxoProfundo}" />
-                                    <Label Text="{Binding Subtitulo}" FontSize="12"
-                                           TextColor="{StaticResource RoxoPrimario}" LineBreakMode="TailTruncation" />
-                                    <Label Text="{Binding TempoRelativo, StringFormat='• {0}'}" FontSize="11"
-                                           TextColor="{StaticResource TextoSecundario}" />
+
+                                <!-- INFORMAÇÕES -->
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    VerticalOptions="Center"
+                                    Padding="12,0"
+                                    Spacing="2">
+
+                                    <Label
+                                        Text="{Binding OutroLeitorNome}"
+                                        FontAttributes="Bold"
+                                        FontSize="15"
+                                        TextColor="White"/>
+
+                                    <Label
+                                        Text="{Binding Subtitulo}"
+                                        FontSize="12"
+                                        TextColor="{StaticResource RoxoVibrante}"
+                                        LineBreakMode="TailTruncation"/>
+
+                                    <Label
+                                        Text="{Binding TempoRelativo, StringFormat='• {0}'}"
+                                        FontSize="11"
+                                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+
                                 </VerticalStackLayout>
 
-                                <Border Grid.Column="2" StrokeShape="RoundRectangle 6" WidthRequest="34" HeightRequest="48"
-                                        Stroke="Transparent" VerticalOptions="Center">
-                                    <Image Source="{Binding CapaLivroQueEuGanho}" Aspect="AspectFill" />
+
+                                <!-- CAPA DO LIVRO -->
+                                <!-- Mantida no formato original -->
+                                <Border
+                                    Grid.Column="2"
+                                    StrokeShape="RoundRectangle 6"
+                                    WidthRequest="34"
+                                    HeightRequest="48"
+                                    Stroke="Transparent"
+                                    VerticalOptions="Center">
+
+                                    <Image
+                                        Source="{Binding CapaLivroQueEuGanho}"
+                                        Aspect="AspectFill"/>
+
                                 </Border>
 
-                                <Label Grid.Column="3" Text="›" FontSize="24" TextColor="{StaticResource TextoSecundario}"
-                                       VerticalOptions="Center" Margin="8,0,4,0" />
+
+                                <!-- SETA -->
+                                <Label
+                                    Grid.Column="3"
+                                    Text="›"
+                                    FontSize="24"
+                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                    VerticalOptions="Center"
+                                    Margin="8,0,4,0"/>
+
                             </Grid>
 
+
                             <Border.GestureRecognizers>
+
                                 <TapGestureRecognizer
                                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TrocasViewModel}}, Path=AbrirChatCommand}"
-                                    CommandParameter="{Binding .}" />
+                                    CommandParameter="{Binding .}"/>
+
                             </Border.GestureRecognizers>
+
                         </Border>
+
                     </DataTemplate>
+
                 </CollectionView.ItemTemplate>
+
             </CollectionView>
 
-            <!-- ===== FINALIZADAS ===== -->
-            <CollectionView ItemsSource="{Binding Finalizadas}" Margin="16,0,16,16"
-                            IsVisible="{Binding AbaFinalizadasAtiva}">
+
+            <!-- ================================= -->
+            <!-- FINALIZADAS                       -->
+            <!-- ================================= -->
+
+            <CollectionView
+                ItemsSource="{Binding Finalizadas}"
+                Margin="16,0,16,16"
+                IsVisible="{Binding AbaFinalizadasAtiva}"
+                VerticalScrollBarVisibility="Never">
+
+                <!-- SEM TROCAS FINALIZADAS -->
                 <CollectionView.EmptyView>
-                    <VerticalStackLayout VerticalOptions="Center" Padding="40" Spacing="10">
-                        <Label Text="🔁" FontSize="56" HorizontalOptions="Center" />
-                        <Label Text="Nenhuma troca finalizada" TextColor="{StaticResource TextoSecundario}"
-                               HorizontalOptions="Center" />
+
+                    <VerticalStackLayout
+                        VerticalOptions="Center"
+                        Padding="40"
+                        Spacing="10">
+
+                        <Label
+                            Text="🔁"
+                            FontSize="56"
+                            HorizontalOptions="Center"/>
+
+                        <Label
+                            Text="Nenhuma troca finalizada"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="White"
+                            HorizontalOptions="Center"/>
+
+                        <Label
+                            Text="As trocas concluídas ou canceladas aparecerão aqui."
+                            FontSize="12"
+                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                            HorizontalOptions="Center"
+                            HorizontalTextAlignment="Center"/>
+
                     </VerticalStackLayout>
+
                 </CollectionView.EmptyView>
 
+
+                <!-- LISTA DE TROCAS FINALIZADAS -->
                 <CollectionView.ItemTemplate>
+
                     <DataTemplate x:DataType="models:TrocaDto">
-                        <Border Style="{StaticResource Cartao}" Margin="0,6">
-                            <Border.Shadow>
-                                <Shadow Brush="{StaticResource RoxoProfundo}" Opacity="0.08" Radius="8" Offset="0,3" />
-                            </Border.Shadow>
+
+                        <Border
+                            Margin="0,6"
+                            Padding="16,14"
+                            BackgroundColor="{StaticResource CinzaCampo}"
+                            Stroke="#1A1A1A"
+                            StrokeThickness="1">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16"/>
+                            </Border.StrokeShape>
+
                             <VerticalStackLayout Spacing="8">
+
+
+                                <!-- LIVROS -->
                                 <HorizontalStackLayout Spacing="6">
-                                    <Label Text="{Binding MeuLivro}" FontAttributes="Bold" FontSize="14"
-                                           TextColor="{StaticResource RoxoProfundo}" />
-                                    <Label Text="↔" FontSize="14" TextColor="{StaticResource RoxoPrimario}" />
-                                    <Label Text="{Binding LivroDoOutro}" FontAttributes="Bold" FontSize="14"
-                                           TextColor="{StaticResource RoxoProfundo}" />
+
+                                    <Label
+                                        Text="{Binding MeuLivro}"
+                                        FontAttributes="Bold"
+                                        FontSize="14"
+                                        TextColor="White"/>
+
+                                    <Label
+                                        Text="↔"
+                                        FontSize="14"
+                                        TextColor="{StaticResource RoxoVibrante}"/>
+
+                                    <Label
+                                        Text="{Binding LivroDoOutro}"
+                                        FontAttributes="Bold"
+                                        FontSize="14"
+                                        TextColor="White"/>
+
                                 </HorizontalStackLayout>
 
-                                <Label Text="{Binding OutroLeitorNome, StringFormat='Com {0}'}" FontSize="12"
-                                       TextColor="{StaticResource TextoSecundario}" />
-                                <Label Text="{Binding PontoTrocaNome, StringFormat='📍 {0}'}" FontSize="11.5"
-                                       TextColor="{StaticResource TextoSecundario}" />
 
-                                <Border StrokeShape="RoundRectangle 12" BackgroundColor="#DFF5E1" Padding="10,4"
-                                        HorizontalOptions="Start"
-                                        IsVisible="{Binding Status, Converter={StaticResource StringEquals}, ConverterParameter=Concluida}">
-                                    <Label Text="✓ Concluída" FontSize="11" TextColor="#2E7D32" FontAttributes="Bold" />
+                                <!-- OUTRO LEITOR -->
+                                <Label
+                                    Text="{Binding OutroLeitorNome, StringFormat='Com {0}'}"
+                                    FontSize="12"
+                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+
+
+                                <!-- LOCAL DA TROCA -->
+                                <Label
+                                    Text="{Binding PontoTrocaNome, StringFormat='📍 {0}'}"
+                                    FontSize="11.5"
+                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+
+
+                                <!-- STATUS: CONCLUÍDA -->
+                                <Border
+                                    BackgroundColor="#183A24"
+                                    Stroke="#245A34"
+                                    StrokeThickness="1"
+                                    Padding="10,4"
+                                    HorizontalOptions="Start"
+                                    IsVisible="{Binding Status, Converter={StaticResource StringEquals}, ConverterParameter=Concluida}">
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="12"/>
+                                    </Border.StrokeShape>
+
+                                    <Label
+                                        Text="✓ Concluída"
+                                        FontSize="11"
+                                        TextColor="#77C98A"
+                                        FontAttributes="Bold"/>
+
                                 </Border>
-                                <Border StrokeShape="RoundRectangle 12" BackgroundColor="#E8E8E8" Padding="10,4"
-                                        HorizontalOptions="Start"
-                                        IsVisible="{Binding Status, Converter={StaticResource StringEquals}, ConverterParameter=Cancelada}">
-                                    <Label Text="⊘ Cancelada" FontSize="11" TextColor="#616161" FontAttributes="Bold" />
+
+
+                                <!-- STATUS: CANCELADA -->
+                                <Border
+                                    BackgroundColor="#252525"
+                                    Stroke="#3A3A3A"
+                                    StrokeThickness="1"
+                                    Padding="10,4"
+                                    HorizontalOptions="Start"
+                                    IsVisible="{Binding Status, Converter={StaticResource StringEquals}, ConverterParameter=Cancelada}">
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="12"/>
+                                    </Border.StrokeShape>
+
+                                    <Label
+                                        Text="⊘ Cancelada"
+                                        FontSize="11"
+                                        TextColor="#A8A8A8"
+                                        FontAttributes="Bold"/>
+
                                 </Border>
+
                             </VerticalStackLayout>
+
                         </Border>
+
                     </DataTemplate>
+
                 </CollectionView.ItemTemplate>
+
             </CollectionView>
 
         </Grid>
+
     </Grid>
+
 </ContentPage>

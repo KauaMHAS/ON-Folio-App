@@ -8,7 +8,7 @@
     x:Class="Saori.App.Views.LivrosPage"
     x:DataType="vm:LivrosViewModel"
     Title="Meus Livros"
-    BackgroundColor="{StaticResource FundoClaro}">
+    BackgroundColor="{StaticResource CorDeFundo}">
 
     <Grid
         RowDefinitions="*,Auto"
