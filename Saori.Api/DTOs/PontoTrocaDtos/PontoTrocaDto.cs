@@ -10,5 +10,7 @@
         public double? Longitude { get; set; }
         public string? HorarioFuncionamento { get; set; }
         public string InstituicaoNome { get; set; } = string.Empty;
+
+        public string? Descricao { get; set; }
     }
 }

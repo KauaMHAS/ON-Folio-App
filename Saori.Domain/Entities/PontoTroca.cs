@@ -17,6 +17,8 @@ namespace Saori.Domain.Entities
         public int InstituicaoId { get; set; }
         public Instituicao Instituicao { get; set; } = null!;
 
+        public string? Descricao { get; set; }
+
         public ICollection<Reserva> Reservas { get; set; } = new List<Reserva>();
         public ICollection<Livro> LivrosArmazenados { get; set; } = new List<Livro>();
     }

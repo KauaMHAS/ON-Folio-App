@@ -103,6 +103,7 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<PontoTroca>().Property(p => p.IdTroca).HasColumnName("id_ponto_troca");
             modelBuilder.Entity<PontoTroca>().Property(p => p.InstituicaoId).HasColumnName("id_instituicao");
             modelBuilder.Entity<PontoTroca>().Property(p => p.HorarioFuncionamento).HasColumnName("horario_funcionamento");
+            modelBuilder.Entity<PontoTroca>().Property(p => p.Descricao).HasColumnName("descricao");
 
 
             modelBuilder.Entity<ListaDesejos>().Property(ld => ld.LeitorId).HasColumnName("id_leitor");

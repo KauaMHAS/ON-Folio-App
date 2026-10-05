@@ -34,7 +34,8 @@ public class PontosTrocaController : ControllerBase
             Latitude = dto.Latitude.HasValue ? (decimal)dto.Latitude.Value : null,   // ← conversão
             Longitude = dto.Longitude.HasValue ? (decimal)dto.Longitude.Value : null, // ← conversão
             HorarioFuncionamento = dto.HorarioFuncionamento,
-            InstituicaoId = dto.InstituicaoId
+            InstituicaoId = dto.InstituicaoId,
+         
         };
 
         _db.PontosTroca.Add(ponto);
@@ -89,6 +90,7 @@ public class PontosTrocaController : ControllerBase
         Latitude = p.Latitude.HasValue ? (double)p.Latitude.Value : null,   // ← conversão
         Longitude = p.Longitude.HasValue ? (double)p.Longitude.Value : null, // ← conversão
         HorarioFuncionamento = p.HorarioFuncionamento,
-        InstituicaoNome = p.Instituicao.Nome
+        InstituicaoNome = p.Instituicao.Nome,
+        Descricao = p.Descricao,
     };
 }

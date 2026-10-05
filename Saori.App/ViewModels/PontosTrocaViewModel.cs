@@ -1,4 +1,6 @@
 ﻿using System.Collections.ObjectModel;
+using System.Globalization;
+using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Saori.App.Models;
@@ -14,15 +16,23 @@ public partial class PontosTrocaViewModel : ObservableObject
     private List<PontoTrocaDto> _todos = new();
 
     public ObservableCollection<PontoTrocaDto> Pontos { get; } = new();
-    public ObservableCollection<LivroResumoDto> LivrosDoPonto { get; } = new();
 
     [ObservableProperty] private bool carregando;
-    [ObservableProperty] private PontoTrocaDto? pontoSelecionado;
 
     [ObservableProperty] private string textoBusca = string.Empty;
     partial void OnTextoBuscaChanged(string value) => AplicarFiltro();
 
-    [ObservableProperty] private string filtroTipo = "Todos";
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(FiltroTodosAtivo))]
+    [NotifyPropertyChangedFor(nameof(FiltroEscolasAtivo))]
+    [NotifyPropertyChangedFor(nameof(FiltroBibliotecasAtivo))]
+    [NotifyPropertyChangedFor(nameof(FiltroOutrosAtivo))]
+    private string filtroTipo = "Todos";
+
+    public bool FiltroTodosAtivo => FiltroTipo == "Todos";
+    public bool FiltroEscolasAtivo => FiltroTipo == "Escolas";
+    public bool FiltroBibliotecasAtivo => FiltroTipo == "Bibliotecas";
+    public bool FiltroOutrosAtivo => FiltroTipo == "Outros";
 
     [RelayCommand]
     private async Task CarregarAsync()
@@ -40,33 +50,36 @@ public partial class PontosTrocaViewModel : ObservableObject
         AplicarFiltro();
     }
 
+    // "Mário" e "mario" passam a ser a mesma coisa na busca
+    private static string SemAcento(string texto)
+    {
+        var decomposto = texto.Normalize(NormalizationForm.FormD);
+        var sb = new StringBuilder();
+        foreach (var c in decomposto)
+            if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark) sb.Append(c);
+        return sb.ToString().ToLowerInvariant();
+    }
+
     private void AplicarFiltro()
     {
         var query = _todos.AsEnumerable();
 
-        if (FiltroTipo != "Todos")
+        query = FiltroTipo switch
         {
-            var alvo = FiltroTipo.TrimEnd('s'); // "Escolas" -> "Escola", "Bibliotecas" -> "Biblioteca"
-            query = query.Where(p => p.Tipo.Equals(alvo, StringComparison.OrdinalIgnoreCase));
-        }
+            "Escolas" => query.Where(p => p.Tipo.Equals("Escola", StringComparison.OrdinalIgnoreCase)),
+            "Bibliotecas" => query.Where(p => p.Tipo.Equals("Biblioteca", StringComparison.OrdinalIgnoreCase)),
+            "Outros" => query.Where(p => !p.Tipo.Equals("Escola", StringComparison.OrdinalIgnoreCase)
+                                      && !p.Tipo.Equals("Biblioteca", StringComparison.OrdinalIgnoreCase)),
+            _ => query
+        };
 
         if (!string.IsNullOrWhiteSpace(TextoBusca))
         {
-            query = query.Where(p =>
-                p.Nome.Contains(TextoBusca, StringComparison.OrdinalIgnoreCase) ||
-                p.Endereco.Contains(TextoBusca, StringComparison.OrdinalIgnoreCase));
+            var busca = SemAcento(TextoBusca.Trim());
+            query = query.Where(p => SemAcento(p.Nome).Contains(busca) || SemAcento(p.Endereco).Contains(busca));
         }
 
         Pontos.Clear();
         foreach (var p in query) Pontos.Add(p);
-    }
-
-    [RelayCommand]
-    private async Task VerLivrosAsync(PontoTrocaDto ponto)
-    {
-        PontoSelecionado = ponto;
-        var livros = await _service.ListarLivrosDoPontoAsync(ponto.IdPontoTroca);
-        LivrosDoPonto.Clear();
-        foreach (var l in livros) LivrosDoPonto.Add(l);
     }
 }
