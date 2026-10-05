@@ -123,6 +123,9 @@
 	  <MauiXaml Update="Views\PreferenciasLiterariasPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\TrocaConcluidaPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\TrocasPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

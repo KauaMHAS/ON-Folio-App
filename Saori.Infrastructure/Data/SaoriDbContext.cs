@@ -128,6 +128,9 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Match>().Property(m => m.LivroAId).HasColumnName("id_livro_a");
             modelBuilder.Entity<Match>().Property(m => m.LeitorBId).HasColumnName("id_leitor_b");
             modelBuilder.Entity<Match>().Property(m => m.LivroBId).HasColumnName("id_livro_b");
+            modelBuilder.Entity<Match>().Property(m => m.ConfirmouA).HasColumnName("confirmou_a");
+            modelBuilder.Entity<Match>().Property(m => m.ConfirmouB).HasColumnName("confirmou_b");
+            modelBuilder.Entity<Match>().Property(m => m.DataConclusao).HasColumnName("data_conclusao");
 
 
             //chats

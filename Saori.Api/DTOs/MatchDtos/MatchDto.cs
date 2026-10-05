@@ -13,6 +13,26 @@
         public string? CapaLivroQueEuGanho { get; set; }
         public bool TemMensagens { get; set; }
         public string TempoRelativo { get; set; } = string.Empty;
+
+        // dentro de MatchDto:
+        public string? CapaLivroQueEuOfereco { get; set; }
+        public string AutorLivroQueEuOfereco { get; set; } = string.Empty;
+        public string AutorLivroQueEuGanho { get; set; } = string.Empty;
+        public bool Concluida { get; set; }
+        public DateTime? DataConclusao { get; set; }
+        public bool ConfirmouEu { get; set; }
+        public bool ConfirmouOutro { get; set; }
+
+        public class ConfirmacaoTrocaDto
+        {
+            public int IdMatch { get; set; }
+            public bool Concluida { get; set; }
+            public bool ConfirmouEu { get; set; }
+            public bool ConfirmouOutro { get; set; }
+            public string MeuLivro { get; set; } = string.Empty;
+            public string LivroDele { get; set; } = string.Empty;
+            public string OutroNome { get; set; } = string.Empty;
+        }
     }
 
 }

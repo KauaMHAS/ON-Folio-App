@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    x:Class="Saori.App.Views.TrocaConcluidaPage"
+    x:DataType="vm:TrocaConcluidaViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource CorDeFundo}">
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="20,48,20,32" Spacing="0">
+
+            <!-- Topo -->
+            <Grid ColumnDefinitions="44,*,44">
+                <Border Grid.Column="0" WidthRequest="44" HeightRequest="44"
+                        BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
+                        StrokeShape="RoundRectangle 22" SemanticProperties.Description="Voltar">
+                    <Label Text="‹" FontSize="26" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding VoltarCommand}"/>
+                    </Border.GestureRecognizers>
+                </Border>
+                <Label Grid.Column="1" Text="Detalhes da troca" FontSize="18" FontAttributes="Bold"
+                       TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Grid>
+
+            <!-- Selo de concluída -->
+            <Border WidthRequest="72" HeightRequest="72" StrokeShape="RoundRectangle 36"
+                    BackgroundColor="#183A24" Stroke="#245A34" StrokeThickness="1"
+                    HorizontalOptions="Center" Margin="0,28,0,0">
+                <Label Text="✓" FontSize="34" FontAttributes="Bold" TextColor="#77C98A"
+                       HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Border>
+
+            <Label Text="Troca concluída!" FontSize="22" FontAttributes="Bold" TextColor="White"
+                   HorizontalOptions="Center" Margin="0,14,0,0"/>
+            <Label Text="{Binding Troca.ConcluidaTexto}" FontSize="12.5" TextColor="#77C98A"
+                   HorizontalOptions="Center" Margin="0,4,0,0"/>
+
+            <!-- Com quem você trocou -->
+            <Border Margin="0,24,0,0" Padding="14" BackgroundColor="{StaticResource CinzaCampo}"
+                    Stroke="#1A1A1A" StrokeThickness="1" StrokeShape="RoundRectangle 16">
+                <Grid ColumnDefinitions="56,*" ColumnSpacing="14">
+                    <Border Grid.Column="0" WidthRequest="56" HeightRequest="56"
+                            StrokeShape="RoundRectangle 28" Padding="0"
+                            BackgroundColor="#2A2733" Stroke="Transparent">
+                        <Grid>
+                            <Label Text="👤" FontSize="24" Opacity="0.4"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Image Source="{Binding Troca.OutroLeitorFoto}" Aspect="AspectFill"
+                                   WidthRequest="56" HeightRequest="56"/>
+                        </Grid>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                        <Label Text="Você trocou com" FontSize="11.5"
+                               TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                        <Label Text="{Binding Troca.OutroLeitorNome}" FontSize="17"
+                               FontAttributes="Bold" TextColor="White"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Os dois livros -->
+            <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="8" Margin="0,26,0,0">
+
+                <!-- Você deu -->
+                <VerticalStackLayout Grid.Column="0" Spacing="6" HorizontalOptions="Center">
+                    <Label Text="Você deu" FontSize="12" FontAttributes="Bold"
+                           TextColor="{StaticResource RoxoClaro}" HorizontalOptions="Center"/>
+                    <Border WidthRequest="124" HeightRequest="176" StrokeShape="RoundRectangle 11"
+                            BackgroundColor="{StaticResource CinzaCampo}" Stroke="#1A1A1A"
+                            StrokeThickness="1" Padding="0">
+                        <Grid>
+                            <Label Text="📖" FontSize="36" Opacity="0.3"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Image Source="{Binding Troca.CapaMeuLivro}" Aspect="AspectFill"/>
+                        </Grid>
+                    </Border>
+                    <Label Text="{Binding Troca.LivroQueEuOfereco}" FontSize="13" FontAttributes="Bold"
+                           TextColor="White" WidthRequest="124" MaxLines="2"
+                           LineBreakMode="TailTruncation" HorizontalTextAlignment="Center"/>
+                    <Label Text="{Binding Troca.AutorLivroQueEuOfereco}" FontSize="11"
+                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}" WidthRequest="124"
+                           LineBreakMode="TailTruncation" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <Label Grid.Column="1" Text="⇄" FontSize="26" TextColor="{StaticResource RoxoVibrante}"
+                       VerticalOptions="Center"/>
+
+                <!-- Você recebeu -->
+                <VerticalStackLayout Grid.Column="2" Spacing="6" HorizontalOptions="Center">
+                    <Label Text="Você recebeu" FontSize="12" FontAttributes="Bold"
+                           TextColor="#77C98A" HorizontalOptions="Center"/>
+                    <Border WidthRequest="124" HeightRequest="176" StrokeShape="RoundRectangle 11"
+                            BackgroundColor="{StaticResource CinzaCampo}" Stroke="#1A1A1A"
+                            StrokeThickness="1" Padding="0">
+                        <Grid>
+                            <Label Text="📖" FontSize="36" Opacity="0.3"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Image Source="{Binding Troca.CapaLivro}" Aspect="AspectFill"/>
+                        </Grid>
+                    </Border>
+                    <Label Text="{Binding Troca.LivroQueEuGanho}" FontSize="13" FontAttributes="Bold"
+                           TextColor="White" WidthRequest="124" MaxLines="2"
+                           LineBreakMode="TailTruncation" HorizontalTextAlignment="Center"/>
+                    <Label Text="{Binding Troca.AutorLivroQueEuGanho}" FontSize="11"
+                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}" WidthRequest="124"
+                           LineBreakMode="TailTruncation" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </Grid>
+
+            <Button Text="💬  Abrir conversa" Command="{Binding AbrirConversaCommand}"
+                    Style="{StaticResource BotaoPrimarioApp}" Margin="0,32,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

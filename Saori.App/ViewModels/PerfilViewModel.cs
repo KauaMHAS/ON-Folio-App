@@ -10,19 +10,19 @@ public partial class PerfilViewModel : ObservableObject
 {
     private readonly AuthService _authService;
     private readonly LivroService _livroService;
-    private readonly TrocaService _trocaService;
+    private readonly MatchService _matchService;
     private readonly InteresseService _interesseService;
     private readonly FotoPerfilService _fotoService;
     private readonly BannerPerfilService _bannerService;
 
     private string? _bannerUrlCarregada;
 
-    public PerfilViewModel(AuthService authService, LivroService livroService, TrocaService trocaService,
+    public PerfilViewModel(AuthService authService, LivroService livroService, MatchService matchService,
         InteresseService interesseService, FotoPerfilService fotoService, BannerPerfilService bannerService)
     {
         _authService = authService;
         _livroService = livroService;
-        _trocaService = trocaService;
+        _matchService = matchService;
         _interesseService = interesseService;
         _fotoService = fotoService;
         _bannerService = bannerService;
@@ -55,7 +55,7 @@ public partial class PerfilViewModel : ObservableObject
     {
         var perfil = await _authService.ObterPerfilAsync();
         var livros = await _livroService.ObterMeusLivrosAsync();
-        var trocas = await _trocaService.ListarAsync();
+        var matches = await _matchService.ListarAsync();
         var wishlist = await _interesseService.ListarAsync();
 
         if (perfil is not null)
@@ -76,7 +76,7 @@ public partial class PerfilViewModel : ObservableObject
         foreach (var l in livros.Where(l => l.StatusLivroId == "Disponivel").Take(12))
             MeusLivros.Add(l);
 
-        TotalTrocas = trocas.Count(t => t.Status == "Concluida");
+        TotalTrocas = matches.Count(m => m.Concluida);
         TotalWishlist = wishlist.Count;
     }
 

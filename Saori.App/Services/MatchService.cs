@@ -50,4 +50,44 @@ public class MatchService
         if (!resposta.IsSuccessStatusCode) return null;
         return await resposta.Content.ReadFromJsonAsync<PerfilPublicoDto>();
     }
+
+    private static readonly System.Text.Json.JsonSerializerOptions OpcoesJson = new() { PropertyNameCaseInsensitive = true };
+
+    public async Task<ConfirmacaoTrocaDto?> ObterConfirmacaoAsync(int idMatch)
+    {
+        await AnexarTokenAsync();
+        var resposta = await _http.GetAsync($"api/match/{idMatch}/confirmacao");
+        return resposta.IsSuccessStatusCode
+            ? await resposta.Content.ReadFromJsonAsync<ConfirmacaoTrocaDto>()
+            : null;
+    }
+
+    public async Task<(ConfirmacaoTrocaDto? dados, string? erro)> ConfirmarTrocaAsync(int idMatch)
+    {
+        await AnexarTokenAsync();
+        return await LerConfirmacaoAsync(await _http.PostAsync($"api/match/{idMatch}/confirmar-troca", null));
+    }
+
+    public async Task<(ConfirmacaoTrocaDto? dados, string? erro)> RetirarConfirmacaoAsync(int idMatch)
+    {
+        await AnexarTokenAsync();
+        return await LerConfirmacaoAsync(await _http.DeleteAsync($"api/match/{idMatch}/confirmar-troca"));
+    }
+
+    private static async Task<(ConfirmacaoTrocaDto?, string?)> LerConfirmacaoAsync(HttpResponseMessage resposta)
+    {
+        var corpo = await resposta.Content.ReadAsStringAsync();
+
+        if (resposta.IsSuccessStatusCode)
+            return (System.Text.Json.JsonSerializer.Deserialize<ConfirmacaoTrocaDto>(corpo, OpcoesJson), null);
+
+        try
+        {
+            var erro = System.Text.Json.JsonSerializer.Deserialize<ErroResponse>(corpo, OpcoesJson);
+            if (!string.IsNullOrWhiteSpace(erro?.Erro)) return (null, erro.Erro);
+        }
+        catch (System.Text.Json.JsonException) { /* não era JSON */ }
+
+        return (null, $"Erro {(int)resposta.StatusCode} ao falar com o servidor.");
+    }
 }

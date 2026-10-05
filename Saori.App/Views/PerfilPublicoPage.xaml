@@ -152,8 +152,36 @@
                 <Label Text="{Binding MensagemStatus}" FontSize="12.5"
                        TextColor="{StaticResource RoxoClaro}" HorizontalOptions="Center" Margin="0,24,0,0" />
 
-                <Button Text="Fazer solicitação de troca" Style="{StaticResource BotaoPrimarioApp}"
-                        Command="{Binding SolicitarTrocaCommand}" Margin="0,8,0,0" />
+                <!-- ===== CONFIRMAÇÃO DA TROCA ===== -->
+                <Border IsVisible="{Binding TemMatch}" Margin="0,16,0,0" Padding="16"
+        BackgroundColor="{StaticResource CinzaCampo}" Stroke="#1A1A1A" StrokeThickness="1"
+        StrokeShape="RoundRectangle 16">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Troca combinada" FontSize="12"
+               TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                        <Label Text="{Binding ResumoTroca}" FontSize="15" FontAttributes="Bold" TextColor="White"/>
+
+                        <Label Text="{Binding TextoOutroConfirmou}" IsVisible="{Binding OutroJaConfirmou}"
+               FontSize="12.5" TextColor="{StaticResource RoxoClaro}"/>
+                        <Label Text="{Binding TextoAguardando}" IsVisible="{Binding AguardandoOutro}"
+               FontSize="12.5" TextColor="{StaticResource RoxoClaro}"/>
+                        <Label Text="✓ Troca concluída!" IsVisible="{Binding TrocaConcluida}"
+               FontSize="13" FontAttributes="Bold" TextColor="#77C98A"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="Confirmar troca" Command="{Binding ConfirmarTrocaCommand}"
+        IsVisible="{Binding PodeConfirmar}" Style="{StaticResource BotaoPrimarioApp}"
+        Margin="0,12,0,0"/>
+
+                <Button Text="Cancelar minha confirmação" Command="{Binding RetirarConfirmacaoCommand}"
+        IsVisible="{Binding AguardandoOutro}" BackgroundColor="Transparent"
+        TextColor="{StaticResource RoxoClaro}" BorderColor="{StaticResource RoxoVibrante}"
+        BorderWidth="1.2" CornerRadius="14" HeightRequest="46" Margin="0,12,0,0"/>
+
+                <Button Text="Ver troca concluída" Command="{Binding VerTrocasCommand}"
+        IsVisible="{Binding TrocaConcluida}" Style="{StaticResource BotaoPrimarioApp}"
+        Margin="0,12,0,0"/>
 
             </VerticalStackLayout>
         </VerticalStackLayout>

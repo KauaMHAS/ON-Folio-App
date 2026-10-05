@@ -6,6 +6,7 @@ using Saori.Api.DTOs.MatchDtos;
 using Saori.Domain.Entities;
 using Saori.Infrastructure.Data;
 using System.Security.Claims;
+using static Saori.Api.DTOs.MatchDtos.MatchDto;
 
 namespace Saori.Api.Controllers;
 
@@ -116,10 +117,7 @@ public class MatchController : ControllerBase
             .OrderByDescending(m => m.DataCriacao)
             .ToListAsync();
 
-        var idsComMensagem = await _db.MensagensChat
-            .Select(msg => msg.MatchId)
-            .Distinct()
-            .ToListAsync();
+        var idsComMensagem = await _db.MensagensChat.Select(msg => msg.MatchId).Distinct().ToListAsync();
 
         var dtos = matches.Select(m =>
         {
@@ -138,15 +136,22 @@ public class MatchController : ControllerBase
                 OutroLeitorFotoUrl = outro.FotoUrl is null ? null : UrlCompleta(outro.FotoUrl),
                 LivroQueEuOfereco = meuLivro.Titulo,
                 LivroQueEuGanho = livroDele.Titulo,
-                CapaLivroQueEuGanho = livroDele.Fotos.OrderBy(f => f.Ordem)
-                    .Select(f => UrlCompleta(f.Url)).FirstOrDefault(),
+                AutorLivroQueEuOfereco = meuLivro.Autor,
+                AutorLivroQueEuGanho = livroDele.Autor,
+                CapaLivroQueEuGanho = livroDele.Fotos.OrderBy(f => f.Ordem).Select(f => UrlCompleta(f.Url)).FirstOrDefault(),
+                CapaLivroQueEuOfereco = meuLivro.Fotos.OrderBy(f => f.Ordem).Select(f => UrlCompleta(f.Url)).FirstOrDefault(),
                 TemMensagens = idsComMensagem.Contains(m.IdMatch),
-                TempoRelativo = FormatarTempo(DateTime.UtcNow - m.DataCriacao)
+                TempoRelativo = FormatarTempo(DateTime.UtcNow - m.DataCriacao),
+                Concluida = m.DataConclusao != null,
+                DataConclusao = m.DataConclusao,
+                ConfirmouEu = souA ? m.ConfirmouA : m.ConfirmouB,
+                ConfirmouOutro = souA ? m.ConfirmouB : m.ConfirmouA
             };
         });
 
         return Ok(dtos);
     }
+
 
     private string UrlCompleta(string caminho) => $"{Request.Scheme}://{Request.Host}{caminho}";
 
@@ -215,5 +220,91 @@ public class MatchController : ControllerBase
 
         await _db.SaveChangesAsync();
         return NoContent();
+    }
+    // ===== Confirmação da troca (os dois precisam confirmar) =====
+
+    private async Task<Match?> CarregarMatchDoUsuarioAsync(int id)
+    {
+        var meuId = LeitorIdAtual;
+        var match = await _db.Matches
+            .Include(m => m.LeitorA).Include(m => m.LeitorB)
+            .Include(m => m.LivroA).Include(m => m.LivroB)
+            .FirstOrDefaultAsync(m => m.IdMatch == id);
+
+        if (match is null || (match.LeitorAId != meuId && match.LeitorBId != meuId)) return null;
+        return match;
+    }
+
+    private ConfirmacaoTrocaDto MapConfirmacao(Match m)
+    {
+        bool souA = m.LeitorAId == LeitorIdAtual;
+        return new ConfirmacaoTrocaDto
+        {
+            IdMatch = m.IdMatch,
+            Concluida = m.DataConclusao != null,
+            ConfirmouEu = souA ? m.ConfirmouA : m.ConfirmouB,
+            ConfirmouOutro = souA ? m.ConfirmouB : m.ConfirmouA,
+            MeuLivro = (souA ? m.LivroA : m.LivroB).Titulo,
+            LivroDele = (souA ? m.LivroB : m.LivroA).Titulo,
+            OutroNome = (souA ? m.LeitorB : m.LeitorA).Nome
+        };
+    }
+
+    [HttpGet("{id}/confirmacao")]
+    public async Task<IActionResult> Confirmacao(int id)
+    {
+        var match = await CarregarMatchDoUsuarioAsync(id);
+        return match is null ? NotFound() : Ok(MapConfirmacao(match));
+    }
+
+    [HttpPost("{id}/confirmar-troca")]
+    public async Task<IActionResult> ConfirmarTroca(int id)
+    {
+        var match = await CarregarMatchDoUsuarioAsync(id);
+        if (match is null) return NotFound();
+
+        if (match.DataConclusao != null)
+            return Conflict(new { erro = "Essa troca já foi concluída." });
+        if (match.Status != "Aceito")
+            return Conflict(new { erro = "Esse match não está mais ativo." });
+        if (match.LivroA.StatusLivroId != "Disponivel" || match.LivroB.StatusLivroId != "Disponivel")
+            return Conflict(new { erro = "Um dos livros não está mais disponível para troca." });
+
+        if (match.LeitorAId == LeitorIdAtual) match.ConfirmouA = true;
+        else match.ConfirmouB = true;
+
+        if (match.ConfirmouA && match.ConfirmouB)
+        {
+            match.DataConclusao = DateTime.UtcNow;
+            match.LivroA.StatusLivroId = "Indisponivel";
+            match.LivroB.StatusLivroId = "Indisponivel";
+
+            // Outros matches que usam esses livros perdem o sentido
+            var outros = await _db.Matches
+                .Where(x => x.IdMatch != match.IdMatch && x.DataConclusao == null &&
+                            (x.LivroAId == match.LivroAId || x.LivroBId == match.LivroAId ||
+                             x.LivroAId == match.LivroBId || x.LivroBId == match.LivroBId))
+                .ToListAsync();
+            foreach (var o in outros) o.Status = "Cancelado";
+        }
+
+        await _db.SaveChangesAsync();
+        return Ok(MapConfirmacao(match));
+    }
+
+    [HttpDelete("{id}/confirmar-troca")]
+    public async Task<IActionResult> RetirarConfirmacao(int id)
+    {
+        var match = await CarregarMatchDoUsuarioAsync(id);
+        if (match is null) return NotFound();
+
+        if (match.DataConclusao != null)
+            return Conflict(new { erro = "Essa troca já foi concluída." });
+
+        if (match.LeitorAId == LeitorIdAtual) match.ConfirmouA = false;
+        else match.ConfirmouB = false;
+
+        await _db.SaveChangesAsync();
+        return Ok(MapConfirmacao(match));
     }
 }

@@ -88,6 +88,8 @@ namespace Saori.App
             builder.Services.AddSingleton<PreferenciasService>();
             builder.Services.AddSingleton<FotoPerfilService>();
             builder.Services.AddSingleton<BannerPerfilService>();
+            builder.Services.AddTransient<TrocaConcluidaViewModel>();
+            builder.Services.AddTransient<TrocaConcluidaPage>();
             builder.Services.AddTransient<EditarPerfilViewModel>();
             builder.Services.AddTransient<EditarPerfilPage>();
             builder.Services.AddTransient<ConfiguracoesViewModel>();

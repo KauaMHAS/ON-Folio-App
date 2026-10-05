@@ -8,19 +8,17 @@ namespace Saori.App.ViewModels;
 
 public partial class TrocasViewModel : ObservableObject
 {
-    private readonly TrocaService _trocaService;
     private readonly MatchService _matchService;
+    private readonly AuthService _authService;
 
-    public TrocasViewModel(TrocaService trocaService, MatchService matchService)
+    public TrocasViewModel(MatchService matchService, AuthService authService)
     {
-        _trocaService = trocaService;
         _matchService = matchService;
+        _authService = authService;
     }
 
-    private static readonly string[] EmAndamentoStatus = { "Agendada", "EmAndamento" };
-
     public ObservableCollection<MatchDto> Conversas { get; } = new();
-    public ObservableCollection<TrocaDto> Finalizadas { get; } = new();
+    public ObservableCollection<MatchDto> Finalizadas { get; } = new();
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(AbaConversasAtiva))]
@@ -37,15 +35,23 @@ public partial class TrocasViewModel : ObservableObject
     {
         Carregando = true;
         var matches = await _matchService.ListarAsync();
-        var trocas = await _trocaService.ListarAsync();
+
+        // Baixa fotos e capas pelo HttpClient do app, em paralelo
+        await Task.WhenAll(matches.Select(async m =>
+        {
+            m.OutroLeitorFoto = await _authService.BaixarImagemAsync(m.OutroLeitorFotoUrl);
+            m.CapaLivro = await _authService.BaixarImagemAsync(m.CapaLivroQueEuGanho);
+            if (m.Concluida)
+                m.CapaMeuLivro = await _authService.BaixarImagemAsync(m.CapaLivroQueEuOfereco);
+        }));
         Carregando = false;
 
         Conversas.Clear();
-        foreach (var m in matches) Conversas.Add(m);
+        foreach (var m in matches.Where(m => !m.Concluida)) Conversas.Add(m);
 
         Finalizadas.Clear();
-        foreach (var t in trocas.Where(t => !EmAndamentoStatus.Contains(t.Status)))
-            Finalizadas.Add(t);
+        foreach (var m in matches.Where(m => m.Concluida).OrderByDescending(m => m.DataConclusao))
+            Finalizadas.Add(m);
     }
 
     [RelayCommand] private void MostrarConversas() => MostrandoConversas = true;
@@ -55,22 +61,8 @@ public partial class TrocasViewModel : ObservableObject
     private async Task AbrirChatAsync(MatchDto match)
         => await Shell.Current.GoToAsync($"chat?idMatch={match.IdMatch}");
 
-    // Mantidos para quando você quiser trazer de volta o fluxo de troca em andamento
     [RelayCommand]
-    private async Task AceitarAsync(TrocaDto troca)
-    {
-        if (await _trocaService.ResponderAsync(troca.IdTroca, true)) await CarregarAsync();
-    }
-
-    [RelayCommand]
-    private async Task RecusarAsync(TrocaDto troca)
-    {
-        if (await _trocaService.ResponderAsync(troca.IdTroca, false)) await CarregarAsync();
-    }
-
-    [RelayCommand]
-    private async Task ConcluirAsync(TrocaDto troca)
-    {
-        if (await _trocaService.ConcluirAsync(troca.IdTroca)) await CarregarAsync();
-    }
+    private async Task AbrirTrocaAsync(MatchDto match)
+        => await Shell.Current.GoToAsync("troca-concluida",
+            new ShellNavigationQueryParameters { { "troca", match } });
 }

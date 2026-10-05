@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace Saori.App.Models
 {
@@ -14,11 +15,46 @@ namespace Saori.App.Models
         public string? OutroLeitorFotoUrl { get; set; }
         public string LivroQueEuOfereco { get; set; } = string.Empty;
         public string LivroQueEuGanho { get; set; } = string.Empty;
+        public string AutorLivroQueEuOfereco { get; set; } = string.Empty;
+        public string AutorLivroQueEuGanho { get; set; } = string.Empty;
         public string? CapaLivroQueEuGanho { get; set; }
+        public string? CapaLivroQueEuOfereco { get; set; }
         public bool TemMensagens { get; set; }
         public string TempoRelativo { get; set; } = string.Empty;
+        public bool Concluida { get; set; }
+        public DateTime? DataConclusao { get; set; }
+        public bool ConfirmouEu { get; set; }
+        public bool ConfirmouOutro { get; set; }
+
+        // Imagens baixadas pelo app (não vêm do JSON)
+        [JsonIgnore] public ImageSource? OutroLeitorFoto { get; set; }
+        [JsonIgnore] public ImageSource? CapaLivro { get; set; }
+        [JsonIgnore] public ImageSource? CapaMeuLivro { get; set; }
 
         public string Subtitulo => $"Tem interesse em {LivroQueEuOfereco}";
+        public string SubtituloFinalizada => $"{LivroQueEuOfereco} ↔ {LivroQueEuGanho}";
+
+        public string ConcluidaTexto => DataConclusao is null
+            ? string.Empty
+            : $"✓ Concluída em {DataConclusao.Value.ToLocalTime():dd/MM/yyyy}";
+
+        public string StatusConfirmacao =>
+            ConfirmouOutro && !ConfirmouEu ? $"✓ {OutroLeitorNome} confirmou a troca. Falta você!" :
+            ConfirmouEu && !ConfirmouOutro ? $"⏳ Aguardando {OutroLeitorNome} confirmar" :
+            string.Empty;
+
+        public bool TemStatusConfirmacao => !Concluida && StatusConfirmacao.Length > 0;
+    }
+
+    public class ConfirmacaoTrocaDto
+    {
+        public int IdMatch { get; set; }
+        public bool Concluida { get; set; }
+        public bool ConfirmouEu { get; set; }
+        public bool ConfirmouOutro { get; set; }
+        public string MeuLivro { get; set; } = string.Empty;
+        public string LivroDele { get; set; } = string.Empty;
+        public string OutroNome { get; set; } = string.Empty;
     }
 
 }

@@ -17,5 +17,9 @@
 
         public int LivroBId { get; set; } // livro do LeitorB que o LeitorA quer
         public Livro LivroB { get; set; } = null!;
+
+        public bool ConfirmouA { get; set; }
+        public bool ConfirmouB { get; set; }
+        public DateTime? DataConclusao { get; set; }
     }
 }
