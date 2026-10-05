@@ -1,143 +1,385 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:Saori.App.ViewModels"
-             xmlns:models="clr-namespace:Saori.App.Models"
-             x:Class="Saori.App.Views.WishlistPage"
-             x:DataType="vm:WishlistViewModel"
-             Title="Minha Wishlist"
-             Shell.NavBarIsVisible="False"
-             BackgroundColor="#0E0C16">
 
-    <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="20">
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    xmlns:models="clr-namespace:Saori.App.Models"
+    x:Class="Saori.App.Views.WishlistPage"
+    x:DataType="vm:WishlistViewModel"
+    Title="Lista de Desejos"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource CorDeFundo}">
 
-        <VerticalStackLayout Grid.Row="0" Spacing="20">
+    <Grid
+        RowDefinitions="Auto,*"
+        Padding="20,24,20,20"
+        RowSpacing="24">
+
+        <!-- ================================= -->
+        <!-- CABEÇALHO + ADICIONAR LIVRO       -->
+        <!-- ================================= -->
+
+        <VerticalStackLayout
+            Grid.Row="0"
+            Spacing="24">
 
             <!-- Cabeçalho -->
-            <HorizontalStackLayout Spacing="14">
-                <Image Source="livro_wishlist.png" WidthRequest="64" HeightRequest="64" />
-                <VerticalStackLayout Spacing="2" VerticalOptions="Center">
-                    <Label FontSize="30" FontAttributes="Bold">
-                        <Label.FormattedText>
-                            <FormattedString>
-                                <Span Text="Minha " TextColor="White" />
-                                <Span Text="wishlist" TextColor="#9D6BFF" />
-                            </FormattedString>
-                        </Label.FormattedText>
-                    </Label>
-                    <Label Text="Encontre os livros que você procura" FontSize="13" TextColor="#B9AED9" />
-                </VerticalStackLayout>
-            </HorizontalStackLayout>
+            <VerticalStackLayout Spacing="4">
 
-            <!-- Cartão de adicionar -->
-            <Border StrokeShape="RoundRectangle 20" BackgroundColor="#171426" Stroke="#2A2438" StrokeThickness="1" Padding="22">
+                <Label
+                    Text="Lista de Desejos"
+                    FontSize="26"
+                    FontAttributes="Bold"
+                    TextColor="White"/>
+
+                <Label
+                    Text="Adicione os livros que você gostaria de encontrar"
+                    FontSize="13"
+                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+
+            </VerticalStackLayout>
+
+
+            <!-- ================================= -->
+            <!-- CAIXA DE ADICIONAR LIVRO          -->
+            <!-- ================================= -->
+
+            <Border
+                BackgroundColor="Transparent"
+                Stroke="#2A2A2A"
+                StrokeThickness="1"
+                Padding="18">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18"/>
+                </Border.StrokeShape>
+
                 <VerticalStackLayout Spacing="16">
 
-                    <HorizontalStackLayout Spacing="10">
-                        <Image Source="estrela.png" WidthRequest="22" HeightRequest="22" />
-                        <Label Text="Adicionar livro que você procura" FontAttributes="Bold" FontSize="16"
-                               TextColor="White" VerticalOptions="Center" />
-                    </HorizontalStackLayout>
+                    <Label
+                        Text="Adicionar livro"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
 
-                    <VerticalStackLayout Spacing="8">
-                        <Label Text="Título" FontAttributes="Bold" FontSize="13" TextColor="White" />
-                        <Border StrokeShape="RoundRectangle 12" BackgroundColor="#15121F" Stroke="#2E2844"
-                                StrokeThickness="1" Padding="14,0" HeightRequest="50">
-                            <Grid ColumnDefinitions="Auto,*">
-                                <Label Grid.Column="0" Text="📖" FontSize="16" VerticalOptions="Center" Margin="0,0,10,0" />
-                                <Entry Grid.Column="1" Placeholder="Digite o título do livro" PlaceholderColor="#6B6482"
-                                       Text="{Binding NovoTitulo}" TextColor="White" BackgroundColor="Transparent" />
-                            </Grid>
+
+                    <!-- TÍTULO -->
+                    <VerticalStackLayout Spacing="7">
+
+                        <Label
+                            Text="Título"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            TextColor="White"/>
+
+                        <Border
+                            HeightRequest="50"
+                            BackgroundColor="{StaticResource CinzaCampo}"
+                            Stroke="#1A1A1A"
+                            StrokeThickness="1"
+                            Padding="14,0">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14"/>
+                            </Border.StrokeShape>
+
+                            <Entry
+                                Text="{Binding NovoTitulo}"
+                                Placeholder="Digite o título do livro"
+                                PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                TextColor="White"
+                                BackgroundColor="Transparent"
+                                FontSize="14"/>
+
                         </Border>
+
                     </VerticalStackLayout>
 
-                    <VerticalStackLayout Spacing="8">
-                        <HorizontalStackLayout Spacing="4">
-                            <Label Text="Autor" FontAttributes="Bold" FontSize="13" TextColor="White" />
-                            <Label Text="(opcional)" FontSize="13" TextColor="#8B84A3" />
+
+                    <!-- AUTOR -->
+                    <VerticalStackLayout Spacing="7">
+
+                        <HorizontalStackLayout Spacing="5">
+
+                            <Label
+                                Text="Autor"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                TextColor="White"/>
+
+                            <Label
+                                Text="(opcional)"
+                                FontSize="12"
+                                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                VerticalOptions="Center"/>
+
                         </HorizontalStackLayout>
-                        <Border StrokeShape="RoundRectangle 12" BackgroundColor="#15121F" Stroke="#2E2844"
-                                StrokeThickness="1" Padding="14,0" HeightRequest="50">
-                            <Grid ColumnDefinitions="Auto,*">
-                                <Label Grid.Column="0" Text="👤" FontSize="16" VerticalOptions="Center" Margin="0,0,10,0" />
-                                <Entry Grid.Column="1" Placeholder="Digite o nome do autor" PlaceholderColor="#6B6482"
-                                       Text="{Binding NovoAutor}" TextColor="White" BackgroundColor="Transparent" />
-                            </Grid>
+
+                        <Border
+                            HeightRequest="50"
+                            BackgroundColor="{StaticResource CinzaCampo}"
+                            Stroke="#1A1A1A"
+                            StrokeThickness="1"
+                            Padding="14,0">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14"/>
+                            </Border.StrokeShape>
+
+                            <Entry
+                                Text="{Binding NovoAutor}"
+                                Placeholder="Digite o nome do autor"
+                                PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                TextColor="White"
+                                BackgroundColor="Transparent"
+                                FontSize="14"/>
+
                         </Border>
+
                     </VerticalStackLayout>
 
-                    <VerticalStackLayout Spacing="8">
-                        <HorizontalStackLayout Spacing="4">
-                            <Label Text="Gênero" FontAttributes="Bold" FontSize="13" TextColor="White" />
-                            <Label Text="(opcional)" FontSize="13" TextColor="#8B84A3" />
+
+                    <!-- GÊNERO -->
+                    <VerticalStackLayout Spacing="7">
+
+                        <HorizontalStackLayout Spacing="5">
+
+                            <Label
+            Text="Gênero"
+            FontSize="13"
+            FontAttributes="Bold"
+            TextColor="White"/>
+
+                            <Label
+            Text="(opcional)"
+            FontSize="12"
+            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+            VerticalOptions="Center"/>
+
                         </HorizontalStackLayout>
-                        <Border StrokeShape="RoundRectangle 12" BackgroundColor="#15121F" Stroke="#2E2844"
-                                StrokeThickness="1" Padding="14,0" HeightRequest="50">
-                            <Grid ColumnDefinitions="Auto,*">
-                                <Label Grid.Column="0" Text="🏷" FontSize="16" VerticalOptions="Center" Margin="0,0,10,0" />
-                                <Entry Grid.Column="1" Placeholder="Ex: fantasia, romance, suspense..." PlaceholderColor="#6B6482"
-                                       Text="{Binding NovoGenero}" TextColor="White" BackgroundColor="Transparent" />
-                            </Grid>
+
+                        <Border
+        HeightRequest="50"
+        BackgroundColor="{StaticResource CinzaCampo}"
+        Stroke="#1A1A1A"
+        StrokeThickness="1"
+        Padding="14,0">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14"/>
+                            </Border.StrokeShape>
+
+                            <Picker
+            ItemsSource="{Binding GenerosDisponiveis}"
+            SelectedItem="{Binding NovoGenero}"
+            Title="Selecione um gênero"
+            TitleColor="{StaticResource CinzaTextoSecundarioEscuro}"
+            TextColor="White"
+            BackgroundColor="Transparent"
+            FontSize="14"
+            HorizontalOptions="Fill"
+            VerticalOptions="Center"/>
+
                         </Border>
+
                     </VerticalStackLayout>
 
-                    <Label Text="{Binding MensagemErro}" TextColor="#E05252" IsVisible="{Binding TemErro}" FontSize="12" />
 
-                    <Border StrokeShape="RoundRectangle 26" BackgroundColor="#9B5DE5" Stroke="Transparent" HeightRequest="54">
+                    <!-- ERRO -->
+                    <Label
+                        Text="{Binding MensagemErro}"
+                        TextColor="#E57373"
+                        FontSize="12"
+                        IsVisible="{Binding TemErro}"/>
+
+
+                    <!-- BOTÃO ADICIONAR -->
+                    <Border
+                        HeightRequest="50"
+                        BackgroundColor="{StaticResource RoxoClaro}"
+                        Stroke="Transparent"
+                        Padding="18,0">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+
+                        <Grid
+                            ColumnDefinitions="Auto,Auto"
+                            ColumnSpacing="8"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+
+                            <Label
+                                Grid.Column="0"
+                                Text="+"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                VerticalOptions="Center"/>
+
+                            <Label
+                                Grid.Column="1"
+                                Text="Adicionar à lista"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                VerticalOptions="Center"/>
+
+                        </Grid>
+
                         <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding AdicionarCommand}" />
+                            <TapGestureRecognizer
+                                Command="{Binding AdicionarCommand}"/>
                         </Border.GestureRecognizers>
-                        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
-                            <Label Text="+" FontSize="18" FontAttributes="Bold" TextColor="White" />
-                            <Label Text="Adicionar à wishlist" FontSize="15" FontAttributes="Bold" TextColor="White" />
-                        </HorizontalStackLayout>
+
                     </Border>
 
-                    <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" Color="#9B5DE5" />
+
+                    <!-- CARREGANDO -->
+                    <ActivityIndicator
+                        IsRunning="{Binding Carregando}"
+                        IsVisible="{Binding Carregando}"
+                        Color="{StaticResource RoxoClaro}"
+                        HorizontalOptions="Center"/>
+
                 </VerticalStackLayout>
+
             </Border>
+
         </VerticalStackLayout>
 
-        <!-- Lista -->
-        <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="12">
-            <Label Grid.Row="0" Text="Minha wishlist" FontSize="22" FontAttributes="Bold" TextColor="White" />
 
-            <CollectionView Grid.Row="1" ItemsSource="{Binding Interesses}">
+        <!-- ================================= -->
+        <!-- LISTA DE LIVROS                   -->
+        <!-- ================================= -->
+
+        <Grid
+            Grid.Row="1"
+            RowDefinitions="Auto,*"
+            RowSpacing="12">
+
+            <Label
+                Grid.Row="0"
+                Text="Livros desejados"
+                FontSize="17"
+                FontAttributes="Bold"
+                TextColor="White"/>
+
+
+            <CollectionView
+                Grid.Row="1"
+                ItemsSource="{Binding Interesses}"
+                VerticalScrollBarVisibility="Never">
+
+                <!-- LISTA VAZIA -->
                 <CollectionView.EmptyView>
-                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10" Padding="40">
-                        <Image Source="estrela.png" WidthRequest="48" HeightRequest="48" />
-                        <Label Text="Sua wishlist está vazia" TextColor="#8B84A3" HorizontalOptions="Center" />
+
+                    <VerticalStackLayout
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center"
+                        Spacing="6"
+                        Padding="20,40">
+
+                        <Label
+                            Text="Nenhum livro adicionado"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="White"
+                            HorizontalTextAlignment="Center"/>
+
+                        <Label
+                            Text="Os livros que você procura aparecerão aqui."
+                            FontSize="12"
+                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                            HorizontalTextAlignment="Center"/>
+
                     </VerticalStackLayout>
+
                 </CollectionView.EmptyView>
+
+
+                <!-- LIVROS -->
                 <CollectionView.ItemTemplate>
+
                     <DataTemplate x:DataType="models:InteresseDto">
+
                         <SwipeView>
+
                             <SwipeView.RightItems>
+
                                 <SwipeItems>
-                                    <SwipeItem Text="Remover" BackgroundColor="#E05252"
-                                               Command="{Binding Source={RelativeSource AncestorType={x:Type vm:WishlistViewModel}}, Path=RemoverCommand}"
-                                               CommandParameter="{Binding .}" />
+
+                                    <SwipeItem
+                                        Text="Remover"
+                                        BackgroundColor="#E05252"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:WishlistViewModel}}, Path=RemoverCommand}"
+                                        CommandParameter="{Binding .}"/>
+
                                 </SwipeItems>
+
                             </SwipeView.RightItems>
 
-                            <Border StrokeShape="RoundRectangle 16" Margin="0,6" Padding="14"
-                                    BackgroundColor="#171426" Stroke="#2A2438" StrokeThickness="1">
-                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
-                                    <Border Grid.Column="0" StrokeShape="RoundRectangle 10" WidthRequest="56"
-                                            HeightRequest="76" Stroke="Transparent" Padding="0">
-                                        <Image Source="modelo_livro.png" Aspect="AspectFill" />
-                                    </Border>
-                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
-                                        <Label Text="{Binding Titulo}" FontAttributes="Bold" FontSize="15" TextColor="White" />
-                                        <Label Text="{Binding Autor}" TextColor="#B9AED9" FontSize="12.5" />
+
+                            <Border
+                                Margin="0,5"
+                                Padding="16,14"
+                                BackgroundColor="{StaticResource CinzaCampo}"
+                                Stroke="#1A1A1A"
+                                StrokeThickness="1">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="16"/>
+                                </Border.StrokeShape>
+
+                                <Grid
+                                    ColumnDefinitions="*,Auto"
+                                    ColumnSpacing="12">
+
+                                    <VerticalStackLayout
+                                        Grid.Column="0"
+                                        Spacing="4"
+                                        VerticalOptions="Center">
+
+                                        <Label
+                                            Text="{Binding Titulo}"
+                                            FontSize="15"
+                                            FontAttributes="Bold"
+                                            TextColor="White"
+                                            MaxLines="1"
+                                            LineBreakMode="TailTruncation"/>
+
+                                        <Label
+                                            Text="{Binding Autor}"
+                                            FontSize="12"
+                                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                            MaxLines="1"
+                                            LineBreakMode="TailTruncation"/>
+
                                     </VerticalStackLayout>
-                                    <Label Grid.Column="2" Text="›" FontSize="22" TextColor="#9D6BFF" VerticalOptions="Center" />
+
+                                    <Label
+                                        Grid.Column="1"
+                                        Text="›"
+                                        FontSize="24"
+                                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                        VerticalOptions="Center"/>
+
                                 </Grid>
+
                             </Border>
+
                         </SwipeView>
+
                     </DataTemplate>
+
                 </CollectionView.ItemTemplate>
+
             </CollectionView>
+
         </Grid>
+
     </Grid>
+
 </ContentPage>

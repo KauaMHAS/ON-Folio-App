@@ -13,6 +13,8 @@ public partial class WishlistViewModel : ObservableObject
 
     public ObservableCollection<InteresseDto> Interesses { get; } = new();
 
+    public List<string> GenerosDisponiveis { get; } = LivroDto.GenerosDisponiveis;
+
     [ObservableProperty] private string novoTitulo = string.Empty;
     [ObservableProperty] private string novoAutor = string.Empty;
     [ObservableProperty] private string novoGenero = string.Empty;

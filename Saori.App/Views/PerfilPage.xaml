@@ -16,237 +16,273 @@
 
 
             <!-- ================================= -->
-            <!-- CABEÇALHO: o banner ocupa tudo    -->
-            <!-- (altura fixa: ajuste o 372 aqui)  -->
+            <!-- CABEÇALHO DO PERFIL               -->
             <!-- ================================= -->
 
-            <Grid HeightRequest="372">
+            <VerticalStackLayout Padding="20,16,20,0" Spacing="0">
 
-                <!-- Banner (foto ou GIF) preenchendo o cabeçalho inteiro -->
-                <Grid IsClippedToBounds="True" Background="{StaticResource BannerPadraoBrush}">
+                <!-- ================================= -->
+                <!-- BOTÕES DO TOPO                    -->
+                <!-- ================================= -->
 
-                    <Image
-                        Source="{Binding BannerImagem}"
-                        Aspect="AspectFill"
-                        IsAnimationPlaying="True"
-                        IsVisible="{Binding TemBanner}"/>
+                <Grid
+        ColumnDefinitions="*,*"
+        Margin="0,0,0,12">
 
-                    <!-- Degradê de cima: legibilidade dos botões -->
-                    <BoxView
-                        HeightRequest="110"
-                        VerticalOptions="Start"
-                        Background="{StaticResource BannerFadeTopoBrush}"/>
+                    <!-- Alterar / adicionar banner -->
+                    <Border
+            Grid.Column="0"
+            WidthRequest="44"
+            HeightRequest="44"
+            HorizontalOptions="Start"
+            BackgroundColor="{StaticResource CinzaCampo}"
+            Stroke="#1A1A1A"
+            StrokeThickness="1">
 
-                    <!-- Degradê de baixo: legibilidade do nome e transição para o fundo -->
-                    <BoxView
-                        HeightRequest="200"
-                        VerticalOptions="End"
-                        Background="{StaticResource BannerFadeCabecalhoBrush}"/>
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="22"/>
+                        </Border.StrokeShape>
 
-                    <!-- Carregando -->
-                    <BoxView
-                        Color="{StaticResource AppOverlayCarregando}"
-                        IsVisible="{Binding CarregandoBanner}"/>
+                        <Image
+                Source="upload.png"
+                WidthRequest="20"
+                HeightRequest="20"
+                Aspect="AspectFit"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
 
-                    <ActivityIndicator
-                        IsRunning="{Binding CarregandoBanner}"
-                        IsVisible="{Binding CarregandoBanner}"
-                        Color="White"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"/>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                    Command="{Binding AlterarBannerCommand}"/>
+                        </Border.GestureRecognizers>
+
+                    </Border>
+
+
+                    <!-- Configurações -->
+                    <Border
+            Grid.Column="1"
+            WidthRequest="44"
+            HeightRequest="44"
+            HorizontalOptions="End"
+            BackgroundColor="{StaticResource CinzaCampo}"
+            Stroke="#1A1A1A"
+            StrokeThickness="1">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="22"/>
+                        </Border.StrokeShape>
+
+                        <Image
+                Source="configuracoes.png"
+                WidthRequest="20"
+                HeightRequest="20"
+                Aspect="AspectFit"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                    Command="{Binding IrParaConfiguracoesCommand}"/>
+                        </Border.GestureRecognizers>
+
+                    </Border>
 
                 </Grid>
 
 
-                <!-- Botões do topo: alterar banner e configurações -->
-                <HorizontalStackLayout
-                    HorizontalOptions="End"
-                    VerticalOptions="Start"
-                    Spacing="10"
-                    Margin="0,44,16,0">
+                <!-- ================================= -->
+                <!-- BANNER                            -->
+                <!-- ================================= -->
 
-                    <!-- Upload do banner (foto ou GIF) -->
-                    <Border
-                        Style="{StaticResource BotaoCirculoBanner}"
-                        SemanticProperties.Description="Alterar banner">
+                <Border
+        HeightRequest="110"
+        BackgroundColor="Transparent"
+        Stroke="#1A1A1A"
+        StrokeThickness="1"
+        Padding="0">
 
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18"/>
+                    </Border.StrokeShape>
+
+                    <Grid IsClippedToBounds="True">
+
+                        <!-- Banner escolhido pelo usuário -->
                         <Image
-                            Source="upload.png"
-                            WidthRequest="22"
-                            HeightRequest="22"
-                            Aspect="AspectFit"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center"/>
+                Source="{Binding BannerImagem}"
+                Aspect="AspectFill"
+                IsAnimationPlaying="True"
+                IsVisible="{Binding TemBanner}"/>
 
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding AlterarBannerCommand}"/>
-                        </Border.GestureRecognizers>
+                        <!-- Carregando -->
+                        <BoxView
+                Color="{StaticResource AppOverlayCarregando}"
+                IsVisible="{Binding CarregandoBanner}"/>
 
-                    </Border>
-
-                    <!-- Configurações -->
-                    <Border
-                        Style="{StaticResource BotaoCirculoBanner}"
-                        SemanticProperties.Description="Configurações">
-
-                        <Image
-                            Source="configuracoes.png"
-                            WidthRequest="22"
-                            HeightRequest="22"
-                            Aspect="AspectFit"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center"/>
-
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding IrParaConfiguracoesCommand}"/>
-                        </Border.GestureRecognizers>
-
-                    </Border>
-
-                </HorizontalStackLayout>
-
-
-                <!-- Identidade: avatar, nome, usuário e editar perfil -->
-                <VerticalStackLayout
-                    VerticalOptions="Start"
-                    Margin="0,75,0,0"
-                    Spacing="0">
-
-                    <!-- Foto de perfil -->
-                    <Grid
-                        WidthRequest="162"
-                        HeightRequest="162"
-                        HorizontalOptions="Center">
-
-                        <Border
-                            WidthRequest="150"
-                            HeightRequest="150"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Start"
-                            BackgroundColor="{StaticResource CinzaCampo}"
-                            Stroke="#1A1A1A"
-                            StrokeThickness="1"
-                            Padding="0">
-
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="75"/>
-                            </Border.StrokeShape>
-
-                            <Grid>
-
-                                <!-- Caso ainda não tenha foto -->
-                                <Label
-                                    Text="Perfil"
-                                    FontSize="14"
-                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                                    HorizontalOptions="Center"
-                                    VerticalOptions="Center"/>
-
-                                <!-- Foto do usuário -->
-                                <Image
-                                    Source="{Binding FotoPerfil}"
-                                    WidthRequest="150"
-                                    HeightRequest="150"
-                                    Aspect="AspectFill">
-
-                                    <Image.Clip>
-                                        <EllipseGeometry
-                                            Center="75,75"
-                                            RadiusX="75"
-                                            RadiusY="75"/>
-                                    </Image.Clip>
-
-                                </Image>
-
-                            </Grid>
-
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding AlterarFotoCommand}"/>
-                            </Border.GestureRecognizers>
-
-                        </Border>
-
-                        <!-- Câmera -->
-                        <Border
-                            WidthRequest="38"
-                            HeightRequest="38"
-                            HorizontalOptions="End"
-                            VerticalOptions="End"
-                            Margin="0,0,3,3"
-                            BackgroundColor="{StaticResource RoxoVibrante}"
-                            Stroke="{StaticResource CorDeFundo}"
-                            StrokeThickness="3">
-
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="19"/>
-                            </Border.StrokeShape>
-
-                            <Image
-                                Source="camera.png"
-                                WidthRequest="18"
-                                HeightRequest="18"
-                                Aspect="AspectFit"
-                                HorizontalOptions="Center"
-                                VerticalOptions="Center"/>
-
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding AlterarFotoCommand}"/>
-                            </Border.GestureRecognizers>
-
-                        </Border>
+                        <ActivityIndicator
+                IsRunning="{Binding CarregandoBanner}"
+                IsVisible="{Binding CarregandoBanner}"
+                Color="White"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
 
                     </Grid>
 
-                    <!-- Nome -->
-                    <Label
-                        Text="{Binding Nome}"
-                        FontSize="22"
-                        FontAttributes="Bold"
-                        TextColor="White"
-                        HorizontalOptions="Center"
-                        HorizontalTextAlignment="Center"
-                        Margin="0,12,0,0"/>
+                </Border>
 
-                    <!-- Usuário -->
-                    <Label
-                        Text="{Binding Usuario}"
-                        FontSize="13"
-                        TextColor="{StaticResource AppTextoSecundario}"
-                        HorizontalOptions="Center"
-                        HorizontalTextAlignment="Center"
-                        Margin="0,3,0,0"/>
 
-                    <!-- Editar perfil -->
+                <!-- ================================= -->
+                <!-- FOTO DE PERFIL SOBRE O BANNER     -->
+                <!-- ================================= -->
+
+                <Grid
+        WidthRequest="162"
+        HeightRequest="162"
+        HorizontalOptions="Center"
+        Margin="0,-52,0,0">
+
+                    <!-- Foto -->
                     <Border
-                        HorizontalOptions="Center"
-                        BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="#1A1A1A"
-                        StrokeThickness="1"
-                        Padding="24,10"
-                        MinimumHeightRequest="44"
-                        Margin="0,18,0,0">
+            WidthRequest="150"
+            HeightRequest="150"
+            HorizontalOptions="Center"
+            VerticalOptions="Start"
+            BackgroundColor="{StaticResource CinzaCampo}"
+            Stroke="{StaticResource CorDeFundo}"
+            StrokeThickness="4"
+            Padding="0">
 
                         <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="18"/>
+                            <RoundRectangle CornerRadius="75"/>
                         </Border.StrokeShape>
 
-                        <Label
-                            Text="Editar Perfil"
-                            FontSize="13"
-                            FontAttributes="Bold"
-                            TextColor="White"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center"/>
+                        <Grid>
+
+                            <!-- Quando não houver foto -->
+                            <Label
+                    Text="Perfil"
+                    FontSize="14"
+                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
+
+                            <!-- Foto do usuário -->
+                            <Image
+                    Source="{Binding FotoPerfil}"
+                    WidthRequest="150"
+                    HeightRequest="150"
+                    Aspect="AspectFill">
+
+                                <Image.Clip>
+                                    <EllipseGeometry
+                            Center="75,75"
+                            RadiusX="75"
+                            RadiusY="75"/>
+                                </Image.Clip>
+
+                            </Image>
+
+                        </Grid>
 
                         <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding IrParaEditarPerfilCommand}"/>
+                            <TapGestureRecognizer
+                    Command="{Binding AlterarFotoCommand}"/>
                         </Border.GestureRecognizers>
 
                     </Border>
 
-                </VerticalStackLayout>
 
-            </Grid>
+                    <!-- Botão da câmera -->
+                    <Border
+            WidthRequest="38"
+            HeightRequest="38"
+            HorizontalOptions="End"
+            VerticalOptions="End"
+            Margin="0,0,3,3"
+            BackgroundColor="{StaticResource RoxoVibrante}"
+            Stroke="{StaticResource CorDeFundo}"
+            StrokeThickness="3">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="19"/>
+                        </Border.StrokeShape>
+
+                        <Image
+                Source="camera.png"
+                WidthRequest="18"
+                HeightRequest="18"
+                Aspect="AspectFit"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                    Command="{Binding AlterarFotoCommand}"/>
+                        </Border.GestureRecognizers>
+
+                    </Border>
+
+                </Grid>
+
+
+                <!-- ================================= -->
+                <!-- INFORMAÇÕES DO USUÁRIO            -->
+                <!-- ================================= -->
+
+                <!-- Nome -->
+                <Label
+        Text="{Binding Nome}"
+        FontSize="22"
+        FontAttributes="Bold"
+        TextColor="White"
+        HorizontalOptions="Center"
+        HorizontalTextAlignment="Center"
+        Margin="0,10,0,0"/>
+
+                <!-- Usuário -->
+                <Label
+        Text="{Binding Usuario}"
+        FontSize="13"
+        TextColor="{StaticResource AppTextoSecundario}"
+        HorizontalOptions="Center"
+        HorizontalTextAlignment="Center"
+        Margin="0,3,0,0"/>
+
+
+                <!-- ================================= -->
+                <!-- EDITAR PERFIL                     -->
+                <!-- ================================= -->
+
+                <Border
+        HorizontalOptions="Center"
+        BackgroundColor="{StaticResource CinzaCampo}"
+        Stroke="#1A1A1A"
+        StrokeThickness="1"
+        Padding="24,10"
+        MinimumHeightRequest="44"
+        Margin="0,18,0,0">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18"/>
+                    </Border.StrokeShape>
+
+                    <Label
+            Text="Editar Perfil"
+            FontSize="13"
+            FontAttributes="Bold"
+            TextColor="White"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"/>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer
+                Command="{Binding IrParaEditarPerfilCommand}"/>
+                    </Border.GestureRecognizers>
+
+                </Border>
+
+            </VerticalStackLayout>
 
 
             <!-- ================================= -->

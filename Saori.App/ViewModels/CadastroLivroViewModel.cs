@@ -1,7 +1,8 @@
-﻿using System.Collections.ObjectModel;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Saori.App.Models;
 using Saori.App.Services;
+using System.Collections.ObjectModel;
 
 namespace Saori.App.ViewModels;
 
@@ -35,12 +36,7 @@ public partial class CadastroLivroViewModel : ObservableObject
 
     public List<string> IdiomasDisponiveis { get; } = new() { "Português", "Inglês", "Espanhol", "Francês", "Alemão", "Italiano", "Japonês" };
     public List<string> FaixasEtariasDisponiveis { get; } = new() { "Infantil", "Juvenil", "Adulto" };
-    public List<string> GenerosDisponiveis { get; } = new()
-    {
-        "Romance", "Ficção Científica", "Fantasia", "Terror", "Suspense",
-        "Drama", "Biografia", "Autoajuda", "Infantil", "Juvenil",
-        "Didático/Acadêmico", "Poesia", "Quadrinhos/HQ", "Outro"
-    };
+    public List<string> GenerosDisponiveis { get; } = LivroDto.GenerosDisponiveis;
 
     public ObservableCollection<FotoSelecionada> Fotos { get; } = new();
 

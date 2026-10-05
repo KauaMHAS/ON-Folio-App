@@ -14,6 +14,24 @@ public class LivroDto
 
     public List<string> FotosUrls { get; set; } = new();
 
+    public static List<string> GenerosDisponiveis { get; } = new()
+    {
+        "Romance",
+        "Ficção Científica",
+        "Fantasia",
+        "Terror",
+        "Suspense",
+        "Drama",
+        "Biografia",
+        "Autoajuda",
+        "Infantil",
+        "Juvenil",
+        "Didático/Acadêmico",
+        "Poesia",
+        "Quadrinhos/HQ",
+        "Outro"
+    };
+
     // Imagem baixada pelo LivroService (não vem do JSON da API).
     [JsonIgnore] public ImageSource? FotoCapa { get; set; }
     [JsonIgnore] public bool TemFoto => FotoCapa is not null;
