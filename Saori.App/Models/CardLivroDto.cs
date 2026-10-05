@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
+
 
 namespace Saori.App.Models
 {
@@ -18,5 +20,7 @@ namespace Saori.App.Models
         public bool EstaNaMinhaWishlist { get; set; }
 
         public string CapaUrl => FotosUrls.FirstOrDefault() ?? "";
+
+        [JsonIgnore] public ImageSource? Capa { get; set; }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace Saori.App.Models
 {
@@ -13,5 +14,8 @@ namespace Saori.App.Models
         public string? LivroDeleTitulo { get; set; }
         public string? MinhaFotoLivroUrl { get; set; }
         public string? FotoLivroDeleUrl { get; set; }
+
+        [JsonIgnore] public ImageSource? MinhaCapa { get; set; }
+        [JsonIgnore] public ImageSource? LivroDeleCapa { get; set; }
     }
 }
