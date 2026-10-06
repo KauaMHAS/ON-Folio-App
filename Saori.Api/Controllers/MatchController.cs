@@ -153,7 +153,7 @@ public class MatchController : ControllerBase
     }
 
 
-    private string UrlCompleta(string caminho) => $"{Request.Scheme}://{Request.Host}{caminho}";
+    private string UrlCompleta(string caminho) => Request.Absoluta(caminho)!;
 
     private static string FormatarTempo(TimeSpan diff) => diff.TotalMinutes switch
     {
