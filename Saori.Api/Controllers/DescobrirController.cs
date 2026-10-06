@@ -21,11 +21,20 @@ public class DescobrirController : ControllerBase
     // URL do Supabase passa direto; caminhos antigos (/uploads/...) ganham o endereço desta API
     private string UrlCompleta(string caminho) => Request.Absoluta(caminho)!;
 
+    // O usuário só participa do Match se tiver ao menos um livro disponível para troca
+    private Task<bool> TemLivroDisponivelAsync(int leitorId) =>
+        _db.Livros.AnyAsync(l => l.ListaDesejos.LeitorId == leitorId
+                                 && l.StatusLivroId == "Disponivel"
+                                 && l.TrocaId == null);
+
     /// <summary>Retorna a pilha de livros para deslizar (os da wishlist vêm primeiro).</summary>
     [HttpGet("feed")]
     public async Task<IActionResult> Feed([FromQuery] int limite = 10)
     {
         var meuId = LeitorIdAtual;
+
+        if (!await TemLivroDisponivelAsync(meuId))
+            return Ok(new List<CardLivroDto>()); // sem livro cadastrado, sem feed
 
         var jaAvaliados = await _db.Curtidas.Where(c => c.LeitorId == meuId).Select(c => c.LivroId).ToListAsync();
         var meusInteresses = await _db.Interesses.Where(i => i.LeitorId == meuId).Select(i => i.Titulo.ToLower()).ToListAsync();
@@ -98,6 +107,9 @@ public class DescobrirController : ControllerBase
             return BadRequest(new { erro = "Tipo deve ser 'Like' ou 'Pass'." });
 
         var meuId = LeitorIdAtual;
+
+        if (!await TemLivroDisponivelAsync(meuId))
+            return BadRequest(new { erro = "Cadastre pelo menos um livro para poder dar match." });
 
         var livroAlvo = await _db.Livros
             .Include(l => l.Fotos)
@@ -193,4 +205,8 @@ public class DescobrirController : ControllerBase
             FotoLivroDeleUrl = livroAlvo.Fotos.OrderBy(f => f.Ordem).Select(f => UrlCompleta(f.Url)).FirstOrDefault()
         });
     }
+
+    [HttpGet("pode-participar")]
+    public async Task<IActionResult> PodeParticipar()
+    => Ok(new { pode = await TemLivroDisponivelAsync(LeitorIdAtual) });
 }

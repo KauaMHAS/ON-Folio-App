@@ -167,6 +167,25 @@
 
             </VerticalStackLayout>
 
+            <!-- ===== SEM LIVROS CADASTRADOS ===== -->
+            <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" Spacing="14"
+                     IsVisible="{Binding SemLivros}">
+
+                <Label Text="📚" FontSize="68" HorizontalOptions="Center"/>
+
+                <Label Text="Cadastre um livro para começar" FontSize="21" FontAttributes="Bold"
+           TextColor="White" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+
+                <Label Text="Para dar match, você precisa ter pelo menos um livro para trocar. Assim a outra pessoa sabe o que vai receber."
+           FontSize="13" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+           HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="24,0"/>
+
+                <Button Text="Cadastrar livro" Command="{Binding CadastrarLivroCommand}"
+            BackgroundColor="{StaticResource RoxoVibrante}" TextColor="White"
+            FontAttributes="Bold" CornerRadius="16" HeightRequest="48" Margin="50,20,50,0"/>
+
+            </VerticalStackLayout>
+
 
             <!-- ===== BOTÕES DE AÇÃO ===== -->
             <HorizontalStackLayout Grid.Row="2" Spacing="28" HorizontalOptions="Center"

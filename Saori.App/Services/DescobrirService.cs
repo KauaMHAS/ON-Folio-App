@@ -32,4 +32,14 @@ public class DescobrirService
         if (!resposta.IsSuccessStatusCode) return null;
         return await resposta.Content.ReadFromJsonAsync<CurtirResponse>();
     }
+
+    public async Task<bool> PodeParticiparAsync()
+    {
+        await AnexarTokenAsync();
+        var resposta = await _http.GetAsync("api/descobrir/pode-participar");
+        if (!resposta.IsSuccessStatusCode) return true; // na dúvida, não bloqueia; a API valida de qualquer jeito
+
+        var dados = await resposta.Content.ReadFromJsonAsync<Dictionary<string, bool>>();
+        return dados is not null && dados.TryGetValue("pode", out var pode) && pode;
+    }
 }

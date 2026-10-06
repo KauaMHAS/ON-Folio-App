@@ -26,10 +26,17 @@ public partial class DescobrirViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(PilhaVazia))]
     private CardLivroDto? cardAtual;
 
-    public bool TemCard => CardAtual is not null;
-    public bool PilhaVazia => CardAtual is null && !Carregando;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PilhaVazia))]
+    private bool carregando;
 
-    [ObservableProperty] private bool carregando;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PilhaVazia))]
+    private bool semLivros;
+
+    public bool TemCard => CardAtual is not null;
+    public bool PilhaVazia => CardAtual is null && !Carregando && !SemLivros;
+
     [ObservableProperty] private bool mostrandoMatch;
     [ObservableProperty] private CurtirResponse? ultimoMatch;
 
@@ -80,9 +87,20 @@ public partial class DescobrirViewModel : ObservableObject
     private async Task CarregarAsync()
     {
         Carregando = true;
+
+        // Sem livro cadastrado, não participa do Match
+        SemLivros = !await _service.PodeParticiparAsync();
+        if (SemLivros)
+        {
+            Pilha.Clear();
+            CardAtual = null;
+            Carregando = false;
+            return;
+        }
+
         var feed = await _service.ObterFeedAsync();
 
-        // Baixa TODAS as fotos de cada livro pelo HttpClient do app, em paralelo
+        // Baixa todas as fotos de cada livro pelo HttpClient do app, em paralelo
         await Task.WhenAll(feed.Select(async c =>
         {
             var baixadas = await Task.WhenAll(c.FotosUrls.Select(u => _authService.BaixarImagemAsync(u)));
@@ -156,4 +174,7 @@ public partial class DescobrirViewModel : ObservableObject
 
     [RelayCommand]
     private void FecharMatch() => MostrandoMatch = false;
+
+    [RelayCommand]
+    private async Task CadastrarLivroAsync() => await Shell.Current.GoToAsync("cadastro-livro");
 }
