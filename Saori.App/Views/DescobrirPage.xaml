@@ -65,6 +65,21 @@
 
             </VerticalStackLayout>
 
+            <!-- Botão: ver recusados -->
+            <Border Grid.Row="0" HorizontalOptions="End" VerticalOptions="Start"
+                    Margin="0,-4,-4,0" Padding="12,8" StrokeShape="RoundRectangle 16"
+                    BackgroundColor="{StaticResource CinzaCampo}" Stroke="#2A2733" StrokeThickness="1"
+                    SemanticProperties.Description="Ver livros recusados">
+                <HorizontalStackLayout Spacing="5">
+                    <Label Text="↺" FontSize="14" TextColor="{StaticResource RoxoClaro}" VerticalOptions="Center"/>
+                    <Label Text="Recusados" FontSize="11.5" FontAttributes="Bold" TextColor="White"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AbrirRecusadosCommand}"/>
+                </Border.GestureRecognizers>
+            </Border>
+
 
             <!-- ===== ETAPA 1: ESCOLHER O LIVRO ===== -->
             <CollectionView Grid.Row="1" ItemsSource="{Binding LivrosParaOferecer}"
@@ -364,6 +379,83 @@
 
             </VerticalStackLayout>
 
+        </Grid>
+
+
+        <!-- ===== OVERLAY: RECUSADOS ===== -->
+        <Grid IsVisible="{Binding MostrandoRecusados}" BackgroundColor="{StaticResource CorDeFundo}"
+              RowDefinitions="Auto,*" Padding="16,48,16,16" RowSpacing="14">
+
+            <Grid Grid.Row="0" ColumnDefinitions="44,*,44">
+                <Border Grid.Column="0" WidthRequest="44" HeightRequest="44"
+                        BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
+                        StrokeShape="RoundRectangle 22" SemanticProperties.Description="Voltar">
+                    <Label Text="‹" FontSize="26" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding FecharRecusadosCommand}"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Label Grid.Column="1" Text="Livros recusados" FontSize="18" FontAttributes="Bold"
+                       TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Grid>
+
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Recusados}" VerticalScrollBarVisibility="Never">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center" Padding="40" Spacing="10">
+                        <Label Text="↺" FontSize="48" TextColor="{StaticResource RoxoClaro}"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Nenhum livro recusado" FontSize="16" FontAttributes="Bold"
+                               TextColor="White" HorizontalOptions="Center"/>
+                        <Label Text="Os livros em que você tocar no ✕ aparecem aqui, caso mude de ideia."
+                               FontSize="12.5" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                               HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:CardLivroDto">
+                        <Border Margin="0,5" Padding="12" BackgroundColor="{StaticResource CinzaCampo}"
+                                Stroke="#1A1A1A" StrokeThickness="1" StrokeShape="RoundRectangle 16">
+
+                            <Grid ColumnDefinitions="60,*,Auto" ColumnSpacing="12">
+
+                                <Border Grid.Column="0" WidthRequest="60" HeightRequest="84"
+                                        StrokeShape="RoundRectangle 8" Padding="0"
+                                        BackgroundColor="#2A2733" Stroke="Transparent" VerticalOptions="Center">
+                                    <Grid>
+                                        <Label Text="📖" FontSize="22" Opacity="0.4"
+                                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                                        <Image Source="{Binding Capa}" Aspect="AspectFill"/>
+                                    </Grid>
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                    <Label Text="{Binding Titulo}" FontSize="14.5" FontAttributes="Bold"
+                                           TextColor="White" LineBreakMode="TailTruncation" MaxLines="2"/>
+                                    <Label Text="{Binding Autor}" FontSize="12"
+                                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                           LineBreakMode="TailTruncation"/>
+                                    <Label Text="{Binding DonoNome, StringFormat='de {0}'}" FontSize="11"
+                                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                </VerticalStackLayout>
+
+                                <Button Grid.Column="2" Text="Reconsiderar" FontSize="11.5" FontAttributes="Bold"
+                                        BackgroundColor="#2A1F45" TextColor="{StaticResource RoxoClaro}"
+                                        CornerRadius="14" HeightRequest="40" Padding="12,0" VerticalOptions="Center"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DescobrirViewModel}}, Path=ReconsiderarCommand}"
+                                        CommandParameter="{Binding .}"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <ActivityIndicator Grid.Row="1" IsRunning="{Binding CarregandoRecusados}"
+                               IsVisible="{Binding CarregandoRecusados}"
+                               Color="{StaticResource RoxoVibrante}" VerticalOptions="Center"/>
         </Grid>
 
     </Grid>

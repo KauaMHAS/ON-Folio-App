@@ -42,4 +42,19 @@ public class DescobrirService
         var dados = await resposta.Content.ReadFromJsonAsync<Dictionary<string, bool>>();
         return dados is not null && dados.TryGetValue("pode", out var pode) && pode;
     }
+
+    public async Task<List<CardLivroDto>> ObterRecusadosAsync()
+    {
+        await AnexarTokenAsync();
+        var resposta = await _http.GetAsync("api/descobrir/recusados");
+        if (!resposta.IsSuccessStatusCode) return new();
+        return await resposta.Content.ReadFromJsonAsync<List<CardLivroDto>>() ?? new();
+    }
+
+    public async Task<bool> ReconsiderarAsync(int idLivro)
+    {
+        await AnexarTokenAsync();
+        var resposta = await _http.DeleteAsync($"api/descobrir/recusados/{idLivro}");
+        return resposta.IsSuccessStatusCode;
+    }
 }

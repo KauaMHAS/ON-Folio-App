@@ -14,6 +14,8 @@ namespace Saori.Api.DTOs
         public int DonoId { get; set; }
         public string DonoNome { get; set; } = string.Empty;
         public bool EstaNaMinhaWishlist { get; set; }
+
+      
     }
 
 }

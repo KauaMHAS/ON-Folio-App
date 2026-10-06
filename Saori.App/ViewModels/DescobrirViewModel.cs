@@ -65,6 +65,15 @@ public partial class DescobrirViewModel : ObservableObject
     public bool TemProximaImagem => IndiceImagem < TotalImagens - 1;
     public string ContadorImagens => $"{IndiceImagem + 1}/{TotalImagens}";
 
+    // ===== Recusados =====
+
+    public ObservableCollection<CardLivroDto> Recusados { get; } = new();
+
+    [ObservableProperty] private bool mostrandoRecusados;
+    [ObservableProperty] private bool carregandoRecusados;
+
+    private bool _reconsiderou;
+
     partial void OnCardAtualChanged(CardLivroDto? value)
     {
         IndiceImagem = 0;
@@ -243,5 +252,43 @@ public partial class DescobrirViewModel : ObservableObject
         Pilha.Clear();
         CardAtual = null;
         _historico.Clear();
+    }
+
+    [RelayCommand]
+    private async Task AbrirRecusadosAsync()
+    {
+        _reconsiderou = false;
+        MostrandoRecusados = true;
+        CarregandoRecusados = true;
+
+        var lista = await _service.ObterRecusadosAsync();
+        await Task.WhenAll(lista.Select(async c =>
+            c.Capa = await _authService.BaixarImagemAsync(c.FotosUrls.FirstOrDefault())));
+
+        Recusados.Clear();
+        foreach (var c in lista) Recusados.Add(c);
+        CarregandoRecusados = false;
+    }
+
+    [RelayCommand]
+    private async Task ReconsiderarAsync(CardLivroDto livro)
+    {
+        if (!await _service.ReconsiderarAsync(livro.IdLivro)) return;
+
+        Recusados.Remove(livro);
+        _reconsiderou = true;
+    }
+
+    [RelayCommand]
+    private async Task FecharRecusadosAsync()
+    {
+        MostrandoRecusados = false;
+
+        // Se devolveu algum livro ao feed, recarrega para ele aparecer
+        if (_reconsiderou && LivroSelecionado is not null)
+        {
+            Carregando = true;
+            await CarregarFeedAsync();
+        }
     }
 }

@@ -211,4 +211,50 @@ public class DescobrirController : ControllerBase
     [HttpGet("pode-participar")]
     public async Task<IActionResult> PodeParticipar()
     => Ok(new { pode = await TemLivroDisponivelAsync(LeitorIdAtual) });
+
+    /// <summary>Livros que eu passei (✕) e que ainda estão disponíveis.</summary>
+    [HttpGet("recusados")]
+    public async Task<IActionResult> Recusados()
+    {
+        var meuId = LeitorIdAtual;
+
+        var curtidas = await _db.Curtidas
+            .Where(c => c.LeitorId == meuId && c.Tipo == "Pass"
+                        && c.Livro.StatusLivroId == "Disponivel" && c.Livro.Ofertado)
+            .OrderByDescending(c => c.DataAcao)
+            .Include(c => c.Livro).ThenInclude(l => l.Fotos)
+            .Include(c => c.Livro).ThenInclude(l => l.ListaDesejos).ThenInclude(ld => ld.Leitor)
+            .Take(50)
+            .ToListAsync();
+
+        var cards = curtidas.Select(c => new CardLivroDto
+        {
+            IdLivro = c.Livro.IdLivro,
+            Titulo = c.Livro.Titulo,
+            Autor = c.Livro.Autor,
+            Genero = c.Livro.Genero,
+            Estado = c.Livro.Estado,
+            Descricao = c.Livro.Descricao,
+            FotosUrls = c.Livro.Fotos.OrderBy(f => f.Ordem).Select(f => UrlCompleta(f.Url)).ToList(),
+            DonoId = c.Livro.ListaDesejos.LeitorId,
+            DonoNome = c.Livro.ListaDesejos.Leitor.Nome
+        }).ToList();
+
+        return Ok(cards);
+    }
+
+    /// <summary>Desfaz o ✕: o livro volta a aparecer no feed.</summary>
+    [HttpDelete("recusados/{idLivro}")]
+    public async Task<IActionResult> Reconsiderar(int idLivro)
+    {
+        var meuId = LeitorIdAtual;
+
+        var curtida = await _db.Curtidas.FirstOrDefaultAsync(c =>
+            c.LeitorId == meuId && c.LivroId == idLivro && c.Tipo == "Pass");
+        if (curtida is null) return NotFound();
+
+        _db.Curtidas.Remove(curtida);
+        await _db.SaveChangesAsync();
+        return NoContent();
+    }
 }
