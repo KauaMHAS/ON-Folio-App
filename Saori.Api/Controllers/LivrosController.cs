@@ -168,4 +168,19 @@ public class LivrosController : ControllerBase
             .Select(f => Request.Absoluta(f.Url)!)
             .ToList()
     };
+
+    [HttpPut("{id}/ofertar")]
+    public async Task<IActionResult> Ofertar(int id)
+    {
+        var livro = await _db.Livros.Include(l => l.ListaDesejos).FirstOrDefaultAsync(l => l.IdLivro == id);
+        if (livro is null) return NotFound();
+        if (livro.ListaDesejos.LeitorId != LeitorIdAtual) return Forbid();
+
+        if (livro.StatusLivroId != "Disponivel" || livro.TrocaId != null)
+            return BadRequest(new { erro = "Esse livro não está disponível para troca." });
+
+        livro.Ofertado = true;
+        await _db.SaveChangesAsync();
+        return NoContent();
+    }
 }

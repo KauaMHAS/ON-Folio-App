@@ -129,9 +129,18 @@ public partial class DescobrirViewModel : ObservableObject
     [RelayCommand]
     private async Task SelecionarLivroAsync(LivroDto livro)
     {
+        Carregando = true;
+
+        // Só depois de escolher, o livro passa a aparecer para as outras pessoas
+        if (!await _livroService.OferecerAsync(livro.IdLivro))
+        {
+            Carregando = false;
+            await Shell.Current.DisplayAlert("Match", "Não foi possível oferecer esse livro agora.", "OK");
+            return;
+        }
+
         LivroSelecionado = livro;
         _historico.Clear();
-        Carregando = true;
         await CarregarFeedAsync();
     }
 
@@ -227,4 +236,12 @@ public partial class DescobrirViewModel : ObservableObject
 
     [RelayCommand]
     private async Task CadastrarLivroAsync() => await Shell.Current.GoToAsync("cadastro-livro");
+
+    public void ReiniciarSelecao()
+    {
+        LivroSelecionado = null;
+        Pilha.Clear();
+        CardAtual = null;
+        _historico.Clear();
+    }
 }

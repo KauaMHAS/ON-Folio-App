@@ -70,6 +70,6 @@ public partial class EditarPerfilViewModel : ObservableObject
         if (!confirmar) return;
 
         _authService.Logout();
-        await Shell.Current.GoToAsync("//boasvindas");
+        await Shell.Current.GoToAsync("//boas-vindas");
     }
 }

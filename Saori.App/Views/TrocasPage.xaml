@@ -13,8 +13,22 @@
     <Grid RowDefinitions="Auto,Auto,*">
 
         <!-- ===== CABEÇALHO ===== -->
-        <Grid Grid.Row="0" BackgroundColor="{StaticResource CorDeFundo}" Padding="20,52,20,18">
-            <Label Text="Minhas Trocas" FontSize="24" FontAttributes="Bold" TextColor="White"/>
+        <Grid Grid.Row="0" ColumnDefinitions="44,*,44" Padding="16,48,16,18"
+              BackgroundColor="{StaticResource CorDeFundo}">
+
+            <Border Grid.Column="0" WidthRequest="44" HeightRequest="44"
+                    BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
+                    StrokeShape="RoundRectangle 22"
+                    SemanticProperties.Description="Voltar">
+                <Label Text="‹" FontSize="26" TextColor="White"
+                       HorizontalOptions="Center" VerticalOptions="Center"/>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding VoltarCommand}"/>
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Label Grid.Column="1" Text="Minhas Trocas" FontSize="18" FontAttributes="Bold"
+                   TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
         </Grid>
 
 
@@ -30,17 +44,14 @@
 
                 <!-- Conversas -->
                 <Border Grid.Column="0" BackgroundColor="Transparent" Stroke="Transparent" Padding="0,9">
-
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="14"/>
                     </Border.StrokeShape>
-
                     <Border.Triggers>
                         <DataTrigger TargetType="Border" Binding="{Binding AbaConversasAtiva}" Value="True">
                             <Setter Property="BackgroundColor" Value="{StaticResource RoxoVibrante}"/>
                         </DataTrigger>
                     </Border.Triggers>
-
                     <Label Text="Conversas" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center"
                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
                         <Label.Triggers>
@@ -49,26 +60,21 @@
                             </DataTrigger>
                         </Label.Triggers>
                     </Label>
-
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding MostrarConversasCommand}"/>
                     </Border.GestureRecognizers>
-
                 </Border>
 
                 <!-- Finalizadas -->
                 <Border Grid.Column="1" BackgroundColor="Transparent" Stroke="Transparent" Padding="0,9">
-
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="14"/>
                     </Border.StrokeShape>
-
                     <Border.Triggers>
                         <DataTrigger TargetType="Border" Binding="{Binding AbaFinalizadasAtiva}" Value="True">
                             <Setter Property="BackgroundColor" Value="{StaticResource RoxoVibrante}"/>
                         </DataTrigger>
                     </Border.Triggers>
-
                     <Label Text="Finalizadas" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center"
                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
                         <Label.Triggers>
@@ -77,11 +83,9 @@
                             </DataTrigger>
                         </Label.Triggers>
                     </Label>
-
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding MostrarFinalizadasCommand}"/>
                     </Border.GestureRecognizers>
-
                 </Border>
 
             </Grid>
@@ -93,33 +97,22 @@
         <Grid Grid.Row="2">
 
             <!-- ===== CONVERSAS ===== -->
-            <CollectionView
-                ItemsSource="{Binding Conversas}"
-                Margin="16,0,16,16"
-                IsVisible="{Binding AbaConversasAtiva}"
-                VerticalScrollBarVisibility="Never">
+            <CollectionView ItemsSource="{Binding Conversas}" Margin="16,0,16,16"
+                            IsVisible="{Binding AbaConversasAtiva}"
+                            VerticalScrollBarVisibility="Never">
 
-                <!-- Sem conversas -->
                 <CollectionView.EmptyView>
-
                     <VerticalStackLayout VerticalOptions="Center" Padding="40" Spacing="14">
-
                         <Label Text="📖" FontSize="64" HorizontalOptions="Center"/>
-
                         <Label Text="Ainda não há conversas por aqui..." FontSize="20" FontAttributes="Bold"
                                TextColor="White" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
-
                         <Label Text="Quando você der match com alguém, a conversa aparece aqui."
                                FontSize="13" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
                                HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
-
                     </VerticalStackLayout>
-
                 </CollectionView.EmptyView>
 
-                <!-- Lista de conversas -->
                 <CollectionView.ItemTemplate>
-
                     <DataTemplate x:DataType="models:MatchDto">
 
                         <Border Margin="0,5" Padding="12" BackgroundColor="{StaticResource CinzaCampo}"
@@ -147,24 +140,18 @@
                                 <!-- Informações -->
                                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center"
                                                      Padding="12,0" Spacing="2">
-
                                     <Label Text="{Binding OutroLeitorNome}" FontAttributes="Bold"
                                            FontSize="15" TextColor="White" LineBreakMode="TailTruncation"/>
-
                                     <Label Text="{Binding Subtitulo}" FontSize="12"
                                            TextColor="{StaticResource RoxoVibrante}"
                                            LineBreakMode="TailTruncation"/>
-
                                     <Label Text="{Binding TempoRelativo, StringFormat='• {0}'}" FontSize="11"
                                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
-
-                                    <!-- Status da confirmação da troca -->
                                     <Label Text="{Binding StatusConfirmacao}"
                                            IsVisible="{Binding TemStatusConfirmacao}"
                                            FontSize="11" FontAttributes="Bold"
                                            TextColor="{StaticResource RoxoClaro}"
                                            LineBreakMode="TailTruncation"/>
-
                                 </VerticalStackLayout>
 
                                 <!-- Capa do livro -->
@@ -191,40 +178,28 @@
                         </Border>
 
                     </DataTemplate>
-
                 </CollectionView.ItemTemplate>
 
             </CollectionView>
 
 
             <!-- ===== FINALIZADAS ===== -->
-            <CollectionView
-                ItemsSource="{Binding Finalizadas}"
-                Margin="16,0,16,16"
-                IsVisible="{Binding AbaFinalizadasAtiva}"
-                VerticalScrollBarVisibility="Never">
+            <CollectionView ItemsSource="{Binding Finalizadas}" Margin="16,0,16,16"
+                            IsVisible="{Binding AbaFinalizadasAtiva}"
+                            VerticalScrollBarVisibility="Never">
 
-                <!-- Sem trocas finalizadas -->
                 <CollectionView.EmptyView>
-
                     <VerticalStackLayout VerticalOptions="Center" Padding="40" Spacing="10">
-
                         <Label Text="🔁" FontSize="56" HorizontalOptions="Center"/>
-
                         <Label Text="Nenhuma troca finalizada" FontSize="16" FontAttributes="Bold"
                                TextColor="White" HorizontalOptions="Center"/>
-
                         <Label Text="Quando você e outra pessoa confirmarem uma troca, ela aparece aqui."
                                FontSize="12" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
                                HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
-
                     </VerticalStackLayout>
-
                 </CollectionView.EmptyView>
 
-                <!-- Lista de trocas finalizadas (mesmo formato das conversas) -->
                 <CollectionView.ItemTemplate>
-
                     <DataTemplate x:DataType="models:MatchDto">
 
                         <Border Margin="0,5" Padding="12" BackgroundColor="{StaticResource CinzaCampo}"
@@ -251,16 +226,12 @@
 
                                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center"
                                                      Padding="12,0" Spacing="2">
-
                                     <Label Text="{Binding OutroLeitorNome}" FontAttributes="Bold"
                                            FontSize="15" TextColor="White" LineBreakMode="TailTruncation"/>
-
                                     <Label Text="{Binding SubtituloFinalizada}" FontSize="12"
                                            TextColor="{StaticResource RoxoVibrante}"
                                            LineBreakMode="TailTruncation"/>
-
                                     <Label Text="{Binding ConcluidaTexto}" FontSize="11" TextColor="#77C98A"/>
-
                                 </VerticalStackLayout>
 
                                 <Label Grid.Column="2" Text="›" FontSize="24"
@@ -278,7 +249,6 @@
                         </Border>
 
                     </DataTemplate>
-
                 </CollectionView.ItemTemplate>
 
             </CollectionView>

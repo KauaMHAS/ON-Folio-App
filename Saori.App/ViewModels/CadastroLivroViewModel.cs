@@ -165,6 +165,9 @@ public partial class CadastroLivroViewModel : ObservableObject
     private void RemoverFoto(FotoSelecionada foto) => Fotos.Remove(foto);
 
     [RelayCommand]
+    private async Task VoltarAsync() => await Shell.Current.GoToAsync("..");
+
+    [RelayCommand]
     private async Task CadastrarAsync()
     {
         MensagemErro = string.Empty;

@@ -32,5 +32,7 @@ namespace Saori.Domain.Entities
         public PontoTroca? PontoTroca { get; set; }
 
         public string? Descricao { get; set; }
+
+        public bool Ofertado { get; set; }
     }
 }

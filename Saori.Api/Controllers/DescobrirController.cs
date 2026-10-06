@@ -51,9 +51,10 @@ public class DescobrirController : ControllerBase
             .Include(l => l.Fotos)
             .Include(l => l.ListaDesejos).ThenInclude(ld => ld.Leitor)
             .Where(l => l.ListaDesejos.LeitorId != meuId
-                        && l.StatusLivroId == "Disponivel"
-                        && l.TrocaId == null
-                        && !jaAvaliados.Contains(l.IdLivro))
+                && l.StatusLivroId == "Disponivel"
+                && l.TrocaId == null
+                && l.Ofertado
+                && !jaAvaliados.Contains(l.IdLivro))
             .ToListAsync();
 
         // Filtro rígido: remove livros bloqueados (título ou autor combinando)
@@ -120,12 +121,17 @@ public class DescobrirController : ControllerBase
         if (meuLivro is null)
             return BadRequest(new { erro = "Escolha um dos seus livros disponíveis para oferecer." });
 
+
+
         var livroAlvo = await _db.Livros
             .Include(l => l.Fotos)
             .Include(l => l.ListaDesejos).ThenInclude(ld => ld.Leitor)
             .FirstOrDefaultAsync(l => l.IdLivro == dto.IdLivro);
 
         if (livroAlvo is null) return NotFound(new { erro = "Livro não encontrado." });
+
+        if (!livroAlvo.Ofertado)
+            return BadRequest(new { erro = "Esse livro não está mais disponível para troca." });
 
         var donoId = livroAlvo.ListaDesejos.LeitorId;
         if (donoId == meuId) return BadRequest(new { erro = "Você não pode curtir seu próprio livro." });

@@ -16,6 +16,7 @@ public partial class DescobrirPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        _vm.ReiniciarSelecao();
         await _vm.CarregarCommand.ExecuteAsync(null);
     }
 }

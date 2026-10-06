@@ -132,4 +132,10 @@ public class LivroService
                 $"Erro ao carregar a foto do livro {livro.IdLivro}: {ex.Message}");
         }
     }
+    public async Task<bool> OferecerAsync(int idLivro)
+    {
+        await AnexarTokenAsync();
+        var resposta = await _http.PutAsync($"api/livros/{idLivro}/ofertar", null);
+        return resposta.IsSuccessStatusCode;
+    }
 }

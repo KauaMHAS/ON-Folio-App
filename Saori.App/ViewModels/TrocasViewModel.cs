@@ -58,6 +58,9 @@ public partial class TrocasViewModel : ObservableObject
     [RelayCommand] private void MostrarFinalizadas() => MostrandoConversas = false;
 
     [RelayCommand]
+    private async Task VoltarAsync() => await Shell.Current.GoToAsync("//app/home");
+
+    [RelayCommand]
     private async Task AbrirChatAsync(MatchDto match)
         => await Shell.Current.GoToAsync($"chat?idMatch={match.IdMatch}");
 

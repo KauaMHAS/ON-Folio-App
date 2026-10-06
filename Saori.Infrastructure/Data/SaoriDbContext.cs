@@ -65,6 +65,7 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Livro>().Property(l => l.StatusLivroId).HasColumnName("status_livro");
             modelBuilder.Entity<Livro>().Property(l => l.TrocaId).HasColumnName("id_troca");
             modelBuilder.Entity<Livro>().Property(l => l.PontoTrocaId).HasColumnName("id_ponto_troca");
+            modelBuilder.Entity<Livro>().Property(l => l.Ofertado).HasColumnName("ofertado");
 
             modelBuilder.Entity<StatusLivro>().HasKey(s => s.StatusLivroId);
             modelBuilder.Entity<StatusLivro>().Property(s => s.StatusLivroId).HasColumnName("status_livro");

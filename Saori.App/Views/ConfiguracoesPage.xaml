@@ -1,105 +1,122 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:Saori.App.ViewModels"
-             x:Class="Saori.App.Views.ConfiguracoesPage"
-             x:DataType="vm:ConfiguracoesViewModel"
-             Shell.NavBarIsVisible="False"
-             BackgroundColor="{StaticResource CorDeFundo}">
-    <ScrollView>
-        <VerticalStackLayout Padding="24,55,24,30" Spacing="22">
 
-            <Grid ColumnDefinitions="Auto,*">
-                <Label Grid.Column="0" Text="‹" FontSize="28" TextColor="White">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnVoltarTapped" />
-                    </Label.GestureRecognizers>
-                </Label>
-                <Label Grid.Column="1" Text="Configurações" FontSize="20" FontAttributes="Bold" TextColor="White"
-                       HorizontalOptions="Center" Margin="0,0,28,0" />
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    x:Class="Saori.App.Views.ConfiguracoesPage"
+    x:DataType="vm:ConfiguracoesViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource CorDeFundo}">
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="20,48,20,30" Spacing="24">
+
+            <!-- ===== TOPO ===== -->
+            <Grid ColumnDefinitions="44,*,44">
+
+                <Border Grid.Column="0" WidthRequest="44" HeightRequest="44"
+                        BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
+                        StrokeShape="RoundRectangle 22"
+                        SemanticProperties.Description="Voltar">
+                    <Label Text="‹" FontSize="26" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnVoltarTapped"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Label Grid.Column="1" Text="Configurações" FontSize="18" FontAttributes="Bold"
+                       TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
             </Grid>
 
-            <!-- Conta -->
+
+            <!-- ===== CONTA ===== -->
             <VerticalStackLayout Spacing="10">
-                <Label Text="👤  Conta" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource RoxoVibrante}" />
 
-                <Border StrokeShape="RoundRectangle 14" BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent" Padding="0">
+                <Label Text="👤  Conta" FontSize="14" FontAttributes="Bold"
+                       TextColor="{StaticResource RoxoVibrante}"/>
+
+                <Border BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
+                        StrokeShape="RoundRectangle 14" Padding="0">
                     <VerticalStackLayout>
-                        <Grid Padding="16,14" ColumnDefinitions="*,Auto">
-                            <Label Grid.Column="0" Text="Alterar foto" FontSize="14" TextColor="White" />
-                            <Label Grid.Column="1" Text="›" FontSize="18" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
-                            <Grid.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding AlterarFotoCommand}" />
-                            </Grid.GestureRecognizers>
-                        </Grid>
-                        <BoxView HeightRequest="1" BackgroundColor="#2A2733" Margin="16,0" />
 
+                        <!-- Alterar e-mail (ainda não implementado) -->
                         <Grid Padding="16,14" ColumnDefinitions="*,Auto" Opacity="0.5">
-                            <Label Grid.Column="0" Text="Alterar foto  (em breve)" FontSize="14" TextColor="White" />
-                            <Label Grid.Column="1" Text="›" FontSize="18" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+                            <Label Grid.Column="0" Text="Alterar e-mail  (em breve)" FontSize="14"
+                                   TextColor="White"/>
+                            <Label Grid.Column="1" Text="›" FontSize="18"
+                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
                         </Grid>
-                        <BoxView HeightRequest="1" BackgroundColor="#2A2733" Margin="16,0" />
+                        <BoxView HeightRequest="1" Color="{StaticResource DivisoriaEscura}" Margin="16,0"/>
 
-                        <Grid Padding="16,14" ColumnDefinitions="*,Auto" Opacity="0.5">
-                            <Label Grid.Column="0" Text="Nome de usuário  (em breve)" FontSize="14" TextColor="White" />
-                            <Label Grid.Column="1" Text="›" FontSize="18" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
-                        </Grid>
-                        <BoxView HeightRequest="1" BackgroundColor="#2A2733" Margin="16,0" />
-
-                        <Grid Padding="16,14" ColumnDefinitions="*,Auto" Opacity="0.5">
-                            <Label Grid.Column="0" Text="Alterar e-mail  (em breve)" FontSize="14" TextColor="White" />
-                            <Label Grid.Column="1" Text="›" FontSize="18" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
-                        </Grid>
-                        <BoxView HeightRequest="1" BackgroundColor="#2A2733" Margin="16,0" />
-
+                        <!-- Alterar senha -->
                         <Grid Padding="16,14" ColumnDefinitions="*,Auto">
-                            <Label Grid.Column="0" Text="Alterar senha" FontSize="14" TextColor="White" />
-                            <Label Grid.Column="1" Text="›" FontSize="18" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
+                            <Label Grid.Column="0" Text="Alterar senha" FontSize="14" TextColor="White"/>
+                            <Label Grid.Column="1" Text="›" FontSize="18"
+                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
                             <Grid.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding IrParaAlterarSenhaCommand}" />
+                                <TapGestureRecognizer Command="{Binding IrParaAlterarSenhaCommand}"/>
                             </Grid.GestureRecognizers>
                         </Grid>
-                        <BoxView HeightRequest="1" BackgroundColor="#2A2733" Margin="16,0" />
+                        <BoxView HeightRequest="1" Color="{StaticResource DivisoriaEscura}" Margin="16,0"/>
 
+                        <!-- Excluir conta -->
                         <Grid Padding="16,14" ColumnDefinitions="*,Auto">
-                            <Label Grid.Column="0" Text="Excluir conta" FontSize="14" TextColor="{StaticResource VermelhoAcao}" />
-                            <Label Grid.Column="1" Text="›" FontSize="18" TextColor="{StaticResource VermelhoAcao}" />
+                            <Label Grid.Column="0" Text="Excluir conta" FontSize="14"
+                                   TextColor="{StaticResource VermelhoAcao}"/>
+                            <Label Grid.Column="1" Text="›" FontSize="18"
+                                   TextColor="{StaticResource VermelhoAcao}"/>
                             <Grid.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding ExcluirContaCommand}" />
+                                <TapGestureRecognizer Command="{Binding ExcluirContaCommand}"/>
                             </Grid.GestureRecognizers>
                         </Grid>
-                    </VerticalStackLayout>
-                </Border>
-            </VerticalStackLayout>
 
-            <!-- Preferências Literárias -->
-            <VerticalStackLayout Spacing="10">
-                <Label Text="📚  Preferências Literárias" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource RoxoVibrante}" />
-
-                <Border StrokeShape="RoundRectangle 14" BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent" Padding="0">
-                    <VerticalStackLayout>
-                        <Grid Padding="16,14" ColumnDefinitions="*,Auto">
-                            <Label Grid.Column="0" Text="Gêneros, autores, idiomas, idade e bloqueios" FontSize="14" TextColor="White" />
-                            <Label Grid.Column="1" Text="›" FontSize="18" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
-                            <Grid.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding IrParaPreferenciasCommand}" />
-                            </Grid.GestureRecognizers>
-                        </Grid>
-                        <BoxView HeightRequest="1" BackgroundColor="#2A2733" Margin="16,0" />
-
-                        <Grid Padding="16,14" ColumnDefinitions="*,Auto">
-                            <Label Grid.Column="0" Text="Livros desejados (Wishlist)" FontSize="14" TextColor="White" />
-                            <Label Grid.Column="1" Text="›" FontSize="18" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
-                            <Grid.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding IrParaWishlistCommand}" />
-                            </Grid.GestureRecognizers>
-                        </Grid>
                     </VerticalStackLayout>
                 </Border>
 
-                <Label Text="Essas preferências ajudam a priorizar os livros que aparecem no Match. Sem nenhuma definida, os livros aparecem em ordem aleatória, como no Tinder."
-                       FontSize="11.5" TextColor="{StaticResource CinzaTextoSecundarioEscuro}" Margin="4,4,4,0" />
             </VerticalStackLayout>
+
+
+            <!-- ===== PREFERÊNCIAS LITERÁRIAS ===== -->
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="📚  Preferências Literárias" FontSize="14" FontAttributes="Bold"
+                       TextColor="{StaticResource RoxoVibrante}"/>
+
+                <Border BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
+                        StrokeShape="RoundRectangle 14" Padding="0">
+                    <VerticalStackLayout>
+
+                        <Grid Padding="16,14" ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="Gêneros, autores, idiomas, idade e bloqueios"
+                                   FontSize="14" TextColor="White"/>
+                            <Label Grid.Column="1" Text="›" FontSize="18"
+                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding IrParaPreferenciasCommand}"/>
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="{StaticResource DivisoriaEscura}" Margin="16,0"/>
+
+                        <Grid Padding="16,14" ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="Livros desejados (Wishlist)" FontSize="14" TextColor="White"/>
+                            <Label Grid.Column="1" Text="›" FontSize="18"
+                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding IrParaWishlistCommand}"/>
+                            </Grid.GestureRecognizers>
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Essas preferências ajudam a priorizar os livros que aparecem no Match. Sem nenhuma definida, os livros aparecem em ordem aleatória."
+                       FontSize="11.5" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                       Margin="4,4,4,0"/>
+
+            </VerticalStackLayout>
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
