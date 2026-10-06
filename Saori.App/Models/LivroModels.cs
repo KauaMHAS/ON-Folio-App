@@ -14,6 +14,10 @@ public class LivroDto
 
     public List<string> FotosUrls { get; set; } = new();
 
+    // Situação calculada pela API: Disponivel | EmTroca | Trocado
+    public string Situacao { get; set; } = "Disponivel";
+    public string? TrocandoCom { get; set; }
+
     public static List<string> GenerosDisponiveis { get; } = new()
     {
         "Romance",
@@ -37,4 +41,10 @@ public class LivroDto
     [JsonIgnore] public bool TemFoto => FotoCapa is not null;
     [JsonIgnore] public bool SemFoto => FotoCapa is null;
     [JsonIgnore] public string AutorMaiusculo => Autor.ToUpperInvariant();
+
+    // Situação do livro nas telas
+    [JsonIgnore] public bool EmTroca => Situacao == "EmTroca";
+    [JsonIgnore] public bool Trocado => Situacao == "Trocado";
+    [JsonIgnore] public bool TemSituacao => Situacao != "Disponivel";
+    [JsonIgnore] public string DetalheSituacao => string.IsNullOrEmpty(TrocandoCom) ? "" : $"com {TrocandoCom}";
 }

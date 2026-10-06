@@ -89,7 +89,34 @@ public class LivrosController : ControllerBase
 
         if (listaDesejos is null) return Ok(new List<LivroDto>());
 
-        return Ok(listaDesejos.Livros.Select(MapToDto).ToList());
+        var ids = listaDesejos.Livros.Select(l => l.IdLivro).ToList();
+
+        // Matches ativos ou concluídos que envolvem algum livro meu
+        var matches = await _db.Matches
+            .Include(m => m.LeitorA).Include(m => m.LeitorB)
+            .Where(m => m.Status == "Aceito" && (ids.Contains(m.LivroAId) || ids.Contains(m.LivroBId)))
+            .ToListAsync();
+
+        var dtos = listaDesejos.Livros.Select(livro =>
+        {
+            var dto = MapToDto(livro);
+
+            var doLivro = matches.Where(m => m.LivroAId == livro.IdLivro || m.LivroBId == livro.IdLivro).ToList();
+            var concluido = doLivro.FirstOrDefault(m => m.DataConclusao != null);
+            var emAndamento = concluido ?? doLivro.FirstOrDefault();
+
+            if (emAndamento is not null)
+            {
+                dto.Situacao = concluido is not null ? "Trocado" : "EmTroca";
+                dto.TrocandoCom = emAndamento.LivroAId == livro.IdLivro
+                    ? emAndamento.LeitorB.Nome
+                    : emAndamento.LeitorA.Nome;
+            }
+
+            return dto;
+        }).ToList();
+
+        return Ok(dtos);
     }
 
     [HttpPut("{id}/disponibilidade")]

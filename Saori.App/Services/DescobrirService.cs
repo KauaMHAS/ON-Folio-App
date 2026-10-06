@@ -24,11 +24,11 @@ public class DescobrirService
         return await resposta.Content.ReadFromJsonAsync<List<CardLivroDto>>() ?? new();
     }
 
-    public async Task<CurtirResponse?> CurtirAsync(int idLivro, string tipo)
+    public async Task<CurtirResponse?> CurtirAsync(int idLivro, string tipo, int idLivroOferecido)
     {
         await AnexarTokenAsync();
         var resposta = await _http.PostAsJsonAsync("api/descobrir/curtir",
-            new { idLivro, tipo });
+            new { idLivro, tipo, idLivroOferecido });
         if (!resposta.IsSuccessStatusCode) return null;
         return await resposta.Content.ReadFromJsonAsync<CurtirResponse>();
     }

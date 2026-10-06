@@ -10,16 +10,19 @@ public partial class DescobrirViewModel : ObservableObject
 {
     private readonly DescobrirService _service;
     private readonly AuthService _authService;
+    private readonly LivroService _livroService;
 
-    public DescobrirViewModel(DescobrirService service, AuthService authService)
+    public DescobrirViewModel(DescobrirService service, AuthService authService, LivroService livroService)
     {
         _service = service;
         _authService = authService;
+        _livroService = livroService;
     }
 
     private readonly Stack<CardLivroDto> _historico = new();
 
     public ObservableCollection<CardLivroDto> Pilha { get; } = new();
+    public ObservableCollection<LivroDto> LivrosParaOferecer { get; } = new();
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TemCard))]
@@ -30,12 +33,23 @@ public partial class DescobrirViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(PilhaVazia))]
     private bool carregando;
 
+    // Não tem nenhum livro disponível: precisa cadastrar
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(PilhaVazia))]
+    [NotifyPropertyChangedFor(nameof(SelecionandoLivro))]
     private bool semLivros;
 
+    // O livro que eu estou oferecendo nesta sessão de match
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TemLivroSelecionado))]
+    [NotifyPropertyChangedFor(nameof(SelecionandoLivro))]
+    [NotifyPropertyChangedFor(nameof(PilhaVazia))]
+    private LivroDto? livroSelecionado;
+
+    public bool TemLivroSelecionado => LivroSelecionado is not null;
+    public bool SelecionandoLivro => !SemLivros && LivroSelecionado is null;
     public bool TemCard => CardAtual is not null;
-    public bool PilhaVazia => CardAtual is null && !Carregando && !SemLivros;
+    public bool PilhaVazia => CardAtual is null && !Carregando && !SemLivros && LivroSelecionado is not null;
 
     [ObservableProperty] private bool mostrandoMatch;
     [ObservableProperty] private CurtirResponse? ultimoMatch;
@@ -81,16 +95,27 @@ public partial class DescobrirViewModel : ObservableObject
         if (TemImagemAnterior) IndiceImagem--;
     }
 
-    // ===== Feed =====
+    // ===== Escolha do livro =====
 
     [RelayCommand]
     private async Task CarregarAsync()
     {
         Carregando = true;
 
-        // Sem livro cadastrado, não participa do Match
-        SemLivros = !await _service.PodeParticiparAsync();
-        if (SemLivros)
+        var meus = (await _livroService.ObterMeusLivrosAsync())
+            .Where(l => l.StatusLivroId == "Disponivel")
+            .ToList();
+
+        LivrosParaOferecer.Clear();
+        foreach (var l in meus) LivrosParaOferecer.Add(l);
+
+        SemLivros = meus.Count == 0;
+
+        // Se o livro escolhido saiu de circulação (por exemplo, foi trocado), volta a escolher
+        if (LivroSelecionado is not null && !meus.Any(l => l.IdLivro == LivroSelecionado.IdLivro))
+            LivroSelecionado = null;
+
+        if (SemLivros || LivroSelecionado is null)
         {
             Pilha.Clear();
             CardAtual = null;
@@ -98,6 +123,31 @@ public partial class DescobrirViewModel : ObservableObject
             return;
         }
 
+        await CarregarFeedAsync();
+    }
+
+    [RelayCommand]
+    private async Task SelecionarLivroAsync(LivroDto livro)
+    {
+        LivroSelecionado = livro;
+        _historico.Clear();
+        Carregando = true;
+        await CarregarFeedAsync();
+    }
+
+    [RelayCommand]
+    private void TrocarLivro()
+    {
+        LivroSelecionado = null;
+        Pilha.Clear();
+        CardAtual = null;
+        _historico.Clear();
+    }
+
+    // ===== Feed =====
+
+    private async Task CarregarFeedAsync()
+    {
         var feed = await _service.ObterFeedAsync();
 
         // Baixa todas as fotos de cada livro pelo HttpClient do app, em paralelo
@@ -123,11 +173,11 @@ public partial class DescobrirViewModel : ObservableObject
     [RelayCommand]
     private async Task CurtirAsync()
     {
-        if (CardAtual is null) return;
+        if (CardAtual is null || LivroSelecionado is null) return;
         var card = CardAtual;
         _historico.Push(card);
 
-        var resposta = await _service.CurtirAsync(card.IdLivro, "Like");
+        var resposta = await _service.CurtirAsync(card.IdLivro, "Like", LivroSelecionado.IdLivro);
         ProximoCard();
 
         if (resposta?.DeuMatch == true)
@@ -146,11 +196,11 @@ public partial class DescobrirViewModel : ObservableObject
     [RelayCommand]
     private async Task PassarAsync()
     {
-        if (CardAtual is null) return;
+        if (CardAtual is null || LivroSelecionado is null) return;
         var card = CardAtual;
         _historico.Push(card);
 
-        await _service.CurtirAsync(card.IdLivro, "Pass");
+        await _service.CurtirAsync(card.IdLivro, "Pass", LivroSelecionado.IdLivro);
         ProximoCard();
     }
 

@@ -73,7 +73,9 @@ public partial class PerfilViewModel : ObservableObject
         }
 
         MeusLivros.Clear();
-        foreach (var l in livros.Where(l => l.StatusLivroId == "Disponivel").Take(12))
+        foreach (var l in livros
+            .OrderBy(l => l.Situacao == "Trocado" ? 2 : l.Situacao == "EmTroca" ? 1 : 0)
+            .Take(12))
             MeusLivros.Add(l);
 
         TotalTrocas = matches.Count(m => m.Concluida);

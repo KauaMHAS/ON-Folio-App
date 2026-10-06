@@ -162,6 +162,9 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Curtida>().Property(c => c.DataAcao).HasColumnName("data_acao");
             modelBuilder.Entity<Curtida>().Property(c => c.LeitorId).HasColumnName("id_leitor");
             modelBuilder.Entity<Curtida>().Property(c => c.LivroId).HasColumnName("id_livro");
+            modelBuilder.Entity<Curtida>().Property(c => c.LivroOferecidoId).HasColumnName("id_livro_oferecido");
+            modelBuilder.Entity<Curtida>().HasOne<Livro>().WithMany()
+                .HasForeignKey(c => c.LivroOferecidoId).OnDelete(DeleteBehavior.SetNull);
 
             modelBuilder.Entity<Curtida>().HasOne(c => c.Leitor).WithMany(l => l.Curtidas)
                 .HasForeignKey(c => c.LeitorId).OnDelete(DeleteBehavior.Cascade);

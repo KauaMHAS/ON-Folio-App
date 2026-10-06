@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    xmlns:models="clr-namespace:Saori.App.Models"
     x:Class="Saori.App.Views.DescobrirPage"
     x:DataType="vm:DescobrirViewModel"
     Shell.NavBarIsVisible="False"
@@ -14,41 +15,139 @@
         <Grid RowDefinitions="Auto,*,Auto" Padding="20,50,20,24" RowSpacing="14">
 
             <!-- ===== CABEÇALHO ===== -->
-            <VerticalStackLayout Grid.Row="0" Spacing="6">
+            <VerticalStackLayout Grid.Row="0" Spacing="8">
 
                 <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
                     <Label Text="🔥" FontSize="20"/>
                     <Label Text="Match de Livros" FontSize="20" FontAttributes="Bold" TextColor="White"/>
                 </HorizontalStackLayout>
 
-                <Label
-                    Text="Descubra pessoas que têm os livros que você procura e que também procuram os seus."
-                    FontSize="12.5"
-                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                    HorizontalOptions="Center"
-                    HorizontalTextAlignment="Center"
-                    Margin="20,0"/>
+                <!-- Texto da etapa 1 (escolher livro) -->
+                <Label Text="Escolha o livro que você quer trocar. Depois é só deslizar!"
+                       FontSize="12.5" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                       HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="20,0"
+                       IsVisible="{Binding SelecionandoLivro}"/>
+
+                <!-- Livro escolhido: aviso + botão Trocar -->
+                <Border IsVisible="{Binding TemLivroSelecionado}" Padding="12,10" Margin="0,4,0,0"
+                        BackgroundColor="{StaticResource CinzaCampo}" Stroke="#2A2733" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+
+                        <Border Grid.Column="0" WidthRequest="34" HeightRequest="46"
+                                StrokeShape="RoundRectangle 6" Padding="0"
+                                BackgroundColor="#2A2733" Stroke="Transparent" VerticalOptions="Center">
+                            <Grid>
+                                <Label Text="📖" FontSize="16" Opacity="0.4"
+                                       HorizontalOptions="Center" VerticalOptions="Center"/>
+                                <Image Source="{Binding LivroSelecionado.FotoCapa}" Aspect="AspectFill"/>
+                            </Grid>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                            <Label Text="Você está oferecendo" FontSize="11"
+                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                            <Label Text="{Binding LivroSelecionado.Titulo}" FontSize="14" FontAttributes="Bold"
+                                   TextColor="White" LineBreakMode="TailTruncation"/>
+                        </VerticalStackLayout>
+
+                        <Border Grid.Column="2" Padding="14,8" StrokeShape="RoundRectangle 14"
+                                BackgroundColor="#2A1F45" Stroke="Transparent" VerticalOptions="Center">
+                            <Label Text="Trocar" FontSize="12" FontAttributes="Bold"
+                                   TextColor="{StaticResource RoxoClaro}"/>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding TrocarLivroCommand}"/>
+                            </Border.GestureRecognizers>
+                        </Border>
+
+                    </Grid>
+                </Border>
 
             </VerticalStackLayout>
 
 
-            <!-- ===== PILHA DE CARDS ===== -->
+            <!-- ===== ETAPA 1: ESCOLHER O LIVRO ===== -->
+            <CollectionView Grid.Row="1" ItemsSource="{Binding LivrosParaOferecer}"
+                            IsVisible="{Binding SelecionandoLivro}"
+                            VerticalScrollBarVisibility="Never">
+
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="2"
+                                     HorizontalItemSpacing="14" VerticalItemSpacing="14"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:LivroDto">
+                        <VerticalStackLayout Spacing="6">
+
+                            <Border HeightRequest="190" StrokeShape="RoundRectangle 14" Padding="0"
+                                    BackgroundColor="{StaticResource CinzaCampo}" Stroke="#1A1A1A"
+                                    StrokeThickness="1">
+                                <Grid>
+                                    <Label Text="📖" FontSize="44" Opacity="0.3"
+                                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                                    <Image Source="{Binding FotoCapa}" Aspect="AspectFill"/>
+                                </Grid>
+                            </Border>
+
+                            <Label Text="{Binding Titulo}" FontSize="13" FontAttributes="Bold"
+                                   TextColor="White" LineBreakMode="TailTruncation"/>
+                            <Label Text="{Binding Autor}" FontSize="11"
+                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                   LineBreakMode="TailTruncation"/>
+
+                            <Border Padding="0,9" StrokeShape="RoundRectangle 12"
+                                    BackgroundColor="{StaticResource RoxoVibrante}" Stroke="Transparent">
+                                <Label Text="Oferecer este" FontSize="12" FontAttributes="Bold"
+                                       TextColor="White" HorizontalOptions="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DescobrirViewModel}}, Path=SelecionarLivroCommand}"
+                                    CommandParameter="{Binding .}"/>
+                            </VerticalStackLayout.GestureRecognizers>
+
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+
+            <!-- ===== SEM LIVROS CADASTRADOS ===== -->
+            <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" Spacing="14"
+                                 IsVisible="{Binding SemLivros}">
+
+                <Label Text="📚" FontSize="68" HorizontalOptions="Center"/>
+
+                <Label Text="Cadastre um livro para começar" FontSize="21" FontAttributes="Bold"
+                       TextColor="White" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+
+                <Label Text="Para dar match, você precisa ter pelo menos um livro para trocar. Assim a outra pessoa sabe o que vai receber."
+                       FontSize="13" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                       HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="24,0"/>
+
+                <Button Text="Cadastrar livro" Command="{Binding CadastrarLivroCommand}"
+                        BackgroundColor="{StaticResource RoxoVibrante}" TextColor="White"
+                        FontAttributes="Bold" CornerRadius="16" HeightRequest="48" Margin="50,20,50,0"/>
+
+            </VerticalStackLayout>
+
+
+            <!-- ===== ETAPA 2: PILHA DE CARDS ===== -->
             <Grid Grid.Row="1" IsVisible="{Binding TemCard}">
 
-                <!-- Cards de trás -->
                 <Border StrokeShape="RoundRectangle 22" BackgroundColor="#242424" Stroke="#2A2A2A"
                         StrokeThickness="1" Margin="22,14,22,0"/>
 
                 <Border StrokeShape="RoundRectangle 22" BackgroundColor="#1F1F1F" Stroke="#2A2A2A"
                         StrokeThickness="1" Margin="12,7,12,0"/>
 
-                <!-- Card principal -->
                 <Border StrokeShape="RoundRectangle 22" BackgroundColor="{StaticResource CinzaCampo}"
                         Stroke="#1A1A1A" StrokeThickness="1" Padding="0">
 
                     <Grid RowDefinitions="*,Auto">
 
-                        <!-- Sem imagem: placeholder com o motivo -->
                         <VerticalStackLayout Grid.Row="0" VerticalOptions="Center" Spacing="8" Padding="30,0">
                             <Label Text="📖" FontSize="64" Opacity="0.3" HorizontalOptions="Center"/>
 
@@ -63,10 +162,8 @@
                                    IsVisible="{Binding CardAtual.FalhouImagens}"/>
                         </VerticalStackLayout>
 
-                        <!-- Imagem atual do carrossel -->
                         <Image Grid.Row="0" Source="{Binding ImagemAtual}" Aspect="AspectFill"/>
 
-                        <!-- Está na lista de desejos -->
                         <Border Grid.Row="0" Style="{StaticResource Chip}"
                                 BackgroundColor="{StaticResource RoxoVibrante}"
                                 Margin="14" HorizontalOptions="Start" VerticalOptions="Start"
@@ -75,7 +172,6 @@
                                    TextColor="White" FontAttributes="Bold"/>
                         </Border>
 
-                        <!-- Contador de imagens (1/3) -->
                         <Border Grid.Row="0" StrokeShape="RoundRectangle 12" Padding="10,4"
                                 BackgroundColor="#99000000" Stroke="Transparent"
                                 Margin="14" HorizontalOptions="End" VerticalOptions="Start"
@@ -84,7 +180,6 @@
                                    FontAttributes="Bold" TextColor="White"/>
                         </Border>
 
-                        <!-- Seta: imagem anterior -->
                         <Border Grid.Row="0" Style="{StaticResource BotaoCirculoBanner}"
                                 HorizontalOptions="Start" VerticalOptions="Center" Margin="10,0,0,0"
                                 IsVisible="{Binding TemImagemAnterior}"
@@ -96,7 +191,6 @@
                             </Border.GestureRecognizers>
                         </Border>
 
-                        <!-- Seta: próxima imagem -->
                         <Border Grid.Row="0" Style="{StaticResource BotaoCirculoBanner}"
                                 HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,10,0"
                                 IsVisible="{Binding TemProximaImagem}"
@@ -108,7 +202,6 @@
                             </Border.GestureRecognizers>
                         </Border>
 
-                        <!-- Informações do livro -->
                         <VerticalStackLayout Grid.Row="1" BackgroundColor="{StaticResource CinzaCampo}"
                                              Padding="20,16" Spacing="8">
 
@@ -123,15 +216,12 @@
                                    MaxLines="2" LineBreakMode="TailTruncation"/>
 
                             <HorizontalStackLayout Spacing="8" Margin="0,4,0,0">
-
                                 <Border Style="{StaticResource Chip}" BackgroundColor="#1A1A1A">
                                     <Label Text="{Binding CardAtual.Genero}" FontSize="11.5" TextColor="White"/>
                                 </Border>
-
                                 <Border Style="{StaticResource Chip}" BackgroundColor="#1A1A1A">
                                     <Label Text="{Binding CardAtual.Estado}" FontSize="11.5" TextColor="White"/>
                                 </Border>
-
                             </HorizontalStackLayout>
 
                             <Label Text="{Binding CardAtual.DonoNome, StringFormat='de {0}'}"
@@ -167,31 +257,11 @@
 
             </VerticalStackLayout>
 
-            <!-- ===== SEM LIVROS CADASTRADOS ===== -->
-            <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" Spacing="14"
-                     IsVisible="{Binding SemLivros}">
-
-                <Label Text="📚" FontSize="68" HorizontalOptions="Center"/>
-
-                <Label Text="Cadastre um livro para começar" FontSize="21" FontAttributes="Bold"
-           TextColor="White" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
-
-                <Label Text="Para dar match, você precisa ter pelo menos um livro para trocar. Assim a outra pessoa sabe o que vai receber."
-           FontSize="13" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-           HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="24,0"/>
-
-                <Button Text="Cadastrar livro" Command="{Binding CadastrarLivroCommand}"
-            BackgroundColor="{StaticResource RoxoVibrante}" TextColor="White"
-            FontAttributes="Bold" CornerRadius="16" HeightRequest="48" Margin="50,20,50,0"/>
-
-            </VerticalStackLayout>
-
 
             <!-- ===== BOTÕES DE AÇÃO ===== -->
             <HorizontalStackLayout Grid.Row="2" Spacing="28" HorizontalOptions="Center"
                                    IsVisible="{Binding TemCard}">
 
-                <!-- Passar -->
                 <Border StrokeShape="RoundRectangle 34" WidthRequest="68" HeightRequest="68"
                         BackgroundColor="{StaticResource CinzaCampo}" Stroke="#1A1A1A" StrokeThickness="1">
                     <Label Text="✕" FontSize="26" FontAttributes="Bold" TextColor="#D56A6A"
@@ -201,7 +271,6 @@
                     </Border.GestureRecognizers>
                 </Border>
 
-                <!-- Voltar -->
                 <Border StrokeShape="RoundRectangle 26" WidthRequest="52" HeightRequest="52"
                         BackgroundColor="{StaticResource CinzaCampo}" Stroke="#1A1A1A"
                         StrokeThickness="1" VerticalOptions="Center">
@@ -212,7 +281,6 @@
                     </Border.GestureRecognizers>
                 </Border>
 
-                <!-- Curtir -->
                 <Border StrokeShape="RoundRectangle 34" WidthRequest="68" HeightRequest="68"
                         BackgroundColor="{StaticResource RoxoVibrante}" Stroke="Transparent">
                     <Label Text="♥" FontSize="27" TextColor="White"
@@ -230,7 +298,6 @@
         <!-- ===== OVERLAY: DEU MATCH! ===== -->
         <Grid IsVisible="{Binding MostrandoMatch}" BackgroundColor="{StaticResource CorDeFundo}">
 
-            <!-- Confetes decorativos -->
             <Label Text="✦" FontSize="18" TextColor="{StaticResource RoxoVibrante}" Opacity="0.7"
                    HorizontalOptions="Start" VerticalOptions="Start" Margin="50,110,0,0"/>
 
@@ -245,12 +312,10 @@
                 <Label Text="Deu Match!" FontSize="42" FontAttributes="Bold" TextColor="White"
                        HorizontalOptions="Center"/>
 
-                <!-- Livros do match -->
                 <Grid HorizontalOptions="Center" Margin="0,16,0,0">
 
                     <HorizontalStackLayout Spacing="18" HorizontalOptions="Center">
 
-                        <!-- Meu livro -->
                         <Border StrokeShape="RoundRectangle 10" WidthRequest="112" HeightRequest="166"
                                 BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
                                 Rotation="-6">
@@ -260,7 +325,6 @@
                             <Image Source="{Binding UltimoMatch.MinhaCapa}" Aspect="AspectFill"/>
                         </Border>
 
-                        <!-- Livro da outra pessoa -->
                         <Border StrokeShape="RoundRectangle 10" WidthRequest="112" HeightRequest="166"
                                 BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
                                 Rotation="6">
@@ -272,7 +336,6 @@
 
                     </HorizontalStackLayout>
 
-                    <!-- Coração -->
                     <Border StrokeShape="RoundRectangle 22" WidthRequest="44" HeightRequest="44"
                             BackgroundColor="{StaticResource RoxoVibrante}" Stroke="White"
                             StrokeThickness="3" HorizontalOptions="Center" VerticalOptions="Center">

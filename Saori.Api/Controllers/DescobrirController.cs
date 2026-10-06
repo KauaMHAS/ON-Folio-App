@@ -108,8 +108,17 @@ public class DescobrirController : ControllerBase
 
         var meuId = LeitorIdAtual;
 
-        if (!await TemLivroDisponivelAsync(meuId))
-            return BadRequest(new { erro = "Cadastre pelo menos um livro para poder dar match." });
+        // O livro que eu estou oferecendo precisa ser meu e estar disponível
+        var meuLivro = dto.IdLivroOferecido is null ? null : await _db.Livros
+            .Include(l => l.Fotos)
+            .Include(l => l.ListaDesejos)
+            .FirstOrDefaultAsync(l => l.IdLivro == dto.IdLivroOferecido
+                                      && l.ListaDesejos.LeitorId == meuId
+                                      && l.StatusLivroId == "Disponivel"
+                                      && l.TrocaId == null);
+
+        if (meuLivro is null)
+            return BadRequest(new { erro = "Escolha um dos seus livros disponíveis para oferecer." });
 
         var livroAlvo = await _db.Livros
             .Include(l => l.Fotos)
@@ -129,6 +138,7 @@ public class DescobrirController : ControllerBase
                 Tipo = dto.Tipo,
                 LeitorId = meuId,
                 LivroId = dto.IdLivro,
+                LivroOferecidoId = meuLivro.IdLivro,
                 DataAcao = DateTime.UtcNow
             });
             await _db.SaveChangesAsync();
@@ -138,26 +148,12 @@ public class DescobrirController : ControllerBase
         if (dto.Tipo != "Like")
             return Ok(new CurtirResponseDto { DeuMatch = false });
 
-        // Ele já curtiu algum livro MEU?
-        var meusLivrosIds = await _db.Livros
-            .Include(l => l.ListaDesejos)
-            .Where(l => l.ListaDesejos.LeitorId == meuId
-                        && l.StatusLivroId == "Disponivel"
-                        && l.TrocaId == null)
-            .Select(l => l.IdLivro)
-            .ToListAsync();
+        // Match: o dono do livro já curtiu justamente o livro que eu estou oferecendo
+        var elesCurtiramMeuLivro = await _db.Curtidas.AnyAsync(c =>
+            c.LeitorId == donoId && c.Tipo == "Like" && c.LivroId == meuLivro.IdLivro);
 
-        var curtidaDele = await _db.Curtidas
-            .Include(c => c.Livro).ThenInclude(l => l.Fotos)
-            .Where(c => c.LeitorId == donoId && c.Tipo == "Like" && meusLivrosIds.Contains(c.LivroId))
-            .OrderBy(c => c.DataAcao)
-            .FirstOrDefaultAsync();
-
-        if (curtidaDele is null)
+        if (!elesCurtiramMeuLivro)
             return Ok(new CurtirResponseDto { DeuMatch = false });
-
-        // Curtida mútua: cria o match
-        var meuLivro = curtidaDele.Livro;
 
         var jaExiste = await _db.Matches.AnyAsync(m =>
             (m.LivroAId == meuLivro.IdLivro && m.LivroBId == livroAlvo.IdLivro) ||

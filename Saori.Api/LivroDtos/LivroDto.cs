@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
+using System.Text.Json.Serialization;
 
 namespace Saori.Api.LivroDtos
 {
@@ -13,5 +14,13 @@ namespace Saori.Api.LivroDtos
         public string? FaixaEtaria { get; set; }
         public string StatusLivroId { get; set; } = string.Empty;
         public List<string> FotosUrls { get; set; } = new(); // ← agora é uma lista
+
+        public string Situacao { get; set; } = "Disponivel"; // Disponivel | EmTroca | Trocado
+        public string? TrocandoCom { get; set; }
+
+      
+       
+
+       
     }
 }

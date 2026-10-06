@@ -495,6 +495,20 @@
 
                                                 </Image>
 
+                                                <BoxView Color="#A6000000" IsVisible="{Binding Trocado}"/>
+
+                                                <Border IsVisible="{Binding EmTroca}" Padding="8,3" Margin="6"
+        StrokeShape="RoundRectangle 9" BackgroundColor="#E6B8860B" Stroke="Transparent"
+        HorizontalOptions="Start" VerticalOptions="Start">
+                                                    <Label Text="🔄 Em troca" FontSize="9.5" FontAttributes="Bold" TextColor="White"/>
+                                                </Border>
+
+                                                <Border IsVisible="{Binding Trocado}" Padding="8,3" Margin="6"
+        StrokeShape="RoundRectangle 9" BackgroundColor="#E61F7A4D" Stroke="Transparent"
+        HorizontalOptions="Start" VerticalOptions="Start">
+                                                    <Label Text="✓ Trocado" FontSize="9.5" FontAttributes="Bold" TextColor="White"/>
+                                                </Border>
+
                                             </Grid>
 
                                         </Border>
