@@ -18,11 +18,11 @@ public class DescobrirController : ControllerBase
 
     private int LeitorIdAtual => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-    private string UrlCompleta(string caminho) => $"{Request.Scheme}://{Request.Host}{caminho}";
+    // URL do Supabase passa direto; caminhos antigos (/uploads/...) ganham o endereço desta API
+    private string UrlCompleta(string caminho) => Request.Absoluta(caminho)!;
 
     /// <summary>Retorna a pilha de livros para deslizar (os da wishlist vêm primeiro).</summary>
     [HttpGet("feed")]
- 
     public async Task<IActionResult> Feed([FromQuery] int limite = 10)
     {
         var meuId = LeitorIdAtual;
@@ -53,8 +53,8 @@ public class DescobrirController : ControllerBase
             (b.Autor is not null && string.Equals(b.Autor, l.Autor, StringComparison.OrdinalIgnoreCase))
         )).ToList();
 
-        // Pontuação: cada atributo que bate soma 1 ponto — sem preferências, todos ficam com 0
-        // (ordem final cai no aleatório, igual ao comportamento "tipo Tinder" que você pediu)
+        // Pontuação: cada atributo que bate soma pontos; sem preferências, todos ficam com 0
+        // e a ordem cai no aleatório (comportamento "tipo Tinder")
         var pontuados = candidatos.Select(l =>
         {
             int pontos = 0;
@@ -144,7 +144,7 @@ public class DescobrirController : ControllerBase
         if (curtidaDele is null)
             return Ok(new CurtirResponseDto { DeuMatch = false });
 
-        // Curtida mútua → cria o match
+        // Curtida mútua: cria o match
         var meuLivro = curtidaDele.Livro;
 
         var jaExiste = await _db.Matches.AnyAsync(m =>
