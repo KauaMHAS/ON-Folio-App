@@ -70,5 +70,5 @@ public partial class CadastroViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private async Task VoltarParaLoginAsync() => await Shell.Current.GoToAsync("..");
+    private async Task VoltarParaLoginAsync() => await Shell.Current.GoToAsync("//login");
 }
