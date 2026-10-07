@@ -5,6 +5,7 @@ using Microsoft.IdentityModel.Tokens;
 using Saori.Api.DTOs;
 using Saori.Domain.Entities;
 using Saori.Infrastructure.Data;
+using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
@@ -27,15 +28,32 @@ public class AuthController : ControllerBase
     [HttpPost("cadastro")]
     public async Task<IActionResult> Cadastro(CadastroRequestDto dto)
     {
-        var emailNormalizado = dto.Email.Trim().ToLower();
+        if (string.IsNullOrWhiteSpace(dto.Email))
+            return BadRequest(new { erro = "Informe o e-mail." });
 
-        if (string.IsNullOrWhiteSpace(dto.Nome) || dto.Nome.Length < 3)
-            return BadRequest(new { erro = "Nome deve ter no mínimo 3 caracteres." });
+        if (string.IsNullOrWhiteSpace(dto.Nome) ||
+            dto.Nome.Trim().Length < 3)
+        {
+            return BadRequest(new
+            {
+                erro = "Nome deve ter no mínimo 3 caracteres."
+            });
+        }
 
-        if (string.IsNullOrWhiteSpace(dto.Senha) || dto.Senha.Length < 6)
-            return BadRequest(new { erro = "Senha deve ter no mínimo 6 caracteres." });
+        if (string.IsNullOrWhiteSpace(dto.Senha) ||
+            dto.Senha.Length < 6)
+        {
+            return BadRequest(new
+            {
+                erro = "Senha deve ter no mínimo 6 caracteres."
+            });
+        }
 
-        var jaExiste = await _db.Leitores.AnyAsync(l => l.Email == emailNormalizado);
+        var emailNormalizado = dto.Email.Trim().ToLowerInvariant();
+
+        var jaExiste = await _db.Leitores
+            .AnyAsync(l => l.Email == emailNormalizado);
+
         if (jaExiste)
             return Conflict(new { erro = "Este e-mail já está cadastrado." });
 
@@ -43,51 +61,102 @@ public class AuthController : ControllerBase
         {
             Nome = dto.Nome.Trim(),
             Email = emailNormalizado,
-            Senha = BCrypt.Net.BCrypt.HashPassword(dto.Senha), // guarda o HASH, nunca a senha em texto puro
+            Senha = BCrypt.Net.BCrypt.HashPassword(dto.Senha)
         };
 
-        _db.Leitores.Add(leitor);
+        await using var transacao =
+            await _db.Database.BeginTransactionAsync();
 
+        _db.Leitores.Add(leitor);
         await _db.SaveChangesAsync();
 
-        // Toda conta precisa de uma ListaDesejos própria desde a criação
         _db.ListasDesejos.Add(new ListaDesejos
         {
             DataCriacao = DateTime.UtcNow,
             LeitorId = leitor.IdLeitor
         });
 
-
         await _db.SaveChangesAsync();
+        await transacao.CommitAsync();
 
-        return StatusCode(201, new { mensagem = "Conta criada com sucesso!" });
+        return StatusCode(201, new
+        {
+            mensagem = "Conta criada com sucesso!"
+        });
     }
 
     [HttpPost("login")]
     public async Task<IActionResult> Login(LoginRequestDto dto)
     {
-        var emailNormalizado = dto.Email.Trim().ToLower();
-        var leitor = await _db.Leitores.FirstOrDefaultAsync(l => l.Email == emailNormalizado);
+        if (string.IsNullOrWhiteSpace(dto.Email) ||
+            string.IsNullOrWhiteSpace(dto.Senha))
+        {
+            return Unauthorized(new
+            {
+                erro = "E-mail ou senha incorretos."
+            });
+        }
 
-        if (leitor is null || !BCrypt.Net.BCrypt.Verify(dto.Senha, leitor.Senha))
-            return Unauthorized(new { erro = "E-mail ou senha incorretos." });
+        var emailNormalizado = dto.Email.Trim().ToLowerInvariant();
+
+        var leitor = await _db.Leitores
+            .FirstOrDefaultAsync(l => l.Email == emailNormalizado);
+
+        if (leitor is null ||
+            !BCrypt.Net.BCrypt.Verify(dto.Senha, leitor.Senha))
+        {
+            return Unauthorized(new
+            {
+                erro = "E-mail ou senha incorretos."
+            });
+        }
+
+        var jwtKey = _config["Jwt:Key"]
+            ?? throw new InvalidOperationException(
+                "Configuração 'Jwt:Key' não encontrada.");
+
+        var jwtIssuer = _config["Jwt:Issuer"]
+            ?? throw new InvalidOperationException(
+                "Configuração 'Jwt:Issuer' não encontrada.");
+
+        var jwtAudience = _config["Jwt:Audience"]
+            ?? throw new InvalidOperationException(
+                "Configuração 'Jwt:Audience' não encontrada.");
+
+        if (!double.TryParse(
+                _config["Jwt:ExpiresInDays"],
+                NumberStyles.Float,
+                CultureInfo.InvariantCulture,
+                out var diasExpiracao) ||
+            !double.IsFinite(diasExpiracao) ||
+            diasExpiracao <= 0)
+        {
+            throw new InvalidOperationException(
+                "Configuração 'Jwt:ExpiresInDays' deve ser um número positivo.");
+        }
 
         var claims = new[]
         {
-            new Claim(ClaimTypes.NameIdentifier, leitor.IdLeitor.ToString()),
+            new Claim(
+                ClaimTypes.NameIdentifier,
+                leitor.IdLeitor.ToString(CultureInfo.InvariantCulture)),
             new Claim(ClaimTypes.Email, leitor.Email),
             new Claim(ClaimTypes.Name, leitor.Nome)
         };
 
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!));
-        var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+        var key = new SymmetricSecurityKey(
+            Encoding.UTF8.GetBytes(jwtKey));
+
+        var credenciais = new SigningCredentials(
+            key,
+            SecurityAlgorithms.HmacSha256);
 
         var token = new JwtSecurityToken(
-            issuer: _config["Jwt:Issuer"],
-            audience: _config["Jwt:Audience"],
+            issuer: jwtIssuer,
+            audience: jwtAudience,
             claims: claims,
-            expires: DateTime.UtcNow.AddDays(double.Parse(_config["Jwt:ExpiresInDays"]!)),
-            signingCredentials: creds
+            expires: DateTime.UtcNow.AddDays(diasExpiracao),
+            signingCredentials: credenciais
         );
 
         return Ok(new LoginResponseDto
@@ -104,20 +173,42 @@ public class AuthController : ControllerBase
 
     [Authorize]
     [HttpPost("alterar-senha")]
-    public async Task<IActionResult> AlterarSenha(AlterarSenhaRequestDto dto)
+    public async Task<IActionResult> AlterarSenha(
+        AlterarSenhaRequestDto dto)
     {
-        var meuId = int.Parse(User.FindFirstValue(System.Security.Claims.ClaimTypes.NameIdentifier)!);
+        var identificador = User.FindFirstValue(
+            ClaimTypes.NameIdentifier);
+
+        if (!int.TryParse(identificador, out var meuId))
+            return Unauthorized();
+
         var leitor = await _db.Leitores.FindAsync(meuId);
-        if (leitor is null) return NotFound();
 
-        if (!BCrypt.Net.BCrypt.Verify(dto.SenhaAtual, leitor.Senha))
-            return BadRequest(new { erro = "Senha atual incorreta." });
+        if (leitor is null)
+            return NotFound();
 
-        if (dto.NovaSenha.Length < 6)
-            return BadRequest(new { erro = "A nova senha deve ter no mínimo 6 caracteres." });
+        if (string.IsNullOrWhiteSpace(dto.SenhaAtual) ||
+            !BCrypt.Net.BCrypt.Verify(dto.SenhaAtual, leitor.Senha))
+        {
+            return BadRequest(new
+            {
+                erro = "Senha atual incorreta."
+            });
+        }
+
+        if (string.IsNullOrWhiteSpace(dto.NovaSenha) ||
+            dto.NovaSenha.Length < 6)
+        {
+            return BadRequest(new
+            {
+                erro = "A nova senha deve ter no mínimo 6 caracteres."
+            });
+        }
 
         leitor.Senha = BCrypt.Net.BCrypt.HashPassword(dto.NovaSenha);
+
         await _db.SaveChangesAsync();
+
         return NoContent();
     }
 }

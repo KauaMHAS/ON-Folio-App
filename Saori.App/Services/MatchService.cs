@@ -2,92 +2,172 @@
 using Saori.App.Models.MatchModels;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text.Json;
 
 namespace Saori.App.Services;
 
 public class MatchService
 {
     private readonly HttpClient _http;
-    public MatchService(HttpClient http) => _http = http;
+    private readonly AuthService _authService;
+
+    private static readonly JsonSerializerOptions OpcoesJson = new()
+    {
+        PropertyNameCaseInsensitive = true
+    };
+
+    public MatchService(HttpClient http, AuthService authService)
+    {
+        _http = http;
+        _authService = authService;
+    }
 
     private async Task AnexarTokenAsync()
     {
-        var token = await SecureStorage.GetAsync("auth_token");
+        var token = await _authService.ObterTokenAsync();
+
         _http.DefaultRequestHeaders.Authorization =
-            string.IsNullOrEmpty(token) ? null : new AuthenticationHeaderValue("Bearer", token);
+            string.IsNullOrWhiteSpace(token)
+                ? null
+                : new AuthenticationHeaderValue("Bearer", token);
     }
 
     public async Task<int> BuscarNovosAsync()
     {
         await AnexarTokenAsync();
-        var resposta = await _http.PostAsync("api/match/buscar", null);
-        if (!resposta.IsSuccessStatusCode) return 0;
 
-        var resultado = await resposta.Content.ReadFromJsonAsync<Dictionary<string, int>>();
-        return resultado != null && resultado.TryGetValue("novosMatches", out var n) ? n : 0;
+        using var resposta = await _http.PostAsync(
+            "api/match/buscar", null);
+
+        if (!resposta.IsSuccessStatusCode)
+            return 0;
+
+        var resultado = await resposta.Content
+            .ReadFromJsonAsync<Dictionary<string, int>>();
+
+        return resultado is not null
+            && resultado.TryGetValue("novosMatches", out var quantidade)
+                ? quantidade
+                : 0;
     }
 
     public async Task<List<MatchDto>> ListarAsync()
     {
         await AnexarTokenAsync();
-        var resposta = await _http.GetAsync("api/match/meus");
-        if (!resposta.IsSuccessStatusCode) return new();
-        return await resposta.Content.ReadFromJsonAsync<List<MatchDto>>() ?? new();
+
+        using var resposta = await _http.GetAsync("api/match/meus");
+
+        if (!resposta.IsSuccessStatusCode)
+        {
+            var detalhes = await resposta.Content.ReadAsStringAsync();
+
+            System.Diagnostics.Debug.WriteLine(
+                $"[MATCH] HTTP {(int)resposta.StatusCode}: {detalhes}");
+
+            var mensagem =
+                resposta.StatusCode == System.Net.HttpStatusCode.Unauthorized
+                    ? "Sua sessão não foi autorizada. Saia da conta e entre novamente."
+                    : "Não foi possível carregar as conversas. Tente novamente.";
+
+            await Shell.Current.DisplayAlert(
+                "Erro ao carregar conversas",
+                mensagem,
+                "OK");
+
+            return new();
+        }
+
+        return await resposta.Content
+            .ReadFromJsonAsync<List<MatchDto>>() ?? new();
     }
 
     public async Task<bool> ResponderAsync(int idMatch, string status)
     {
         await AnexarTokenAsync();
-        var resposta = await _http.PutAsJsonAsync(
+
+        using var resposta = await _http.PutAsJsonAsync(
             $"api/match/{idMatch}/responder",
             new ResponderMatchRequest { Status = status });
+
         return resposta.IsSuccessStatusCode;
     }
+
     public async Task<PerfilPublicoDto?> ObterPerfilPublicoAsync(int idLeitor)
     {
         await AnexarTokenAsync();
-        var resposta = await _http.GetAsync($"api/leitores/{idLeitor}/perfil-publico");
-        if (!resposta.IsSuccessStatusCode) return null;
-        return await resposta.Content.ReadFromJsonAsync<PerfilPublicoDto>();
-    }
 
-    private static readonly System.Text.Json.JsonSerializerOptions OpcoesJson = new() { PropertyNameCaseInsensitive = true };
+        using var resposta = await _http.GetAsync(
+            $"api/leitores/{idLeitor}/perfil-publico");
+
+        if (!resposta.IsSuccessStatusCode)
+            return null;
+
+        return await resposta.Content
+            .ReadFromJsonAsync<PerfilPublicoDto>();
+    }
 
     public async Task<ConfirmacaoTrocaDto?> ObterConfirmacaoAsync(int idMatch)
     {
         await AnexarTokenAsync();
-        var resposta = await _http.GetAsync($"api/match/{idMatch}/confirmacao");
+
+        using var resposta = await _http.GetAsync(
+            $"api/match/{idMatch}/confirmacao");
+
         return resposta.IsSuccessStatusCode
             ? await resposta.Content.ReadFromJsonAsync<ConfirmacaoTrocaDto>()
             : null;
     }
 
-    public async Task<(ConfirmacaoTrocaDto? dados, string? erro)> ConfirmarTrocaAsync(int idMatch)
+    public async Task<(ConfirmacaoTrocaDto? dados, string? erro)>
+        ConfirmarTrocaAsync(int idMatch)
     {
         await AnexarTokenAsync();
-        return await LerConfirmacaoAsync(await _http.PostAsync($"api/match/{idMatch}/confirmar-troca", null));
+
+        using var resposta = await _http.PostAsync(
+            $"api/match/{idMatch}/confirmar-troca", null);
+
+        return await LerConfirmacaoAsync(resposta);
     }
 
-    public async Task<(ConfirmacaoTrocaDto? dados, string? erro)> RetirarConfirmacaoAsync(int idMatch)
+    public async Task<(ConfirmacaoTrocaDto? dados, string? erro)>
+        RetirarConfirmacaoAsync(int idMatch)
     {
         await AnexarTokenAsync();
-        return await LerConfirmacaoAsync(await _http.DeleteAsync($"api/match/{idMatch}/confirmar-troca"));
+
+        using var resposta = await _http.DeleteAsync(
+            $"api/match/{idMatch}/confirmar-troca");
+
+        return await LerConfirmacaoAsync(resposta);
     }
 
-    private static async Task<(ConfirmacaoTrocaDto?, string?)> LerConfirmacaoAsync(HttpResponseMessage resposta)
+    private static async Task<(ConfirmacaoTrocaDto? dados, string? erro)>
+        LerConfirmacaoAsync(HttpResponseMessage resposta)
     {
         var corpo = await resposta.Content.ReadAsStringAsync();
 
         if (resposta.IsSuccessStatusCode)
-            return (System.Text.Json.JsonSerializer.Deserialize<ConfirmacaoTrocaDto>(corpo, OpcoesJson), null);
+        {
+            var dados = JsonSerializer.Deserialize<ConfirmacaoTrocaDto>(
+                corpo, OpcoesJson);
+
+            return (dados, null);
+        }
 
         try
         {
-            var erro = System.Text.Json.JsonSerializer.Deserialize<ErroResponse>(corpo, OpcoesJson);
-            if (!string.IsNullOrWhiteSpace(erro?.Erro)) return (null, erro.Erro);
-        }
-        catch (System.Text.Json.JsonException) { /* não era JSON */ }
+            var erro = JsonSerializer.Deserialize<ErroResponse>(
+                corpo, OpcoesJson);
 
-        return (null, $"Erro {(int)resposta.StatusCode} ao falar com o servidor.");
+            if (!string.IsNullOrWhiteSpace(erro?.Erro))
+                return (null, erro.Erro);
+        }
+        catch (JsonException)
+        {
+            // A resposta não estava em formato JSON.
+        }
+
+        return (
+            null,
+            $"Erro {(int)resposta.StatusCode} ao falar com o servidor.");
     }
 }
