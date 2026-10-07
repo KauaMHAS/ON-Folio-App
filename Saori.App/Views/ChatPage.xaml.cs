@@ -16,6 +16,7 @@ public partial class ChatPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+
         await _vm.CarregarCommand.ExecuteAsync(null);
         _vm.IniciarAtualizacaoAutomatica();
     }
@@ -23,9 +24,10 @@ public partial class ChatPage : ContentPage
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
+
         _vm.PararAtualizacaoAutomatica();
     }
 
     private async void OnVoltarTapped(object sender, EventArgs e)
-    => await Shell.Current.GoToAsync("..");
+        => await Shell.Current.GoToAsync("//app/trocas");
 }
