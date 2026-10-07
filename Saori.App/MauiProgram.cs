@@ -35,7 +35,10 @@ namespace Saori.App
 #else
                 var http = new HttpClient();
 #endif
-                http.BaseAddress = new Uri("https://localhost:7286/");
+                http.BaseAddress = new Uri(
+                    DeviceInfo.Platform == DevicePlatform.Android
+                        ? "https://10.0.2.2:7286/"
+                        : "https://localhost:7286/");
                 return http;
             });
 
