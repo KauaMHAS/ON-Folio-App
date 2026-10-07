@@ -170,4 +170,23 @@ public class MatchService
             null,
             $"Erro {(int)resposta.StatusCode} ao falar com o servidor.");
     }
+    public async Task<(bool sucesso, string? erro)> AvaliarAsync(int idMatch, int nota, string? comentario)
+    {
+        await AnexarTokenAsync();
+
+        using var resposta = await _http.PostAsJsonAsync(
+            $"api/match/{idMatch}/avaliacao", new { nota, comentario });
+
+        if (resposta.IsSuccessStatusCode) return (true, null);
+
+        var corpo = await resposta.Content.ReadAsStringAsync();
+        try
+        {
+            var erro = JsonSerializer.Deserialize<ErroResponse>(corpo, OpcoesJson);
+            if (!string.IsNullOrWhiteSpace(erro?.Erro)) return (false, erro.Erro);
+        }
+        catch (JsonException) { }
+
+        return (false, $"Erro {(int)resposta.StatusCode} ao enviar a avaliação.");
+    }
 }

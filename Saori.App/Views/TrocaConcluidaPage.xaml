@@ -112,6 +112,82 @@
                 </VerticalStackLayout>
             </Grid>
 
+            <!-- ===== AVALIAÇÃO ===== -->
+            <Border Margin="0,28,0,0" Padding="18" BackgroundColor="{StaticResource CinzaCampo}"
+        Stroke="#1A1A1A" StrokeThickness="1" StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Como foi essa troca?" FontSize="15" FontAttributes="Bold" TextColor="White"
+               HorizontalOptions="Center" IsVisible="{Binding PodeAvaliar}"/>
+
+                    <Label Text="✓ Avaliação enviada!" FontSize="15" FontAttributes="Bold" TextColor="#77C98A"
+               HorizontalOptions="Center" IsVisible="{Binding JaAvaliou}"/>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                        <Label Text="{Binding Estrela1}" FontSize="38" TextColor="{StaticResource AmareloAguardando}"
+                   WidthRequest="48" HeightRequest="48" HorizontalTextAlignment="Center"
+                   SemanticProperties.Description="1 estrela">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding DefinirNotaCommand}" CommandParameter="1"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label Text="{Binding Estrela2}" FontSize="38" TextColor="{StaticResource AmareloAguardando}"
+                   WidthRequest="48" HeightRequest="48" HorizontalTextAlignment="Center"
+                   SemanticProperties.Description="2 estrelas">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding DefinirNotaCommand}" CommandParameter="2"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label Text="{Binding Estrela3}" FontSize="38" TextColor="{StaticResource AmareloAguardando}"
+                   WidthRequest="48" HeightRequest="48" HorizontalTextAlignment="Center"
+                   SemanticProperties.Description="3 estrelas">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding DefinirNotaCommand}" CommandParameter="3"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label Text="{Binding Estrela4}" FontSize="38" TextColor="{StaticResource AmareloAguardando}"
+                   WidthRequest="48" HeightRequest="48" HorizontalTextAlignment="Center"
+                   SemanticProperties.Description="4 estrelas">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding DefinirNotaCommand}" CommandParameter="4"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label Text="{Binding Estrela5}" FontSize="38" TextColor="{StaticResource AmareloAguardando}"
+                   WidthRequest="48" HeightRequest="48" HorizontalTextAlignment="Center"
+                   SemanticProperties.Description="5 estrelas">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding DefinirNotaCommand}" CommandParameter="5"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                    <Label Text="{Binding TextoNota}" FontSize="12.5" HorizontalOptions="Center"
+               TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+
+                    <!-- Antes de enviar: comentário e botão -->
+                    <VerticalStackLayout Spacing="10" IsVisible="{Binding PodeAvaliar}">
+
+                        <Border Padding="12,4" BackgroundColor="#1E1B26" Stroke="#2A2733" StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12">
+                            <Editor Text="{Binding Comentario}" Placeholder="Conte como foi (opcional)"
+                        PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                        TextColor="White" FontSize="13" MaxLength="300" HeightRequest="80"
+                        BackgroundColor="Transparent"/>
+                        </Border>
+
+                        <Button Text="Enviar avaliação" Command="{Binding EnviarAvaliacaoCommand}"
+                    IsEnabled="{Binding PodeEnviar}" Style="{StaticResource BotaoPrimarioApp}"/>
+
+                    </VerticalStackLayout>
+
+                    <!-- Depois de enviar: comentário só para leitura -->
+                    <Label Text="{Binding Comentario, StringFormat='“{0}”'}" IsVisible="{Binding TemComentario}"
+               FontSize="13" FontAttributes="Italic" TextColor="#C7C2CA"
+               HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+            </Border>
+
             <Button Text="💬  Abrir conversa" Command="{Binding AbrirConversaCommand}"
                     Style="{StaticResource BotaoPrimarioApp}" Margin="0,32,0,0"/>
 

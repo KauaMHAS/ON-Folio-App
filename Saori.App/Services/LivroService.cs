@@ -138,4 +138,69 @@ public class LivroService
         var resposta = await _http.PutAsync($"api/livros/{idLivro}/ofertar", null);
         return resposta.IsSuccessStatusCode;
     }
+
+    private static async Task<string> LerErroAsync(HttpResponseMessage resposta)
+    {
+        var corpo = await resposta.Content.ReadAsStringAsync();
+        try
+        {
+            var erro = System.Text.Json.JsonSerializer.Deserialize<ErroResponse>(
+                corpo, new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            if (!string.IsNullOrWhiteSpace(erro?.Erro)) return erro.Erro;
+        }
+        catch (System.Text.Json.JsonException) { }
+
+        return $"Erro {(int)resposta.StatusCode} ao falar com o servidor.";
+    }
+
+    public async Task<(bool sucesso, string? erro)> EditarAsync(
+        int idLivro, string titulo, string autor, string genero, string estado)
+    {
+        await AnexarTokenAsync();
+        using var r = await _http.PutAsJsonAsync($"api/livros/{idLivro}", new { titulo, autor, genero, estado });
+        return r.IsSuccessStatusCode ? (true, null) : (false, await LerErroAsync(r));
+    }
+
+    public async Task<(bool sucesso, string? erro)> ExcluirAsync(int idLivro)
+    {
+        await AnexarTokenAsync();
+        using var r = await _http.DeleteAsync($"api/livros/{idLivro}");
+        return r.IsSuccessStatusCode ? (true, null) : (false, await LerErroAsync(r));
+    }
+
+    public async Task<(bool sucesso, string? erro)> RemoverFotoAsync(int idLivro, int idFoto)
+    {
+        await AnexarTokenAsync();
+        using var r = await _http.DeleteAsync($"api/livros/{idLivro}/fotos/{idFoto}");
+        return r.IsSuccessStatusCode ? (true, null) : (false, await LerErroAsync(r));
+    }
+
+    public async Task<(LivroDto? livro, string? erro)> AdicionarFotosAsync(int idLivro, List<FileResult> fotos)
+    {
+        await AnexarTokenAsync();
+
+        using var content = new MultipartFormDataContent();
+        var streams = new List<Stream>();
+        try
+        {
+            foreach (var foto in fotos)
+            {
+                var stream = await foto.OpenReadAsync();
+                streams.Add(stream);
+
+                var parte = new StreamContent(stream);
+                parte.Headers.ContentType = new MediaTypeHeaderValue(foto.ContentType ?? "image/jpeg");
+                content.Add(parte, "fotos", foto.FileName);
+            }
+
+            using var r = await _http.PostAsync($"api/livros/{idLivro}/fotos", content);
+            if (!r.IsSuccessStatusCode) return (null, await LerErroAsync(r));
+
+            return (await r.Content.ReadFromJsonAsync<LivroDto>(), null);
+        }
+        finally
+        {
+            foreach (var s in streams) s.Dispose();
+        }
+    }
 }

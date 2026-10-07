@@ -24,6 +24,8 @@ namespace Saori.App
             Routing.RegisterRoute("editar-perfil", typeof(EditarPerfilPage));
             Routing.RegisterRoute("alterar-senha", typeof(AlterarSenhaPage));
             Routing.RegisterRoute("preferencias-literarias", typeof(PreferenciasLiterariasPage));
+            Routing.RegisterRoute("editar-livro", typeof(EditarLivroPage));
+            Routing.RegisterRoute("notificacoes", typeof(NotificacoesPage));
         }
     }
 }

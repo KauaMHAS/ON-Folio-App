@@ -18,6 +18,8 @@ public class LivroDto
     public string Situacao { get; set; } = "Disponivel";
     public string? TrocandoCom { get; set; }
 
+    public List<int> FotosIds { get; set; } = new();
+
     public static List<string> GenerosDisponiveis { get; } = new()
     {
         "Romance",

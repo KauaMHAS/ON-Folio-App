@@ -17,5 +17,13 @@ public partial class HomePage : ContentPage
     {
         base.OnAppearing();
         await _vm.CarregarCommand.ExecuteAsync(null);
+        await _vm.AtualizarNotificacoesAsync();
+        _vm.IniciarAtualizacaoNotificacoes();
+    }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        _vm.PararAtualizacaoNotificacoes();
     }
 }

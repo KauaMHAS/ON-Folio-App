@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    x:Class="Saori.App.Views.EditarLivroPage"
+    x:DataType="vm:EditarLivroViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource CorDeFundo}">
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="20,48,20,32" Spacing="22">
+
+            <!-- Topo -->
+            <Grid ColumnDefinitions="44,*,44">
+                <Border Grid.Column="0" WidthRequest="44" HeightRequest="44"
+                        BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
+                        StrokeShape="RoundRectangle 22" SemanticProperties.Description="Voltar">
+                    <Label Text="‹" FontSize="26" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding VoltarCommand}"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Label Grid.Column="1" Text="Editar livro" FontSize="18" FontAttributes="Bold"
+                       TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Grid>
+
+            <!-- Fotos -->
+            <Border BackgroundColor="Transparent" Stroke="#2A2A2A" StrokeThickness="1" Padding="18">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="14">
+
+                    <VerticalStackLayout Spacing="3">
+                        <Label Text="Fotos do livro" FontSize="17" FontAttributes="Bold" TextColor="White"/>
+                        <Label Text="Até 5 fotos. Toque no × para remover."
+                               FontSize="12" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                    </VerticalStackLayout>
+
+                    <CollectionView ItemsSource="{Binding Fotos}" HeightRequest="110"
+                                    ItemsLayout="HorizontalList" HorizontalScrollBarVisibility="Never">
+
+                        <CollectionView.EmptyView>
+                            <Label Text="Este livro não tem fotos." FontSize="12.5"
+                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                   VerticalOptions="Center"/>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FotoEdicao">
+                                <Grid Padding="4" WidthRequest="100">
+
+                                    <Border WidthRequest="92" HeightRequest="92"
+                                            BackgroundColor="{StaticResource CinzaCampo}"
+                                            Stroke="#1A1A1A" StrokeThickness="1" Padding="0">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="12"/>
+                                        </Border.StrokeShape>
+                                        <Image Source="{Binding Imagem}" Aspect="AspectFill"/>
+                                    </Border>
+
+                                    <Border WidthRequest="28" HeightRequest="28"
+                                            HorizontalOptions="End" VerticalOptions="Start"
+                                            BackgroundColor="#B94A4A"
+                                            Stroke="{StaticResource CorDeFundo}" StrokeThickness="2" Padding="0">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="14"/>
+                                        </Border.StrokeShape>
+                                        <Label Text="×" FontSize="17" FontAttributes="Bold" TextColor="White"
+                                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:EditarLivroViewModel}}, Path=RemoverFotoCommand}"
+                                                CommandParameter="{Binding .}"/>
+                                        </Border.GestureRecognizers>
+                                    </Border>
+
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Border HeightRequest="46" BackgroundColor="Transparent"
+                            Stroke="{StaticResource RoxoVibrante}" StrokeThickness="1.2" Padding="12,0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14"/>
+                        </Border.StrokeShape>
+                        <Label Text="+  Adicionar fotos" FontSize="12.5" FontAttributes="Bold"
+                               TextColor="{StaticResource RoxoClaro}"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AdicionarFotosCommand}"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Informações -->
+            <Border BackgroundColor="Transparent" Stroke="#2A2A2A" StrokeThickness="1" Padding="18">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="16">
+
+                    <Label Text="Informações do livro" FontSize="17" FontAttributes="Bold" TextColor="White"/>
+
+                    <VerticalStackLayout Spacing="7">
+                        <Label Text="Título" FontSize="13" FontAttributes="Bold" TextColor="White"/>
+                        <Border HeightRequest="50" BackgroundColor="{StaticResource CinzaCampo}"
+                                Stroke="#1A1A1A" StrokeThickness="1" Padding="14,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14"/>
+                            </Border.StrokeShape>
+                            <Entry Text="{Binding Titulo}" Placeholder="Título do livro"
+                                   PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                   TextColor="White" FontSize="14" BackgroundColor="Transparent"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="7">
+                        <Label Text="Autor" FontSize="13" FontAttributes="Bold" TextColor="White"/>
+                        <Border HeightRequest="50" BackgroundColor="{StaticResource CinzaCampo}"
+                                Stroke="#1A1A1A" StrokeThickness="1" Padding="14,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14"/>
+                            </Border.StrokeShape>
+                            <Entry Text="{Binding Autor}" Placeholder="Nome do autor"
+                                   PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                   TextColor="White" FontSize="14" BackgroundColor="Transparent"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="7">
+                        <Label Text="Gênero" FontSize="13" FontAttributes="Bold" TextColor="White"/>
+                        <Border HeightRequest="50" BackgroundColor="{StaticResource CinzaCampo}"
+                                Stroke="#1A1A1A" StrokeThickness="1" Padding="14,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14"/>
+                            </Border.StrokeShape>
+                            <Picker ItemsSource="{Binding GenerosDisponiveis}" SelectedItem="{Binding Genero}"
+                                    Title="Selecione um gênero"
+                                    TitleColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                    TextColor="White" FontSize="14" BackgroundColor="Transparent"
+                                    HorizontalOptions="Fill" VerticalOptions="Center"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="7">
+                        <Label Text="Estado de conservação" FontSize="13" FontAttributes="Bold" TextColor="White"/>
+                        <Border HeightRequest="50" BackgroundColor="{StaticResource CinzaCampo}"
+                                Stroke="#1A1A1A" StrokeThickness="1" Padding="14,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14"/>
+                            </Border.StrokeShape>
+                            <Picker SelectedItem="{Binding Estado}" Title="Selecione o estado"
+                                    TitleColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                    TextColor="White" FontSize="14" BackgroundColor="Transparent"
+                                    HorizontalOptions="Fill" VerticalOptions="Center">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Novo</x:String>
+                                        <x:String>Seminovo</x:String>
+                                        <x:String>Usado</x:String>
+                                        <x:String>Danificado</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding MensagemErro}" TextColor="#E57373" FontSize="12"
+                   IsVisible="{Binding TemErro}"/>
+
+            <Button Text="✓   Salvar alterações" Command="{Binding SalvarCommand}"
+                    BackgroundColor="{StaticResource RoxoVibrante}" TextColor="White"
+                    FontAttributes="Bold" FontSize="15" CornerRadius="16" HeightRequest="52"/>
+
+            <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}"
+                               Color="{StaticResource RoxoVibrante}" HorizontalOptions="Center"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

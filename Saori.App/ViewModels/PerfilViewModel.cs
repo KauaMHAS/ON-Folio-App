@@ -62,6 +62,8 @@ public partial class PerfilViewModel : ObservableObject
 
     public bool TemBio => !string.IsNullOrWhiteSpace(Bio);
 
+    [ObservableProperty] private string textoAvaliacao = string.Empty;
+
 
     // =================================
     // FOTO
@@ -126,6 +128,8 @@ public partial class PerfilViewModel : ObservableObject
             // Foto de perfil
             FotoPerfil = await _authService.BaixarImagemAsync(
                 perfil.FotoUrl);
+
+            TextoAvaliacao = perfil.TextoAvaliacao;
 
 
             // Banner

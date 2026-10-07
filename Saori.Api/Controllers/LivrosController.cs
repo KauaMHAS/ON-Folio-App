@@ -7,6 +7,7 @@ using Saori.Api.LivroDtos;
 using Saori.Domain.Entities;
 using Saori.Infrastructure.Data;
 using System.Security.Claims;
+using static Saori.Api.LivroDtos.LivroDto;
 
 namespace Saori.Api.Controllers;
 
@@ -155,19 +156,21 @@ public class LivrosController : ControllerBase
         return NoContent();
     }
 
-    private LivroDto MapToDto(Livro l) => new()
+    private LivroDto MapToDto(Livro l)
     {
-        IdLivro = l.IdLivro,
-        Titulo = l.Titulo,
-        Autor = l.Autor,
-        Genero = l.Genero,
-        Estado = l.Estado,
-        StatusLivroId = l.StatusLivroId,
-        FotosUrls = l.Fotos
-            .OrderBy(f => f.Ordem)
-            .Select(f => Request.Absoluta(f.Url)!)
-            .ToList()
-    };
+        var fotos = l.Fotos.OrderBy(f => f.Ordem).ToList();
+        return new()
+        {
+            IdLivro = l.IdLivro,
+            Titulo = l.Titulo,
+            Autor = l.Autor,
+            Genero = l.Genero,
+            Estado = l.Estado,
+            StatusLivroId = l.StatusLivroId,
+            FotosUrls = fotos.Select(f => Request.Absoluta(f.Url)!).ToList(),
+            FotosIds = fotos.Select(f => f.IdFoto).ToList()
+        };
+    }
 
     [HttpPut("{id}/ofertar")]
     public async Task<IActionResult> Ofertar(int id)
@@ -182,5 +185,130 @@ public class LivrosController : ControllerBase
         livro.Ofertado = true;
         await _db.SaveChangesAsync();
         return NoContent();
+    }
+
+    private async Task<Livro?> ObterLivroDoUsuarioAsync(int id)
+    {
+        var livro = await _db.Livros
+            .Include(l => l.Fotos)
+            .Include(l => l.ListaDesejos)
+            .FirstOrDefaultAsync(l => l.IdLivro == id);
+
+        return livro is not null && livro.ListaDesejos.LeitorId == LeitorIdAtual ? livro : null;
+    }
+
+    // Em match ativo ou concluído (a troca concluída também fica com Status "Aceito")
+    private Task<bool> EmNegociacaoAsync(int idLivro) =>
+        _db.Matches.AnyAsync(m => m.Status == "Aceito" && (m.LivroAId == idLivro || m.LivroBId == idLivro));
+
+    private const string MsgEmNegociacao =
+        "Este livro está em uma troca ou já foi trocado e não pode ser alterado.";
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Editar(int id, AtualizarLivroRequestDto dto)
+    {
+        var livro = await ObterLivroDoUsuarioAsync(id);
+        if (livro is null) return NotFound();
+        if (await EmNegociacaoAsync(id)) return Conflict(new { erro = MsgEmNegociacao });
+
+        if (string.IsNullOrWhiteSpace(dto.Titulo) || string.IsNullOrWhiteSpace(dto.Autor))
+            return BadRequest(new { erro = "Título e autor são obrigatórios." });
+
+        livro.Titulo = dto.Titulo.Trim();
+        livro.Autor = dto.Autor.Trim();
+        livro.Genero = dto.Genero?.Trim() ?? string.Empty;
+        livro.Estado = dto.Estado?.Trim() ?? string.Empty;
+
+        await _db.SaveChangesAsync();
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Excluir(int id)
+    {
+        var livro = await ObterLivroDoUsuarioAsync(id);
+        if (livro is null) return NotFound();
+        if (livro.TrocaId != null || await EmNegociacaoAsync(id))
+            return Conflict(new { erro = MsgEmNegociacao });
+
+        var urls = livro.Fotos.Select(f => f.Url).ToList();
+
+        // Matches antigos (recusados/cancelados) que ainda apontam para o livro
+        var matches = await _db.Matches.Where(m => m.LivroAId == id || m.LivroBId == id).ToListAsync();
+        var idsMatches = matches.Select(m => m.IdMatch).ToList();
+
+        _db.MensagensChat.RemoveRange(await _db.MensagensChat
+            .Where(msg => idsMatches.Contains(msg.MatchId)).ToListAsync());
+        _db.Matches.RemoveRange(matches);
+
+        // Curtidas e recusas que as pessoas deram neste livro
+        _db.Curtidas.RemoveRange(await _db.Curtidas.Where(c => c.LivroId == id).ToListAsync());
+
+        _db.Livros.Remove(livro); // as fotos saem em cascata
+        await _db.SaveChangesAsync();
+
+        foreach (var url in urls) await _storage.ApagarAsync(url);
+
+        return NoContent();
+    }
+
+    [HttpDelete("{id}/fotos/{idFoto}")]
+    public async Task<IActionResult> RemoverFoto(int id, int idFoto)
+    {
+        var livro = await ObterLivroDoUsuarioAsync(id);
+        if (livro is null) return NotFound();
+        if (await EmNegociacaoAsync(id)) return Conflict(new { erro = MsgEmNegociacao });
+
+        var foto = livro.Fotos.FirstOrDefault(f => f.IdFoto == idFoto);
+        if (foto is null) return NotFound();
+
+        var url = foto.Url;
+        _db.FotosLivro.Remove(foto);
+        await _db.SaveChangesAsync();
+        await _storage.ApagarAsync(url);
+
+        return NoContent();
+    }
+
+    [HttpPost("{id}/fotos")]
+    [Consumes("multipart/form-data")]
+    public async Task<IActionResult> AdicionarFotos(int id, [FromForm] List<IFormFile> fotos)
+    {
+        var livro = await ObterLivroDoUsuarioAsync(id);
+        if (livro is null) return NotFound();
+        if (await EmNegociacaoAsync(id)) return Conflict(new { erro = MsgEmNegociacao });
+
+        if (fotos is null || fotos.Count == 0)
+            return BadRequest(new { erro = "Nenhuma imagem foi enviada." });
+
+        if (livro.Fotos.Count + fotos.Count > 5)
+            return BadRequest(new { erro = "Cada livro pode ter no máximo 5 fotos." });
+
+        var permitidas = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+        foreach (var f in fotos)
+        {
+            var ext = Path.GetExtension(f.FileName).ToLowerInvariant();
+            if (f.Length == 0 || f.Length > 10 * 1024 * 1024 ||
+                !permitidas.Contains(ext) || !f.ContentType.StartsWith("image/"))
+                return BadRequest(new { erro = "Use imagens JPG, PNG ou WEBP de até 10 MB." });
+        }
+
+        try
+        {
+            var proximaOrdem = livro.Fotos.Count == 0 ? 0 : livro.Fotos.Max(f => f.Ordem) + 1;
+            foreach (var arquivo in fotos)
+            {
+                var url = await _storage.UploadAsync(arquivo, "livros");
+                _db.FotosLivro.Add(new FotoLivro { Url = url, Ordem = proximaOrdem++, LivroId = livro.IdLivro });
+            }
+            await _db.SaveChangesAsync();
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(502, new { erro = $"Não foi possível enviar as fotos: {ex.Message}" });
+        }
+
+        var atualizado = await _db.Livros.Include(l => l.Fotos).FirstAsync(l => l.IdLivro == id);
+        return Ok(MapToDto(atualizado));
     }
 }

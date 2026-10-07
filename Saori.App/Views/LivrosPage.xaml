@@ -10,319 +10,165 @@
     Shell.NavBarIsVisible="False"
     BackgroundColor="{StaticResource CorDeFundo}">
 
-    <Grid
-        RowDefinitions="Auto,*,Auto"
-        Padding="20,18,20,16"
-        RowSpacing="14">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20,18,20,16" RowSpacing="14">
 
+        <!-- ===== CABEÇALHO ===== -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,4">
 
-        <!-- ================================= -->
-        <!-- CABEÇALHO                         -->
-        <!-- ================================= -->
+            <VerticalStackLayout Grid.Column="0" Spacing="2">
 
-        <Grid
-            Grid.Row="0"
-            ColumnDefinitions="*,Auto"
-            Margin="0,0,0,4">
+                <Label Text="Meus livros" FontSize="22" FontAttributes="Bold" TextColor="White"/>
 
-            <VerticalStackLayout
-                Grid.Column="0"
-                Spacing="2">
-
-                <Label
-                    Text="Meus livros"
-                    FontSize="22"
-                    FontAttributes="Bold"
-                    TextColor="White"/>
-
-                <Label
-                    Text="Livros cadastrados para troca"
-                    FontSize="12"
-                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                <Label Text="Toque em um livro para editar ou excluir" FontSize="12"
+                       TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
 
             </VerticalStackLayout>
 
         </Grid>
 
 
-        <!-- ================================= -->
-        <!-- LISTA DE LIVROS                   -->
-        <!-- ================================= -->
-
-        <CollectionView
-            Grid.Row="1"
-            ItemsSource="{Binding Livros}"
-            VerticalScrollBarVisibility="Never">
+        <!-- ===== LISTA DE LIVROS ===== -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Livros}"
+                        VerticalScrollBarVisibility="Never">
 
             <CollectionView.ItemsLayout>
-
-                <GridItemsLayout
-                    Orientation="Vertical"
-                    Span="3"
-                    HorizontalItemSpacing="12"
-                    VerticalItemSpacing="20"/>
-
+                <GridItemsLayout Orientation="Vertical" Span="3"
+                                 HorizontalItemSpacing="12" VerticalItemSpacing="20"/>
             </CollectionView.ItemsLayout>
 
-
-            <!-- ================================= -->
-            <!-- LISTA VAZIA                      -->
-            <!-- ================================= -->
-
+            <!-- Lista vazia -->
             <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center"
+                                     Padding="30" Spacing="8">
 
-                <VerticalStackLayout
-                    VerticalOptions="Center"
-                    HorizontalOptions="Center"
-                    Padding="30"
-                    Spacing="8">
+                    <Label Text="📚" FontSize="42" HorizontalOptions="Center"/>
 
-                    <Label
-                        Text="📚"
-                        FontSize="42"
-                        HorizontalOptions="Center"/>
+                    <Label Text="Você ainda não cadastrou nenhum livro" FontSize="14"
+                           FontAttributes="Bold" TextColor="White"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
 
-                    <Label
-                        Text="Você ainda não cadastrou nenhum livro"
-                        FontSize="14"
-                        FontAttributes="Bold"
-                        TextColor="White"
-                        HorizontalOptions="Center"
-                        HorizontalTextAlignment="Center"/>
-
-                    <Label
-                        Text="Adicione um livro para começar a trocar."
-                        FontSize="11.5"
-                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                        HorizontalOptions="Center"
-                        HorizontalTextAlignment="Center"/>
+                    <Label Text="Adicione um livro para começar a trocar." FontSize="11.5"
+                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
 
                 </VerticalStackLayout>
-
             </CollectionView.EmptyView>
 
-
-            <!-- ================================= -->
-            <!-- LIVRO                             -->
-            <!-- ================================= -->
-
+            <!-- Livro -->
             <CollectionView.ItemTemplate>
-
                 <DataTemplate x:DataType="models:LivroDto">
 
-                    <VerticalStackLayout
-                        WidthRequest="108"
-                        Spacing="6">
+                    <VerticalStackLayout WidthRequest="108" Spacing="6">
 
-
-                        <!-- ================================= -->
-                        <!-- CAPA                              -->
-                        <!-- ================================= -->
-
-                        <Border
-                            WidthRequest="108"
-                            HeightRequest="148"
-                            BackgroundColor="{StaticResource CinzaCampo}"
-                            Stroke="#1A1A1A"
-                            StrokeThickness="1"
-                            Padding="0">
+                        <!-- Capa -->
+                        <Border WidthRequest="108" HeightRequest="148"
+                                BackgroundColor="{StaticResource CinzaCampo}"
+                                Stroke="#1A1A1A" StrokeThickness="1" Padding="0">
 
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="11"/>
                             </Border.StrokeShape>
 
-
-                            <Grid
-                                IsClippedToBounds="True">
-
+                            <Grid IsClippedToBounds="True">
 
                                 <!-- Caso não tenha capa -->
-                                <VerticalStackLayout
-                                    HorizontalOptions="Center"
-                                    VerticalOptions="Center"
-                                    Spacing="3">
-
-                                    <Label
-                                        Text="📖"
-                                        FontSize="24"
-                                        Opacity="0.45"
-                                        HorizontalOptions="Center"/>
-
-                                    <Label
-                                        Text="Sem capa"
-                                        FontSize="10"
-                                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                                        HorizontalOptions="Center"/>
-
+                                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                                     Spacing="3">
+                                    <Label Text="📖" FontSize="24" Opacity="0.45"
+                                           HorizontalOptions="Center"/>
+                                    <Label Text="Sem capa" FontSize="10"
+                                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                           HorizontalOptions="Center"/>
                                 </VerticalStackLayout>
 
-
                                 <!-- Capa -->
-                                <Image
-                                    Source="{Binding FotoCapa}"
-                                    WidthRequest="108"
-                                    HeightRequest="148"
-                                    Aspect="AspectFill">
-
+                                <Image Source="{Binding FotoCapa}" WidthRequest="108" HeightRequest="148"
+                                       Aspect="AspectFill">
                                     <Image.Clip>
-                                        <RoundRectangleGeometry
-                                            Rect="0,0,108,148"
-                                            CornerRadius="11"/>
+                                        <RoundRectangleGeometry Rect="0,0,108,148" CornerRadius="11"/>
                                     </Image.Clip>
-
                                 </Image>
 
-
                                 <!-- Escurece livro trocado -->
-                                <BoxView
-                                    Color="#A6000000"
-                                    IsVisible="{Binding Trocado}"/>
+                                <BoxView Color="#A6000000" IsVisible="{Binding Trocado}"/>
 
-
-                                <!-- ================================= -->
-                                <!-- EM TROCA                          -->
-                                <!-- ================================= -->
-
-                                <Border
-                                    IsVisible="{Binding EmTroca}"
-                                    Padding="7,3"
-                                    Margin="6"
-                                    BackgroundColor="#E6B8860B"
-                                    Stroke="Transparent"
-                                    HorizontalOptions="Start"
-                                    VerticalOptions="Start">
-
+                                <!-- Em troca -->
+                                <Border IsVisible="{Binding EmTroca}" Padding="7,3" Margin="6"
+                                        BackgroundColor="#E6B8860B" Stroke="Transparent"
+                                        HorizontalOptions="Start" VerticalOptions="Start">
                                     <Border.StrokeShape>
                                         <RoundRectangle CornerRadius="9"/>
                                     </Border.StrokeShape>
-
-                                    <Label
-                                        Text="🔄 Em troca"
-                                        FontSize="9"
-                                        FontAttributes="Bold"
-                                        TextColor="White"/>
-
+                                    <Label Text="🔄 Em troca" FontSize="9" FontAttributes="Bold"
+                                           TextColor="White"/>
                                 </Border>
 
-
-                                <!-- ================================= -->
-                                <!-- TROCADO                           -->
-                                <!-- ================================= -->
-
-                                <Border
-                                    IsVisible="{Binding Trocado}"
-                                    Padding="7,3"
-                                    Margin="6"
-                                    BackgroundColor="#E61F7A4D"
-                                    Stroke="Transparent"
-                                    HorizontalOptions="Start"
-                                    VerticalOptions="Start">
-
+                                <!-- Trocado -->
+                                <Border IsVisible="{Binding Trocado}" Padding="7,3" Margin="6"
+                                        BackgroundColor="#E61F7A4D" Stroke="Transparent"
+                                        HorizontalOptions="Start" VerticalOptions="Start">
                                     <Border.StrokeShape>
                                         <RoundRectangle CornerRadius="9"/>
                                     </Border.StrokeShape>
-
-                                    <Label
-                                        Text="✓ Trocado"
-                                        FontSize="9"
-                                        FontAttributes="Bold"
-                                        TextColor="White"/>
-
+                                    <Label Text="✓ Trocado" FontSize="9" FontAttributes="Bold"
+                                           TextColor="White"/>
                                 </Border>
 
                             </Grid>
 
                         </Border>
 
+                        <!-- Título -->
+                        <Label Text="{Binding Titulo}" FontSize="12" FontAttributes="Bold"
+                               TextColor="White" MaxLines="1" LineBreakMode="TailTruncation"/>
 
-                        <!-- ================================= -->
-                        <!-- TÍTULO                            -->
-                        <!-- ================================= -->
+                        <!-- Autor -->
+                        <Label Text="{Binding Autor}" FontSize="10.5"
+                               TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                               MaxLines="1" LineBreakMode="TailTruncation"/>
 
-                        <Label
-                            Text="{Binding Titulo}"
-                            FontSize="12"
-                            FontAttributes="Bold"
-                            TextColor="White"
-                            MaxLines="1"
-                            LineBreakMode="TailTruncation"/>
+                        <!-- Situação -->
+                        <Label Text="{Binding DetalheSituacao}" FontSize="9.5"
+                               TextColor="{StaticResource AppTextoSecundario}"
+                               MaxLines="1" LineBreakMode="TailTruncation"
+                               IsVisible="{Binding TemSituacao}"/>
 
-
-                        <!-- ================================= -->
-                        <!-- AUTOR                             -->
-                        <!-- ================================= -->
-
-                        <Label
-                            Text="{Binding Autor}"
-                            FontSize="10.5"
-                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                            MaxLines="1"
-                            LineBreakMode="TailTruncation"/>
-
-
-                        <!-- ================================= -->
-                        <!-- SITUAÇÃO                          -->
-                        <!-- ================================= -->
-
-                        <Label
-                            Text="{Binding DetalheSituacao}"
-                            FontSize="9.5"
-                            TextColor="{StaticResource AppTextoSecundario}"
-                            MaxLines="1"
-                            LineBreakMode="TailTruncation"
-                            IsVisible="{Binding TemSituacao}"/>
+                        <!-- Toque: abre o menu Editar / Excluir -->
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LivrosViewModel}}, Path=AbrirOpcoesCommand}"
+                                CommandParameter="{Binding .}"/>
+                        </VerticalStackLayout.GestureRecognizers>
 
                     </VerticalStackLayout>
 
                 </DataTemplate>
-
             </CollectionView.ItemTemplate>
 
         </CollectionView>
 
 
-        <!-- ================================= -->
-        <!-- CADASTRAR NOVO LIVRO              -->
-        <!-- ================================= -->
-
-        <Border
-            Grid.Row="2"
-            HeightRequest="50"
-            BackgroundColor="{StaticResource RoxoVibrante}"
-            Stroke="Transparent"
-            StrokeThickness="0">
+        <!-- ===== CADASTRAR NOVO LIVRO ===== -->
+        <Border Grid.Row="2" HeightRequest="50" BackgroundColor="{StaticResource RoxoVibrante}"
+                Stroke="Transparent" StrokeThickness="0">
 
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="18"/>
             </Border.StrokeShape>
 
-            <Grid
-                ColumnDefinitions="Auto,Auto"
-                ColumnSpacing="7"
-                HorizontalOptions="Center"
-                VerticalOptions="Center">
+            <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="7"
+                  HorizontalOptions="Center" VerticalOptions="Center">
 
-                <Label
-                    Grid.Column="0"
-                    Text="+"
-                    FontSize="22"
-                    FontAttributes="Bold"
-                    TextColor="White"
-                    VerticalOptions="Center"/>
+                <Label Grid.Column="0" Text="+" FontSize="22" FontAttributes="Bold"
+                       TextColor="White" VerticalOptions="Center"/>
 
-                <Label
-                    Grid.Column="1"
-                    Text="Cadastrar novo livro"
-                    FontSize="13.5"
-                    FontAttributes="Bold"
-                    TextColor="White"
-                    VerticalOptions="Center"/>
+                <Label Grid.Column="1" Text="Cadastrar novo livro" FontSize="13.5"
+                       FontAttributes="Bold" TextColor="White" VerticalOptions="Center"/>
 
             </Grid>
 
             <Border.GestureRecognizers>
-                <TapGestureRecognizer
-                    Command="{Binding AdicionarCommand}"/>
+                <TapGestureRecognizer Command="{Binding AdicionarCommand}"/>
             </Border.GestureRecognizers>
 
         </Border>

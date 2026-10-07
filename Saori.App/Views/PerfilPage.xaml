@@ -272,6 +272,13 @@
                         Margin="8,8,8,0"
                         IsVisible="{Binding TemBio}"/>
 
+                    <Label 
+                        Text="{Binding TextoAvaliacao}" 
+                        FontSize="12.5" 
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource AmareloAguardando}"
+                        HorizontalOptions="Center" Margin="0,4,0,0"/>
+
 
                     <!-- ================================= -->
                     <!-- EDITAR PERFIL                     -->

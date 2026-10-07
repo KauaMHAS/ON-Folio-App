@@ -48,6 +48,14 @@ public class ChatController : ControllerBase
 
         var meuId = LeitorIdAtual;
 
+        // Quem abriu o chat já está vendo as mensagens: a notificação dessa conversa vira lida
+        await _db.Notificacoes
+            .Where(n => n.LeitorId == meuId
+                        && n.Tipo == "mensagem"
+                        && n.ReferenciaId == idMatch
+                        && !n.Lida)
+            .ExecuteUpdateAsync(s => s.SetProperty(n => n.Lida, true));
+
         var mensagens = await _db.MensagensChat
             .Where(m => m.MatchId == idMatch)
             .OrderBy(m => m.DataEnvio)
@@ -68,21 +76,31 @@ public class ChatController : ControllerBase
         int idMatch,
         EnviarMensagemRequestDto dto)
     {
-        if (await ObterMatchDoUsuarioAsync(idMatch) is null)
+        var match = await ObterMatchDoUsuarioAsync(idMatch);
+
+        if (match is null)
             return NotFound();
 
         if (string.IsNullOrWhiteSpace(dto.Texto))
             return BadRequest(new { erro = "Mensagem vazia." });
 
+        var meuId = LeitorIdAtual;
+
         var mensagem = new MensagemChat
         {
             Texto = dto.Texto.Trim(),
             MatchId = idMatch,
-            LeitorRemetenteId = LeitorIdAtual,
+            LeitorRemetenteId = meuId,
             DataEnvio = DateTime.UtcNow
         };
 
         _db.MensagensChat.Add(mensagem);
+
+        // Notifica a outra pessoa (mensagens da mesma conversa viram uma notificação só)
+        var outroId = match.LeitorAId == meuId ? match.LeitorBId : match.LeitorAId;
+        var remetente = await _db.Leitores.FindAsync(meuId);
+        await _db.NotificarMensagemAsync(outroId, remetente?.Nome ?? "Alguém", idMatch);
+
         await _db.SaveChangesAsync();
 
         return StatusCode(201, new MensagemChatDto

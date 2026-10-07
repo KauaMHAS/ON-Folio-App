@@ -36,6 +36,8 @@ namespace Saori.Infrastructure.Data
         public DbSet<PreferenciaIdioma> PreferenciaIdiomas => Set<PreferenciaIdioma>();
         public DbSet<Bloqueio> Bloqueios => Set<Bloqueio>();
 
+        public DbSet<Avaliacao> Avaliacoes => Set<Avaliacao>();
+
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -92,6 +94,9 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Notificacao>().Property(n => n.IdNotificacao).HasColumnName("id_notificacao");
             modelBuilder.Entity<Notificacao>().Property(n => n.LeitorId).HasColumnName("id_leitor");
             modelBuilder.Entity<Notificacao>().Property(n => n.DataEnvio).HasColumnName("data_envio");
+            modelBuilder.Entity<Notificacao>().Property(n => n.Tipo).HasColumnName("tipo");
+            modelBuilder.Entity<Notificacao>().Property(n => n.ReferenciaId).HasColumnName("id_referencia");
+            modelBuilder.Entity<Notificacao>().Property(n => n.Quantidade).HasColumnName("quantidade");
 
             modelBuilder.Entity<Instituicao>().HasKey(i => i.IdInstituicao);
             modelBuilder.Entity<Instituicao>().Property(i => i.IdInstituicao).HasColumnName("id_instituicao");
@@ -173,6 +178,23 @@ namespace Saori.Infrastructure.Data
                 .HasForeignKey(c => c.LivroId).OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Curtida>().HasIndex(c => new { c.LeitorId, c.LivroId }).IsUnique();
+
+            //avaliação
+
+            modelBuilder.Entity<Avaliacao>().ToTable("avaliacao");
+            modelBuilder.Entity<Avaliacao>().HasKey(a => a.IdAvaliacao);
+            modelBuilder.Entity<Avaliacao>().Property(a => a.IdAvaliacao).HasColumnName("id_avaliacao");
+            modelBuilder.Entity<Avaliacao>().Property(a => a.MatchId).HasColumnName("id_match");
+            modelBuilder.Entity<Avaliacao>().Property(a => a.AvaliadorId).HasColumnName("id_avaliador");
+            modelBuilder.Entity<Avaliacao>().Property(a => a.AvaliadoId).HasColumnName("id_avaliado");
+            modelBuilder.Entity<Avaliacao>().Property(a => a.DataCriacao).HasColumnName("data_criacao");
+            modelBuilder.Entity<Avaliacao>().HasOne<Match>().WithMany()
+    .HasForeignKey(a => a.MatchId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<Avaliacao>().HasOne<Leitor>().WithMany()
+                .HasForeignKey(a => a.AvaliadorId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<Avaliacao>().HasOne<Leitor>().WithMany()
+                .HasForeignKey(a => a.AvaliadoId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<Avaliacao>().HasIndex(a => new { a.MatchId, a.AvaliadorId }).IsUnique();
 
 
             //configurações 

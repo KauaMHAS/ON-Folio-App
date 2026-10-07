@@ -563,6 +563,11 @@
                                         FontSize="11"
                                         TextColor="#77C98A"/>
 
+                                    <Label 
+                                        Text="{Binding TextoAvaliacao}" 
+                                        FontSize="12" 
+                                        TextColor="{StaticResource AmareloAguardando}"/>
+
                                 </VerticalStackLayout>
 
 

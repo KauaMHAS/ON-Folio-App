@@ -18,9 +18,20 @@ namespace Saori.Api.LivroDtos
         public string Situacao { get; set; } = "Disponivel"; // Disponivel | EmTroca | Trocado
         public string? TrocandoCom { get; set; }
 
-      
-       
+        // dentro de LivroDto:
+        public List<int> FotosIds { get; set; } = new();
 
-       
+        public class AtualizarLivroRequestDto
+        {
+            public string Titulo { get; set; } = string.Empty;
+            public string Autor { get; set; } = string.Empty;
+            public string? Genero { get; set; }
+            public string? Estado { get; set; }
+        }
+
+
+
+
+
     }
 }

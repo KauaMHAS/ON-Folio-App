@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace Saori.App.Models
 {
@@ -15,6 +17,14 @@ namespace Saori.App.Models
         public string? FotoUrl { get; set; }    // ← adicione
 
         public string? BannerUrl { get; set; }
+
+        public double? MediaAvaliacao { get; set; }
+        public int TotalAvaliacoes { get; set; }
+
+        [JsonIgnore]
+        public string TextoAvaliacao => MediaAvaliacao is double m
+            ? $"★ {m.ToString("0.0", CultureInfo.GetCultureInfo("pt-BR"))} · {TotalAvaliacoes} {(TotalAvaliacoes == 1 ? "avaliação" : "avaliações")}"
+            : "Sem avaliações ainda";
     }
 
 }

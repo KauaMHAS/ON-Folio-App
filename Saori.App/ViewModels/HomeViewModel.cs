@@ -11,11 +11,25 @@ public partial class HomeViewModel : ObservableObject
     private readonly AuthService _authService;
     private readonly LivroService _livroService;
 
-    
-    public HomeViewModel(AuthService authService, LivroService livroService)
+    private readonly NotificacaoService _notificacaoService;
+    // no construtor, acrescente o parâmetro NotificacaoService notificacaoService
+    // e a linha: _notificacaoService = notificacaoService;
+
+    private IDispatcherTimer? _timerNotificacoes;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TemNaoLidas), nameof(TextoBadge))]
+    private int naoLidas;
+
+    public bool TemNaoLidas => NaoLidas > 0;
+    public string TextoBadge => NaoLidas > 9 ? "9+" : NaoLidas.ToString();
+
+
+    public HomeViewModel(AuthService authService, LivroService livroService, NotificacaoService notificacaoService)
     {
         _authService = authService;
         _livroService = livroService;
+        _notificacaoService = notificacaoService;
     }
 
     [ObservableProperty]
@@ -77,6 +91,26 @@ public partial class HomeViewModel : ObservableObject
 
         foreach (var l in livros)
             MeusLivros.Add(l);
+    }
+    [RelayCommand]
+    private async Task IrParaNotificacoesAsync() => await Shell.Current.GoToAsync("notificacoes");
+
+    public async Task AtualizarNotificacoesAsync() =>
+        NaoLidas = await _notificacaoService.ContarNaoLidasAsync();
+
+    public void IniciarAtualizacaoNotificacoes()
+    {
+        PararAtualizacaoNotificacoes();
+        _timerNotificacoes = Application.Current!.Dispatcher.CreateTimer();
+        _timerNotificacoes.Interval = TimeSpan.FromSeconds(30);
+        _timerNotificacoes.Tick += async (s, e) => await AtualizarNotificacoesAsync();
+        _timerNotificacoes.Start();
+    }
+
+    public void PararAtualizacaoNotificacoes()
+    {
+        _timerNotificacoes?.Stop();
+        _timerNotificacoes = null;
     }
 
 

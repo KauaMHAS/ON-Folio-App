@@ -23,6 +23,9 @@
         public bool ConfirmouEu { get; set; }
         public bool ConfirmouOutro { get; set; }
 
+        public int? MinhaNota { get; set; }
+        public string? MeuComentario { get; set; }
+
         public class ConfirmacaoTrocaDto
         {
             public int IdMatch { get; set; }

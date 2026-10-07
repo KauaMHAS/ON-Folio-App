@@ -14,6 +14,9 @@ namespace Saori.Api.DTOs
         public string? BannerUrl { get; set; }
         public bool Online { get; set; }
         public string StatusPresenca { get; set; } = "Offline";
+
+        public double? MediaAvaliacao { get; set; }
+        public int TotalAvaliacoes { get; set; }
         public List<LivroResumoDto> LivrosQuePossui { get; set; } = new();
         public List<InteresseResumoDto> LivrosQueProcura { get; set; } = new();
     }

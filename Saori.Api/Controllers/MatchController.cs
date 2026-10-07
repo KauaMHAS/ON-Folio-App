@@ -29,6 +29,19 @@ public class MatchController : ControllerBase
         return status.IdStatusTroca;
     }
 
+    private string UrlCompleta(string caminho) => Request.Absoluta(caminho)!;
+
+    private static string FormatarTempo(TimeSpan diff) => diff.TotalMinutes switch
+    {
+        < 1 => "agora",
+        < 60 => $"{(int)diff.TotalMinutes} min",
+        < 1440 => $"{(int)diff.TotalHours} h",
+        < 10080 => $"{(int)diff.TotalDays} d",
+        _ => $"{(int)(diff.TotalDays / 7)} sem"
+    };
+
+    // ===== Busca automática (fluxo antigo) =====
+
     [HttpPost("buscar")]
     public async Task<IActionResult> Buscar()
     {
@@ -89,6 +102,7 @@ public class MatchController : ControllerBase
                 Lida = false,
                 LeitorId = meuId
             });
+
             _db.Notificacoes.Add(new Notificacao
             {
                 Mensagem = $"Encontramos um match! Alguém quer seu livro \"{livroAlvo.Titulo}\" e tem \"{meuLivroQueEleQuer.Titulo}\", que você procura.",
@@ -103,6 +117,8 @@ public class MatchController : ControllerBase
         await _db.SaveChangesAsync();
         return Ok(new { novosMatches = novos });
     }
+
+    // ===== Lista de matches (Conversas e Finalizadas) =====
 
     [HttpGet("meus")]
     public async Task<IActionResult> MeusMatches()
@@ -119,12 +135,18 @@ public class MatchController : ControllerBase
 
         var idsComMensagem = await _db.MensagensChat.Select(msg => msg.MatchId).Distinct().ToListAsync();
 
+        var idsDosMatches = matches.Select(m => m.IdMatch).ToList();
+        var minhasAvaliacoes = await _db.Avaliacoes
+            .Where(a => a.AvaliadorId == meuId && idsDosMatches.Contains(a.MatchId))
+            .ToDictionaryAsync(a => a.MatchId);
+
         var dtos = matches.Select(m =>
         {
             bool souA = m.LeitorAId == meuId;
             var outro = souA ? m.LeitorB : m.LeitorA;
             var livroDele = souA ? m.LivroB : m.LivroA;
             var meuLivro = souA ? m.LivroA : m.LivroB;
+            minhasAvaliacoes.TryGetValue(m.IdMatch, out var avaliacao);
 
             return new MatchDto
             {
@@ -145,24 +167,16 @@ public class MatchController : ControllerBase
                 Concluida = m.DataConclusao != null,
                 DataConclusao = m.DataConclusao,
                 ConfirmouEu = souA ? m.ConfirmouA : m.ConfirmouB,
-                ConfirmouOutro = souA ? m.ConfirmouB : m.ConfirmouA
+                ConfirmouOutro = souA ? m.ConfirmouB : m.ConfirmouA,
+                MinhaNota = avaliacao?.Nota,
+                MeuComentario = avaliacao?.Comentario
             };
         });
 
         return Ok(dtos);
     }
 
-
-    private string UrlCompleta(string caminho) => Request.Absoluta(caminho)!;
-
-    private static string FormatarTempo(TimeSpan diff) => diff.TotalMinutes switch
-    {
-        < 1 => "agora",
-        < 60 => $"{(int)diff.TotalMinutes} min",
-        < 1440 => $"{(int)diff.TotalHours} h",
-        < 10080 => $"{(int)diff.TotalDays} d",
-        _ => $"{(int)(diff.TotalDays / 7)} sem"
-    };
+    // ===== Responder (aceitar / recusar / cancelar) =====
 
     [HttpPut("{id}/responder")]
     public async Task<IActionResult> Responder(int id, ResponderMatchRequestDto dto)
@@ -208,19 +222,19 @@ public class MatchController : ControllerBase
                 }
             }
 
+            // Avisos de confirmação deste match perdem o sentido
+            _db.Notificacoes.RemoveRange(await _db.Notificacoes
+                .Where(n => n.Tipo == "confirmacao" && n.ReferenciaId == id)
+                .ToListAsync());
+
             var outroLeitorId = match.LeitorAId == meuId ? match.LeitorBId : match.LeitorAId;
-            _db.Notificacoes.Add(new Notificacao
-            {
-                Mensagem = "Um match que você tinha foi cancelado.",
-                DataEnvio = DateTime.UtcNow,
-                Lida = false,
-                LeitorId = outroLeitorId
-            });
+            _db.Notificar(outroLeitorId, "geral", null, "Um match que você tinha foi cancelado.");
         }
 
         await _db.SaveChangesAsync();
         return NoContent();
     }
+
     // ===== Confirmação da troca (os dois precisam confirmar) =====
 
     private async Task<Match?> CarregarMatchDoUsuarioAsync(int id)
@@ -270,8 +284,13 @@ public class MatchController : ControllerBase
         if (match.LivroA.StatusLivroId != "Disponivel" || match.LivroB.StatusLivroId != "Disponivel")
             return Conflict(new { erro = "Um dos livros não está mais disponível para troca." });
 
-        if (match.LeitorAId == LeitorIdAtual) match.ConfirmouA = true;
-        else match.ConfirmouB = true;
+        var souA = match.LeitorAId == LeitorIdAtual;
+        if (souA) match.ConfirmouA = true; else match.ConfirmouB = true;
+
+        var outroId = souA ? match.LeitorBId : match.LeitorAId;
+        var meuNome = (souA ? match.LeitorA : match.LeitorB).Nome;
+        var meuLivro = (souA ? match.LivroA : match.LivroB).Titulo;
+        var livroDele = (souA ? match.LivroB : match.LivroA).Titulo;
 
         if (match.ConfirmouA && match.ConfirmouB)
         {
@@ -286,6 +305,21 @@ public class MatchController : ControllerBase
                              x.LivroAId == match.LivroBId || x.LivroBId == match.LivroBId))
                 .ToListAsync();
             foreach (var o in outros) o.Status = "Cancelado";
+
+            // O aviso de "falta você" perde o sentido
+            _db.Notificacoes.RemoveRange(await _db.Notificacoes
+                .Where(n => n.Tipo == "confirmacao" && n.ReferenciaId == match.IdMatch)
+                .ToListAsync());
+
+            _db.Notificar(match.LeitorAId, "concluida", match.IdMatch,
+                $"Troca concluída! \"{match.LivroA.Titulo}\" por \"{match.LivroB.Titulo}\".");
+            _db.Notificar(match.LeitorBId, "concluida", match.IdMatch,
+                $"Troca concluída! \"{match.LivroB.Titulo}\" por \"{match.LivroA.Titulo}\".");
+        }
+        else
+        {
+            _db.Notificar(outroId, "confirmacao", match.IdMatch,
+                $"{meuNome} confirmou a troca de \"{livroDele}\" por \"{meuLivro}\". Falta você!");
         }
 
         await _db.SaveChangesAsync();
@@ -301,10 +335,64 @@ public class MatchController : ControllerBase
         if (match.DataConclusao != null)
             return Conflict(new { erro = "Essa troca já foi concluída." });
 
-        if (match.LeitorAId == LeitorIdAtual) match.ConfirmouA = false;
+        var souA = match.LeitorAId == LeitorIdAtual;
+        if (souA) match.ConfirmouA = false;
         else match.ConfirmouB = false;
+
+        // O aviso "falta você" que a outra pessoa recebeu deixa de valer
+        var outroId = souA ? match.LeitorBId : match.LeitorAId;
+        _db.Notificacoes.RemoveRange(await _db.Notificacoes
+            .Where(n => n.Tipo == "confirmacao" && n.ReferenciaId == id && n.LeitorId == outroId && !n.Lida)
+            .ToListAsync());
 
         await _db.SaveChangesAsync();
         return Ok(MapConfirmacao(match));
+    }
+
+    // ===== Avaliação =====
+
+    [HttpPost("{id}/avaliacao")]
+    public async Task<IActionResult> Avaliar(int id, AvaliarRequestDto dto)
+    {
+        var meuId = LeitorIdAtual;
+
+        var match = await _db.Matches.FirstOrDefaultAsync(m => m.IdMatch == id);
+        if (match is null || (match.LeitorAId != meuId && match.LeitorBId != meuId))
+            return NotFound();
+
+        if (match.DataConclusao is null)
+            return BadRequest(new { erro = "Só é possível avaliar uma troca concluída." });
+
+        if (dto.Nota < 1 || dto.Nota > 5)
+            return BadRequest(new { erro = "A nota deve ser de 1 a 5 estrelas." });
+
+        var comentario = string.IsNullOrWhiteSpace(dto.Comentario) ? null : dto.Comentario.Trim();
+        if (comentario is { Length: > 300 })
+            return BadRequest(new { erro = "O comentário deve ter no máximo 300 caracteres." });
+
+        var avaliadoId = match.LeitorAId == meuId ? match.LeitorBId : match.LeitorAId;
+
+        var jaAvaliou = await _db.Avaliacoes
+            .AnyAsync(a => a.MatchId == id && a.AvaliadorId == meuId);
+
+        if (jaAvaliou)
+            return Conflict(new { erro = "Você já avaliou esta troca." });
+
+        _db.Avaliacoes.Add(new Avaliacao
+        {
+            MatchId = id,
+            AvaliadorId = meuId,
+            AvaliadoId = avaliadoId,
+            Nota = dto.Nota,
+            Comentario = comentario,
+            DataCriacao = DateTime.UtcNow
+        });
+
+        var avaliador = await _db.Leitores.FindAsync(meuId);
+        _db.Notificar(avaliadoId, "avaliacao", id,
+            $"{avaliador?.Nome} avaliou a sua troca com {new string('★', dto.Nota)}.");
+
+        await _db.SaveChangesAsync();
+        return NoContent();
     }
 }

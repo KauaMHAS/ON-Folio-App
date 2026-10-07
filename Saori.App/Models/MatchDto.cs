@@ -31,6 +31,14 @@ namespace Saori.App.Models
         [JsonIgnore] public ImageSource? CapaLivro { get; set; }
         [JsonIgnore] public ImageSource? CapaMeuLivro { get; set; }
 
+        public int? MinhaNota { get; set; }
+        public string? MeuComentario { get; set; }
+
+        [JsonIgnore]
+        public string TextoAvaliacao => MinhaNota is int n
+            ? new string('★', n) + new string('☆', 5 - n)
+            : "☆ Toque para avaliar";
+
         public string Subtitulo => $"Tem interesse em {LivroQueEuOfereco}";
         public string SubtituloFinalizada => $"{LivroQueEuOfereco} ↔ {LivroQueEuGanho}";
 

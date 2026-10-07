@@ -54,6 +54,7 @@ namespace Saori.App
             builder.Services.AddSingleton<PreferenciasService>();
             builder.Services.AddSingleton<FotoPerfilService>();
             builder.Services.AddSingleton<BannerPerfilService>();
+            builder.Services.AddSingleton<NotificacaoService>();
 
             // ViewModels e Pages
             builder.Services.AddTransient<BoasVindasPage>();
@@ -91,6 +92,10 @@ namespace Saori.App
             builder.Services.AddTransient<PontosTrocaPage>();
             builder.Services.AddTransient<ChatViewModel>();
             builder.Services.AddTransient<ChatPage>();
+            builder.Services.AddTransient<EditarLivroViewModel>();
+            builder.Services.AddTransient<EditarLivroPage>();
+            builder.Services.AddTransient<NotificacoesViewModel>();
+            builder.Services.AddTransient<NotificacoesPage>();
 
             return builder.Build();
         }

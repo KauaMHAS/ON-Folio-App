@@ -28,4 +28,41 @@ public partial class LivrosViewModel : ObservableObject
 
     [RelayCommand]
     private async Task AdicionarAsync() => await Shell.Current.GoToAsync("cadastro-livro");
+
+    [RelayCommand]
+    private async Task AbrirOpcoesAsync(LivroDto livro)
+    {
+        var opcao = await Shell.Current.DisplayActionSheet(
+            livro.Titulo, "Cancelar", null, "Editar", "Excluir");
+
+        if (opcao != "Editar" && opcao != "Excluir") return;
+
+        if (livro.Situacao != "Disponivel")
+        {
+            await Shell.Current.DisplayAlert("Livro em troca",
+                "Livros em troca ou já trocados não podem ser editados nem excluídos.", "OK");
+            return;
+        }
+
+        if (opcao == "Editar")
+        {
+            await Shell.Current.GoToAsync("editar-livro",
+                new ShellNavigationQueryParameters { { "livro", livro } });
+            return;
+        }
+
+        var confirmar = await Shell.Current.DisplayAlert("Excluir livro",
+            $"Excluir \"{livro.Titulo}\"? Isso apaga também as fotos e não pode ser desfeito.",
+            "Excluir", "Cancelar");
+        if (!confirmar) return;
+
+        var (sucesso, erro) = await _livroService.ExcluirAsync(livro.IdLivro);
+        if (!sucesso)
+        {
+            await Shell.Current.DisplayAlert("Excluir livro", erro ?? "Não foi possível excluir.", "OK");
+            return;
+        }
+
+        Livros.Remove(livro);
+    }
 }

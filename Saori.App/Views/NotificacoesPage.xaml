@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    xmlns:models="clr-namespace:Saori.App.Models"
+    x:Class="Saori.App.Views.NotificacoesPage"
+    x:DataType="vm:NotificacoesViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource CorDeFundo}">
+
+    <Grid RowDefinitions="Auto,*" Padding="16,48,16,16" RowSpacing="14">
+
+        <!-- Topo -->
+        <Grid Grid.Row="0" ColumnDefinitions="44,*,Auto">
+
+            <Border Grid.Column="0" WidthRequest="44" HeightRequest="44"
+                    BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
+                    StrokeShape="RoundRectangle 22" SemanticProperties.Description="Voltar">
+                <Label Text="‹" FontSize="26" TextColor="White"
+                       HorizontalOptions="Center" VerticalOptions="Center"/>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding VoltarCommand}"/>
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Label Grid.Column="1" Text="Notificações" FontSize="18" FontAttributes="Bold"
+                   TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+            <Label Grid.Column="2" Text="Marcar todas" FontSize="12" FontAttributes="Bold"
+                   TextColor="{StaticResource RoxoClaro}" VerticalOptions="Center"
+                   MinimumHeightRequest="44" VerticalTextAlignment="Center"
+                   IsVisible="{Binding TemNaoLidas}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding MarcarTodasCommand}"/>
+                </Label.GestureRecognizers>
+            </Label>
+        </Grid>
+
+        <!-- Lista -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Notificacoes}"
+                        VerticalScrollBarVisibility="Never">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" Padding="40" Spacing="10">
+                    <Label Text="🔔" FontSize="52" HorizontalOptions="Center"/>
+                    <Label Text="Nenhuma notificação" FontSize="16" FontAttributes="Bold"
+                           TextColor="White" HorizontalOptions="Center"/>
+                    <Label Text="Matches, mensagens e trocas aparecem aqui."
+                           FontSize="12.5" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:NotificacaoDto">
+
+                    <Border Margin="0,4" Padding="14" StrokeThickness="1"
+                            BackgroundColor="#14111C" Stroke="#1A1A1A" StrokeShape="RoundRectangle 16">
+
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding Nova}" Value="True">
+                                <Setter Property="BackgroundColor" Value="#2A1F45"/>
+                                <Setter Property="Stroke" Value="{StaticResource RoxoVibrante}"/>
+                            </DataTrigger>
+                        </Border.Triggers>
+
+                        <Grid ColumnDefinitions="40,*,Auto" ColumnSpacing="12">
+
+                            <Border Grid.Column="0" WidthRequest="40" HeightRequest="40"
+                                    StrokeShape="RoundRectangle 20" BackgroundColor="#2A2733"
+                                    Stroke="Transparent" VerticalOptions="Start">
+                                <Label Text="{Binding Icone}" FontSize="18"
+                                       HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                <Label Text="{Binding Mensagem}" FontSize="13.5" TextColor="White"
+                                       MaxLines="3" LineBreakMode="TailTruncation"/>
+                                <Label Text="{Binding TempoRelativo}" FontSize="11"
+                                       TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                            </VerticalStackLayout>
+
+                            <!-- Bolinha de "nova" -->
+                            <BoxView Grid.Column="2" WidthRequest="10" HeightRequest="10" CornerRadius="5"
+                                     Color="{StaticResource AmareloAguardando}" VerticalOptions="Start"
+                                     IsVisible="{Binding Nova}"/>
+                        </Grid>
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NotificacoesViewModel}}, Path=AbrirCommand}"
+                                CommandParameter="{Binding .}"/>
+                        </Border.GestureRecognizers>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <ActivityIndicator Grid.Row="1" IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}"
+                           Color="{StaticResource RoxoVibrante}" VerticalOptions="Center"/>
+    </Grid>
+</ContentPage>

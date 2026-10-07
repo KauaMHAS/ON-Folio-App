@@ -13,5 +13,9 @@ namespace Saori.Domain.Entities
 
         public int LeitorId { get; set; }
         public Leitor Leitor { get; set; } = null!;
+
+        public string Tipo { get; set; } = "geral";   // match | mensagem | confirmacao | concluida | avaliacao
+        public int? ReferenciaId { get; set; }        // id do match
+        public int Quantidade { get; set; } = 1;      // usado no agrupamento de mensagens
     }
 }

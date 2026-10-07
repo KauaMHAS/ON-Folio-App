@@ -32,6 +32,8 @@ public class LeitoresController : ControllerBase
         var leitor = await _db.Leitores.FindAsync(LeitorIdAtual);
         if (leitor is null) return NotFound();
 
+        var minhasNotas = await _db.Avaliacoes.Where(a => a.AvaliadoId == leitor.IdLeitor).Select(a => a.Nota).ToListAsync();
+
         return Ok(new LeitorDto
         {
             IdLeitor = leitor.IdLeitor,
@@ -39,7 +41,9 @@ public class LeitoresController : ControllerBase
             Email = leitor.Email,
             Bio = leitor.Bio,
             FotoUrl = Request.Absoluta(leitor.FotoUrl),
-            BannerUrl = Request.Absoluta(leitor.BannerUrl)
+            BannerUrl = Request.Absoluta(leitor.BannerUrl),
+            MediaAvaliacao = minhasNotas.Count == 0 ? null : Math.Round(minhasNotas.Average(), 1),
+            TotalAvaliacoes = minhasNotas.Count
         });
     }
 
@@ -91,6 +95,8 @@ public class LeitoresController : ControllerBase
             ? null
             : (int)((DateTime.UtcNow - leitor.DataNascimento.Value).TotalDays / 365.25);
 
+        var notas = await _db.Avaliacoes.Where(a => a.AvaliadoId == id).Select(a => a.Nota).ToListAsync();
+
         return Ok(new PerfilPublicoDto
         {
             IdLeitor = leitor.IdLeitor,
@@ -112,7 +118,9 @@ public class LeitoresController : ControllerBase
             {
                 Titulo = i.Titulo,
                 Autor = i.Autor
-            }).ToList()
+            }).ToList(),
+            MediaAvaliacao = notas.Count == 0 ? null : Math.Round(notas.Average(), 1),
+            TotalAvaliacoes = notas.Count,
         });
     }
 

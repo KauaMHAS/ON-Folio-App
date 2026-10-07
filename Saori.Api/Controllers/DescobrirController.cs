@@ -177,23 +177,15 @@ public class DescobrirController : ControllerBase
             Status = "Aceito", // curtida mútua já é aceite dos dois lados
             DataCriacao = DateTime.UtcNow
         };
+
         _db.Matches.Add(match);
+        await _db.SaveChangesAsync(); // gera o IdMatch
 
-        _db.Notificacoes.Add(new Notificacao
-        {
-            Mensagem = $"Deu match! Você e {livroAlvo.ListaDesejos.Leitor.Nome} têm interesses em comum.",
-            DataEnvio = DateTime.UtcNow,
-            Lida = false,
-            LeitorId = meuId
-        });
-        _db.Notificacoes.Add(new Notificacao
-        {
-            Mensagem = "Deu match! Alguém curtiu seu livro e você curtiu o dele.",
-            DataEnvio = DateTime.UtcNow,
-            Lida = false,
-            LeitorId = donoId
-        });
-
+        var meuLeitor = await _db.Leitores.FindAsync(meuId);
+        _db.Notificar(meuId, "match", match.IdMatch,
+            $"Deu match com {livroAlvo.ListaDesejos.Leitor.Nome}! Vocês já podem conversar.");
+        _db.Notificar(donoId, "match", match.IdMatch,
+            $"Deu match com {meuLeitor?.Nome}! Vocês já podem conversar.");
         await _db.SaveChangesAsync();
 
         return Ok(new CurtirResponseDto
