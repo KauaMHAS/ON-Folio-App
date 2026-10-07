@@ -30,4 +30,10 @@ public partial class AlterarSenhaViewModel : ObservableObject
         Mensagem = sucesso ? "Senha alterada com sucesso!" : (erro ?? "Erro ao alterar senha.");
         if (sucesso) { SenhaAtual = ""; NovaSenha = ""; ConfirmarNovaSenha = ""; }
     }
+
+    [RelayCommand]
+    private async Task VoltarAsync()
+    {
+        await Shell.Current.GoToAsync("..");
+    }
 }

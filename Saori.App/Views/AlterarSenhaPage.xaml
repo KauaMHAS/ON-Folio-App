@@ -1,28 +1,250 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:Saori.App.ViewModels"
-             x:Class="Saori.App.Views.AlterarSenhaPage"
-             x:DataType="vm:AlterarSenhaViewModel"
-             Shell.NavBarIsVisible="False"
-             BackgroundColor="{StaticResource CorDeFundo}">
-    <VerticalStackLayout Padding="24,55,24,30" Spacing="16">
-        <Label Text="Alterar senha" FontSize="20" FontAttributes="Bold" TextColor="White" />
 
-        <Border StrokeShape="RoundRectangle 14" BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent" Padding="16">
-            <Entry Placeholder="Senha atual" Text="{Binding SenhaAtual}" IsPassword="True" TextColor="White" PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}" BackgroundColor="Transparent" />
-        </Border>
-        <Border StrokeShape="RoundRectangle 14" BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent" Padding="16">
-            <Entry Placeholder="Nova senha" Text="{Binding NovaSenha}" IsPassword="True" TextColor="White" PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}" BackgroundColor="Transparent" />
-        </Border>
-        <Border StrokeShape="RoundRectangle 14" BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent" Padding="16">
-            <Entry Placeholder="Confirmar nova senha" Text="{Binding ConfirmarNovaSenha}" IsPassword="True" TextColor="White" PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}" BackgroundColor="Transparent" />
-        </Border>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    x:Class="Saori.App.Views.AlterarSenhaPage"
+    x:DataType="vm:AlterarSenhaViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource CorDeFundo}">
 
-        <Label Text="{Binding Mensagem}" TextColor="{StaticResource RoxoVibrante}" FontSize="13" HorizontalOptions="Center" />
+    <Grid RowDefinitions="Auto,*">
 
-        <Button Text="Salvar" Command="{Binding SalvarCommand}" BackgroundColor="{StaticResource RoxoVibrante}"
-                TextColor="White" CornerRadius="24" HeightRequest="50" FontAttributes="Bold" Margin="0,10,0,0" />
-        <ActivityIndicator IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}" Color="{StaticResource RoxoVibrante}" />
-    </VerticalStackLayout>
+
+        <!-- ================================= -->
+        <!-- CABEÇALHO                         -->
+        <!-- ================================= -->
+
+        <Grid
+            Grid.Row="0"
+            ColumnDefinitions="44,*,44"
+            Padding="20,48,20,14">
+
+            <!-- VOLTAR -->
+            <Border
+                Grid.Column="0"
+                WidthRequest="44"
+                HeightRequest="44"
+                BackgroundColor="{StaticResource CinzaCampo}"
+                Stroke="#1A1A1A"
+                StrokeThickness="1"
+                SemanticProperties.Description="Voltar para o perfil">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22"/>
+                </Border.StrokeShape>
+
+                <Label
+                    Text="‹"
+                    FontSize="27"
+                    TextColor="White"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Margin="0,-2,0,0"/>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Command="{Binding VoltarCommand}"/>
+                </Border.GestureRecognizers>
+
+            </Border>
+
+
+            <!-- TÍTULO -->
+            <Label
+                Grid.Column="1"
+                Text="Alterar senha"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="White"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
+
+        </Grid>
+
+
+        <!-- ================================= -->
+        <!-- CONTEÚDO                          -->
+        <!-- ================================= -->
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout
+                Padding="20,18,20,30"
+                Spacing="18">
+
+
+                <!-- INTRODUÇÃO -->
+                <VerticalStackLayout Spacing="5">
+
+                    <Label
+                        Text="Segurança da conta"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Label
+                        Text="Digite sua senha atual e escolha uma nova senha para sua conta."
+                        FontSize="12.5"
+                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                        LineBreakMode="WordWrap"/>
+
+                </VerticalStackLayout>
+
+
+                <!-- ================================= -->
+                <!-- SENHA ATUAL                       -->
+                <!-- ================================= -->
+
+                <VerticalStackLayout Spacing="7">
+
+                    <Label
+                        Text="Senha atual"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Border
+                        BackgroundColor="{StaticResource CinzaCampo}"
+                        Stroke="#1A1A1A"
+                        StrokeThickness="1"
+                        Padding="14,5">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14"/>
+                        </Border.StrokeShape>
+
+                        <Entry
+                            Placeholder="Digite sua senha atual"
+                            Text="{Binding SenhaAtual}"
+                            IsPassword="True"
+                            TextColor="White"
+                            PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                            BackgroundColor="Transparent"
+                            FontSize="14"
+                            HeightRequest="46"/>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+
+                <!-- ================================= -->
+                <!-- NOVA SENHA                        -->
+                <!-- ================================= -->
+
+                <VerticalStackLayout Spacing="7">
+
+                    <Label
+                        Text="Nova senha"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Border
+                        BackgroundColor="{StaticResource CinzaCampo}"
+                        Stroke="#1A1A1A"
+                        StrokeThickness="1"
+                        Padding="14,5">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14"/>
+                        </Border.StrokeShape>
+
+                        <Entry
+                            Placeholder="Digite sua nova senha"
+                            Text="{Binding NovaSenha}"
+                            IsPassword="True"
+                            TextColor="White"
+                            PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                            BackgroundColor="Transparent"
+                            FontSize="14"
+                            HeightRequest="46"/>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+
+                <!-- ================================= -->
+                <!-- CONFIRMAR SENHA                   -->
+                <!-- ================================= -->
+
+                <VerticalStackLayout Spacing="7">
+
+                    <Label
+                        Text="Confirmar nova senha"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Border
+                        BackgroundColor="{StaticResource CinzaCampo}"
+                        Stroke="#1A1A1A"
+                        StrokeThickness="1"
+                        Padding="14,5">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14"/>
+                        </Border.StrokeShape>
+
+                        <Entry
+                            Placeholder="Digite novamente a nova senha"
+                            Text="{Binding ConfirmarNovaSenha}"
+                            IsPassword="True"
+                            TextColor="White"
+                            PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                            BackgroundColor="Transparent"
+                            FontSize="14"
+                            HeightRequest="46"/>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+
+                <!-- ================================= -->
+                <!-- MENSAGEM                          -->
+                <!-- ================================= -->
+
+                <Label
+                    Text="{Binding Mensagem}"
+                    TextColor="{StaticResource RoxoVibrante}"
+                    FontSize="12.5"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    Margin="5,0"/>
+
+
+                <!-- ================================= -->
+                <!-- SALVAR                            -->
+                <!-- ================================= -->
+
+                <Button
+                    Text="Salvar nova senha"
+                    Command="{Binding SalvarCommand}"
+                    BackgroundColor="{StaticResource RoxoVibrante}"
+                    TextColor="White"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    CornerRadius="16"
+                    HeightRequest="50"
+                    Margin="0,4,0,0"/>
+
+
+                <!-- CARREGAMENTO -->
+                <ActivityIndicator
+                    IsRunning="{Binding Carregando}"
+                    IsVisible="{Binding Carregando}"
+                    Color="{StaticResource RoxoVibrante}"
+                    HorizontalOptions="Center"
+                    Margin="0,2,0,0"/>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
 </ContentPage>

@@ -38,25 +38,49 @@
                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}" />
                 </Grid>
 
-                <Border x:Name="CampoNome" Margin="0,8,0,0" HeightRequest="56" Padding="16,0"
-                        BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="{StaticResource DivisoriaEscura}" StrokeThickness="1"
-                        StrokeShape="RoundRectangle 16">
+                <Border
+                    x:Name="CampoNome"
+                    Margin="0,8,0,0"
+                    HeightRequest="56"
+                    Padding="16,0"
+                    BackgroundColor="{StaticResource CinzaCampo}"
+                    Stroke="{StaticResource DivisoriaEscura}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16">
+
                     <Border.Triggers>
-                        <DataTrigger TargetType="Border" Value="True"
-                                     Binding="{Binding Source={x:Reference EntryNome}, Path=IsFocused, x:DataType=Entry}">
-                            <Setter Property="Stroke" Value="{StaticResource RoxoVibrante}" />
-                            <Setter Property="StrokeThickness" Value="1.5" />
+                        <DataTrigger
+                            TargetType="Border"
+                            Value="True"
+                            Binding="{Binding Source={x:Reference EntryNome}, Path=IsFocused, x:DataType=Entry}">
+
+                            <Setter
+                                Property="Stroke"
+                                Value="{StaticResource RoxoVibrante}" />
+
+                            <Setter
+                                Property="StrokeThickness"
+                                Value="1.5" />
+
                         </DataTrigger>
                     </Border.Triggers>
 
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                        <Label Grid.Column="0" Text="👤" FontSize="17" VerticalOptions="Center" />
-                        <Entry x:Name="EntryNome" Grid.Column="1" Text="{Binding Nome}" MaxLength="30"
-                               Placeholder="Seu nome" PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                               TextColor="White" FontAttributes="Bold" FontSize="16"
-                               BackgroundColor="Transparent" VerticalOptions="Center" />
+                    <Grid ColumnDefinitions="*">
+
+                        <Entry
+                            x:Name="EntryNome"
+                            Text="{Binding Nome}"
+                            MaxLength="30"
+                            Placeholder="Seu nome"
+                            PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            BackgroundColor="Transparent"
+                            VerticalOptions="Center"/>
+
                     </Grid>
+
                 </Border>
 
                 <!-- E-MAIL (somente leitura) -->

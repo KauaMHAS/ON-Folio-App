@@ -111,4 +111,10 @@ public partial class PreferenciasLiterariasViewModel : ObservableObject
     }
 
     private async Task SalvarAutoresAsync() => await _service.AtualizarAutoresAsync(Autores.ToList());
+
+    [RelayCommand]
+    private async Task VoltarAsync()
+    {
+        await Shell.Current.GoToAsync("..");
+    }
 }

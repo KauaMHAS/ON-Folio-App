@@ -39,7 +39,7 @@ public partial class PerfilViewModel : ObservableObject
     public string IconeCamera { get; } = "icone_camera.png";
     public string IconeTrocas { get; } = "icone_trocas_roxo.png";
     public string IconeWishlist { get; } = "icone_wishlist.png";
-
+    public string IconePincel { get; } = "pincel.png";
 
     // =================================
     // PERFIL

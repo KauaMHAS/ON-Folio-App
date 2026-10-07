@@ -82,7 +82,7 @@
                             </Border.StrokeShape>
 
                             <Image
-                                Source="upload.png"
+                                Source="{Binding IconePincel}"
                                 WidthRequest="20"
                                 HeightRequest="20"
                                 Aspect="AspectFit"

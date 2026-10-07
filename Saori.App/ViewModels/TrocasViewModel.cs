@@ -21,6 +21,9 @@ public partial class TrocasViewModel : ObservableObject
     public ObservableCollection<MatchDto> Finalizadas { get; } = new();
 
     [ObservableProperty]
+    private string iconeTrocas = "icone_trocas.png";
+
+    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(AbaConversasAtiva))]
     [NotifyPropertyChangedFor(nameof(AbaFinalizadasAtiva))]
     private bool mostrandoConversas = true;
@@ -56,9 +59,6 @@ public partial class TrocasViewModel : ObservableObject
 
     [RelayCommand] private void MostrarConversas() => MostrandoConversas = true;
     [RelayCommand] private void MostrarFinalizadas() => MostrandoConversas = false;
-
-    [RelayCommand]
-    private async Task VoltarAsync() => await Shell.Current.GoToAsync("//app/home");
 
     [RelayCommand]
     private async Task AbrirChatAsync(MatchDto match)
