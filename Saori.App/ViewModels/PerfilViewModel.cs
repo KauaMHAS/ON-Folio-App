@@ -1,8 +1,8 @@
-﻿using System.Collections.ObjectModel;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Saori.App.Models;
 using Saori.App.Services;
+using System.Collections.ObjectModel;
 
 namespace Saori.App.ViewModels;
 
@@ -17,8 +17,13 @@ public partial class PerfilViewModel : ObservableObject
 
     private string? _bannerUrlCarregada;
 
-    public PerfilViewModel(AuthService authService, LivroService livroService, MatchService matchService,
-        InteresseService interesseService, FotoPerfilService fotoService, BannerPerfilService bannerService)
+    public PerfilViewModel(
+        AuthService authService,
+        LivroService livroService,
+        MatchService matchService,
+        InteresseService interesseService,
+        FotoPerfilService fotoService,
+        BannerPerfilService bannerService)
     {
         _authService = authService;
         _livroService = livroService;
@@ -28,27 +33,79 @@ public partial class PerfilViewModel : ObservableObject
         _bannerService = bannerService;
     }
 
-    // Ícones: ajuste os nomes para os arquivos que você já tem em Resources/Images
+
+    // Ícones
     public string IconeConfiguracoes { get; } = "icone_configuracoes.png";
     public string IconeCamera { get; } = "icone_camera.png";
     public string IconeTrocas { get; } = "icone_trocas_roxo.png";
     public string IconeWishlist { get; } = "icone_wishlist.png";
 
-    [ObservableProperty] private string nome = string.Empty;
-    [ObservableProperty] private string usuario = string.Empty;
-    [ObservableProperty] private ImageSource? fotoPerfil;
+
+    // =================================
+    // PERFIL
+    // =================================
+
+    [ObservableProperty]
+    private string nome = string.Empty;
+
+    [ObservableProperty]
+    private string usuario = string.Empty;
+
+
+    // =================================
+    // BIO
+    // =================================
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TemBio))]
+    private string? bio;
+
+    public bool TemBio => !string.IsNullOrWhiteSpace(Bio);
+
+
+    // =================================
+    // FOTO
+    // =================================
+
+    [ObservableProperty]
+    private ImageSource? fotoPerfil;
+
+
+    // =================================
+    // BANNER
+    // =================================
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TemBanner))]
     private ImageSource? bannerImagem;
+
     public bool TemBanner => BannerImagem is not null;
 
-    [ObservableProperty] private bool carregandoBanner;
+    [ObservableProperty]
+    private bool carregandoBanner;
 
-    [ObservableProperty] private int totalTrocas;
-    [ObservableProperty] private int totalWishlist;
+
+    // =================================
+    // CONTADORES
+    // =================================
+
+    [ObservableProperty]
+    private int totalTrocas;
+
+    [ObservableProperty]
+    private int totalWishlist;
+
+
+    // =================================
+    // LIVROS
+    // =================================
 
     public ObservableCollection<LivroDto> MeusLivros { get; } = new();
+
+
+    // =================================
+    // CARREGAR PERFIL
+    // =================================
 
     [RelayCommand]
     private async Task CarregarAsync()
@@ -62,55 +119,112 @@ public partial class PerfilViewModel : ObservableObject
         {
             Nome = perfil.Nome;
             Usuario = "@" + perfil.Nome.ToLower().Replace(" ", "");
-            FotoPerfil = await _authService.BaixarImagemAsync(perfil.FotoUrl);
 
-            // Só baixa o banner de novo se a URL mudou (evita reiniciar o GIF à toa)
+            // Bio do usuário logado
+            Bio = perfil.Bio;
+
+            // Foto de perfil
+            FotoPerfil = await _authService.BaixarImagemAsync(
+                perfil.FotoUrl);
+
+
+            // Banner
+            // Só baixa novamente se a URL mudou.
             if (perfil.BannerUrl != _bannerUrlCarregada)
             {
-                BannerImagem = await _authService.BaixarImagemParaCacheAsync(perfil.BannerUrl);
+                BannerImagem = await _authService
+                    .BaixarImagemParaCacheAsync(perfil.BannerUrl);
+
                 _bannerUrlCarregada = perfil.BannerUrl;
             }
         }
 
+
+        // =================================
+        // LIVROS
+        // =================================
+
         MeusLivros.Clear();
+
         foreach (var l in livros
-            .OrderBy(l => l.Situacao == "Trocado" ? 2 : l.Situacao == "EmTroca" ? 1 : 0)
+            .OrderBy(l =>
+                l.Situacao == "Trocado"
+                    ? 2
+                    : l.Situacao == "EmTroca"
+                        ? 1
+                        : 0)
             .Take(12))
+        {
             MeusLivros.Add(l);
+        }
+
+
+        // =================================
+        // RESUMO
+        // =================================
 
         TotalTrocas = matches.Count(m => m.Concluida);
         TotalWishlist = wishlist.Count;
     }
 
+
+    // =================================
+    // ALTERAR FOTO
+    // =================================
+
     [RelayCommand]
     private async Task AlterarFotoAsync()
     {
-        var (alterou, url, erro) = await _fotoService.EscolherEEnviarAsync();
+        var (alterou, url, erro) =
+            await _fotoService.EscolherEEnviarAsync();
 
         if (!string.IsNullOrEmpty(erro))
         {
-            await Shell.Current.DisplayAlert("Foto de perfil", erro, "OK");
+            await Shell.Current.DisplayAlert(
+                "Foto de perfil",
+                erro,
+                "OK");
+
             return;
         }
 
-        if (alterou) FotoPerfil = await _authService.BaixarImagemAsync(url);
+        if (alterou)
+        {
+            FotoPerfil = await _authService
+                .BaixarImagemAsync(url);
+        }
     }
+
+
+    // =================================
+    // ALTERAR BANNER
+    // =================================
 
     [RelayCommand]
     private async Task AlterarBannerAsync()
     {
-        if (CarregandoBanner) return;
+        if (CarregandoBanner)
+            return;
 
-        var escolha = await _bannerService.EscolherAsync(TemBanner);
+        var escolha =
+            await _bannerService.EscolherAsync(TemBanner);
 
         switch (escolha.Acao)
         {
             case BannerAcao.Erro:
-                await Shell.Current.DisplayAlert("Banner", escolha.Erro, "OK");
+
+                await Shell.Current.DisplayAlert(
+                    "Banner",
+                    escolha.Erro,
+                    "OK");
+
                 return;
 
+
             case BannerAcao.Remover:
+
                 CarregandoBanner = true;
+
                 try
                 {
                     if (await _authService.RemoverBannerAsync())
@@ -120,36 +234,81 @@ public partial class PerfilViewModel : ObservableObject
                     }
                     else
                     {
-                        await Shell.Current.DisplayAlert("Banner", "Não foi possível remover o banner.", "OK");
+                        await Shell.Current.DisplayAlert(
+                            "Banner",
+                            "Não foi possível remover o banner.",
+                            "OK");
                     }
                 }
-                finally { CarregandoBanner = false; }
+                finally
+                {
+                    CarregandoBanner = false;
+                }
+
                 return;
 
+
             case BannerAcao.Escolhido:
+
                 CarregandoBanner = true;
+
                 try
                 {
-                    var (sucesso, url, erro) = await _authService.AtualizarBannerAsync(escolha.Arquivo!);
+                    var (sucesso, url, erro) =
+                        await _authService.AtualizarBannerAsync(
+                            escolha.Arquivo!);
+
                     if (!sucesso)
                     {
-                        await Shell.Current.DisplayAlert("Banner", erro, "OK");
+                        await Shell.Current.DisplayAlert(
+                            "Banner",
+                            erro,
+                            "OK");
+
                         return;
                     }
 
-                    // Mostra o arquivo local na hora, sem baixar de novo
-                    BannerImagem = ImageSource.FromFile(escolha.Arquivo!.FullPath);
+                    // Mostra o arquivo local imediatamente
+                    BannerImagem = ImageSource.FromFile(
+                        escolha.Arquivo!.FullPath);
+
                     _bannerUrlCarregada = url;
                 }
-                finally { CarregandoBanner = false; }
+                finally
+                {
+                    CarregandoBanner = false;
+                }
+
                 return;
         }
     }
 
-    [RelayCommand] private async Task IrParaConfiguracoesAsync() => await Shell.Current.GoToAsync("configuracoes");
-    [RelayCommand] private async Task IrParaEditarPerfilAsync() => await Shell.Current.GoToAsync("editar-perfil");
-    [RelayCommand] private async Task IrParaCadastroLivroAsync() => await Shell.Current.GoToAsync("cadastro-livro");
-    [RelayCommand] private async Task IrParaWishlistAsync() => await Shell.Current.GoToAsync("wishlist");
-    [RelayCommand] private async Task IrParaLivrosAsync() => await Shell.Current.GoToAsync("//app/livros");
-    [RelayCommand] private async Task IrParaTrocasAsync() => await Shell.Current.GoToAsync("//app/trocas");
+
+    // =================================
+    // NAVEGAÇÃO
+    // =================================
+
+    [RelayCommand]
+    private async Task IrParaConfiguracoesAsync()
+        => await Shell.Current.GoToAsync("configuracoes");
+
+    [RelayCommand]
+    private async Task IrParaEditarPerfilAsync()
+        => await Shell.Current.GoToAsync("editar-perfil");
+
+    [RelayCommand]
+    private async Task IrParaCadastroLivroAsync()
+        => await Shell.Current.GoToAsync("cadastro-livro");
+
+    [RelayCommand]
+    private async Task IrParaWishlistAsync()
+        => await Shell.Current.GoToAsync("wishlist");
+
+    [RelayCommand]
+    private async Task IrParaLivrosAsync()
+        => await Shell.Current.GoToAsync("//app/livros");
+
+    [RelayCommand]
+    private async Task IrParaTrocasAsync()
+        => await Shell.Current.GoToAsync("//app/trocas");
 }
