@@ -87,7 +87,6 @@ app.Use(async (context, next) =>
 
 app.MapControllers();
 
-// Serve para verificar facilmente se a API está online
-app.MapGet("/", () => "Saori API online");
+app.MapGet("/saude", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
 
 app.Run();
