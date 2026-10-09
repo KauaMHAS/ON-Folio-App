@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Saori.Api.DTOs;
@@ -20,9 +21,22 @@ public class PontosTrocaController : ControllerBase
         _db = db;
     }
 
+    // A conta de biblioteca não tem a claim de leitor, então nunca é administradora
+    private async Task<bool> EhAdminAsync()
+    {
+        var claim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return int.TryParse(claim, out var id)
+            && await _db.Leitores.AnyAsync(l => l.IdLeitor == id && l.EhAdmin);
+    }
+
     [HttpPost]
     public async Task<IActionResult> Criar(CriarPontoTrocaRequestDto dto)
     {
+        // Pontos novos entram direto no app, então só a equipe pode criar por aqui.
+        // Bibliotecas se cadastram pelo site e passam pela aprovação.
+        if (!await EhAdminAsync())
+            return Forbid();
+
         if (string.IsNullOrWhiteSpace(dto.Nome) ||
             string.IsNullOrWhiteSpace(dto.Endereco))
         {
@@ -57,7 +71,9 @@ public class PontosTrocaController : ControllerBase
                 ? (decimal)dto.Longitude.Value
                 : null,
             HorarioFuncionamento = dto.HorarioFuncionamento,
-            InstituicaoId = dto.InstituicaoId
+            InstituicaoId = dto.InstituicaoId,
+            Ativo = true,
+            Origem = "Sugerida"
         };
 
         _db.PontosTroca.Add(ponto);
@@ -73,8 +89,10 @@ public class PontosTrocaController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> Listar()
     {
+        // Só os pontos aprovados aparecem no app
         var pontos = await _db.PontosTroca
             .Include(p => p.Instituicao)
+            .Where(p => p.Ativo)
             .OrderBy(p => p.Nome)
             .ToListAsync();
 
@@ -110,7 +128,7 @@ public class PontosTrocaController : ControllerBase
         return Ok(dtos);
     }
 
-    private static PontoTrocaDto MapToDto(PontoTroca p) => new()
+    private PontoTrocaDto MapToDto(PontoTroca p) => new()
     {
         IdPontoTroca = p.IdTroca,
         Nome = p.Nome,
@@ -124,6 +142,8 @@ public class PontosTrocaController : ControllerBase
             : null,
         HorarioFuncionamento = p.HorarioFuncionamento,
         InstituicaoNome = p.Instituicao.Nome,
-        Descricao = p.Descricao
+        Descricao = p.Descricao,
+        Origem = p.Origem,
+        FotoUrl = Request.Absoluta(p.FotoUrl)
     };
 }

@@ -38,6 +38,8 @@ namespace Saori.Infrastructure.Data
 
         public DbSet<Avaliacao> Avaliacoes => Set<Avaliacao>();
 
+        public DbSet<ContaBiblioteca> ContasBiblioteca => Set<ContaBiblioteca>();
+
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -229,6 +231,27 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Bloqueio>().Property(b => b.LeitorId).HasColumnName("id_leitor");
             modelBuilder.Entity<Bloqueio>().HasOne(b => b.Leitor).WithMany(l => l.Bloqueios)
                 .HasForeignKey(b => b.LeitorId).OnDelete(DeleteBehavior.Cascade);
+
+
+            modelBuilder.Entity<Leitor>().Property(l => l.EhAdmin).HasColumnName("eh_admin");
+
+            modelBuilder.Entity<PontoTroca>().Property(p => p.Ativo).HasColumnName("ativo");
+            modelBuilder.Entity<PontoTroca>().Property(p => p.Origem).HasColumnName("origem");
+            modelBuilder.Entity<PontoTroca>().Property(p => p.FotoUrl).HasColumnName("foto_url");
+            modelBuilder.Entity<PontoTroca>().Property(p => p.Telefone).HasColumnName("telefone");
+
+            modelBuilder.Entity<ContaBiblioteca>().ToTable("conta_biblioteca");
+            modelBuilder.Entity<ContaBiblioteca>().HasKey(c => c.IdConta);
+            modelBuilder.Entity<ContaBiblioteca>().Property(c => c.IdConta).HasColumnName("id_conta");
+            modelBuilder.Entity<ContaBiblioteca>().Property(c => c.MotivoRecusa).HasColumnName("motivo_recusa");
+            modelBuilder.Entity<ContaBiblioteca>().Property(c => c.DataCriacao).HasColumnName("data_criacao");
+            modelBuilder.Entity<ContaBiblioteca>().Property(c => c.InstituicaoId).HasColumnName("id_instituicao");
+            modelBuilder.Entity<ContaBiblioteca>().Property(c => c.PontoTrocaId).HasColumnName("id_ponto_troca");
+            modelBuilder.Entity<ContaBiblioteca>().HasIndex(c => c.Email).IsUnique();
+            modelBuilder.Entity<ContaBiblioteca>().HasOne<Instituicao>().WithMany()
+                .HasForeignKey(c => c.InstituicaoId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<ContaBiblioteca>().HasOne<PontoTroca>().WithMany()
+                .HasForeignKey(c => c.PontoTrocaId).OnDelete(DeleteBehavior.Cascade);
 
 
 

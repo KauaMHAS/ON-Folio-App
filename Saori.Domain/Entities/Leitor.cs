@@ -33,5 +33,7 @@ namespace Saori.Domain.Entities
         public DateTime? DataNascimento { get; set; }
         public string? FotoUrl { get; set; }
         public ICollection<Curtida> Curtidas { get; set; } = new List<Curtida>();
+
+        public bool EhAdmin { get; set; }
     }
 }

@@ -12,5 +12,8 @@
         public string InstituicaoNome { get; set; } = string.Empty;
 
         public string? Descricao { get; set; }
+
+        public string Origem { get; set; } = "Sugerida";
+        public string? FotoUrl { get; set; }
     }
 }

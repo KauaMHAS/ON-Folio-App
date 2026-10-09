@@ -21,5 +21,10 @@ namespace Saori.Domain.Entities
 
         public ICollection<Reserva> Reservas { get; set; } = new List<Reserva>();
         public ICollection<Livro> LivrosArmazenados { get; set; } = new List<Livro>();
+
+        public bool Ativo { get; set; } = true;
+        public string Origem { get; set; } = "Sugerida";   // Sugerida | Parceira
+        public string? FotoUrl { get; set; }
+        public string? Telefone { get; set; }
     }
 }

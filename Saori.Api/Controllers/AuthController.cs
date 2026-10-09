@@ -166,7 +166,8 @@ public class AuthController : ControllerBase
             {
                 IdLeitor = leitor.IdLeitor,
                 Nome = leitor.Nome,
-                Email = leitor.Email
+                Email = leitor.Email,
+                EhAdmin = leitor.EhAdmin
             }
         });
     }

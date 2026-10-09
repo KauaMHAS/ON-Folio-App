@@ -12,6 +12,8 @@
 
         public string? BannerUrl { get; set; }
 
+        public bool EhAdmin { get; set; }
+
     }
 
 

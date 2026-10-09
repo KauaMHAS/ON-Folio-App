@@ -7,6 +7,13 @@ namespace Saori.App
 {
     public static class MauiProgram
     {
+        // false = usa a API publicada no Render (celular em qualquer rede)
+        // true  = usa a API rodando no seu PC (só para desenvolver)
+        private const bool UsarApiLocal = false;
+
+      
+        private const string UrlPublicada = "https://saori-api.onrender.com/";
+
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
@@ -16,29 +23,43 @@ namespace Saori.App
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-                    // Só adicione Manrope/Playfair se os .ttf existirem em Resources/Fonts
                 });
 
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
 
-            // HttpClient: no Android aceita o certificado de teste da API local (só em Debug)
             builder.Services.AddSingleton(_ =>
             {
+                HttpClient http;
+
 #if DEBUG && ANDROID
-                var handler = new HttpClientHandler
+                // Só quando usa a API local: o emulador não confia no certificado de teste.
+                // Com a API publicada o certificado é válido e isto não é usado.
+                if (UsarApiLocal)
                 {
-                    ServerCertificateCustomValidationCallback = (msg, cert, chain, errors) => true
-                };
-                var http = new HttpClient(handler);
+                    http = new HttpClient(new HttpClientHandler
+                    {
+                        ServerCertificateCustomValidationCallback = (msg, cert, chain, errors) => true
+                    });
+                }
+                else
+                {
+                    http = new HttpClient();
+                }
 #else
-                var http = new HttpClient();
+                http = new HttpClient();
 #endif
-                http.BaseAddress = new Uri(
-                    DeviceInfo.Platform == DevicePlatform.Android
+
+                // O plano gratuito do Render "dorme": a 1ª chamada pode levar de 30 a 60 s
+                http.Timeout = TimeSpan.FromSeconds(60);
+
+                http.BaseAddress = new Uri(UsarApiLocal
+                    ? (DeviceInfo.Platform == DevicePlatform.Android
                         ? "https://10.0.2.2:7286/"
-                        : "https://localhost:7286/");
+                        : "https://localhost:7286/")
+                    : UrlPublicada);
+
                 return http;
             });
 
@@ -70,6 +91,8 @@ namespace Saori.App
             builder.Services.AddTransient<LivrosPage>();
             builder.Services.AddTransient<CadastroLivroViewModel>();
             builder.Services.AddTransient<CadastroLivroPage>();
+            builder.Services.AddTransient<EditarLivroViewModel>();
+            builder.Services.AddTransient<EditarLivroPage>();
             builder.Services.AddTransient<TrocasViewModel>();
             builder.Services.AddTransient<TrocasPage>();
             builder.Services.AddTransient<TrocaConcluidaViewModel>();
@@ -92,8 +115,6 @@ namespace Saori.App
             builder.Services.AddTransient<PontosTrocaPage>();
             builder.Services.AddTransient<ChatViewModel>();
             builder.Services.AddTransient<ChatPage>();
-            builder.Services.AddTransient<EditarLivroViewModel>();
-            builder.Services.AddTransient<EditarLivroPage>();
             builder.Services.AddTransient<NotificacoesViewModel>();
             builder.Services.AddTransient<NotificacoesPage>();
 

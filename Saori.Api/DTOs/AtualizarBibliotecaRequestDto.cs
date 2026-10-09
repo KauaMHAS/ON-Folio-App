@@ -1,0 +1,14 @@
+﻿namespace Saori.Api.DTOs
+{
+    public class AtualizarBibliotecaRequestDto
+    {
+        public string Nome { get; set; } = string.Empty;
+        public string Endereco { get; set; } = string.Empty;
+        public string Tipo { get; set; } = "Biblioteca";
+        public string? Telefone { get; set; }
+        public string Responsavel { get; set; } = string.Empty;
+        public string? Descricao { get; set; }
+        public string? HorarioFuncionamento { get; set; }
+        public IFormFile? Foto { get; set; }
+    }
+}
