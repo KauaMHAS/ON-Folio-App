@@ -9,7 +9,7 @@ namespace Saori.App
     {
         // false = usa a API publicada no Render (celular em qualquer rede)
         // true  = usa a API rodando no seu PC (só para desenvolver)
-        private const bool UsarApiLocal = false;
+        private const bool UsarApiLocal = true;
 
       
         private const string UrlPublicada = "https://saori-api.onrender.com/";
@@ -76,6 +76,7 @@ namespace Saori.App
             builder.Services.AddSingleton<FotoPerfilService>();
             builder.Services.AddSingleton<BannerPerfilService>();
             builder.Services.AddSingleton<NotificacaoService>();
+            builder.Services.AddSingleton<EncontroService>();
 
             // ViewModels e Pages
             builder.Services.AddTransient<BoasVindasPage>();
@@ -117,6 +118,8 @@ namespace Saori.App
             builder.Services.AddTransient<ChatPage>();
             builder.Services.AddTransient<NotificacoesViewModel>();
             builder.Services.AddTransient<NotificacoesPage>();
+            builder.Services.AddTransient<ProporEncontroViewModel>();
+            builder.Services.AddTransient<ProporEncontroPage>();
 
             return builder.Build();
         }

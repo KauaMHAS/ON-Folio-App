@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    xmlns:models="clr-namespace:Saori.App.Models"
+    x:Class="Saori.App.Views.ProporEncontroPage"
+    x:DataType="vm:ProporEncontroViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource CorDeFundo}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ================================= -->
+        <!-- CABEÇALHO                         -->
+        <!-- ================================= -->
+
+        <Grid
+            Grid.Row="0"
+            ColumnDefinitions="44,*"
+            ColumnSpacing="12"
+            Padding="16,14">
+
+            <Border
+                Grid.Column="0"
+                WidthRequest="44"
+                HeightRequest="44"
+                BackgroundColor="{StaticResource CinzaCampo}"
+                Stroke="#1A1A1A"
+                StrokeThickness="1">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22"/>
+                </Border.StrokeShape>
+
+                <Label
+                    Text="‹"
+                    FontSize="27"
+                    TextColor="White"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Margin="0,-2,0,0"/>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding VoltarCommand}"/>
+                </Border.GestureRecognizers>
+
+            </Border>
+
+            <VerticalStackLayout
+                Grid.Column="1"
+                VerticalOptions="Center"
+                Spacing="2">
+
+                <Label
+                    Text="Combinar encontro"
+                    FontSize="17"
+                    FontAttributes="Bold"
+                    TextColor="White"/>
+
+                <Label
+                    Text="Escolha uma biblioteca parceira, o dia e a hora."
+                    FontSize="11.5"
+                    TextColor="{StaticResource AppTextoSecundario}"/>
+
+            </VerticalStackLayout>
+
+        </Grid>
+
+
+        <!-- ================================= -->
+        <!-- LOCAIS PARCEIROS                  -->
+        <!-- ================================= -->
+
+        <Grid Grid.Row="1">
+
+            <CollectionView
+                ItemsSource="{Binding Pontos}"
+                SelectionMode="Single"
+                SelectedItem="{Binding PontoSelecionado}"
+                Margin="16,4,16,0">
+
+                <CollectionView.ItemTemplate>
+
+                    <DataTemplate x:DataType="models:PontoParceiroDto">
+
+                        <Border
+                            Margin="0,0,0,10"
+                            Padding="14,12"
+                            BackgroundColor="{StaticResource CinzaCampo}"
+                            Stroke="#1A1A1A"
+                            StrokeThickness="1">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16"/>
+                            </Border.StrokeShape>
+
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroupList>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal"/>
+                                        <VisualState x:Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="#2A1F3D"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateGroupList>
+                            </VisualStateManager.VisualStateGroups>
+
+                            <VerticalStackLayout Spacing="3">
+
+                                <Label
+                                    Text="{Binding Nome}"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    TextColor="White"/>
+
+                                <Label
+                                    Text="{Binding Endereco}"
+                                    FontSize="12"
+                                    TextColor="{StaticResource AppTextoSecundario}"/>
+
+                                <Label
+                                    Text="{Binding TextoHorario}"
+                                    FontSize="11.5"
+                                    TextColor="{StaticResource RoxoClaro}"/>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </DataTemplate>
+
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+            <ActivityIndicator
+                IsRunning="{Binding Carregando}"
+                IsVisible="{Binding Carregando}"
+                Color="{StaticResource RoxoVibrante}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
+
+            <Label
+                IsVisible="{Binding SemPontos}"
+                Text="Ainda não há bibliotecas parceiras disponíveis para marcar encontros."
+                FontSize="13"
+                TextColor="{StaticResource AppTextoSecundario}"
+                HorizontalTextAlignment="Center"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Margin="32,0"/>
+
+        </Grid>
+
+
+        <!-- ================================= -->
+        <!-- DIA, HORA E ENVIO                 -->
+        <!-- ================================= -->
+
+        <VerticalStackLayout
+            Grid.Row="2"
+            Padding="16,10,16,16"
+            Spacing="10"
+            BackgroundColor="{StaticResource CorDeFundo}">
+
+            <BoxView HeightRequest="1" Color="#1A1A1A" HorizontalOptions="Fill"/>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                <Border
+                    Grid.Column="0"
+                    HeightRequest="48"
+                    Padding="12,0"
+                    BackgroundColor="{StaticResource CinzaCampo}"
+                    Stroke="#1A1A1A"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16"/>
+                    </Border.StrokeShape>
+
+                    <DatePicker
+                        x:Name="DataPicker"
+                        Format="dd/MM/yyyy"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        VerticalOptions="Center"
+                        DateSelected="OnDataSelecionada"/>
+
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    HeightRequest="48"
+                    Padding="12,0"
+                    BackgroundColor="{StaticResource CinzaCampo}"
+                    Stroke="#1A1A1A"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16"/>
+                    </Border.StrokeShape>
+
+                    <Picker
+                        Title="Horário"
+                        ItemsSource="{Binding Horarios}"
+                        SelectedItem="{Binding HoraSelecionada}"
+                        TextColor="White"
+                        TitleColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                        BackgroundColor="Transparent"
+                        VerticalOptions="Center"/>
+
+                </Border>
+
+            </Grid>
+
+            <Label
+                Text="{Binding DicaHorario}"
+                FontSize="11.5"
+                TextColor="{StaticResource AppTextoSecundario}"/>
+
+            <Border
+                HeightRequest="50"
+                BackgroundColor="{StaticResource RoxoVibrante}"
+                Stroke="Transparent">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18"/>
+                </Border.StrokeShape>
+
+                <Label
+                    Text="Enviar proposta"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding EnviarCommand}"/>
+                </Border.GestureRecognizers>
+
+            </Border>
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

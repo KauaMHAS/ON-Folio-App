@@ -11,15 +11,18 @@ public partial class ChatViewModel : ObservableObject
 {
     private readonly ChatService _chatService;
     private readonly AuthService _authService;
+    private readonly EncontroService _encontroService;
+    private bool _agindoEncontro;
     private IDispatcherTimer? _timer;
     private bool _atualizando;
     private int _ciclos;
     private string? _fotoUrlCarregada;
 
-    public ChatViewModel(ChatService chatService, AuthService authService)
+    public ChatViewModel(ChatService chatService, AuthService authService, EncontroService encontroService)
     {
         _chatService = chatService;
         _authService = authService;
+        _encontroService = encontroService;
     }
 
     public ObservableCollection<MensagemChatDto> Mensagens { get; } = new();
@@ -28,6 +31,89 @@ public partial class ChatViewModel : ObservableObject
     [ObservableProperty] private string textoNovo = string.Empty;
     [ObservableProperty] private CabecalhoChatDto? cabecalho;
     [ObservableProperty] private ImageSource? fotoOutro;
+
+    // ===== Encontro (proposta, aceite, cancelamento) =====
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TemEncontro))]
+    [NotifyPropertyChangedFor(nameof(SemEncontro))]
+    [NotifyPropertyChangedFor(nameof(PropostaEnviada))]
+    [NotifyPropertyChangedFor(nameof(PropostaRecebida))]
+    [NotifyPropertyChangedFor(nameof(PodeCancelarEncontro))]
+    [NotifyPropertyChangedFor(nameof(TituloEncontro))]
+    [NotifyPropertyChangedFor(nameof(DetalheEncontro))]
+    private EncontroDto? encontro;
+
+    public bool TemEncontro => Encontro is not null;
+    public bool SemEncontro => Encontro is null;
+    public bool PropostaEnviada => Encontro is { Status: "Proposto", PropostoPorMim: true };
+    public bool PropostaRecebida => Encontro is { Status: "Proposto", PropostoPorMim: false };
+    public bool PodeCancelarEncontro => PropostaEnviada || Encontro is { Status: "Aceito" };
+
+    public string TituloEncontro
+    {
+        get
+        {
+            var e = Encontro;
+            if (e is null) return string.Empty;
+            if (e.Status == "Aceito") return "Encontro combinado ✅";
+            return e.PropostoPorMim
+                ? "Você propôs um encontro · aguardando resposta"
+                : $"{e.PropostoPorNome} propôs um encontro";
+        }
+    }
+
+    public string DetalheEncontro => Encontro is null
+        ? string.Empty
+        : $"{Encontro.PontoNome} · {Encontro.QuandoFormatado}";
+
+    private async Task AtualizarEncontroAsync()
+    {
+        var resposta = await _encontroService.ObterDoMatchAsync(IdMatch);
+        if (resposta.Erro is not null) return; // falha de rede: mantém o que está na tela
+        Encontro = resposta.Encontro;
+    }
+
+    [RelayCommand]
+    private Task ProporEncontroAsync() =>
+        Shell.Current.GoToAsync($"propor-encontro?idMatch={IdMatch}");
+
+    [RelayCommand]
+    private Task AceitarEncontroAsync() => AgirNoEncontroAsync(_encontroService.AceitarAsync);
+
+    [RelayCommand]
+    private Task RecusarEncontroAsync() => AgirNoEncontroAsync(_encontroService.RecusarAsync);
+
+    [RelayCommand]
+    private async Task CancelarEncontroAsync()
+    {
+        var confirmou = await Shell.Current.DisplayAlert(
+            "Cancelar encontro",
+            "Tem certeza? A outra pessoa será avisada.",
+            "Cancelar encontro", "Voltar");
+
+        if (confirmou) await AgirNoEncontroAsync(_encontroService.CancelarAsync);
+    }
+
+    private async Task AgirNoEncontroAsync(Func<int, Task<RespostaEncontro>> acao)
+    {
+        if (Encontro is null || _agindoEncontro) return;
+        _agindoEncontro = true;
+        try
+        {
+            var resposta = await acao(Encontro.IdEncontro);
+
+            if (resposta.Erro is not null)
+            {
+                await Shell.Current.DisplayAlert("Encontro", resposta.Erro, "OK");
+                return;
+            }
+
+            // Recusado/Cancelado deixam de ser "ativos": volta o botão "Combinar encontro"
+            Encontro = resposta.Encontro is { Status: "Aceito" or "Proposto" } ? resposta.Encontro : null;
+        }
+        finally { _agindoEncontro = false; }
+    }
 
     [RelayCommand]
     private async Task CarregarAsync()
@@ -39,6 +125,11 @@ public partial class ChatViewModel : ObservableObject
             // Cabeçalho (nome, foto, online/offline): na 1ª vez e depois a cada ~15 s
             if (Cabecalho is null || _ciclos % 5 == 0)
                 await AtualizarCabecalhoAsync();
+
+            // Encontro: na 1ª vez e depois a cada ~6 s
+            if (_ciclos % 2 == 0)
+                await AtualizarEncontroAsync();
+
             _ciclos++;
 
             var doServidor = await _chatService.ListarAsync(IdMatch);

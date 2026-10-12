@@ -10,7 +10,7 @@
     Shell.NavBarIsVisible="False"
     BackgroundColor="{StaticResource CorDeFundo}">
 
-    <Grid RowDefinitions="Auto,*,Auto">
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
 
 
         <!-- ================================= -->
@@ -211,11 +211,169 @@
 
 
         <!-- ================================= -->
+        <!-- ENCONTRO                          -->
+        <!-- ================================= -->
+
+        <Border
+            Grid.Row="1"
+            Margin="16,10,16,0"
+            Padding="14,12"
+            BackgroundColor="{StaticResource CinzaCampo}"
+            Stroke="#1A1A1A"
+            StrokeThickness="1">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16"/>
+            </Border.StrokeShape>
+
+            <Grid>
+
+                <!-- Ainda não há encontro: convida a combinar -->
+                <Grid
+                    ColumnDefinitions="*,Auto"
+                    IsVisible="{Binding SemEncontro}">
+
+                    <VerticalStackLayout
+                        Grid.Column="0"
+                        Spacing="2">
+
+                        <Label
+                            Text="📅 Combinar encontro"
+                            FontSize="13.5"
+                            FontAttributes="Bold"
+                            TextColor="White"/>
+
+                        <Label
+                            Text="Marque dia e hora em uma biblioteca parceira"
+                            FontSize="11.5"
+                            TextColor="{StaticResource AppTextoSecundario}"/>
+
+                    </VerticalStackLayout>
+
+                    <Label
+                        Grid.Column="1"
+                        Text="›"
+                        FontSize="22"
+                        TextColor="{StaticResource RoxoClaro}"
+                        VerticalOptions="Center"/>
+
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ProporEncontroCommand}"/>
+                    </Grid.GestureRecognizers>
+
+                </Grid>
+
+
+                <!-- Há proposta ou encontro combinado -->
+                <VerticalStackLayout
+                    Spacing="10"
+                    IsVisible="{Binding TemEncontro}">
+
+                    <VerticalStackLayout Spacing="2">
+
+                        <Label
+                            Text="{Binding TituloEncontro}"
+                            FontSize="13.5"
+                            FontAttributes="Bold"
+                            TextColor="White"/>
+
+                        <Label
+                            Text="{Binding DetalheEncontro}"
+                            FontSize="12"
+                            TextColor="{StaticResource RoxoClaro}"/>
+
+                    </VerticalStackLayout>
+
+
+                    <!-- Proposta recebida: aceitar ou recusar -->
+                    <HorizontalStackLayout
+                        Spacing="10"
+                        IsVisible="{Binding PropostaRecebida}">
+
+                        <Border
+                            Padding="18,9"
+                            BackgroundColor="{StaticResource RoxoVibrante}"
+                            Stroke="Transparent">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14"/>
+                            </Border.StrokeShape>
+
+                            <Label
+                                Text="Aceitar"
+                                FontSize="12.5"
+                                FontAttributes="Bold"
+                                TextColor="White"/>
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding AceitarEncontroCommand}"/>
+                            </Border.GestureRecognizers>
+
+                        </Border>
+
+                        <Border
+                            Padding="18,9"
+                            BackgroundColor="Transparent"
+                            Stroke="#3A3A3A"
+                            StrokeThickness="1">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14"/>
+                            </Border.StrokeShape>
+
+                            <Label
+                                Text="Recusar"
+                                FontSize="12.5"
+                                FontAttributes="Bold"
+                                TextColor="White"/>
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding RecusarEncontroCommand}"/>
+                            </Border.GestureRecognizers>
+
+                        </Border>
+
+                    </HorizontalStackLayout>
+
+
+                    <!-- Proposta enviada ou encontro aceito: dá para cancelar -->
+                    <Border
+                        HorizontalOptions="Start"
+                        Padding="18,9"
+                        BackgroundColor="Transparent"
+                        Stroke="#3A3A3A"
+                        StrokeThickness="1"
+                        IsVisible="{Binding PodeCancelarEncontro}">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14"/>
+                        </Border.StrokeShape>
+
+                        <Label
+                            Text="Cancelar"
+                            FontSize="12.5"
+                            FontAttributes="Bold"
+                            TextColor="White"/>
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CancelarEncontroCommand}"/>
+                        </Border.GestureRecognizers>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+            </Grid>
+
+        </Border>
+
+
+        <!-- ================================= -->
         <!-- MENSAGENS                         -->
         <!-- ================================= -->
 
         <CollectionView
-            Grid.Row="1"
+            Grid.Row="2"
             ItemsSource="{Binding Mensagens}"
             Margin="16,10,16,6">
 
@@ -277,7 +435,7 @@
         <!-- ================================= -->
 
         <Grid
-            Grid.Row="2"
+            Grid.Row="3"
             RowDefinitions="1,Auto"
             BackgroundColor="{StaticResource CorDeFundo}">
 

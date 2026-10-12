@@ -40,6 +40,8 @@ namespace Saori.Infrastructure.Data
 
         public DbSet<ContaBiblioteca> ContasBiblioteca => Set<ContaBiblioteca>();
 
+        public DbSet<Encontro> Encontros => Set<Encontro>();
+
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -252,6 +254,25 @@ namespace Saori.Infrastructure.Data
                 .HasForeignKey(c => c.InstituicaoId).OnDelete(DeleteBehavior.Cascade);
             modelBuilder.Entity<ContaBiblioteca>().HasOne<PontoTroca>().WithMany()
                 .HasForeignKey(c => c.PontoTrocaId).OnDelete(DeleteBehavior.Cascade);
+
+            //Encontros
+
+            modelBuilder.Entity<Encontro>().ToTable("encontro");
+            modelBuilder.Entity<Encontro>().HasKey(e => e.IdEncontro);
+            modelBuilder.Entity<Encontro>().Property(e => e.IdEncontro).HasColumnName("id_encontro");
+            modelBuilder.Entity<Encontro>().Property(e => e.MatchId).HasColumnName("id_match");
+            modelBuilder.Entity<Encontro>().Property(e => e.PontoTrocaId).HasColumnName("id_ponto_troca");
+            modelBuilder.Entity<Encontro>().Property(e => e.DataHora).HasColumnName("data_hora");
+            modelBuilder.Entity<Encontro>().Property(e => e.PropostoPorId).HasColumnName("id_proposto_por");
+            modelBuilder.Entity<Encontro>().Property(e => e.Status).HasColumnName("status");
+            modelBuilder.Entity<Encontro>().Property(e => e.DataCriacao).HasColumnName("data_criacao");
+            modelBuilder.Entity<Encontro>().Property(e => e.DataResposta).HasColumnName("data_resposta");
+            modelBuilder.Entity<Encontro>().HasOne(e => e.Match).WithMany()
+                .HasForeignKey(e => e.MatchId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<Encontro>().HasOne(e => e.PontoTroca).WithMany()
+                .HasForeignKey(e => e.PontoTrocaId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Encontro>().HasOne(e => e.PropostoPor).WithMany()
+                .HasForeignKey(e => e.PropostoPorId).OnDelete(DeleteBehavior.Restrict);
 
 
 
