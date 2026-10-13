@@ -43,7 +43,8 @@ public class LeitoresController : ControllerBase
             FotoUrl = Request.Absoluta(leitor.FotoUrl),
             BannerUrl = Request.Absoluta(leitor.BannerUrl),
             MediaAvaliacao = minhasNotas.Count == 0 ? null : Math.Round(minhasNotas.Average(), 1),
-            TotalAvaliacoes = minhasNotas.Count
+            TotalAvaliacoes = minhasNotas.Count,
+            Estado = leitor.Estado,
         });
     }
 
@@ -58,6 +59,13 @@ public class LeitoresController : ControllerBase
 
         leitor.Nome = dto.Nome.Trim();
         leitor.Bio = dto.Bio?.Trim();
+
+        if (!string.IsNullOrWhiteSpace(dto.Estado))
+        {
+            var uf = Estados.Normalizar(dto.Estado);
+            if (uf is null) return BadRequest(new { erro = "Estado inválido." });
+            leitor.Estado = uf;
+        }
         await _db.SaveChangesAsync();
         return NoContent();
     }

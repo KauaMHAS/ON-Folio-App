@@ -19,6 +19,8 @@ namespace Saori.Domain.Entities
 
         public string? Descricao { get; set; }
 
+        public string? Estado { get; set; }   // UF, ex.: "SP"
+
         public ICollection<Reserva> Reservas { get; set; } = new List<Reserva>();
         public ICollection<Livro> LivrosArmazenados { get; set; } = new List<Livro>();
 

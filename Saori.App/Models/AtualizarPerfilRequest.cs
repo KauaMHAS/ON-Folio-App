@@ -8,5 +8,6 @@ namespace Saori.App.Models
     {
         public string Nome { get; set; } = string.Empty;
         public string? Bio { get; set; }
+        public string? Estado { get; set; }
     }
 }

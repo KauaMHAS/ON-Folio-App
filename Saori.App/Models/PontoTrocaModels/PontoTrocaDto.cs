@@ -12,6 +12,7 @@ namespace Saori.App.Models
         public string Tipo { get; set; } = string.Empty;
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
+        public string? Estado { get; set; }
         public string? HorarioFuncionamento { get; set; }
         public string InstituicaoNome { get; set; } = string.Empty;
         public string? Descricao { get; set; }

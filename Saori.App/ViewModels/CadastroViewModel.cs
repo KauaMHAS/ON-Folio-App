@@ -19,6 +19,10 @@ public partial class CadastroViewModel : ObservableObject
     [ObservableProperty] private string confirmarSenha = string.Empty;
     [ObservableProperty] private bool aceitaTermos;
 
+    // Estado onde a pessoa mora (obrigatório): define quais pontos de troca ela vê
+    public IReadOnlyList<EstadoItem> Estados => EstadoItem.Todos;
+    [ObservableProperty] private EstadoItem? estadoSelecionado;
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IconeSenha))]
     private bool mostrarSenha;
@@ -55,13 +59,20 @@ public partial class CadastroViewModel : ObservableObject
         MensagemErro = string.Empty;
 
         if (Nome.Length < 3) { MensagemErro = "Nome deve ter no mínimo 3 caracteres."; return; }
+        if (EstadoSelecionado is null) { MensagemErro = "Selecione o estado onde você mora."; return; }
         if (Senha.Length < 6) { MensagemErro = "Senha deve ter no mínimo 6 caracteres."; return; }
         if (Senha != ConfirmarSenha) { MensagemErro = "As senhas não coincidem."; return; }
         if (!AceitaTermos) { MensagemErro = "Você precisa aceitar os Termos de Uso para continuar."; return; }
 
         Carregando = true;
         var (sucesso, erro) = await _authService.CadastrarAsync(
-            new CadastroRequest { Nome = Nome, Email = Email, Senha = Senha });
+            new CadastroRequest
+            {
+                Nome = Nome,
+                Email = Email,
+                Senha = Senha,
+                Estado = EstadoSelecionado.Sigla
+            });
         Carregando = false;
 
         if (!sucesso) { MensagemErro = erro ?? "Erro ao criar conta."; return; }

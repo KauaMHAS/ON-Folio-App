@@ -158,17 +158,16 @@ public class AuthService
             : null;
     }
 
-    public async Task<bool> AtualizarPerfilAsync(string nome, string? bio)
+    public async Task<bool> AtualizarPerfilAsync(string nome, string? bio, string? estado)
     {
         await AnexarTokenAsync();
 
         var resposta = await _http.PutAsJsonAsync(
             "api/leitores/perfil",
-            new AtualizarPerfilRequest { Nome = nome, Bio = bio });
+            new AtualizarPerfilRequest { Nome = nome, Bio = bio, Estado = estado });
 
         return resposta.IsSuccessStatusCode;
     }
-
     public async Task<(bool sucesso, string? erro)> AlterarSenhaAsync(string senhaAtual, string novaSenha)
     {
         await AnexarTokenAsync();

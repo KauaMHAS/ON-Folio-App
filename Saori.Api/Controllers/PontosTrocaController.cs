@@ -1,4 +1,4 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -29,6 +29,9 @@ public class PontosTrocaController : ControllerBase
             && await _db.Leitores.AnyAsync(l => l.IdLeitor == id && l.EhAdmin);
     }
 
+    private int? LeitorIdAtual =>
+        int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : null;
+
     [HttpPost]
     public async Task<IActionResult> Criar(CriarPontoTrocaRequestDto dto)
     {
@@ -45,6 +48,10 @@ public class PontosTrocaController : ControllerBase
                 erro = "Nome e endereço são obrigatórios."
             });
         }
+
+        var estado = Estados.Normalizar(dto.Estado);
+        if (estado is null)
+            return BadRequest(new { erro = "Informe o estado (UF) do ponto." });
 
         var instituicaoExiste = await _db.Instituicoes
             .AnyAsync(i => i.IdInstituicao == dto.InstituicaoId);
@@ -71,6 +78,7 @@ public class PontosTrocaController : ControllerBase
                 ? (decimal)dto.Longitude.Value
                 : null,
             HorarioFuncionamento = dto.HorarioFuncionamento,
+            Estado = estado,
             InstituicaoId = dto.InstituicaoId,
             Ativo = true,
             Origem = "Sugerida"
@@ -89,12 +97,21 @@ public class PontosTrocaController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> Listar()
     {
-        // Só os pontos aprovados aparecem no app
-        var pontos = await _db.PontosTroca
+        // Só os pontos aprovados aparecem no app, e só os do estado do leitor.
+        // Leitor antigo, que ainda não informou o estado, vê todos até preencher.
+        var id = LeitorIdAtual;
+        var estadoLeitor = id is null
+            ? null
+            : await _db.Leitores.Where(l => l.IdLeitor == id).Select(l => l.Estado).FirstOrDefaultAsync();
+
+        var consulta = _db.PontosTroca
             .Include(p => p.Instituicao)
-            .Where(p => p.Ativo)
-            .OrderBy(p => p.Nome)
-            .ToListAsync();
+            .Where(p => p.Ativo);
+
+        if (!string.IsNullOrEmpty(estadoLeitor))
+            consulta = consulta.Where(p => p.Estado == estadoLeitor);
+
+        var pontos = await consulta.OrderBy(p => p.Nome).ToListAsync();
 
         return Ok(pontos.Select(MapToDto));
     }
@@ -144,6 +161,7 @@ public class PontosTrocaController : ControllerBase
         InstituicaoNome = p.Instituicao.Nome,
         Descricao = p.Descricao,
         Origem = p.Origem,
+        Estado = p.Estado,
         FotoUrl = Request.Absoluta(p.FotoUrl)
     };
-}
+}

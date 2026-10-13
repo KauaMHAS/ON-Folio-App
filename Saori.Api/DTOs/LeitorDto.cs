@@ -9,11 +9,9 @@
         public string? FotoUrl { get; set; }
         public double? MediaAvaliacao { get; set; }
         public int TotalAvaliacoes { get; set; }
-
         public string? BannerUrl { get; set; }
-
         public bool EhAdmin { get; set; }
-
+        public string? Estado { get; set; }   // NOVO
     }
 
 

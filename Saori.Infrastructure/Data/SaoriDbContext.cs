@@ -64,6 +64,8 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Leitor>().HasIndex(l => l.Email).IsUnique();
             modelBuilder.Entity<Leitor>().Property(l => l.BannerUrl).HasColumnName("banner_url");
             modelBuilder.Entity<Leitor>().Property(l => l.UltimoAcesso).HasColumnName("ultimo_acesso");
+            modelBuilder.Entity<Leitor>().Property(l => l.Estado).HasColumnName("estado").HasMaxLength(2).IsFixedLength();
+
 
             modelBuilder.Entity<Livro>().HasKey(l => l.IdLivro);
             modelBuilder.Entity<Livro>().Property(l => l.IdLivro).HasColumnName("id_livro");
@@ -114,6 +116,7 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<PontoTroca>().Property(p => p.InstituicaoId).HasColumnName("id_instituicao");
             modelBuilder.Entity<PontoTroca>().Property(p => p.HorarioFuncionamento).HasColumnName("horario_funcionamento");
             modelBuilder.Entity<PontoTroca>().Property(p => p.Descricao).HasColumnName("descricao");
+            modelBuilder.Entity<PontoTroca>().Property(p => p.Estado).HasColumnName("estado").HasMaxLength(2).IsFixedLength();
 
 
             modelBuilder.Entity<ListaDesejos>().Property(ld => ld.LeitorId).HasColumnName("id_leitor");
@@ -267,6 +270,7 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Encontro>().Property(e => e.Status).HasColumnName("status");
             modelBuilder.Entity<Encontro>().Property(e => e.DataCriacao).HasColumnName("data_criacao");
             modelBuilder.Entity<Encontro>().Property(e => e.DataResposta).HasColumnName("data_resposta");
+
             modelBuilder.Entity<Encontro>().HasOne(e => e.Match).WithMany()
                 .HasForeignKey(e => e.MatchId).OnDelete(DeleteBehavior.Cascade);
             modelBuilder.Entity<Encontro>().HasOne(e => e.PontoTroca).WithMany()

@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Saori.App.ViewModels"
+             xmlns:models="clr-namespace:Saori.App.Models"
              x:Class="Saori.App.Views.EditarPerfilPage"
              x:DataType="vm:EditarPerfilViewModel"
              Shell.NavBarIsVisible="False"
@@ -101,6 +102,25 @@
                 </Border>
 
                 <Label Text="O e-mail da conta não pode ser alterado por aqui." FontSize="11.5"
+                       TextColor="{StaticResource CinzaTextoSecundarioEscuro}" Margin="2,8,0,0" />
+
+                <!-- ESTADO -->
+                <Label Text="Estado onde você mora" FontSize="13" FontAttributes="Bold" TextColor="White" Margin="0,22,0,0" />
+
+                <Border Margin="0,8,0,0" HeightRequest="56" Padding="16,0"
+                        BackgroundColor="{StaticResource CinzaCampo}"
+                        Stroke="{StaticResource DivisoriaEscura}" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16">
+                    <Picker Title="Selecione seu estado"
+                            TitleColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                            ItemsSource="{Binding Estados}"
+                            ItemDisplayBinding="{Binding Nome, x:DataType=models:EstadoItem}"
+                            SelectedItem="{Binding EstadoSelecionado}"
+                            TextColor="White" FontSize="16" FontAttributes="Bold"
+                            BackgroundColor="Transparent" VerticalOptions="Center" />
+                </Border>
+
+                <Label Text="Você vê só os pontos de troca do seu estado." FontSize="11.5"
                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}" Margin="2,8,0,0" />
 
                 <!-- BIO -->

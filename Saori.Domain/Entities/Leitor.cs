@@ -35,5 +35,7 @@ namespace Saori.Domain.Entities
         public ICollection<Curtida> Curtidas { get; set; } = new List<Curtida>();
 
         public bool EhAdmin { get; set; }
+
+        public string? Estado { get; set; }   // UF, ex.: "SP"
     }
 }

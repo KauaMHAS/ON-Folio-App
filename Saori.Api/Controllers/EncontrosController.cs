@@ -77,10 +77,15 @@ public class EncontrosController : ControllerBase
     [HttpGet("pontos")]
     public async Task<IActionResult> PontosParceiros()
     {
-        var pontos = await _db.PontosTroca
-            .Where(p => p.Ativo && p.Origem == "Parceira")
-            .OrderBy(p => p.Nome)
-            .ToListAsync();
+        var estadoLeitor = await _db.Leitores
+        .Where(l => l.IdLeitor == LeitorIdAtual).Select(l => l.Estado).FirstOrDefaultAsync();
+
+        var consulta = _db.PontosTroca.Where(p => p.Ativo && p.Origem == "Parceira");
+        if (!string.IsNullOrEmpty(estadoLeitor))
+            consulta = consulta.Where(p => p.Estado == estadoLeitor);
+
+        var pontos = await consulta.OrderBy(p => p.Nome).ToListAsync();
+
 
         return Ok(pontos.Select(p => new PontoParceiroDto
         {
@@ -90,6 +95,8 @@ public class EncontrosController : ControllerBase
             HorarioFuncionamento = p.HorarioFuncionamento,
             FotoUrl = p.FotoUrl is null ? null : Request.Absoluta(p.FotoUrl)
         }));
+
+
     }
 
     // Encontro ativo (proposto ou aceito) de um match. 204 se não houver nenhum.

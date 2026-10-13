@@ -39,6 +39,9 @@ public class AuthController : ControllerBase
                 erro = "Nome deve ter no mínimo 3 caracteres."
             });
         }
+        var estado = Estados.Normalizar(dto.Estado);
+        if (estado is null)
+            return BadRequest(new { erro = "Selecione o estado onde você mora." });
 
         if (string.IsNullOrWhiteSpace(dto.Senha) ||
             dto.Senha.Length < 6)
@@ -61,7 +64,8 @@ public class AuthController : ControllerBase
         {
             Nome = dto.Nome.Trim(),
             Email = emailNormalizado,
-            Senha = BCrypt.Net.BCrypt.HashPassword(dto.Senha)
+            Senha = BCrypt.Net.BCrypt.HashPassword(dto.Senha),
+            Estado = estado,
         };
 
         await using var transacao =

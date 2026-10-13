@@ -4,6 +4,7 @@
     {
         public string Nome { get; set; } = string.Empty;
         public string Endereco { get; set; } = string.Empty;
+        public string Estado { get; set; } = string.Empty;   // NOVO
         public string Tipo { get; set; } = "Biblioteca";
         public string? Telefone { get; set; }
         public string Responsavel { get; set; } = string.Empty;

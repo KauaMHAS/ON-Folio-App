@@ -16,6 +16,8 @@ namespace Saori.App.Models
         public string? Bio { get; set; }        // ← adicione
         public string? FotoUrl { get; set; }    // ← adicione
 
+        public string? Estado { get; set; }
+
         public string? BannerUrl { get; set; }
 
         public double? MediaAvaliacao { get; set; }

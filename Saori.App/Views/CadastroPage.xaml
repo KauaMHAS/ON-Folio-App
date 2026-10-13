@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Saori.App.ViewModels"
+             xmlns:models="clr-namespace:Saori.App.Models"
              x:Class="Saori.App.Views.CadastroPage"
              x:DataType="vm:CadastroViewModel"
              Shell.NavBarIsVisible="False"
@@ -58,6 +59,25 @@
                        Keyboard="Email"
                        TextColor="White"
                        BackgroundColor="Transparent" />
+            </Border>
+
+            <Label Text="Estado onde você mora"
+                   FontSize="13"
+                   TextColor="White"
+                   Margin="4,0,0,8" />
+            <Border StrokeShape="RoundRectangle 14"
+                    BackgroundColor="#1A1A1A"
+                    Stroke="Transparent"
+                    Padding="16,2"
+                    HeightRequest="52"
+                    Margin="0,0,0,18">
+                <Picker Title="Selecione seu estado"
+                        TitleColor="#6B6B6B"
+                        ItemsSource="{Binding Estados}"
+                        ItemDisplayBinding="{Binding Nome, x:DataType=models:EstadoItem}"
+                        SelectedItem="{Binding EstadoSelecionado}"
+                        TextColor="White"
+                        BackgroundColor="Transparent" />
             </Border>
 
             <Label Text="Senha"

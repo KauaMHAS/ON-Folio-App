@@ -1,4 +1,4 @@
-﻿using System.Net.Mail;
+using System.Net.Mail;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -29,10 +29,11 @@ public class BibliotecaController : ControllerBase
 
     private int ContaIdAtual => int.Parse(User.FindFirstValue("biblioteca_id")!);
 
-    private static string? ValidarDados(string nome, string endereco, string tipo, string responsavel)
+    private static string? ValidarDados(string nome, string endereco, string estado, string tipo, string responsavel)
     {
         if (nome.Trim().Length < 3) return "Informe o nome do local (mínimo 3 letras).";
         if (endereco.Trim().Length < 8) return "Informe o endereço completo.";
+        if (Estados.Normalizar(estado) is null) return "Selecione o estado.";
         if (!Tipos.Contains(tipo)) return "Tipo inválido.";
         if (responsavel.Trim().Length < 3) return "Informe o nome do responsável.";
         return null;
@@ -53,7 +54,7 @@ public class BibliotecaController : ControllerBase
     [Consumes("multipart/form-data")]
     public async Task<IActionResult> Cadastrar([FromForm] CadastroBibliotecaRequestDto dto)
     {
-        var erro = ValidarDados(dto.Nome, dto.Endereco, dto.Tipo, dto.Responsavel) ?? ValidarFoto(dto.Foto);
+        var erro = ValidarDados(dto.Nome, dto.Endereco, dto.Estado, dto.Tipo, dto.Responsavel) ?? ValidarFoto(dto.Foto);
         if (erro is not null) return BadRequest(new { erro });
 
         if (!MailAddress.TryCreate(dto.Email.Trim(), out _))
@@ -64,6 +65,7 @@ public class BibliotecaController : ControllerBase
         var email = dto.Email.Trim().ToLowerInvariant();
         var nome = dto.Nome.Trim();
         var endereco = dto.Endereco.Trim();
+        var estado = Estados.Normalizar(dto.Estado)!;
 
         if (await _db.ContasBiblioteca.AnyAsync(c => c.Email == email))
             return Conflict(new { erro = "Já existe um cadastro com esse e-mail." });
@@ -98,6 +100,7 @@ public class BibliotecaController : ControllerBase
             {
                 Nome = nome,
                 Endereco = endereco,
+                Estado = estado,
                 Tipo = dto.Tipo,
                 Descricao = dto.Descricao?.Trim(),
                 HorarioFuncionamento = dto.HorarioFuncionamento?.Trim(),
@@ -164,6 +167,7 @@ public class BibliotecaController : ControllerBase
             MotivoRecusa = conta.MotivoRecusa,
             Nome = ponto.Nome,
             Endereco = ponto.Endereco,
+            Estado = ponto.Estado,
             Tipo = ponto.Tipo,
             Telefone = ponto.Telefone,
             Responsavel = conta.Responsavel,
@@ -178,7 +182,7 @@ public class BibliotecaController : ControllerBase
     [Consumes("multipart/form-data")]
     public async Task<IActionResult> Atualizar([FromForm] AtualizarBibliotecaRequestDto dto)
     {
-        var erro = ValidarDados(dto.Nome, dto.Endereco, dto.Tipo, dto.Responsavel) ?? ValidarFoto(dto.Foto);
+        var erro = ValidarDados(dto.Nome, dto.Endereco, dto.Estado, dto.Tipo, dto.Responsavel) ?? ValidarFoto(dto.Foto);
         if (erro is not null) return BadRequest(new { erro });
 
         var conta = await _db.ContasBiblioteca.FindAsync(ContaIdAtual);
@@ -189,10 +193,12 @@ public class BibliotecaController : ControllerBase
 
         var nome = dto.Nome.Trim();
         var endereco = dto.Endereco.Trim();
+        var estado = Estados.Normalizar(dto.Estado)!;
 
-        // Mudar o nome ou o endereço de um local aprovado exige uma nova aprovação
+        // Mudar o nome, o endereço ou o estado de um local aprovado exige uma nova aprovação
         var mudouLocal = !string.Equals(ponto.Nome, nome, StringComparison.Ordinal)
-                      || !string.Equals(ponto.Endereco, endereco, StringComparison.Ordinal);
+                      || !string.Equals(ponto.Endereco, endereco, StringComparison.Ordinal)
+                      || !string.Equals(ponto.Estado, estado, StringComparison.Ordinal);
         if (mudouLocal && conta.Status == "Aprovada")
         {
             conta.Status = "Pendente";
@@ -207,6 +213,7 @@ public class BibliotecaController : ControllerBase
 
         ponto.Nome = nome;
         ponto.Endereco = endereco;
+        ponto.Estado = estado;
         ponto.Tipo = dto.Tipo;
         ponto.Telefone = dto.Telefone?.Trim();
         ponto.Descricao = dto.Descricao?.Trim();
@@ -230,4 +237,4 @@ public class BibliotecaController : ControllerBase
 
         return Ok(new { status = conta.Status });
     }
-}
+}

@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Saori.App.Models;
 using Saori.App.Services;
 
 namespace Saori.App.ViewModels;
@@ -23,6 +24,13 @@ public partial class EditarPerfilViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(BioContador))]
     private string? bio;
 
+    // Estado onde mora: obrigatório para salvar (quem já tinha conta preenche aqui)
+    public IReadOnlyList<EstadoItem> Estados => EstadoItem.Todos;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PodeSalvar))]
+    private EstadoItem? estadoSelecionado;
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(PodeSalvar))]
     [NotifyPropertyChangedFor(nameof(TextoBotaoSalvar))]
@@ -30,7 +38,7 @@ public partial class EditarPerfilViewModel : ObservableObject
 
     public string NomeContador => $"{Nome.Length}/{LimiteNome}";
     public string BioContador => $"{Bio?.Length ?? 0}/{LimiteBio}";
-    public bool PodeSalvar => !Carregando && Nome.Trim().Length >= 3;
+    public bool PodeSalvar => !Carregando && Nome.Trim().Length >= 3 && EstadoSelecionado is not null;
     public string TextoBotaoSalvar => Carregando ? "Salvando..." : "✓   Salvar alterações";
 
     [RelayCommand]
@@ -42,6 +50,7 @@ public partial class EditarPerfilViewModel : ObservableObject
         Nome = perfil.Nome;
         Email = perfil.Email;
         Bio = perfil.Bio;
+        EstadoSelecionado = EstadoItem.PorSigla(perfil.Estado);
     }
 
     [RelayCommand]
@@ -50,7 +59,7 @@ public partial class EditarPerfilViewModel : ObservableObject
         if (!PodeSalvar) return;
 
         Carregando = true;
-        var sucesso = await _authService.AtualizarPerfilAsync(Nome.Trim(), Bio?.Trim());
+        var sucesso = await _authService.AtualizarPerfilAsync(Nome.Trim(), Bio?.Trim(), EstadoSelecionado!.Sigla);
         Carregando = false;
 
         if (sucesso)
