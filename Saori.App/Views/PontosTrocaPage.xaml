@@ -13,179 +13,346 @@
     <Grid RowDefinitions="Auto,Auto,Auto,*">
 
         <!-- ===== CABEÇALHO ===== -->
-        <VerticalStackLayout Grid.Row="0" Padding="20,52,20,16" Spacing="4">
-            <Label Text="Pontos de Troca" FontSize="24" FontAttributes="Bold" TextColor="White"/>
+        <VerticalStackLayout Grid.Row="0"
+                     Padding="20,10,20,16"
+                     Spacing="4">
+
+            <!-- VOLTAR -->
+            <Border
+                WidthRequest="44"
+                HeightRequest="44"
+                HorizontalOptions="Start"
+                Margin="0,0,0,12"
+                BackgroundColor="{StaticResource CinzaCampo}"
+                Stroke="#1A1A1A"
+                StrokeThickness="1"
+                SemanticProperties.Description="Voltar">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22"/>
+                </Border.StrokeShape>
+
+                <Label
+                    Text="‹"
+                    FontSize="27"
+                    TextColor="White"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Margin="0,-2,0,0"/>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer
+                Command="{Binding VoltarCommand}"/>
+                </Border.GestureRecognizers>
+
+            </Border>
+
+            <Label Text="Pontos de Troca"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="White"/>
+
             <Label Text="Locais seguros para encontrar quem vai trocar livros com você"
-                   FontSize="12.5" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                   FontSize="12.5"
+                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+
         </VerticalStackLayout>
 
-
         <!-- ===== BUSCA ===== -->
-        <Border Grid.Row="1" Margin="20,0,20,12" Padding="16,2" HeightRequest="50"
-                BackgroundColor="{StaticResource CinzaCampo}" Stroke="#2A2733" StrokeThickness="1"
+        <Border Grid.Row="1"
+                Margin="20,0,20,12"
+                Padding="16,2"
+                HeightRequest="50"
+                BackgroundColor="{StaticResource CinzaCampo}"
+                Stroke="#2A2733"
+                StrokeThickness="1"
                 StrokeShape="RoundRectangle 16">
-            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
-                <Label Grid.Column="0" Text="🔍" FontSize="15" VerticalOptions="Center"/>
-                <Entry Grid.Column="1" Text="{Binding TextoBusca}"
+
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10">
+
+                <Label Grid.Column="0"
+                       Text="🔍"
+                       FontSize="15"
+                       VerticalOptions="Center"/>
+
+                <Entry Grid.Column="1"
+                       Text="{Binding TextoBusca}"
                        Placeholder="Buscar por nome ou endereço"
                        PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                       TextColor="White" FontSize="14" BackgroundColor="Transparent"
-                       ReturnType="Search" VerticalOptions="Center"/>
+                       TextColor="White"
+                       FontSize="14"
+                       BackgroundColor="Transparent"
+                       ReturnType="Search"
+                       VerticalOptions="Center"/>
+
             </Grid>
         </Border>
 
-
         <!-- ===== FILTROS ===== -->
-        <ScrollView Grid.Row="2" Orientation="Horizontal" HorizontalScrollBarVisibility="Never"
+        <ScrollView Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalScrollBarVisibility="Never"
                     Margin="20,0,0,12">
-            <HorizontalStackLayout Spacing="8" Padding="0,0,20,0">
+
+            <HorizontalStackLayout Spacing="8"
+                                   Padding="0,0,20,0">
 
                 <!-- Todos -->
-                <Border StrokeShape="RoundRectangle 18" Padding="16,9" Stroke="Transparent"
+                <Border StrokeShape="RoundRectangle 18"
+                        Padding="16,9"
+                        Stroke="Transparent"
                         BackgroundColor="{StaticResource CinzaCampo}">
+
                     <Border.Triggers>
-                        <DataTrigger TargetType="Border" Binding="{Binding FiltroTodosAtivo}" Value="True">
-                            <Setter Property="BackgroundColor" Value="{StaticResource RoxoVibrante}"/>
+                        <DataTrigger TargetType="Border"
+                                     Binding="{Binding FiltroTodosAtivo}"
+                                     Value="True">
+                            <Setter Property="BackgroundColor"
+                                    Value="{StaticResource RoxoVibrante}"/>
                         </DataTrigger>
                     </Border.Triggers>
-                    <Label Text="Todos" FontSize="12.5" FontAttributes="Bold"
+
+                    <Label Text="Todos"
+                           FontSize="12.5"
+                           FontAttributes="Bold"
                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+
                         <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding FiltroTodosAtivo}" Value="True">
-                                <Setter Property="TextColor" Value="White"/>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding FiltroTodosAtivo}"
+                                         Value="True">
+                                <Setter Property="TextColor"
+                                        Value="White"/>
                             </DataTrigger>
                         </Label.Triggers>
                     </Label>
+
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding FiltrarPorTipoCommand}" CommandParameter="Todos"/>
+                        <TapGestureRecognizer
+                            Command="{Binding FiltrarPorTipoCommand}"
+                            CommandParameter="Todos"/>
                     </Border.GestureRecognizers>
                 </Border>
 
                 <!-- Escolas -->
-                <Border StrokeShape="RoundRectangle 18" Padding="16,9" Stroke="Transparent"
+                <Border StrokeShape="RoundRectangle 18"
+                        Padding="16,9"
+                        Stroke="Transparent"
                         BackgroundColor="{StaticResource CinzaCampo}">
+
                     <Border.Triggers>
-                        <DataTrigger TargetType="Border" Binding="{Binding FiltroEscolasAtivo}" Value="True">
-                            <Setter Property="BackgroundColor" Value="{StaticResource RoxoVibrante}"/>
+                        <DataTrigger TargetType="Border"
+                                     Binding="{Binding FiltroEscolasAtivo}"
+                                     Value="True">
+                            <Setter Property="BackgroundColor"
+                                    Value="{StaticResource RoxoVibrante}"/>
                         </DataTrigger>
                     </Border.Triggers>
-                    <Label Text="Escolas" FontSize="12.5" FontAttributes="Bold"
+
+                    <Label Text="Escolas"
+                           FontSize="12.5"
+                           FontAttributes="Bold"
                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+
                         <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding FiltroEscolasAtivo}" Value="True">
-                                <Setter Property="TextColor" Value="White"/>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding FiltroEscolasAtivo}"
+                                         Value="True">
+                                <Setter Property="TextColor"
+                                        Value="White"/>
                             </DataTrigger>
                         </Label.Triggers>
                     </Label>
+
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding FiltrarPorTipoCommand}" CommandParameter="Escolas"/>
+                        <TapGestureRecognizer
+                            Command="{Binding FiltrarPorTipoCommand}"
+                            CommandParameter="Escolas"/>
                     </Border.GestureRecognizers>
                 </Border>
 
                 <!-- Bibliotecas -->
-                <Border StrokeShape="RoundRectangle 18" Padding="16,9" Stroke="Transparent"
+                <Border StrokeShape="RoundRectangle 18"
+                        Padding="16,9"
+                        Stroke="Transparent"
                         BackgroundColor="{StaticResource CinzaCampo}">
+
                     <Border.Triggers>
-                        <DataTrigger TargetType="Border" Binding="{Binding FiltroBibliotecasAtivo}" Value="True">
-                            <Setter Property="BackgroundColor" Value="{StaticResource RoxoVibrante}"/>
+                        <DataTrigger TargetType="Border"
+                                     Binding="{Binding FiltroBibliotecasAtivo}"
+                                     Value="True">
+                            <Setter Property="BackgroundColor"
+                                    Value="{StaticResource RoxoVibrante}"/>
                         </DataTrigger>
                     </Border.Triggers>
-                    <Label Text="Bibliotecas" FontSize="12.5" FontAttributes="Bold"
+
+                    <Label Text="Bibliotecas"
+                           FontSize="12.5"
+                           FontAttributes="Bold"
                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+
                         <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding FiltroBibliotecasAtivo}" Value="True">
-                                <Setter Property="TextColor" Value="White"/>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding FiltroBibliotecasAtivo}"
+                                         Value="True">
+                                <Setter Property="TextColor"
+                                        Value="White"/>
                             </DataTrigger>
                         </Label.Triggers>
                     </Label>
+
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding FiltrarPorTipoCommand}" CommandParameter="Bibliotecas"/>
+                        <TapGestureRecognizer
+                            Command="{Binding FiltrarPorTipoCommand}"
+                            CommandParameter="Bibliotecas"/>
                     </Border.GestureRecognizers>
                 </Border>
 
                 <!-- Outros -->
-                <Border StrokeShape="RoundRectangle 18" Padding="16,9" Stroke="Transparent"
+                <Border StrokeShape="RoundRectangle 18"
+                        Padding="16,9"
+                        Stroke="Transparent"
                         BackgroundColor="{StaticResource CinzaCampo}">
+
                     <Border.Triggers>
-                        <DataTrigger TargetType="Border" Binding="{Binding FiltroOutrosAtivo}" Value="True">
-                            <Setter Property="BackgroundColor" Value="{StaticResource RoxoVibrante}"/>
+                        <DataTrigger TargetType="Border"
+                                     Binding="{Binding FiltroOutrosAtivo}"
+                                     Value="True">
+                            <Setter Property="BackgroundColor"
+                                    Value="{StaticResource RoxoVibrante}"/>
                         </DataTrigger>
                     </Border.Triggers>
-                    <Label Text="Outros" FontSize="12.5" FontAttributes="Bold"
+
+                    <Label Text="Outros"
+                           FontSize="12.5"
+                           FontAttributes="Bold"
                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+
                         <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding FiltroOutrosAtivo}" Value="True">
-                                <Setter Property="TextColor" Value="White"/>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding FiltroOutrosAtivo}"
+                                         Value="True">
+                                <Setter Property="TextColor"
+                                        Value="White"/>
                             </DataTrigger>
                         </Label.Triggers>
                     </Label>
+
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding FiltrarPorTipoCommand}" CommandParameter="Outros"/>
+                        <TapGestureRecognizer
+                            Command="{Binding FiltrarPorTipoCommand}"
+                            CommandParameter="Outros"/>
                     </Border.GestureRecognizers>
                 </Border>
 
             </HorizontalStackLayout>
         </ScrollView>
 
-
         <!-- ===== LISTA ===== -->
-        <CollectionView Grid.Row="3" ItemsSource="{Binding Pontos}" Margin="16,0,16,16"
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding Pontos}"
+                        Margin="16,0,16,16"
                         VerticalScrollBarVisibility="Never">
 
             <CollectionView.EmptyView>
-                <VerticalStackLayout VerticalOptions="Center" Padding="40" Spacing="10">
-                    <Label Text="📍" FontSize="56" HorizontalOptions="Center"/>
-                    <Label Text="Nenhum ponto encontrado" FontSize="16" FontAttributes="Bold"
-                           TextColor="White" HorizontalOptions="Center"/>
+                <VerticalStackLayout VerticalOptions="Center"
+                                     Padding="40"
+                                     Spacing="10">
+
+                    <Label Text="📍"
+                           FontSize="56"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="Nenhum ponto encontrado"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"/>
+
                     <Label Text="Tente buscar por outro nome ou mudar o filtro."
-                           FontSize="12.5" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                           HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                           FontSize="12.5"
+                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
 
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:PontoTrocaDto">
 
-                    <Border Margin="0,6" Padding="16" BackgroundColor="{StaticResource CinzaCampo}"
-                            Stroke="#1A1A1A" StrokeThickness="1" StrokeShape="RoundRectangle 18">
+                    <Border Margin="0,6"
+                            Padding="16"
+                            BackgroundColor="{StaticResource CinzaCampo}"
+                            Stroke="#1A1A1A"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 18">
 
-                        <Grid ColumnDefinitions="46,*" ColumnSpacing="14">
+                        <Grid ColumnDefinitions="46,*"
+                              ColumnSpacing="14">
 
-                            <Border Grid.Column="0" WidthRequest="46" HeightRequest="46"
-                                    StrokeShape="RoundRectangle 23" BackgroundColor="#2A2733"
-                                    Stroke="Transparent" VerticalOptions="Start">
-                                <Label Text="📍" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Border Grid.Column="0"
+                                    WidthRequest="46"
+                                    HeightRequest="46"
+                                    StrokeShape="RoundRectangle 23"
+                                    BackgroundColor="#2A2733"
+                                    Stroke="Transparent"
+                                    VerticalOptions="Start">
+
+                                <Label Text="📍"
+                                       FontSize="20"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
                             </Border>
 
-                            <VerticalStackLayout Grid.Column="1" Spacing="5">
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="5">
 
-                                <Label Text="{Binding Nome}" FontSize="15.5" FontAttributes="Bold" TextColor="White"/>
+                                <Label Text="{Binding Nome}"
+                                       FontSize="15.5"
+                                       FontAttributes="Bold"
+                                       TextColor="White"/>
 
-                                <Label Text="{Binding Endereco}" FontSize="12.5"
+                                <Label Text="{Binding Endereco}"
+                                       FontSize="12.5"
                                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
 
-                                <Label Text="{Binding Descricao}" IsVisible="{Binding TemDescricao}"
-                                       FontSize="12.5" TextColor="#C7C2CA" Margin="0,2,0,0"/>
+                                <Label Text="{Binding Descricao}"
+                                       IsVisible="{Binding TemDescricao}"
+                                       FontSize="12.5"
+                                       TextColor="#C7C2CA"
+                                       Margin="0,2,0,0"/>
 
-                                <HorizontalStackLayout Spacing="8" Margin="0,6,0,0">
-                                    <Border StrokeShape="RoundRectangle 12" Padding="10,4"
-                                            BackgroundColor="#2A1F45" Stroke="Transparent">
-                                        <Label Text="{Binding Tipo}" FontSize="11" FontAttributes="Bold"
+                                <HorizontalStackLayout Spacing="8"
+                                                       Margin="0,6,0,0">
+
+                                    <Border StrokeShape="RoundRectangle 12"
+                                            Padding="10,4"
+                                            BackgroundColor="#2A1F45"
+                                            Stroke="Transparent">
+
+                                        <Label Text="{Binding Tipo}"
+                                               FontSize="11"
+                                               FontAttributes="Bold"
                                                TextColor="{StaticResource RoxoClaro}"/>
                                     </Border>
 
-                                    <Border StrokeShape="RoundRectangle 12" Padding="10,4"
-                                            BackgroundColor="#252525" Stroke="Transparent"
+                                    <Border StrokeShape="RoundRectangle 12"
+                                            Padding="10,4"
+                                            BackgroundColor="#252525"
+                                            Stroke="Transparent"
                                             IsVisible="{Binding TemHorario}">
-                                        <Label Text="{Binding HorarioFuncionamento, StringFormat='🕒 {0}'}"
-                                               FontSize="11" TextColor="#C7C2CA"/>
-                                    </Border>
-                                </HorizontalStackLayout>
 
+                                        <Label Text="{Binding HorarioFuncionamento, StringFormat='🕒 {0}'}"
+                                               FontSize="11"
+                                               TextColor="#C7C2CA"/>
+                                    </Border>
+
+                                </HorizontalStackLayout>
                             </VerticalStackLayout>
 
                         </Grid>
-
                     </Border>
 
                 </DataTemplate>

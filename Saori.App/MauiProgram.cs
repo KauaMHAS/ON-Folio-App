@@ -121,6 +121,16 @@ namespace Saori.App
             builder.Services.AddTransient<ProporEncontroViewModel>();
             builder.Services.AddTransient<ProporEncontroPage>();
 
+            // Usa o renderer que trata o toque na aba já selecionada.
+#if ANDROID
+            builder.ConfigureMauiHandlers(handlers =>
+            {
+                handlers.AddHandler<
+                    AppShell,
+                    Saori.App.Platforms.Android.SaoriShellRenderer>();
+            });
+#endif
+
             return builder.Build();
         }
     }

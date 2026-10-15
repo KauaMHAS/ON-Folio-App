@@ -82,4 +82,10 @@ public partial class PontosTrocaViewModel : ObservableObject
         Pontos.Clear();
         foreach (var p in query) Pontos.Add(p);
     }
+
+    [RelayCommand]
+    private async Task VoltarAsync()
+    {
+        await Shell.Current.GoToAsync("..");
+    }
 }

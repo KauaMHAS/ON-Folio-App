@@ -22,7 +22,7 @@
         <Grid
             Grid.Row="0"
             ColumnDefinitions="44,*,44"
-            Padding="20,48,20,0">
+            Padding="20,10,20,0">
 
             <!-- VOLTAR -->
             <Border
@@ -57,7 +57,7 @@
             <!-- TÍTULO -->
             <Label
                 Grid.Column="1"
-                Text="Minha Wishlist"
+                Text="Minha Lista de Desejos"
                 FontSize="20"
                 FontAttributes="Bold"
                 TextColor="White"
