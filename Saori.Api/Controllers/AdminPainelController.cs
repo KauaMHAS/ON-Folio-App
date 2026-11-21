@@ -194,6 +194,66 @@ public class AdminPainelController : ControllerBase
 
     // ===== Bibliotecas =====
 
+    // Matches das pessoas que marcaram encontro nesta biblioteca
+    [HttpGet("bibliotecas/{id:int}/matches")]
+    public async Task<IActionResult> MatchesDaBiblioteca(int id)
+    {
+        if (!await EhAdminAsync()) return Forbid();
+
+        var conta = await _db.ContasBiblioteca.FindAsync(id);
+        if (conta is null) return NotFound(new { erro = "Cadastro não encontrado." });
+
+        var encontros = await _db.Encontros
+            .Where(e => e.PontoTrocaId == conta.PontoTrocaId)
+            .OrderByDescending(e => e.DataHora)
+            .Take(200)
+            .Select(e => new
+            {
+                e.IdEncontro,
+                e.MatchId,
+                e.DataHora,
+                e.Status,
+                e.Match.LeitorAId,
+                e.Match.LeitorBId,
+                LivroA = e.Match.LivroA.Titulo,
+                LivroB = e.Match.LivroB.Titulo,
+                Concluido = e.Match.DataConclusao != null
+            })
+            .ToListAsync();
+
+        // Nomes dos leitores em uma consulta só
+        var ids = encontros.SelectMany(e => new[] { e.LeitorAId, e.LeitorBId }).Distinct().ToList();
+        var nomes = await _db.Leitores
+            .Where(l => ids.Contains(l.IdLeitor))
+            .ToDictionaryAsync(l => l.IdLeitor, l => l.Nome);
+        string Nome(int idLeitor) => nomes.TryGetValue(idLeitor, out var n) ? n : "Usuário removido";
+
+        var agora = DateTime.UtcNow;
+        var lista = encontros.Select(e => new MatchBibliotecaAdminDto
+        {
+            IdEncontro = e.IdEncontro,
+            IdMatch = e.MatchId,
+            DataHora = e.DataHora,
+            Status = e.Status,
+            Concluido = e.Concluido,
+            LeitorAId = e.LeitorAId,
+            LeitorA = Nome(e.LeitorAId),
+            LeitorBId = e.LeitorBId,
+            LeitorB = Nome(e.LeitorBId),
+            LivroA = e.LivroA,
+            LivroB = e.LivroB
+        }).ToList();
+
+        return Ok(new MatchesBibliotecaAdminDto
+        {
+            Total = lista.Count,
+            Proximos = lista.Count(e => e.Status == "Aceito" && e.DataHora >= agora),
+            Realizados = lista.Count(e => e.Status == "Aceito" && e.DataHora < agora),
+            Concluidos = lista.Where(e => e.Concluido).Select(e => e.IdMatch).Distinct().Count(),
+            Encontros = lista
+        });
+    }
+
     // Devolve um cadastro recusado para a fila de pendentes
     [HttpPost("bibliotecas/{id:int}/reconsiderar")]
     public async Task<IActionResult> Reconsiderar(int id)

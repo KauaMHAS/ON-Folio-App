@@ -70,3 +70,27 @@ public class EncontroLeitorAdminDto
     public string? LivroA { get; set; }
     public string? LivroB { get; set; }
 }
+
+public class MatchesBibliotecaAdminDto
+{
+    public int Total { get; set; }
+    public int Proximos { get; set; }
+    public int Realizados { get; set; }
+    public int Concluidos { get; set; }
+    public List<MatchBibliotecaAdminDto> Encontros { get; set; } = new();
+}
+
+public class MatchBibliotecaAdminDto
+{
+    public int IdEncontro { get; set; }
+    public int IdMatch { get; set; }
+    public DateTime DataHora { get; set; }
+    public string Status { get; set; } = string.Empty;
+    public bool Concluido { get; set; }
+    public int LeitorAId { get; set; }
+    public string LeitorA { get; set; } = string.Empty;
+    public int LeitorBId { get; set; }
+    public string LeitorB { get; set; } = string.Empty;
+    public string? LivroA { get; set; }
+    public string? LivroB { get; set; }
+}
