@@ -24,6 +24,19 @@ public class ChatController : ControllerBase
     private int LeitorIdAtual =>
         int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
+    // O servidor (Render) roda em UTC: a hora mostrada precisa ser a de Brasília
+    private static readonly TimeZoneInfo Fuso = ObterFuso();
+
+    private static TimeZoneInfo ObterFuso()
+    {
+        try { return TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo"); }
+        catch { return TimeZoneInfo.CreateCustomTimeZone("BRT", TimeSpan.FromHours(-3), "BRT", "BRT"); }
+    }
+
+    private static string Hora(DateTime utc) =>
+        TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), Fuso)
+            .ToString("HH:mm");
+
     private async Task<Match?> ObterMatchDoUsuarioAsync(int idMatch)
     {
         var meuId = LeitorIdAtual;
@@ -58,16 +71,16 @@ public class ChatController : ControllerBase
 
         var mensagens = await _db.MensagensChat
             .Where(m => m.MatchId == idMatch)
-            .OrderBy(m => m.DataEnvio)
+            .OrderBy(m => m.IdMensagem) // o id só cresce: ordem de envio garantida
             .ToListAsync();
 
         return Ok(mensagens.Select(m => new MensagemChatDto
         {
             IdMensagem = m.IdMensagem,
             Texto = m.Texto,
-            DataEnvio = m.DataEnvio,
+            DataEnvio = DateTime.SpecifyKind(m.DataEnvio, DateTimeKind.Utc),
             EnviadaPorMim = m.LeitorRemetenteId == meuId,
-            HoraFormatada = m.DataEnvio.ToLocalTime().ToString("HH:mm")
+            HoraFormatada = Hora(m.DataEnvio)
         }));
     }
 
@@ -110,11 +123,9 @@ public class ChatController : ControllerBase
         {
             IdMensagem = mensagem.IdMensagem,
             Texto = mensagem.Texto,
-            DataEnvio = mensagem.DataEnvio,
+            DataEnvio = DateTime.SpecifyKind(mensagem.DataEnvio, DateTimeKind.Utc),
             EnviadaPorMim = true,
-            HoraFormatada = mensagem.DataEnvio
-                .ToLocalTime()
-                .ToString("HH:mm")
+            HoraFormatada = Hora(mensagem.DataEnvio)
         });
     }
 

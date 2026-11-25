@@ -30,6 +30,15 @@ public partial class ChatViewModel : ObservableObject
 
     public ObservableCollection<MensagemChatDto> Mensagens { get; } = new();
 
+    /// <summary>
+    /// Avisa a tela que entraram mensagens novas.
+    /// forcar = rolar até o fim mesmo se a pessoa estiver lendo lá em cima
+    /// (1ª carga ou mensagem minha). animar = rolagem suave.
+    /// </summary>
+    public event Action<bool, bool>? MensagensChegaram;
+
+    private bool _primeiraCarga = true;
+
     [ObservableProperty] private int idMatch;
     [ObservableProperty] private string textoNovo = string.Empty;
     [ObservableProperty] private CabecalhoChatDto? cabecalho;
@@ -179,18 +188,49 @@ public partial class ChatViewModel : ObservableObject
         }
     }
 
-    // Só acrescenta o que ainda não está na tela. Nunca limpa a lista.
+    // Coloca a mensagem na posição certa: ordem pelo id do banco (que só cresce).
+    // As que ainda estão enviando (id 0) ficam sempre no fim.
+    private void InserirOrdenado(MensagemChatDto m)
+    {
+        var i = Mensagens.Count;
+        while (i > 0 && (Mensagens[i - 1].IdMensagem == 0 || Mensagens[i - 1].IdMensagem > m.IdMensagem))
+            i--;
+        Mensagens.Insert(i, m);
+    }
+
+    // Só acrescenta o que ainda não está na tela, sempre na ordem certa. Nunca limpa a lista.
     private void MesclarMensagens(List<MensagemChatDto> doServidor)
     {
         var idsNaTela = Mensagens.Where(m => m.IdMensagem > 0).Select(m => m.IdMensagem).ToHashSet();
-        var temEnvioPendente = Mensagens.Any(m => m.IdMensagem == 0);
+        var entrou = false;
+        var algumaMinha = false;
 
-        foreach (var m in doServidor)
+        foreach (var m in doServidor.OrderBy(x => x.IdMensagem))
         {
-            if (idsNaTela.Contains(m.IdMensagem)) continue;
-            if (temEnvioPendente && m.EnviadaPorMim) continue; // a do envio em andamento será substituída
-            Mensagens.Add(m);
+            if (m.IdMensagem <= 0 || !idsNaTela.Add(m.IdMensagem)) continue;
+
+            if (m.EnviadaPorMim)
+            {
+                // É a versão confirmada de uma mensagem que ainda aparece como "enviando": troca uma pela outra
+                var pendente = Mensagens.FirstOrDefault(p => p.IdMensagem == 0 && p.Texto == m.Texto);
+                if (pendente is not null) Mensagens.Remove(pendente);
+                algumaMinha = true;
+            }
+
+            InserirOrdenado(m);
+            entrou = true;
         }
+
+        if (entrou)
+        {
+            MensagensChegaram?.Invoke(_primeiraCarga || algumaMinha, !_primeiraCarga);
+        }
+        else if (_primeiraCarga && Mensagens.Count > 0)
+        {
+            MensagensChegaram?.Invoke(true, false);
+        }
+
+        _primeiraCarga = false;
     }
 
     [RelayCommand]
@@ -213,6 +253,7 @@ public partial class ChatViewModel : ObservableObject
             EnviadaPorMim = true
         };
         Mensagens.Add(provisoria);
+        MensagensChegaram?.Invoke(true, true); // mensagem minha: sempre desce até ela
 
         var resposta = await _chatService.EnviarAsync(IdMatch, texto);
 
@@ -233,17 +274,12 @@ public partial class ChatViewModel : ObservableObject
             return;
         }
 
-        // Diagnóstico: mostra o que o servidor devolveu antes de eu corrigir
-        System.Diagnostics.Debug.WriteLine($"[CHAT] servidor devolveu EnviadaPorMim={resposta.EnviadaPorMim}");
-
         resposta.EnviadaPorMim = true; // fui eu que enviei, não depende do servidor
 
-        var jaVeioNoAtualizador = Mensagens.Any(m => m.IdMensagem == resposta.IdMensagem);
-        var indice = Mensagens.IndexOf(provisoria);
-
-        if (jaVeioNoAtualizador) Mensagens.Remove(provisoria);
-        else if (indice >= 0) Mensagens[indice] = resposta;
-        else Mensagens.Add(resposta);
+        // A provisória sai (se o atualizador já não tirou) e a confirmada entra na posição certa
+        Mensagens.Remove(provisoria);
+        if (!Mensagens.Any(m => m.IdMensagem == resposta.IdMensagem))
+            InserirOrdenado(resposta);
     }
 
     [RelayCommand]

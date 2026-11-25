@@ -5,10 +5,96 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:Saori.App.ViewModels"
     xmlns:models="clr-namespace:Saori.App.Models"
+    xmlns:views="clr-namespace:Saori.App.Views"
     x:Class="Saori.App.Views.ChatPage"
     x:DataType="vm:ChatViewModel"
     Shell.NavBarIsVisible="False"
     BackgroundColor="{DynamicResource CorDeFundo}">
+
+    <!-- ================================= -->
+    <!-- BOLHAS: uma para as minhas, outra para as da outra pessoa.
+         Dois modelos separados evitam que o Android reaproveite uma bolha
+         do lado errado (era isso que fazia mensagens sumirem/ficarem em branco). -->
+    <!-- ================================= -->
+
+    <ContentPage.Resources>
+
+        <DataTemplate x:Key="BolhaMinha" x:DataType="models:MensagemChatDto">
+            <Grid Padding="0,4">
+                <VerticalStackLayout
+                    MaximumWidthRequest="280"
+                    Spacing="4"
+                    HorizontalOptions="End">
+
+                    <Border
+                        BackgroundColor="#7B3FBF"
+                        Stroke="Transparent"
+                        StrokeThickness="0"
+                        Padding="14,10">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+
+                        <Label
+                            Text="{Binding Texto}"
+                            TextColor="White"
+                            FontSize="13.5"
+                            LineBreakMode="WordWrap"/>
+
+                    </Border>
+
+                    <Label
+                        Text="{Binding HoraFormatada}"
+                        FontSize="10"
+                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                        HorizontalOptions="End"/>
+
+                </VerticalStackLayout>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="BolhaDele" x:DataType="models:MensagemChatDto">
+            <Grid Padding="0,4">
+                <VerticalStackLayout
+                    MaximumWidthRequest="280"
+                    Spacing="4"
+                    HorizontalOptions="Start">
+
+                    <Border
+                        BackgroundColor="#EDE4FA"
+                        Stroke="Transparent"
+                        StrokeThickness="0"
+                        Padding="14,10">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+
+                        <Label
+                            Text="{Binding Texto}"
+                            TextColor="#2E0D52"
+                            FontSize="13.5"
+                            LineBreakMode="WordWrap"/>
+
+                    </Border>
+
+                    <Label
+                        Text="{Binding HoraFormatada}"
+                        FontSize="10"
+                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                        HorizontalOptions="Start"/>
+
+                </VerticalStackLayout>
+            </Grid>
+        </DataTemplate>
+
+        <views:MensagemTemplateSelector
+            x:Key="SeletorBolha"
+            Minha="{StaticResource BolhaMinha}"
+            Dele="{StaticResource BolhaDele}"/>
+
+    </ContentPage.Resources>
 
     <Grid RowDefinitions="Auto,Auto,*,Auto">
 
@@ -374,59 +460,13 @@
         <!-- ================================= -->
 
         <CollectionView
+            x:Name="ListaMensagens"
             Grid.Row="2"
             ItemsSource="{Binding Mensagens}"
+            ItemTemplate="{StaticResource SeletorBolha}"
+            Scrolled="OnMensagensScrolled"
             Margin="16,10,16,6">
 
-            <CollectionView.ItemTemplate>
-
-                <DataTemplate x:DataType="models:MensagemChatDto">
-
-                    <Grid Padding="0,4">
-
-                        <VerticalStackLayout
-                            MaximumWidthRequest="280"
-                            Spacing="4"
-                            HorizontalOptions="{Binding EnviadaPorMim, Converter={StaticResource BoolToAlignment}}">
-
-
-                            <!-- ================================= -->
-                            <!-- BOLHA DA MENSAGEM                 -->
-                            <!-- ================================= -->
-
-                            <Border
-                                BackgroundColor="{Binding EnviadaPorMim, Converter={StaticResource BoolToBolha}}"
-                                Stroke="Transparent"
-                                StrokeThickness="0"
-                                Padding="14,10">
-
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="16"/>
-                                </Border.StrokeShape>
-
-                                <Label
-                                    Text="{Binding Texto}"
-                                    TextColor="{Binding EnviadaPorMim, Converter={StaticResource BoolToTextoBolha}}"
-                                    FontSize="13.5"
-                                    LineBreakMode="WordWrap"/>
-
-                            </Border>
-
-
-                            <!-- Horário -->
-                            <Label
-                                Text="{Binding HoraFormatada}"
-                                FontSize="10"
-                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
-                                HorizontalOptions="{Binding EnviadaPorMim, Converter={StaticResource BoolToAlignment}}"/>
-
-                        </VerticalStackLayout>
-
-                    </Grid>
-
-                </DataTemplate>
-
-            </CollectionView.ItemTemplate>
 
         </CollectionView>
 
@@ -497,6 +537,7 @@
                     </Border.StrokeShape>
 
                     <Entry
+                        Focused="OnCampoFocused"
                         Text="{Binding TextoNovo}"
                         Placeholder="Digite uma mensagem..."
                         PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
