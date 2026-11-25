@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Saori.App.Models;
@@ -73,6 +73,15 @@ public partial class DescobrirViewModel : ObservableObject
     [ObservableProperty] private bool carregandoRecusados;
 
     private bool _reconsiderou;
+
+    // ===== Curtidos (♥) =====
+
+    public ObservableCollection<CurtidoDto> Curtidos { get; } = new();
+
+    [ObservableProperty] private bool mostrandoCurtidos;
+    [ObservableProperty] private bool carregandoCurtidos;
+
+    private bool _desfezLike;
 
     partial void OnCardAtualChanged(CardLivroDto? value)
     {
@@ -286,6 +295,68 @@ public partial class DescobrirViewModel : ObservableObject
 
         // Se devolveu algum livro ao feed, recarrega para ele aparecer
         if (_reconsiderou && LivroSelecionado is not null)
+        {
+            Carregando = true;
+            await CarregarFeedAsync();
+        }
+    }
+
+    // ===== Curtidos (♥) =====
+
+    [RelayCommand]
+    private async Task AbrirCurtidosAsync()
+    {
+        _desfezLike = false;
+        MostrandoCurtidos = true;
+        await CarregarCurtidosAsync();
+    }
+
+    private async Task CarregarCurtidosAsync()
+    {
+        CarregandoCurtidos = true;
+        Curtidos.Clear();
+
+        var lista = await _service.ObterCurtidosAsync();
+        await Task.WhenAll(lista.Select(async c =>
+            c.Capa = await _authService.BaixarImagemAsync(c.FotosUrls.FirstOrDefault())));
+
+        foreach (var c in lista) Curtidos.Add(c);
+        CarregandoCurtidos = false;
+    }
+
+    [RelayCommand]
+    private async Task DesfazerLikeAsync(CurtidoDto livro)
+    {
+        // Com match o botão nem aparece, mas a API também bloqueia
+        if (livro.TemMatch) return;
+
+        var confirmar = await Shell.Current.DisplayAlert(
+            "Desfazer like",
+            $"Tirar o like de \"{livro.Titulo}\"? O livro pode voltar a aparecer para você no Descobrir.",
+            "Desfazer", "Cancelar");
+        if (!confirmar) return;
+
+        var erro = await _service.DesfazerLikeAsync(livro.IdLivro);
+        if (erro is not null)
+        {
+            await Shell.Current.DisplayAlert("Desfazer like", erro, "OK");
+
+            // Pode ter dado match nesse meio-tempo: recarrega para mostrar o estado certo
+            await CarregarCurtidosAsync();
+            return;
+        }
+
+        Curtidos.Remove(livro);
+        _desfezLike = true;
+    }
+
+    [RelayCommand]
+    private async Task FecharCurtidosAsync()
+    {
+        MostrandoCurtidos = false;
+
+        // Se tirou algum like, recarrega o feed para o livro poder aparecer de novo
+        if (_desfezLike && LivroSelecionado is not null)
         {
             Carregando = true;
             await CarregarFeedAsync();

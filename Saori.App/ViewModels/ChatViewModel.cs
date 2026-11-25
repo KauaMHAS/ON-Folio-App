@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Saori.App.Models;
@@ -12,17 +12,20 @@ public partial class ChatViewModel : ObservableObject
     private readonly ChatService _chatService;
     private readonly AuthService _authService;
     private readonly EncontroService _encontroService;
+    private readonly MatchService _matchService;
     private bool _agindoEncontro;
     private IDispatcherTimer? _timer;
     private bool _atualizando;
     private int _ciclos;
     private string? _fotoUrlCarregada;
 
-    public ChatViewModel(ChatService chatService, AuthService authService, EncontroService encontroService)
+    public ChatViewModel(ChatService chatService, AuthService authService,
+                         EncontroService encontroService, MatchService matchService)
     {
         _chatService = chatService;
         _authService = authService;
         _encontroService = encontroService;
+        _matchService = matchService;
     }
 
     public ObservableCollection<MensagemChatDto> Mensagens { get; } = new();
@@ -31,6 +34,27 @@ public partial class ChatViewModel : ObservableObject
     [ObservableProperty] private string textoNovo = string.Empty;
     [ObservableProperty] private CabecalhoChatDto? cabecalho;
     [ObservableProperty] private ImageSource? fotoOutro;
+
+    // ===== Match cancelado: conversa bloqueada =====
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(MatchAtivo))]
+    private bool matchCancelado;
+
+    public bool MatchAtivo => !MatchCancelado;
+
+    [ObservableProperty] private string textoCancelado = string.Empty;
+
+    private async Task AtualizarSituacaoMatchAsync()
+    {
+        var c = await _matchService.ObterConfirmacaoAsync(IdMatch);
+        if (c is null) return; // falha de rede: mantém o que está na tela
+
+        MatchCancelado = c.Cancelado;
+        TextoCancelado = c.CanceladoPorMim
+            ? "Você cancelou esse match. A conversa está encerrada."
+            : "Você teve esse match cancelado. A conversa está encerrada.";
+    }
 
     // ===== Encontro (proposta, aceite, cancelamento) =====
 
@@ -126,9 +150,12 @@ public partial class ChatViewModel : ObservableObject
             if (Cabecalho is null || _ciclos % 5 == 0)
                 await AtualizarCabecalhoAsync();
 
-            // Encontro: na 1ª vez e depois a cada ~6 s
+            // Encontro e situação do match: na 1ª vez e depois a cada ~6 s
             if (_ciclos % 2 == 0)
-                await AtualizarEncontroAsync();
+            {
+                await AtualizarSituacaoMatchAsync();
+                if (MatchAtivo) await AtualizarEncontroAsync();
+            }
 
             _ciclos++;
 
@@ -169,6 +196,8 @@ public partial class ChatViewModel : ObservableObject
     [RelayCommand]
     private async Task EnviarAsync()
     {
+        if (MatchCancelado) return;
+
         var texto = TextoNovo?.Trim();
         if (string.IsNullOrEmpty(texto)) return;
 
@@ -190,6 +219,15 @@ public partial class ChatViewModel : ObservableObject
         if (resposta is null)
         {
             Mensagens.Remove(provisoria);
+
+            // Pode ter sido porque o match acabou de ser cancelado
+            await AtualizarSituacaoMatchAsync();
+            if (MatchCancelado)
+            {
+                await Shell.Current.DisplayAlert("Chat", TextoCancelado, "OK");
+                return;
+            }
+
             TextoNovo = texto; // devolve o texto para tentar de novo
             await Shell.Current.DisplayAlert("Chat", "Não foi possível enviar a mensagem.", "OK");
             return;
@@ -229,4 +267,4 @@ public partial class ChatViewModel : ObservableObject
         _timer?.Stop();
         _timer = null;
     }
-}
+}

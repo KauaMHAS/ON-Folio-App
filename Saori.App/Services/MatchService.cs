@@ -1,4 +1,4 @@
-﻿using Saori.App.Models;
+using Saori.App.Models;
 using Saori.App.Models.MatchModels;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -140,6 +140,17 @@ public class MatchService
         return await LerConfirmacaoAsync(resposta);
     }
 
+    public async Task<(ConfirmacaoTrocaDto? dados, string? erro)>
+        CancelarMatchAsync(int idMatch)
+    {
+        await AnexarTokenAsync();
+
+        using var resposta = await _http.PostAsync(
+            $"api/match/{idMatch}/cancelar", null);
+
+        return await LerConfirmacaoAsync(resposta);
+    }
+
     private static async Task<(ConfirmacaoTrocaDto? dados, string? erro)>
         LerConfirmacaoAsync(HttpResponseMessage resposta)
     {
@@ -189,4 +200,4 @@ public class MatchService
 
         return (false, $"Erro {(int)resposta.StatusCode} ao enviar a avaliação.");
     }
-}
+}

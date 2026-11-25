@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Saori.App.Models;
@@ -51,6 +51,9 @@ public partial class PerfilPublicoViewModel : ObservableObject
     [ObservableProperty] private bool trocaConcluida;
     [ObservableProperty] private string textoOutroConfirmou = string.Empty;
     [ObservableProperty] private string textoAguardando = string.Empty;
+    [ObservableProperty] private bool podeCancelarMatch;
+    [ObservableProperty] private bool matchCancelado;
+    [ObservableProperty] private string textoCancelado = string.Empty;
 
     [ObservableProperty] private string textoAvaliacao = string.Empty;
 
@@ -67,9 +70,16 @@ public partial class PerfilPublicoViewModel : ObservableObject
         ResumoTroca = c is null ? string.Empty : $"{c.MeuLivro}  ↔  {c.LivroDele}";
 
         TrocaConcluida = c is { Concluida: true };
-        PodeConfirmar = c is { Concluida: false, ConfirmouEu: false };
-        OutroJaConfirmou = c is { Concluida: false, ConfirmouEu: false, ConfirmouOutro: true };
-        AguardandoOutro = c is { Concluida: false, ConfirmouEu: true };
+        PodeConfirmar = c is { Concluida: false, Cancelado: false, ConfirmouEu: false };
+        OutroJaConfirmou = c is { Concluida: false, Cancelado: false, ConfirmouEu: false, ConfirmouOutro: true };
+        AguardandoOutro = c is { Concluida: false, Cancelado: false, ConfirmouEu: true };
+
+        // Só dá para cancelar enquanto a troca não foi concluída
+        PodeCancelarMatch = c is { Concluida: false, Cancelado: false };
+        MatchCancelado = c is { Cancelado: true };
+        TextoCancelado = c is { CanceladoPorMim: true }
+            ? "✕ Você cancelou esse match"
+            : "✕ Você teve esse match cancelado";
 
         TextoOutroConfirmou = $"✓ {c?.OutroNome} já confirmou. Falta você!";
         TextoAguardando = $"⏳ {(c?.ConfirmouOutro == true ? "Finalizando..." : $"Aguardando {c?.OutroNome} confirmar...")}";
@@ -168,5 +178,38 @@ public partial class PerfilPublicoViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private async Task CancelarMatchAsync()
+    {
+        if (EnviandoConfirmacao || _confirmacao is null) return;
+
+        var ok = await Shell.Current.DisplayAlert(
+            "Cancelar match",
+            $"Tem certeza que quer cancelar o match com {_confirmacao.OutroNome}?\n\n" +
+            "A conversa será encerrada para vocês dois e isso não pode ser desfeito.",
+            "Cancelar match", "Voltar");
+        if (!ok) return;
+
+        EnviandoConfirmacao = true;
+        var (dados, erro) = await _matchService.CancelarMatchAsync(IdMatch);
+        EnviandoConfirmacao = false;
+
+        if (dados is null)
+        {
+            await Shell.Current.DisplayAlert("Cancelar match", erro ?? "Não foi possível cancelar o match.", "OK");
+            AtualizarEstado(await _matchService.ObterConfirmacaoAsync(IdMatch));
+            return;
+        }
+
+        AtualizarEstado(dados);
+        MensagemStatus = string.Empty;
+
+        await Shell.Current.DisplayAlert("Match cancelado",
+            $"O match com {dados.OutroNome} foi cancelado.", "OK");
+
+        // A conversa ficou bloqueada: volta para a lista de trocas
+        await Shell.Current.GoToAsync("//app/trocas");
+    }
+
+    [RelayCommand]
     private async Task VerTrocasAsync() => await Shell.Current.GoToAsync("//app/trocas");
-}
+}

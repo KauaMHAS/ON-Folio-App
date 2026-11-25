@@ -8,7 +8,7 @@
     x:Class="Saori.App.Views.PerfilPublicoPage"
     x:DataType="vm:PerfilPublicoViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource CorDeFundo}">
+    BackgroundColor="{DynamicResource CorDeFundo}">
 
     <ScrollView VerticalScrollBarVisibility="Never">
 
@@ -19,7 +19,7 @@
 
                 <!-- Banner -->
                 <Grid Grid.Row="0" HeightRequest="180"
-                      BackgroundColor="{StaticResource CinzaCampo}" IsClippedToBounds="True">
+                      BackgroundColor="{DynamicResource CinzaCampo}" IsClippedToBounds="True">
 
                     <Image Source="{Binding BannerImagem}" Aspect="AspectFill"
                            HorizontalOptions="Fill" VerticalOptions="Fill"
@@ -29,13 +29,13 @@
                     <Border WidthRequest="44" HeightRequest="44"
                             HorizontalOptions="Start" VerticalOptions="Start"
                             Margin="20,16,0,0"
-                            BackgroundColor="{StaticResource CinzaCampo}"
-                            Stroke="#1A1A1A" StrokeThickness="1"
+                            BackgroundColor="{DynamicResource CinzaCampo}"
+                            Stroke="{DynamicResource CorBorda}" StrokeThickness="1"
                             SemanticProperties.Description="Voltar">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="22"/>
                         </Border.StrokeShape>
-                        <Label Text="‹" FontSize="26" TextColor="White"
+                        <Label Text="‹" FontSize="26" TextColor="{DynamicResource CorTexto}"
                                HorizontalOptions="Center" VerticalOptions="Center"/>
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnVoltarTapped"/>
@@ -53,15 +53,15 @@
 
                         <Border WidthRequest="150" HeightRequest="150"
                                 HorizontalOptions="Center" VerticalOptions="Start"
-                                BackgroundColor="{StaticResource CinzaCampo}"
-                                Stroke="{StaticResource CorDeFundo}" StrokeThickness="5" Padding="0">
+                                BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorDeFundo}" StrokeThickness="5" Padding="0">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="75"/>
                             </Border.StrokeShape>
 
                             <Grid>
                                 <Label Text="Perfil" FontSize="14"
-                                       TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                       TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                        HorizontalOptions="Center" VerticalOptions="Center"/>
 
                                 <Image Source="{Binding FotoPerfil}" WidthRequest="150" HeightRequest="150"
@@ -75,20 +75,20 @@
 
                     </Grid>
 
-                    <Label Text="{Binding Nome}" FontSize="22" FontAttributes="Bold" TextColor="White"
+                    <Label Text="{Binding Nome}" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"
                            HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="0,10,0,0"/>
 
                     <Label Text="{Binding Usuario}" FontSize="13"
-                           TextColor="{StaticResource AppTextoSecundario}"
+                           TextColor="{DynamicResource AppTextoSecundario}"
                            HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="0,3,0,0"/>
 
                     <!-- Online / offline -->
                     <HorizontalStackLayout HorizontalOptions="Center" Spacing="6" Margin="0,6,0,0">
                         <Label Text="{Binding TextoAvaliacao}" FontSize="12.5" FontAttributes="Bold"
-                               TextColor="{StaticResource AmareloAguardando}"
+                               TextColor="{DynamicResource AmareloTexto}"
                                HorizontalOptions="Center" Margin="0,6,0,0"/>    
                         <Label Text="●" FontSize="10" VerticalOptions="Center"
-                               TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+                               TextColor="{DynamicResource CinzaTextoSecundarioEscuro}">
                             <Label.Triggers>
                                 <DataTrigger TargetType="Label" Binding="{Binding Online}" Value="True">
                                     <Setter Property="TextColor" Value="{StaticResource VerdeSucesso}"/>
@@ -97,10 +97,10 @@
                         </Label>
 
                         <Label Text="{Binding StatusPresenca}" FontSize="12"
-                               TextColor="{StaticResource AppTextoSecundario}" VerticalOptions="Center"/>
+                               TextColor="{DynamicResource AppTextoSecundario}" VerticalOptions="Center"/>
                     </HorizontalStackLayout>
 
-                    <Label Text="{Binding Bio}" FontSize="13.5" TextColor="White"
+                    <Label Text="{Binding Bio}" FontSize="13.5" TextColor="{DynamicResource CorTexto}"
                            HorizontalTextAlignment="Center" HorizontalOptions="Center"
                            MaxLines="2" LineBreakMode="TailTruncation"
                            Margin="8,8,8,0" IsVisible="{Binding TemBio}"/>
@@ -115,9 +115,9 @@
 
                 <!-- Livros que possui -->
                 <VerticalStackLayout Spacing="2" Margin="0,0,0,15">
-                    <Label Text="Livros que possui" FontSize="16" FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="Livros que possui" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
                     <Label Text="Disponíveis para troca" FontSize="11"
-                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                           TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
                 </VerticalStackLayout>
 
                 <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
@@ -126,7 +126,7 @@
 
                         <BindableLayout.EmptyView>
                             <Label Text="Nenhum livro disponível no momento." FontSize="12.5"
-                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                   TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
                         </BindableLayout.EmptyView>
 
                         <BindableLayout.ItemTemplate>
@@ -135,15 +135,15 @@
                                 <VerticalStackLayout WidthRequest="108" Spacing="6">
 
                                     <Border WidthRequest="108" HeightRequest="148"
-                                            BackgroundColor="{StaticResource CinzaCampo}"
-                                            Stroke="#1A1A1A" StrokeThickness="1" Padding="0">
+                                            BackgroundColor="{DynamicResource CinzaCampo}"
+                                            Stroke="{DynamicResource CorBorda}" StrokeThickness="1" Padding="0">
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="11"/>
                                         </Border.StrokeShape>
 
                                         <Grid>
                                             <Label Text="Sem capa" FontSize="11"
-                                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                                   TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                                    HorizontalOptions="Center" VerticalOptions="Center"/>
 
                                             <Image Source="{Binding Capa}" WidthRequest="108" HeightRequest="148"
@@ -156,10 +156,10 @@
                                     </Border>
 
                                     <Label Text="{Binding Titulo}" FontSize="12" FontAttributes="Bold"
-                                           TextColor="White" MaxLines="1" LineBreakMode="TailTruncation"/>
+                                           TextColor="{DynamicResource CorTexto}" MaxLines="1" LineBreakMode="TailTruncation"/>
 
                                     <Label Text="{Binding Autor}" FontSize="10.5"
-                                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                           TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                            MaxLines="1" LineBreakMode="TailTruncation"/>
 
                                 </VerticalStackLayout>
@@ -174,9 +174,9 @@
 
                 <!-- Livros que procura -->
                 <VerticalStackLayout Spacing="2" Margin="0,28,0,15">
-                    <Label Text="Livros que procura" FontSize="16" FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="Livros que procura" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
                     <Label Text="Interesses deste leitor" FontSize="11"
-                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                           TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
                 </VerticalStackLayout>
 
                 <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
@@ -185,15 +185,15 @@
 
                         <BindableLayout.EmptyView>
                             <Label Text="Nenhum interesse cadastrado." FontSize="12.5"
-                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                   TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
                         </BindableLayout.EmptyView>
 
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="models:InteresseResumoDto">
 
                                 <Border WidthRequest="108" HeightRequest="96" Padding="10"
-                                        BackgroundColor="{StaticResource CinzaCampo}"
-                                        Stroke="#1A1A1A" StrokeThickness="1">
+                                        BackgroundColor="{DynamicResource CinzaCampo}"
+                                        Stroke="{DynamicResource CorBorda}" StrokeThickness="1">
                                     <Border.StrokeShape>
                                         <RoundRectangle CornerRadius="14"/>
                                     </Border.StrokeShape>
@@ -201,7 +201,7 @@
                                     <VerticalStackLayout VerticalOptions="Center" Spacing="4">
                                         <Label Text="📖" FontSize="20" HorizontalOptions="Center"/>
                                         <Label Text="{Binding Titulo}" FontSize="11.5" FontAttributes="Bold"
-                                               TextColor="White" HorizontalTextAlignment="Center"
+                                               TextColor="{DynamicResource CorTexto}" HorizontalTextAlignment="Center"
                                                MaxLines="2" LineBreakMode="TailTruncation"/>
                                     </VerticalStackLayout>
                                 </Border>
@@ -216,15 +216,15 @@
 
                 <!-- ===== STATUS ===== -->
                 <Label Text="{Binding MensagemStatus}" FontSize="12.5"
-                       TextColor="{StaticResource RoxoClaro}" HorizontalOptions="Center"
+                       TextColor="{DynamicResource RoxoTexto}" HorizontalOptions="Center"
                        Margin="0,16,0,0"/>
 
 
                 <!-- ===== CONFIRMAÇÃO DA TROCA (só com match carregado) ===== -->
                 <VerticalStackLayout IsVisible="{Binding TemMatch}" Spacing="12" Margin="0,16,0,0">
 
-                    <Border Padding="16" BackgroundColor="{StaticResource CinzaCampo}"
-                            Stroke="#1A1A1A" StrokeThickness="1">
+                    <Border Padding="16" BackgroundColor="{DynamicResource CinzaCampo}"
+                            Stroke="{DynamicResource CorBorda}" StrokeThickness="1">
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="16"/>
@@ -233,19 +233,22 @@
                         <VerticalStackLayout Spacing="8">
 
                             <Label Text="Troca combinada" FontSize="12"
-                                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                   TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                             <Label Text="{Binding ResumoTroca}" FontSize="15" FontAttributes="Bold"
-                                   TextColor="White"/>
+                                   TextColor="{DynamicResource CorTexto}"/>
 
                             <Label Text="{Binding TextoOutroConfirmou}" IsVisible="{Binding OutroJaConfirmou}"
-                                   FontSize="12.5" TextColor="{StaticResource RoxoClaro}"/>
+                                   FontSize="12.5" TextColor="{DynamicResource RoxoTexto}"/>
 
                             <Label Text="{Binding TextoAguardando}" IsVisible="{Binding AguardandoOutro}"
-                                   FontSize="12.5" TextColor="{StaticResource RoxoClaro}"/>
+                                   FontSize="12.5" TextColor="{DynamicResource RoxoTexto}"/>
 
                             <Label Text="✓ Troca concluída!" IsVisible="{Binding TrocaConcluida}"
-                                   FontSize="13" FontAttributes="Bold" TextColor="#77C98A"/>
+                                   FontSize="13" FontAttributes="Bold" TextColor="{DynamicResource CorSucesso}"/>
+
+                            <Label Text="{Binding TextoCancelado}" IsVisible="{Binding MatchCancelado}"
+                                   FontSize="13" FontAttributes="Bold" TextColor="{DynamicResource VermelhoTexto}"/>
 
                         </VerticalStackLayout>
 
@@ -256,12 +259,19 @@
 
                     <Button Text="Cancelar minha confirmação" Command="{Binding RetirarConfirmacaoCommand}"
                             IsVisible="{Binding AguardandoOutro}"
-                            BackgroundColor="Transparent" TextColor="{StaticResource RoxoClaro}"
+                            BackgroundColor="Transparent" TextColor="{DynamicResource RoxoTexto}"
                             BorderColor="{StaticResource RoxoVibrante}" BorderWidth="1.2"
                             CornerRadius="14" HeightRequest="46"/>
 
                     <Button Text="Ver troca concluída" Command="{Binding VerTrocasCommand}"
                             IsVisible="{Binding TrocaConcluida}" Style="{StaticResource BotaoPrimarioApp}"/>
+
+                    <!-- Cancelar o match (só enquanto a troca não foi concluída) -->
+                    <Button Text="Cancelar match" Command="{Binding CancelarMatchCommand}"
+                            IsVisible="{Binding PodeCancelarMatch}"
+                            BackgroundColor="Transparent" TextColor="{DynamicResource VermelhoTexto}"
+                            BorderColor="{DynamicResource CorErro}" BorderWidth="1.2"
+                            CornerRadius="14" HeightRequest="46"/>
 
                 </VerticalStackLayout>
 
@@ -271,4 +281,4 @@
 
     </ScrollView>
 
-</ContentPage>
+</ContentPage>

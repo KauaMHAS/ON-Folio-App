@@ -8,7 +8,7 @@
     x:Class="Saori.App.Views.WishlistPage"
     x:DataType="vm:WishlistViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource CorDeFundo}">
+    BackgroundColor="{DynamicResource CorDeFundo}">
 
     <Grid
         RowDefinitions="Auto,Auto,*"
@@ -29,8 +29,8 @@
                 Grid.Column="0"
                 WidthRequest="44"
                 HeightRequest="44"
-                BackgroundColor="{StaticResource CinzaCampo}"
-                Stroke="#1A1A1A"
+                BackgroundColor="{DynamicResource CinzaCampo}"
+                Stroke="{DynamicResource CorBorda}"
                 StrokeThickness="1"
                 SemanticProperties.Description="Voltar">
 
@@ -41,7 +41,7 @@
                 <Label
                     Text="‹"
                     FontSize="27"
-                    TextColor="White"
+                    TextColor="{DynamicResource CorTexto}"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
                     Margin="0,-2,0,0"/>
@@ -60,7 +60,7 @@
                 Text="Minha Lista de Desejos"
                 FontSize="20"
                 FontAttributes="Bold"
-                TextColor="White"
+                TextColor="{DynamicResource CorTexto}"
                 HorizontalOptions="Center"
                 VerticalOptions="Center"/>
 
@@ -75,8 +75,8 @@
             Grid.Row="1"
             Margin="20,0"
             Padding="16"
-            BackgroundColor="{StaticResource CinzaCampo}"
-            Stroke="#1A1A1A"
+            BackgroundColor="{DynamicResource CinzaCampo}"
+            Stroke="{DynamicResource CorBorda}"
             StrokeThickness="1">
 
             <Border.StrokeShape>
@@ -89,43 +89,43 @@
                     Text="⭐ Adicionar livro que você procura"
                     FontSize="14"
                     FontAttributes="Bold"
-                    TextColor="White"/>
+                    TextColor="{DynamicResource CorTexto}"/>
 
 
                 <!-- TÍTULO -->
                 <Entry
                     Placeholder="Título"
                     Text="{Binding NovoTitulo}"
-                    PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                    TextColor="White"
+                    PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                    TextColor="{DynamicResource CorTexto}"
                     BackgroundColor="Transparent"
                     FontSize="14"/>
 
                 <BoxView
                     HeightRequest="1"
-                    Color="#2A2A2A"/>
+                    Color="{DynamicResource CorBordaForte}"/>
 
 
                 <!-- AUTOR -->
                 <Entry
                     Placeholder="Autor (opcional)"
                     Text="{Binding NovoAutor}"
-                    PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                    TextColor="White"
+                    PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                    TextColor="{DynamicResource CorTexto}"
                     BackgroundColor="Transparent"
                     FontSize="14"/>
 
                 <BoxView
                     HeightRequest="1"
-                    Color="#2A2A2A"/>
+                    Color="{DynamicResource CorBordaForte}"/>
 
 
                 <!-- GÊNERO -->
                 <Entry
                     Placeholder="Gênero (opcional)"
                     Text="{Binding NovoGenero}"
-                    PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                    TextColor="White"
+                    PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                    TextColor="{DynamicResource CorTexto}"
                     BackgroundColor="Transparent"
                     FontSize="14"/>
 
@@ -133,7 +133,7 @@
                 <!-- ERRO -->
                 <Label
                     Text="{Binding MensagemErro}"
-                    TextColor="#D56A6A"
+                    TextColor="{DynamicResource CorErro}"
                     FontSize="12"
                     IsVisible="{Binding TemErro}"/>
 
@@ -194,13 +194,13 @@
                         Text="Sua wishlist está vazia"
                         FontSize="16"
                         FontAttributes="Bold"
-                        TextColor="White"
+                        TextColor="{DynamicResource CorTexto}"
                         HorizontalOptions="Center"/>
 
                     <Label
                         Text="Adicione os livros que você quer receber em troca."
                         FontSize="12.5"
-                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                         HorizontalOptions="Center"
                         HorizontalTextAlignment="Center"/>
 
@@ -220,8 +220,8 @@
                     <Border
                         Margin="0,5"
                         Padding="12"
-                        BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="#1A1A1A"
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
                         StrokeThickness="1">
 
                         <Border.StrokeShape>
@@ -242,8 +242,8 @@
                                 Grid.Column="0"
                                 WidthRequest="42"
                                 HeightRequest="42"
-                                BackgroundColor="#1A1A1A"
-                                Stroke="#242424"
+                                BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorBordaForte}"
                                 StrokeThickness="1"
                                 VerticalOptions="Center">
 
@@ -273,14 +273,14 @@
                                     Text="{Binding Titulo}"
                                     FontSize="14"
                                     FontAttributes="Bold"
-                                    TextColor="White"
+                                    TextColor="{DynamicResource CorTexto}"
                                     MaxLines="1"
                                     LineBreakMode="TailTruncation"/>
 
                                 <Label
                                     Text="{Binding Autor}"
                                     FontSize="12"
-                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                     MaxLines="1"
                                     LineBreakMode="TailTruncation"/>
 
@@ -295,8 +295,8 @@
                                 Grid.Column="2"
                                 WidthRequest="36"
                                 HeightRequest="36"
-                                BackgroundColor="#1A1A1A"
-                                Stroke="#2A2A2A"
+                                BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorBordaForte}"
                                 StrokeThickness="1"
                                 HorizontalOptions="End"
                                 VerticalOptions="Center"
@@ -310,7 +310,7 @@
                                     Text="✕"
                                     FontSize="15"
                                     FontAttributes="Bold"
-                                    TextColor="#D56A6A"
+                                    TextColor="{DynamicResource CorErro}"
                                     HorizontalOptions="Center"
                                     VerticalOptions="Center"/>
 
@@ -336,4 +336,4 @@
 
     </Grid>
 
-</ContentPage>
+</ContentPage>

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Saori.Api.DTOs;
@@ -129,8 +129,10 @@ public class MatchController : ControllerBase
             .Include(m => m.LeitorA).Include(m => m.LeitorB)
             .Include(m => m.LivroA).ThenInclude(l => l.Fotos)
             .Include(m => m.LivroB).ThenInclude(l => l.Fotos)
-            .Where(m => (m.LeitorAId == meuId || m.LeitorBId == meuId) && m.Status == "Aceito")
-            .OrderByDescending(m => m.DataCriacao)
+            .Where(m => (m.LeitorAId == meuId || m.LeitorBId == meuId)
+                        && (m.Status == "Aceito" || (m.Status == "Cancelado" && m.CanceladoPorId != null)))
+            .OrderBy(m => m.Status == "Cancelado")   // ativos primeiro, cancelados no fim
+            .ThenByDescending(m => m.DataCriacao)
             .ToListAsync();
 
         var idsComMensagem = await _db.MensagensChat.Select(msg => msg.MatchId).Distinct().ToListAsync();
@@ -169,7 +171,9 @@ public class MatchController : ControllerBase
                 ConfirmouEu = souA ? m.ConfirmouA : m.ConfirmouB,
                 ConfirmouOutro = souA ? m.ConfirmouB : m.ConfirmouA,
                 MinhaNota = avaliacao?.Nota,
-                MeuComentario = avaliacao?.Comentario
+                MeuComentario = avaliacao?.Comentario,
+                Cancelado = m.Status == "Cancelado",
+                CanceladoPorMim = m.Status == "Cancelado" && m.CanceladoPorId == meuId
             };
         });
 
@@ -192,35 +196,13 @@ public class MatchController : ControllerBase
             return NotFound();
 
         match.Status = dto.Status;
+        if (dto.Status == "Cancelado") match.CanceladoPorId = meuId;
 
         // Se o match foi recusado ou cancelado (mesmo depois de já aceito),
         // desfaz também qualquer Troca que já tinha nascido dele
         if (dto.Status == "Recusado" || dto.Status == "Cancelado")
         {
-            var livrosDoMatch = await _db.Livros
-                .Where(l => (l.IdLivro == match.LivroAId || l.IdLivro == match.LivroBId) && l.TrocaId != null)
-                .ToListAsync();
-
-            var idsTroca = livrosDoMatch.Select(l => l.TrocaId!.Value).Distinct().ToList();
-
-            if (idsTroca.Count > 0)
-            {
-                var trocasRelacionadas = await _db.Trocas
-                    .Include(t => t.StatusTroca)
-                    .Include(t => t.Livros)
-                    .Where(t => idsTroca.Contains(t.IdTroca))
-                    .ToListAsync();
-
-                var idStatusCancelada = await IdStatusTrocaPorDescricaoAsync("Cancelada");
-
-                foreach (var troca in trocasRelacionadas)
-                {
-                    if (troca.StatusTroca.Descricao == "Concluida") continue; // não desfaz troca já finalizada
-
-                    troca.IdStatusTroca = idStatusCancelada;
-                    foreach (var livro in troca.Livros) livro.TrocaId = null; // libera os livros de novo
-                }
-            }
+            await DesfazerTrocasDoMatchAsync(match);
 
             // Avisos de confirmação deste match perdem o sentido
             _db.Notificacoes.RemoveRange(await _db.Notificacoes
@@ -233,6 +215,84 @@ public class MatchController : ControllerBase
 
         await _db.SaveChangesAsync();
         return NoContent();
+    }
+
+    // Desfaz qualquer Troca (não concluída) que tenha nascido deste match e libera os livros
+    private async Task DesfazerTrocasDoMatchAsync(Match match)
+    {
+        var livrosDoMatch = await _db.Livros
+            .Where(l => (l.IdLivro == match.LivroAId || l.IdLivro == match.LivroBId) && l.TrocaId != null)
+            .ToListAsync();
+
+        var idsTroca = livrosDoMatch.Select(l => l.TrocaId!.Value).Distinct().ToList();
+        if (idsTroca.Count == 0) return;
+
+        var trocasRelacionadas = await _db.Trocas
+            .Include(t => t.StatusTroca)
+            .Include(t => t.Livros)
+            .Where(t => idsTroca.Contains(t.IdTroca))
+            .ToListAsync();
+
+        var idStatusCancelada = await IdStatusTrocaPorDescricaoAsync("Cancelada");
+
+        foreach (var troca in trocasRelacionadas)
+        {
+            if (troca.StatusTroca.Descricao == "Concluida") continue; // não desfaz troca já finalizada
+
+            troca.IdStatusTroca = idStatusCancelada;
+            foreach (var livro in troca.Livros) livro.TrocaId = null; // libera os livros de novo
+        }
+    }
+
+    // ===== Cancelar match (por uma das pessoas) =====
+
+    [HttpPost("{id}/cancelar")]
+    public async Task<IActionResult> Cancelar(int id)
+    {
+        var match = await CarregarMatchDoUsuarioAsync(id);
+        if (match is null) return NotFound();
+
+        if (match.DataConclusao != null)
+            return Conflict(new { erro = "Essa troca já foi concluída e não pode mais ser cancelada." });
+        if (match.Status != "Aceito")
+            return Conflict(new { erro = "Esse match já foi cancelado." });
+
+        var meuId = LeitorIdAtual;
+        var souA = match.LeitorAId == meuId;
+        var outroId = souA ? match.LeitorBId : match.LeitorAId;
+        var meuNome = (souA ? match.LeitorA : match.LeitorB).Nome;
+        var meuLivro = (souA ? match.LivroA : match.LivroB).Titulo;
+        var livroDele = (souA ? match.LivroB : match.LivroA).Titulo;
+
+        match.Status = "Cancelado";
+        match.CanceladoPorId = meuId;
+        match.ConfirmouA = false;
+        match.ConfirmouB = false;
+
+        await DesfazerTrocasDoMatchAsync(match);
+
+        // Encontros propostos ou combinados deixam de valer
+        var encontros = await _db.Encontros
+            .Where(e => e.MatchId == id && (e.Status == "Proposto" || e.Status == "Aceito"))
+            .ToListAsync();
+        foreach (var e in encontros)
+        {
+            e.Status = "Cancelado";
+            e.DataResposta = DateTime.UtcNow;
+        }
+
+        // Avisos desta conversa (confirmação, encontro, mensagens) perdem o sentido
+        _db.Notificacoes.RemoveRange(await _db.Notificacoes
+            .Where(n => n.ReferenciaId == id &&
+                        (n.Tipo == "confirmacao" || n.Tipo == "encontro" || n.Tipo == "mensagem" || n.Tipo == "match"))
+            .ToListAsync());
+
+        // Tipo "geral" e sem referência: tocar na notificação não abre o chat encerrado
+        _db.Notificar(outroId, "geral", null,
+            $"{meuNome} cancelou o match. A troca de \"{livroDele}\" por \"{meuLivro}\" não vai mais acontecer.");
+
+        await _db.SaveChangesAsync();
+        return Ok(MapConfirmacao(match));
     }
 
     // ===== Confirmação da troca (os dois precisam confirmar) =====
@@ -260,7 +320,9 @@ public class MatchController : ControllerBase
             ConfirmouOutro = souA ? m.ConfirmouB : m.ConfirmouA,
             MeuLivro = (souA ? m.LivroA : m.LivroB).Titulo,
             LivroDele = (souA ? m.LivroB : m.LivroA).Titulo,
-            OutroNome = (souA ? m.LeitorB : m.LeitorA).Nome
+            OutroNome = (souA ? m.LeitorB : m.LeitorA).Nome,
+            Cancelado = m.Status == "Cancelado",
+            CanceladoPorMim = m.Status == "Cancelado" && m.CanceladoPorId == LeitorIdAtual
         };
     }
 
@@ -334,6 +396,8 @@ public class MatchController : ControllerBase
 
         if (match.DataConclusao != null)
             return Conflict(new { erro = "Essa troca já foi concluída." });
+        if (match.Status != "Aceito")
+            return Conflict(new { erro = "Esse match não está mais ativo." });
 
         var souA = match.LeitorAId == LeitorIdAtual;
         if (souA) match.ConfirmouA = false;

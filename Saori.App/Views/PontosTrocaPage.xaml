@@ -8,7 +8,7 @@
     x:Class="Saori.App.Views.PontosTrocaPage"
     x:DataType="vm:PontosTrocaViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource CorDeFundo}">
+    BackgroundColor="{DynamicResource CorDeFundo}">
 
     <Grid RowDefinitions="Auto,Auto,Auto,*">
 
@@ -23,8 +23,8 @@
                 HeightRequest="44"
                 HorizontalOptions="Start"
                 Margin="0,0,0,12"
-                BackgroundColor="{StaticResource CinzaCampo}"
-                Stroke="#1A1A1A"
+                BackgroundColor="{DynamicResource CinzaCampo}"
+                Stroke="{DynamicResource CorBorda}"
                 StrokeThickness="1"
                 SemanticProperties.Description="Voltar">
 
@@ -35,7 +35,7 @@
                 <Label
                     Text="‹"
                     FontSize="27"
-                    TextColor="White"
+                    TextColor="{DynamicResource CorTexto}"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
                     Margin="0,-2,0,0"/>
@@ -50,11 +50,11 @@
             <Label Text="Pontos de Troca"
                    FontSize="24"
                    FontAttributes="Bold"
-                   TextColor="White"/>
+                   TextColor="{DynamicResource CorTexto}"/>
 
             <Label Text="Locais seguros para encontrar quem vai trocar livros com você"
                    FontSize="12.5"
-                   TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                   TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
         </VerticalStackLayout>
 
@@ -63,8 +63,8 @@
                 Margin="20,0,20,12"
                 Padding="16,2"
                 HeightRequest="50"
-                BackgroundColor="{StaticResource CinzaCampo}"
-                Stroke="#2A2733"
+                BackgroundColor="{DynamicResource CinzaCampo}"
+                Stroke="{DynamicResource CorBordaForte}"
                 StrokeThickness="1"
                 StrokeShape="RoundRectangle 16">
 
@@ -79,8 +79,8 @@
                 <Entry Grid.Column="1"
                        Text="{Binding TextoBusca}"
                        Placeholder="Buscar por nome ou endereço"
-                       PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                       TextColor="White"
+                       PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                       TextColor="{DynamicResource CorTexto}"
                        FontSize="14"
                        BackgroundColor="Transparent"
                        ReturnType="Search"
@@ -102,7 +102,7 @@
                 <Border StrokeShape="RoundRectangle 18"
                         Padding="16,9"
                         Stroke="Transparent"
-                        BackgroundColor="{StaticResource CinzaCampo}">
+                        BackgroundColor="{DynamicResource CinzaCampo}">
 
                     <Border.Triggers>
                         <DataTrigger TargetType="Border"
@@ -116,7 +116,7 @@
                     <Label Text="Todos"
                            FontSize="12.5"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+                           TextColor="{DynamicResource CinzaTextoSecundarioEscuro}">
 
                         <Label.Triggers>
                             <DataTrigger TargetType="Label"
@@ -139,7 +139,7 @@
                 <Border StrokeShape="RoundRectangle 18"
                         Padding="16,9"
                         Stroke="Transparent"
-                        BackgroundColor="{StaticResource CinzaCampo}">
+                        BackgroundColor="{DynamicResource CinzaCampo}">
 
                     <Border.Triggers>
                         <DataTrigger TargetType="Border"
@@ -153,7 +153,7 @@
                     <Label Text="Escolas"
                            FontSize="12.5"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+                           TextColor="{DynamicResource CinzaTextoSecundarioEscuro}">
 
                         <Label.Triggers>
                             <DataTrigger TargetType="Label"
@@ -176,7 +176,7 @@
                 <Border StrokeShape="RoundRectangle 18"
                         Padding="16,9"
                         Stroke="Transparent"
-                        BackgroundColor="{StaticResource CinzaCampo}">
+                        BackgroundColor="{DynamicResource CinzaCampo}">
 
                     <Border.Triggers>
                         <DataTrigger TargetType="Border"
@@ -190,7 +190,7 @@
                     <Label Text="Bibliotecas"
                            FontSize="12.5"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+                           TextColor="{DynamicResource CinzaTextoSecundarioEscuro}">
 
                         <Label.Triggers>
                             <DataTrigger TargetType="Label"
@@ -213,7 +213,7 @@
                 <Border StrokeShape="RoundRectangle 18"
                         Padding="16,9"
                         Stroke="Transparent"
-                        BackgroundColor="{StaticResource CinzaCampo}">
+                        BackgroundColor="{DynamicResource CinzaCampo}">
 
                     <Border.Triggers>
                         <DataTrigger TargetType="Border"
@@ -227,7 +227,7 @@
                     <Label Text="Outros"
                            FontSize="12.5"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+                           TextColor="{DynamicResource CinzaTextoSecundarioEscuro}">
 
                         <Label.Triggers>
                             <DataTrigger TargetType="Label"
@@ -267,12 +267,12 @@
                     <Label Text="Nenhum ponto encontrado"
                            FontSize="16"
                            FontAttributes="Bold"
-                           TextColor="White"
+                           TextColor="{DynamicResource CorTexto}"
                            HorizontalOptions="Center"/>
 
                     <Label Text="Tente buscar por outro nome ou mudar o filtro."
                            FontSize="12.5"
-                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                           TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                            HorizontalOptions="Center"
                            HorizontalTextAlignment="Center"/>
 
@@ -284,8 +284,8 @@
 
                     <Border Margin="0,6"
                             Padding="16"
-                            BackgroundColor="{StaticResource CinzaCampo}"
-                            Stroke="#1A1A1A"
+                            BackgroundColor="{DynamicResource CinzaCampo}"
+                            Stroke="{DynamicResource CorBorda}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 18">
 
@@ -296,7 +296,7 @@
                                     WidthRequest="46"
                                     HeightRequest="46"
                                     StrokeShape="RoundRectangle 23"
-                                    BackgroundColor="#2A2733"
+                                    BackgroundColor="{DynamicResource CorSuperficie2}"
                                     Stroke="Transparent"
                                     VerticalOptions="Start">
 
@@ -312,16 +312,16 @@
                                 <Label Text="{Binding Nome}"
                                        FontSize="15.5"
                                        FontAttributes="Bold"
-                                       TextColor="White"/>
+                                       TextColor="{DynamicResource CorTexto}"/>
 
                                 <Label Text="{Binding Endereco}"
                                        FontSize="12.5"
-                                       TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                       TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                                 <Label Text="{Binding Descricao}"
                                        IsVisible="{Binding TemDescricao}"
                                        FontSize="12.5"
-                                       TextColor="#C7C2CA"
+                                       TextColor="{DynamicResource CorTextoSuave}"
                                        Margin="0,2,0,0"/>
 
                                 <HorizontalStackLayout Spacing="8"
@@ -329,24 +329,24 @@
 
                                     <Border StrokeShape="RoundRectangle 12"
                                             Padding="10,4"
-                                            BackgroundColor="#2A1F45"
+                                            BackgroundColor="{DynamicResource CorRoxoFundo}"
                                             Stroke="Transparent">
 
                                         <Label Text="{Binding Tipo}"
                                                FontSize="11"
                                                FontAttributes="Bold"
-                                               TextColor="{StaticResource RoxoClaro}"/>
+                                               TextColor="{DynamicResource RoxoTexto}"/>
                                     </Border>
 
                                     <Border StrokeShape="RoundRectangle 12"
                                             Padding="10,4"
-                                            BackgroundColor="#252525"
+                                            BackgroundColor="{DynamicResource CorSuperficie2}"
                                             Stroke="Transparent"
                                             IsVisible="{Binding TemHorario}">
 
                                         <Label Text="{Binding HorarioFuncionamento, StringFormat='🕒 {0}'}"
                                                FontSize="11"
-                                               TextColor="#C7C2CA"/>
+                                               TextColor="{DynamicResource CorTextoSuave}"/>
                                     </Border>
 
                                 </HorizontalStackLayout>
@@ -360,4 +360,4 @@
         </CollectionView>
 
     </Grid>
-</ContentPage>
+</ContentPage>

@@ -78,6 +78,8 @@ namespace Saori.App
             builder.Services.AddSingleton<NotificacaoService>();
             builder.Services.AddSingleton<EncontroService>();
 
+
+
             // ViewModels e Pages
             builder.Services.AddTransient<BoasVindasPage>();
             builder.Services.AddTransient<LoginViewModel>();
@@ -120,6 +122,8 @@ namespace Saori.App
             builder.Services.AddTransient<NotificacoesPage>();
             builder.Services.AddTransient<ProporEncontroViewModel>();
             builder.Services.AddTransient<ProporEncontroPage>();
+            builder.Services.AddTransient<AlterarEmailViewModel>();
+            builder.Services.AddTransient<AlterarEmailPage>();
 
             // Usa o renderer que trata o toque na aba já selecionada.
 #if ANDROID

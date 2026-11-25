@@ -1,4 +1,4 @@
-﻿namespace Saori.Domain.Entities
+namespace Saori.Domain.Entities
 {
     public class Match
     {
@@ -21,5 +21,8 @@
         public bool ConfirmouA { get; set; }
         public bool ConfirmouB { get; set; }
         public DateTime? DataConclusao { get; set; }
+
+        // Quem cancelou o match (null = não foi cancelado por uma pessoa)
+        public int? CanceladoPorId { get; set; }
     }
 }

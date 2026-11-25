@@ -8,7 +8,7 @@
     x:Class="Saori.App.Views.DescobrirPage"
     x:DataType="vm:DescobrirViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource CorDeFundo}">
+    BackgroundColor="{DynamicResource CorDeFundo}">
 
     <Grid>
 
@@ -37,16 +37,17 @@
                 <!-- ================================= -->
 
                 <Grid
-                    ColumnDefinitions="Auto,*,Auto"
+                    ColumnDefinitions="Auto,Auto,*,Auto"
+                    ColumnSpacing="6"
                     IsVisible="{Binding TemLivroSelecionado}">
 
 
                     <!-- RECUSADOS -->
                     <Border
                         Grid.Column="0"
-                        Padding="13,8"
-                        BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="#1A1A1A"
+                        Padding="11,8"
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
                         StrokeThickness="1"
                         VerticalOptions="Center"
                         SemanticProperties.Description="Ver livros recusados">
@@ -60,14 +61,14 @@
                             <Label
                                 Text="↺"
                                 FontSize="15"
-                                TextColor="White"
+                                TextColor="{DynamicResource CorTexto}"
                                 VerticalOptions="Center"/>
 
                             <Label
                                 Text="Recusados"
                                 FontSize="11.5"
                                 FontAttributes="Bold"
-                                TextColor="White"
+                                TextColor="{DynamicResource CorTexto}"
                                 VerticalOptions="Center"/>
 
                         </HorizontalStackLayout>
@@ -80,12 +81,51 @@
                     </Border>
 
 
+                    <!-- CURTIDOS -->
+                    <Border
+                        Grid.Column="1"
+                        Padding="11,8"
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
+                        StrokeThickness="1"
+                        VerticalOptions="Center"
+                        SemanticProperties.Description="Ver livros curtidos">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15"/>
+                        </Border.StrokeShape>
+
+                        <HorizontalStackLayout Spacing="6">
+
+                            <Label
+                                Text="♥"
+                                FontSize="14"
+                                TextColor="{DynamicResource CorTexto}"
+                                VerticalOptions="Center"/>
+
+                            <Label
+                                Text="Curtidos"
+                                FontSize="11.5"
+                                FontAttributes="Bold"
+                                TextColor="{DynamicResource CorTexto}"
+                                VerticalOptions="Center"/>
+
+                        </HorizontalStackLayout>
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding AbrirCurtidosCommand}"/>
+                        </Border.GestureRecognizers>
+
+                    </Border>
+
+
                     <!-- TROCAR LIVRO -->
                     <Border
-                        Grid.Column="2"
-                        Padding="13,8"
-                        BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="#1A1A1A"
+                        Grid.Column="3"
+                        Padding="11,8"
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
                         StrokeThickness="1"
                         VerticalOptions="Center">
 
@@ -104,7 +144,7 @@
                                 Text="Trocar livro"
                                 FontSize="11.5"
                                 FontAttributes="Bold"
-                                TextColor="White"
+                                TextColor="{DynamicResource CorTexto}"
                                 VerticalOptions="Center"/>
 
                         </HorizontalStackLayout>
@@ -126,7 +166,7 @@
                 <Label
                     Text="Escolha o livro que você quer oferecer"
                     FontSize="12"
-                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                     HorizontalOptions="Center"
                     HorizontalTextAlignment="Center"
                     Margin="0,2,0,2"
@@ -140,8 +180,8 @@
                 <Border
                     IsVisible="{Binding TemLivroSelecionado}"
                     Padding="10"
-                    BackgroundColor="{StaticResource CinzaCampo}"
-                    Stroke="#1A1A1A"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
                     StrokeThickness="1">
 
                     <Border.StrokeShape>
@@ -159,8 +199,8 @@
                             WidthRequest="46"
                             HeightRequest="63"
                             Padding="0"
-                            BackgroundColor="{StaticResource CorDeFundo}"
-                            Stroke="#1A1A1A"
+                            BackgroundColor="{DynamicResource CorDeFundo}"
+                            Stroke="{DynamicResource CorBorda}"
                             StrokeThickness="1"
                             VerticalOptions="Center">
 
@@ -199,13 +239,13 @@
                             <Label
                                 Text="Você está oferecendo"
                                 FontSize="10.5"
-                                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                             <Label
                                 Text="{Binding LivroSelecionado.Titulo}"
                                 FontSize="13.5"
                                 FontAttributes="Bold"
-                                TextColor="White"
+                                TextColor="{DynamicResource CorTexto}"
                                 MaxLines="1"
                                 LineBreakMode="TailTruncation"/>
 
@@ -255,8 +295,8 @@
                                 WidthRequest="104"
                                 HeightRequest="144"
                                 Padding="0"
-                                BackgroundColor="{StaticResource CinzaCampo}"
-                                Stroke="#1A1A1A"
+                                BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorBorda}"
                                 StrokeThickness="1">
 
                                 <Border.StrokeShape>
@@ -280,7 +320,7 @@
                                         <Label
                                             Text="Sem capa"
                                             FontSize="9"
-                                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                             HorizontalOptions="Center"/>
 
                                     </VerticalStackLayout>
@@ -305,7 +345,7 @@
                                 Text="{Binding Titulo}"
                                 FontSize="11.5"
                                 FontAttributes="Bold"
-                                TextColor="White"
+                                TextColor="{DynamicResource CorTexto}"
                                 MaxLines="1"
                                 LineBreakMode="TailTruncation"/>
 
@@ -314,7 +354,7 @@
                             <Label
                                 Text="{Binding Autor}"
                                 FontSize="10"
-                                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                 MaxLines="1"
                                 LineBreakMode="TailTruncation"/>
 
@@ -376,14 +416,14 @@
                     Text="Cadastre um livro para começar"
                     FontSize="19"
                     FontAttributes="Bold"
-                    TextColor="White"
+                    TextColor="{DynamicResource CorTexto}"
                     HorizontalOptions="Center"
                     HorizontalTextAlignment="Center"/>
 
                 <Label
                     Text="Para dar match, você precisa ter pelo menos um livro disponível para troca."
                     FontSize="12.5"
-                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                     HorizontalOptions="Center"
                     HorizontalTextAlignment="Center"
                     Margin="24,0"/>
@@ -414,8 +454,8 @@
 
                 <!-- CARD TRASEIRO 1 -->
                 <Border
-                    BackgroundColor="#171717"
-                    Stroke="#242424"
+                    BackgroundColor="{DynamicResource CorCartaoTraseiro}"
+                    Stroke="{DynamicResource CorBordaForte}"
                     StrokeThickness="1"
                     Margin="14,8,14,-4">
 
@@ -428,8 +468,8 @@
 
                 <!-- CARD TRASEIRO 2 -->
                 <Border
-                    BackgroundColor="#1A1A1A"
-                    Stroke="#242424"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBordaForte}"
                     StrokeThickness="1"
                     Margin="7,4,7,-2">
 
@@ -445,8 +485,8 @@
                 <!-- ================================= -->
 
                 <Border
-                    BackgroundColor="{StaticResource CinzaCampo}"
-                    Stroke="#1A1A1A"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
                     StrokeThickness="1"
                     Padding="0">
 
@@ -478,8 +518,8 @@
                                 HeightRequest="305"
                                 HorizontalOptions="Center"
                                 VerticalOptions="Center"
-                                BackgroundColor="{StaticResource CorDeFundo}"
-                                Stroke="#1A1A1A"
+                                BackgroundColor="{DynamicResource CorDeFundo}"
+                                Stroke="{DynamicResource CorBorda}"
                                 StrokeThickness="1"
                                 Padding="0">
 
@@ -506,7 +546,7 @@
                                         <Label
                                             Text="Este livro não tem fotos"
                                             FontSize="11"
-                                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                             HorizontalOptions="Center"
                                             HorizontalTextAlignment="Center"
                                             IsVisible="{Binding CardAtual.SemFotos}"/>
@@ -514,7 +554,7 @@
                                         <Label
                                             Text="Não foi possível carregar a imagem"
                                             FontSize="11"
-                                            TextColor="#D56A6A"
+                                            TextColor="{DynamicResource CorErro}"
                                             HorizontalOptions="Center"
                                             HorizontalTextAlignment="Center"
                                             IsVisible="{Binding CardAtual.FalhouImagens}"/>
@@ -588,8 +628,8 @@
                                 HeightRequest="40"
                                 HorizontalOptions="Start"
                                 VerticalOptions="Center"
-                                BackgroundColor="{StaticResource CinzaCampo}"
-                                Stroke="#1A1A1A"
+                                BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorBorda}"
                                 StrokeThickness="1"
                                 IsVisible="{Binding TemImagemAnterior}"
                                 SemanticProperties.Description="Foto anterior">
@@ -601,7 +641,7 @@
                                 <Label
                                     Text="‹"
                                     FontSize="25"
-                                    TextColor="White"
+                                    TextColor="{DynamicResource CorTexto}"
                                     HorizontalOptions="Center"
                                     VerticalOptions="Center"/>
 
@@ -619,8 +659,8 @@
                                 HeightRequest="40"
                                 HorizontalOptions="End"
                                 VerticalOptions="Center"
-                                BackgroundColor="{StaticResource CinzaCampo}"
-                                Stroke="#1A1A1A"
+                                BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorBorda}"
                                 StrokeThickness="1"
                                 IsVisible="{Binding TemProximaImagem}"
                                 SemanticProperties.Description="Próxima foto">
@@ -632,7 +672,7 @@
                                 <Label
                                     Text="›"
                                     FontSize="25"
-                                    TextColor="White"
+                                    TextColor="{DynamicResource CorTexto}"
                                     HorizontalOptions="Center"
                                     VerticalOptions="Center"/>
 
@@ -661,7 +701,7 @@
                                 Text="{Binding CardAtual.Titulo}"
                                 FontSize="17"
                                 FontAttributes="Bold"
-                                TextColor="White"
+                                TextColor="{DynamicResource CorTexto}"
                                 MaxLines="1"
                                 LineBreakMode="TailTruncation"/>
 
@@ -670,7 +710,7 @@
                             <Label
                                 Text="{Binding CardAtual.Autor}"
                                 FontSize="12.5"
-                                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                 MaxLines="1"
                                 LineBreakMode="TailTruncation"/>
 
@@ -679,7 +719,7 @@
                             <Label
                                 Text="{Binding CardAtual.Descricao}"
                                 FontSize="11.5"
-                                TextColor="{StaticResource AppTextoSecundario}"
+                                TextColor="{DynamicResource AppTextoSecundario}"
                                 MaxLines="2"
                                 LineBreakMode="TailTruncation"
                                 Margin="0,2,0,0"/>
@@ -695,8 +735,8 @@
 
                                 <Border
                                     Padding="8,4"
-                                    BackgroundColor="#1A1A1A"
-                                    Stroke="#242424"
+                                    BackgroundColor="{DynamicResource CinzaCampo}"
+                                    Stroke="{DynamicResource CorBordaForte}"
                                     StrokeThickness="1">
 
                                     <Border.StrokeShape>
@@ -706,15 +746,15 @@
                                     <Label
                                         Text="{Binding CardAtual.Genero}"
                                         FontSize="10"
-                                        TextColor="White"/>
+                                        TextColor="{DynamicResource CorTexto}"/>
 
                                 </Border>
 
 
                                 <Border
                                     Padding="8,4"
-                                    BackgroundColor="#1A1A1A"
-                                    Stroke="#242424"
+                                    BackgroundColor="{DynamicResource CinzaCampo}"
+                                    Stroke="{DynamicResource CorBordaForte}"
                                     StrokeThickness="1">
 
                                     <Border.StrokeShape>
@@ -724,7 +764,7 @@
                                     <Label
                                         Text="{Binding CardAtual.Estado}"
                                         FontSize="10"
-                                        TextColor="White"/>
+                                        TextColor="{DynamicResource CorTexto}"/>
 
                                 </Border>
 
@@ -735,7 +775,7 @@
                             <Label
                                 Text="{Binding CardAtual.DonoNome, StringFormat='de {0}'}"
                                 FontSize="10"
-                                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                 Margin="0,1,0,0"/>
 
                         </VerticalStackLayout>
@@ -766,14 +806,14 @@
                     Text="Ainda não há livros por aqui..."
                     FontSize="19"
                     FontAttributes="Bold"
-                    TextColor="White"
+                    TextColor="{DynamicResource CorTexto}"
                     HorizontalOptions="Center"
                     HorizontalTextAlignment="Center"/>
 
                 <Label
                     Text="Continue explorando e adicionando seus livros e interesses."
                     FontSize="12.5"
-                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                     HorizontalOptions="Center"
                     HorizontalTextAlignment="Center"
                     Margin="24,0"/>
@@ -806,8 +846,8 @@
                 <Border
                     WidthRequest="62"
                     HeightRequest="62"
-                    BackgroundColor="{StaticResource CinzaCampo}"
-                    Stroke="#1A1A1A"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
                     StrokeThickness="1">
 
                     <Border.StrokeShape>
@@ -818,7 +858,7 @@
                         Text="✕"
                         FontSize="24"
                         FontAttributes="Bold"
-                        TextColor="#D56A6A"
+                        TextColor="{DynamicResource CorErro}"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"/>
 
@@ -834,8 +874,8 @@
                 <Border
                     WidthRequest="48"
                     HeightRequest="48"
-                    BackgroundColor="{StaticResource CinzaCampo}"
-                    Stroke="#1A1A1A"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
                     StrokeThickness="1"
                     VerticalOptions="Center">
 
@@ -846,7 +886,7 @@
                     <Label
                         Text="↺"
                         FontSize="19"
-                        TextColor="White"
+                        TextColor="{DynamicResource CorTexto}"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"/>
 
@@ -894,7 +934,7 @@
 
         <Grid
             IsVisible="{Binding MostrandoMatch}"
-            BackgroundColor="{StaticResource CorDeFundo}">
+            BackgroundColor="{DynamicResource CorDeFundo}">
 
 
             <Label
@@ -909,7 +949,7 @@
             <Label
                 Text="✦"
                 FontSize="14"
-                TextColor="White"
+                TextColor="{DynamicResource CorTexto}"
                 Opacity="0.5"
                 HorizontalOptions="End"
                 VerticalOptions="Start"
@@ -935,7 +975,7 @@
                     Text="Deu Match!"
                     FontSize="38"
                     FontAttributes="Bold"
-                    TextColor="White"
+                    TextColor="{DynamicResource CorTexto}"
                     HorizontalOptions="Center"/>
 
 
@@ -953,8 +993,8 @@
                         <Border
                             WidthRequest="112"
                             HeightRequest="154"
-                            BackgroundColor="{StaticResource CinzaCampo}"
-                            Stroke="#1A1A1A"
+                            BackgroundColor="{DynamicResource CinzaCampo}"
+                            Stroke="{DynamicResource CorBorda}"
                             StrokeThickness="1"
                             Rotation="-5"
                             Padding="0">
@@ -976,8 +1016,8 @@
                         <Border
                             WidthRequest="112"
                             HeightRequest="154"
-                            BackgroundColor="{StaticResource CinzaCampo}"
-                            Stroke="#1A1A1A"
+                            BackgroundColor="{DynamicResource CinzaCampo}"
+                            Stroke="{DynamicResource CorBorda}"
                             StrokeThickness="1"
                             Rotation="5"
                             Padding="0">
@@ -1002,7 +1042,7 @@
                         WidthRequest="44"
                         HeightRequest="44"
                         BackgroundColor="{StaticResource RoxoVibrante}"
-                        Stroke="{StaticResource CorDeFundo}"
+                        Stroke="{DynamicResource CorDeFundo}"
                         StrokeThickness="3"
                         HorizontalOptions="Center"
                         VerticalOptions="Center">
@@ -1027,7 +1067,7 @@
                     Text="{Binding UltimoMatch.OutroLeitorNome, StringFormat='Você e {0} têm interesses em comum!'}"
                     FontSize="15"
                     FontAttributes="Bold"
-                    TextColor="White"
+                    TextColor="{DynamicResource CorTexto}"
                     HorizontalOptions="Center"
                     HorizontalTextAlignment="Center"
                     Margin="0,24,0,0"/>
@@ -1035,7 +1075,7 @@
                 <Label
                     Text="Agora é só conversar e combinar a troca no ponto de troca mais próximo."
                     FontSize="13"
-                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                     HorizontalOptions="Center"
                     HorizontalTextAlignment="Center"
                     Margin="10,0"/>
@@ -1055,9 +1095,9 @@
                 <Button
                     Text="Continuar deslizando"
                     Command="{Binding FecharMatchCommand}"
-                    BackgroundColor="{StaticResource CinzaCampo}"
-                    TextColor="White"
-                    BorderColor="#1A1A1A"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    TextColor="{DynamicResource CorTexto}"
+                    BorderColor="{DynamicResource CorBorda}"
                     BorderWidth="1"
                     CornerRadius="16"
                     HeightRequest="50"
@@ -1075,7 +1115,7 @@
 
         <Grid
             IsVisible="{Binding MostrandoRecusados}"
-            BackgroundColor="{StaticResource CorDeFundo}"
+            BackgroundColor="{DynamicResource CorDeFundo}"
             RowDefinitions="Auto,*"
             Padding="20,18,20,16"
             RowSpacing="12">
@@ -1092,8 +1132,8 @@
                     Grid.Column="0"
                     WidthRequest="44"
                     HeightRequest="44"
-                    BackgroundColor="{StaticResource CinzaCampo}"
-                    Stroke="#1A1A1A"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
                     StrokeThickness="1"
                     SemanticProperties.Description="Voltar">
 
@@ -1104,7 +1144,7 @@
                     <Label
                         Text="‹"
                         FontSize="26"
-                        TextColor="White"
+                        TextColor="{DynamicResource CorTexto}"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"/>
 
@@ -1121,7 +1161,7 @@
                     Text="Livros recusados"
                     FontSize="18"
                     FontAttributes="Bold"
-                    TextColor="White"
+                    TextColor="{DynamicResource CorTexto}"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"/>
 
@@ -1148,20 +1188,20 @@
                         <Label
                             Text="↺"
                             FontSize="48"
-                            TextColor="White"
+                            TextColor="{DynamicResource CorTexto}"
                             HorizontalOptions="Center"/>
 
                         <Label
                             Text="Nenhum livro recusado"
                             FontSize="16"
                             FontAttributes="Bold"
-                            TextColor="White"
+                            TextColor="{DynamicResource CorTexto}"
                             HorizontalOptions="Center"/>
 
                         <Label
                             Text="Os livros em que você tocar no ✕ aparecem aqui, caso mude de ideia."
                             FontSize="12.5"
-                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                             HorizontalOptions="Center"
                             HorizontalTextAlignment="Center"/>
 
@@ -1177,8 +1217,8 @@
                         <Border
                             Margin="0,5"
                             Padding="12"
-                            BackgroundColor="{StaticResource CinzaCampo}"
-                            Stroke="#1A1A1A"
+                            BackgroundColor="{DynamicResource CinzaCampo}"
+                            Stroke="{DynamicResource CorBorda}"
                             StrokeThickness="1">
 
                             <Border.StrokeShape>
@@ -1197,8 +1237,8 @@
                                     WidthRequest="68"
                                     HeightRequest="94"
                                     Padding="0"
-                                    BackgroundColor="{StaticResource CorDeFundo}"
-                                    Stroke="#1A1A1A"
+                                    BackgroundColor="{DynamicResource CorDeFundo}"
+                                    Stroke="{DynamicResource CorBorda}"
                                     StrokeThickness="1"
                                     VerticalOptions="Center">
 
@@ -1236,21 +1276,21 @@
                                         Text="{Binding Titulo}"
                                         FontSize="14"
                                         FontAttributes="Bold"
-                                        TextColor="White"
+                                        TextColor="{DynamicResource CorTexto}"
                                         MaxLines="2"
                                         LineBreakMode="TailTruncation"/>
 
                                     <Label
                                         Text="{Binding Autor}"
                                         FontSize="11.5"
-                                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                         MaxLines="1"
                                         LineBreakMode="TailTruncation"/>
 
                                     <Label
                                         Text="{Binding DonoNome, StringFormat='de {0}'}"
                                         FontSize="10.5"
-                                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                                 </VerticalStackLayout>
 
@@ -1261,9 +1301,9 @@
                                     Text="Reconsiderar"
                                     FontSize="10.5"
                                     FontAttributes="Bold"
-                                    BackgroundColor="{StaticResource CinzaCampo}"
-                                    TextColor="White"
-                                    BorderColor="#2A2A2A"
+                                    BackgroundColor="{DynamicResource CinzaCampo}"
+                                    TextColor="{DynamicResource CorTexto}"
+                                    BorderColor="{DynamicResource CorBordaForte}"
                                     BorderWidth="1"
                                     CornerRadius="14"
                                     HeightRequest="40"
@@ -1293,6 +1333,271 @@
 
         </Grid>
 
-    </Grid>
 
+        <!-- ================================= -->
+        <!-- OVERLAY: CURTIDOS                 -->
+        <!-- ================================= -->
+
+        <Grid
+            IsVisible="{Binding MostrandoCurtidos}"
+            BackgroundColor="{DynamicResource CorDeFundo}"
+            RowDefinitions="Auto,Auto,*"
+            Padding="20,18,20,16"
+            RowSpacing="12">
+
+
+            <!-- CABEÇALHO -->
+            <Grid
+                Grid.Row="0"
+                ColumnDefinitions="44,*,44">
+
+
+                <!-- VOLTAR -->
+                <Border
+                    Grid.Column="0"
+                    WidthRequest="44"
+                    HeightRequest="44"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
+                    StrokeThickness="1"
+                    SemanticProperties.Description="Voltar">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="22"/>
+                    </Border.StrokeShape>
+
+                    <Label
+                        Text="‹"
+                        FontSize="26"
+                        TextColor="{DynamicResource CorTexto}"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"/>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Command="{Binding FecharCurtidosCommand}"/>
+                    </Border.GestureRecognizers>
+
+                </Border>
+
+
+                <Label
+                    Grid.Column="1"
+                    Text="Livros curtidos"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="{DynamicResource CorTexto}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
+
+            </Grid>
+
+
+            <!-- EXPLICAÇÃO -->
+            <Label
+                Grid.Row="1"
+                Text="Curtiu sem querer? Dá para desfazer o like enquanto o livro ainda não deu match."
+                FontSize="12"
+                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                HorizontalTextAlignment="Center"/>
+
+
+            <!-- ================================= -->
+            <!-- LISTA DE CURTIDOS                 -->
+            <!-- ================================= -->
+
+            <CollectionView
+                Grid.Row="2"
+                ItemsSource="{Binding Curtidos}"
+                VerticalScrollBarVisibility="Never">
+
+
+                <CollectionView.EmptyView>
+
+                    <VerticalStackLayout
+                        VerticalOptions="Center"
+                        Padding="40"
+                        Spacing="10">
+
+                        <Label
+                            Text="♥"
+                            FontSize="48"
+                            TextColor="{DynamicResource CorTexto}"
+                            HorizontalOptions="Center"/>
+
+                        <Label
+                            Text="Nenhum livro curtido"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="{DynamicResource CorTexto}"
+                            HorizontalOptions="Center"/>
+
+                        <Label
+                            Text="Os livros em que você tocar no ♥ aparecem aqui."
+                            FontSize="12.5"
+                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                            HorizontalOptions="Center"
+                            HorizontalTextAlignment="Center"/>
+
+                    </VerticalStackLayout>
+
+                </CollectionView.EmptyView>
+
+
+                <CollectionView.ItemTemplate>
+
+                    <DataTemplate x:DataType="models:CurtidoDto">
+
+                        <Border
+                            Margin="0,5"
+                            Padding="12"
+                            BackgroundColor="{DynamicResource CinzaCampo}"
+                            Stroke="{DynamicResource CorBorda}"
+                            StrokeThickness="1">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16"/>
+                            </Border.StrokeShape>
+
+
+                            <Grid
+                                ColumnDefinitions="68,*,Auto"
+                                ColumnSpacing="12">
+
+
+                                <!-- CAPA -->
+                                <Border
+                                    Grid.Column="0"
+                                    WidthRequest="68"
+                                    HeightRequest="94"
+                                    Padding="0"
+                                    BackgroundColor="{DynamicResource CorDeFundo}"
+                                    Stroke="{DynamicResource CorBorda}"
+                                    StrokeThickness="1"
+                                    VerticalOptions="Center">
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="8"/>
+                                    </Border.StrokeShape>
+
+                                    <Grid IsClippedToBounds="True">
+
+                                        <Label
+                                            Text="📖"
+                                            FontSize="21"
+                                            Opacity="0.4"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"/>
+
+                                        <Image
+                                            Source="{Binding Capa}"
+                                            WidthRequest="68"
+                                            HeightRequest="94"
+                                            Aspect="AspectFit"/>
+
+                                    </Grid>
+
+                                </Border>
+
+
+                                <!-- INFORMAÇÕES -->
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    VerticalOptions="Center"
+                                    Spacing="3">
+
+                                    <Label
+                                        Text="{Binding Titulo}"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        TextColor="{DynamicResource CorTexto}"
+                                        MaxLines="2"
+                                        LineBreakMode="TailTruncation"/>
+
+                                    <Label
+                                        Text="{Binding Autor}"
+                                        FontSize="11.5"
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                        MaxLines="1"
+                                        LineBreakMode="TailTruncation"/>
+
+                                    <Label
+                                        Text="{Binding DonoNome, StringFormat='de {0}'}"
+                                        FontSize="10.5"
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+
+                                    <Label
+                                        Text="{Binding LivroOferecidoTitulo, StringFormat='oferecendo: {0}'}"
+                                        IsVisible="{Binding TemLivroOferecido}"
+                                        FontSize="10.5"
+                                        TextColor="{DynamicResource CorTextoTerciario}"
+                                        MaxLines="1"
+                                        LineBreakMode="TailTruncation"/>
+
+                                </VerticalStackLayout>
+
+
+                                <!-- DESFAZER (só sem match) -->
+                                <Button
+                                    Grid.Column="2"
+                                    IsVisible="{Binding PodeDesfazer}"
+                                    Text="Desfazer like"
+                                    FontSize="10.5"
+                                    FontAttributes="Bold"
+                                    BackgroundColor="{DynamicResource CinzaCampo}"
+                                    TextColor="{DynamicResource VermelhoTexto}"
+                                    BorderColor="{DynamicResource CorBordaForte}"
+                                    BorderWidth="1"
+                                    CornerRadius="14"
+                                    HeightRequest="40"
+                                    Padding="10,0"
+                                    VerticalOptions="Center"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DescobrirViewModel}}, Path=DesfazerLikeCommand}"
+                                    CommandParameter="{Binding .}"/>
+
+
+                                <!-- DEU MATCH (sem botão) -->
+                                <Border
+                                    Grid.Column="2"
+                                    IsVisible="{Binding TemMatch}"
+                                    Padding="10,6"
+                                    BackgroundColor="{DynamicResource CorSucessoFundo}"
+                                    Stroke="{DynamicResource CorSucessoBorda}"
+                                    StrokeThickness="1"
+                                    VerticalOptions="Center">
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="12"/>
+                                    </Border.StrokeShape>
+
+                                    <Label
+                                        Text="✓ Deu match"
+                                        FontSize="10.5"
+                                        FontAttributes="Bold"
+                                        TextColor="{DynamicResource CorSucesso}"/>
+
+                                </Border>
+
+                            </Grid>
+
+                        </Border>
+
+                    </DataTemplate>
+
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+
+            <!-- CARREGANDO -->
+            <ActivityIndicator
+                Grid.Row="2"
+                IsRunning="{Binding CarregandoCurtidos}"
+                IsVisible="{Binding CarregandoCurtidos}"
+                Color="{StaticResource RoxoVibrante}"
+                VerticalOptions="Center"/>
+
+        </Grid>
+
+    </Grid>
 </ContentPage>

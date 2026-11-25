@@ -1,4 +1,4 @@
-﻿using Saori.App.Views;
+using Saori.App.Views;
 
 namespace Saori.App
 {
@@ -23,6 +23,7 @@ namespace Saori.App
             Routing.RegisterRoute("configuracoes", typeof(ConfiguracoesPage));
             Routing.RegisterRoute("editar-perfil", typeof(EditarPerfilPage));
             Routing.RegisterRoute("alterar-senha", typeof(AlterarSenhaPage));
+            Routing.RegisterRoute("alterar-email", typeof(AlterarEmailPage));
             Routing.RegisterRoute("preferencias-literarias", typeof(PreferenciasLiterariasPage));
             Routing.RegisterRoute("editar-livro", typeof(EditarLivroPage));
             Routing.RegisterRoute("propor-encontro", typeof(ProporEncontroPage));

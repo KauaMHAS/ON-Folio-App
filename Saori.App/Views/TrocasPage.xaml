@@ -8,7 +8,7 @@
     x:Class="Saori.App.Views.TrocasPage"
     x:DataType="vm:TrocasViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource CorDeFundo}">
+    BackgroundColor="{DynamicResource CorDeFundo}">
 
     <Grid RowDefinitions="Auto,Auto,*">
 
@@ -20,13 +20,13 @@
         <Grid
             Grid.Row="0"
             Padding="20,10,20,18"
-            BackgroundColor="{StaticResource CorDeFundo}">
+            BackgroundColor="{DynamicResource CorDeFundo}">
 
             <Label
                 Text="Minhas Trocas"
                 FontSize="20"
                 FontAttributes="Bold"
-                TextColor="White"
+                TextColor="{DynamicResource CorTexto}"
                 HorizontalOptions="Center"
                 VerticalOptions="Center"/>
 
@@ -39,8 +39,8 @@
 
         <Border
             Grid.Row="1"
-            BackgroundColor="{StaticResource CinzaCampo}"
-            Stroke="#1A1A1A"
+            BackgroundColor="{DynamicResource CinzaCampo}"
+            Stroke="{DynamicResource CorBorda}"
             StrokeThickness="1"
             Margin="20,0,20,14"
             Padding="4">
@@ -90,7 +90,7 @@
                         FontAttributes="Bold"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
-                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}">
 
                         <Label.Triggers>
 
@@ -157,7 +157,7 @@
                         FontAttributes="Bold"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
-                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}">
 
                         <Label.Triggers>
 
@@ -229,14 +229,14 @@
                             Text="Ainda não há conversas por aqui..."
                             FontSize="20"
                             FontAttributes="Bold"
-                            TextColor="White"
+                            TextColor="{DynamicResource CorTexto}"
                             HorizontalOptions="Center"
                             HorizontalTextAlignment="Center"/>
 
                         <Label
                             Text="Quando você der match com alguém, a conversa aparece aqui."
                             FontSize="13"
-                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                             HorizontalOptions="Center"
                             HorizontalTextAlignment="Center"/>
 
@@ -256,13 +256,21 @@
                         <Border
                             Margin="0,5"
                             Padding="12"
-                            BackgroundColor="{StaticResource CinzaCampo}"
-                            Stroke="#1A1A1A"
-                            StrokeThickness="1">
+                            BackgroundColor="{DynamicResource CinzaCampo}"
+                            Stroke="{DynamicResource CorBorda}"
+                            StrokeThickness="1"
+                            Opacity="{Binding OpacidadeCartao}">
 
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="16"/>
                             </Border.StrokeShape>
+
+                            <!-- Match cancelado: cartão acinzentado -->
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding Cancelado}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{DynamicResource CorSuperficie2}"/>
+                                </DataTrigger>
+                            </Border.Triggers>
 
 
                             <Grid
@@ -279,7 +287,7 @@
                                     WidthRequest="56"
                                     HeightRequest="56"
                                     Padding="0"
-                                    BackgroundColor="#2A2733"
+                                    BackgroundColor="{DynamicResource CorSuperficie2}"
                                     Stroke="Transparent"
                                     VerticalOptions="Center">
 
@@ -324,7 +332,7 @@
                                         Text="{Binding OutroLeitorNome}"
                                         FontAttributes="Bold"
                                         FontSize="15"
-                                        TextColor="White"
+                                        TextColor="{DynamicResource CorTexto}"
                                         MaxLines="1"
                                         LineBreakMode="TailTruncation"/>
 
@@ -333,19 +341,26 @@
                                         FontSize="12"
                                         TextColor="{StaticResource RoxoVibrante}"
                                         MaxLines="1"
-                                        LineBreakMode="TailTruncation"/>
+                                        LineBreakMode="TailTruncation">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Cancelado}" Value="True">
+                                                <Setter Property="TextColor" Value="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+                                                <Setter Property="FontAttributes" Value="Bold"/>
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
 
                                     <Label
                                         Text="{Binding TempoRelativo, StringFormat='• {0}'}"
                                         FontSize="11"
-                                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                                     <Label
                                         Text="{Binding StatusConfirmacao}"
                                         IsVisible="{Binding TemStatusConfirmacao}"
                                         FontSize="11"
                                         FontAttributes="Bold"
-                                        TextColor="{StaticResource RoxoClaro}"
+                                        TextColor="{DynamicResource RoxoTexto}"
                                         MaxLines="1"
                                         LineBreakMode="TailTruncation"/>
 
@@ -361,7 +376,7 @@
                                     WidthRequest="38"
                                     HeightRequest="54"
                                     Padding="0"
-                                    BackgroundColor="#2A2733"
+                                    BackgroundColor="{DynamicResource CorSuperficie2}"
                                     Stroke="Transparent"
                                     VerticalOptions="Center">
 
@@ -391,8 +406,18 @@
                                 <Label
                                     Grid.Column="3"
                                     Text="›"
+                                    IsVisible="{Binding Ativo}"
                                     FontSize="24"
-                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                    VerticalOptions="Center"
+                                    Margin="8,0,4,0"/>
+
+                                <!-- Cadeado no lugar da seta quando cancelado -->
+                                <Label
+                                    Grid.Column="3"
+                                    Text="🔒"
+                                    IsVisible="{Binding Cancelado}"
+                                    FontSize="14"
                                     VerticalOptions="Center"
                                     Margin="8,0,4,0"/>
 
@@ -452,14 +477,14 @@
                             Text="Nenhuma troca finalizada"
                             FontSize="16"
                             FontAttributes="Bold"
-                            TextColor="White"
+                            TextColor="{DynamicResource CorTexto}"
                             HorizontalOptions="Center"
                             HorizontalTextAlignment="Center"/>
 
                         <Label
                             Text="Quando você e outra pessoa confirmarem uma troca, ela aparece aqui."
                             FontSize="12"
-                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                             HorizontalOptions="Center"
                             HorizontalTextAlignment="Center"/>
 
@@ -479,8 +504,8 @@
                         <Border
                             Margin="0,5"
                             Padding="12"
-                            BackgroundColor="{StaticResource CinzaCampo}"
-                            Stroke="#1A1A1A"
+                            BackgroundColor="{DynamicResource CinzaCampo}"
+                            Stroke="{DynamicResource CorBorda}"
                             StrokeThickness="1">
 
                             <Border.StrokeShape>
@@ -502,7 +527,7 @@
                                     WidthRequest="56"
                                     HeightRequest="56"
                                     Padding="0"
-                                    BackgroundColor="#2A2733"
+                                    BackgroundColor="{DynamicResource CorSuperficie2}"
                                     Stroke="Transparent"
                                     VerticalOptions="Center">
 
@@ -547,7 +572,7 @@
                                         Text="{Binding OutroLeitorNome}"
                                         FontAttributes="Bold"
                                         FontSize="15"
-                                        TextColor="White"
+                                        TextColor="{DynamicResource CorTexto}"
                                         MaxLines="1"
                                         LineBreakMode="TailTruncation"/>
 
@@ -561,12 +586,12 @@
                                     <Label
                                         Text="{Binding ConcluidaTexto}"
                                         FontSize="11"
-                                        TextColor="#77C98A"/>
+                                        TextColor="{DynamicResource CorSucesso}"/>
 
                                     <Label 
                                         Text="{Binding TextoAvaliacao}" 
                                         FontSize="12" 
-                                        TextColor="{StaticResource AmareloAguardando}"/>
+                                        TextColor="{DynamicResource AmareloTexto}"/>
 
                                 </VerticalStackLayout>
 
@@ -579,7 +604,7 @@
                                     Grid.Column="2"
                                     Text="›"
                                     FontSize="24"
-                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                     VerticalOptions="Center"
                                     Margin="8,0,4,0"/>
 
@@ -606,4 +631,4 @@
 
     </Grid>
 
-</ContentPage>
+</ContentPage>

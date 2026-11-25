@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.Json.Serialization;
@@ -26,6 +26,10 @@ namespace Saori.App.Models
         public bool ConfirmouEu { get; set; }
         public bool ConfirmouOutro { get; set; }
 
+        // Match cancelado por uma das pessoas
+        public bool Cancelado { get; set; }
+        public bool CanceladoPorMim { get; set; }
+
         // Imagens baixadas pelo app (não vêm do JSON)
         [JsonIgnore] public ImageSource? OutroLeitorFoto { get; set; }
         [JsonIgnore] public ImageSource? CapaLivro { get; set; }
@@ -39,7 +43,11 @@ namespace Saori.App.Models
             ? new string('★', n) + new string('☆', 5 - n)
             : "☆ Toque para avaliar";
 
-        public string Subtitulo => $"Tem interesse em {LivroQueEuOfereco}";
+        public string Subtitulo =>
+            !Cancelado ? $"Tem interesse em {LivroQueEuOfereco}" :
+            CanceladoPorMim ? "Você cancelou esse match" :
+            "Você teve esse match cancelado";
+
         public string SubtituloFinalizada => $"{LivroQueEuOfereco} ↔ {LivroQueEuGanho}";
 
         public string ConcluidaTexto => DataConclusao is null
@@ -51,7 +59,11 @@ namespace Saori.App.Models
             ConfirmouEu && !ConfirmouOutro ? $"⏳ Aguardando {OutroLeitorNome} confirmar" :
             string.Empty;
 
-        public bool TemStatusConfirmacao => !Concluida && StatusConfirmacao.Length > 0;
+        public bool TemStatusConfirmacao => !Concluida && !Cancelado && StatusConfirmacao.Length > 0;
+
+        // Conversa só abre se o match ainda estiver ativo
+        [JsonIgnore] public bool Ativo => !Cancelado;
+        [JsonIgnore] public double OpacidadeCartao => Cancelado ? 0.5 : 1.0;
     }
 
     public class ConfirmacaoTrocaDto
@@ -63,6 +75,8 @@ namespace Saori.App.Models
         public string MeuLivro { get; set; } = string.Empty;
         public string LivroDele { get; set; } = string.Empty;
         public string OutroNome { get; set; } = string.Empty;
+        public bool Cancelado { get; set; }
+        public bool CanceladoPorMim { get; set; }
     }
 
 }

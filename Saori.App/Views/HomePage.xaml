@@ -7,7 +7,7 @@
     x:Class="Saori.App.Views.HomePage"
     x:DataType="vm:HomeViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource CorDeFundo}">
+    BackgroundColor="{DynamicResource CorDeFundo}">
 
     <ScrollView>
 
@@ -18,7 +18,7 @@
 
                 <!-- Foto de perfil -->
                 <Border Grid.Column="0" WidthRequest="50" HeightRequest="50"
-                        BackgroundColor="#1A1A1A" Stroke="#292929" StrokeThickness="1">
+                        BackgroundColor="{DynamicResource CinzaCampo}" Stroke="{DynamicResource CorBordaForte}" StrokeThickness="1">
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="25"/>
@@ -38,9 +38,9 @@
                 <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0"
                                      VerticalOptions="Center" Spacing="0">
 
-                    <Label Text="Olá," FontSize="13" TextColor="#9A9A9A"/>
+                    <Label Text="Olá," FontSize="13" TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
-                    <Label Text="{Binding Nome}" FontSize="19" FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="{Binding Nome}" FontSize="19" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
 
                 </VerticalStackLayout>
 
@@ -48,7 +48,7 @@
                 <Grid Grid.Column="2" WidthRequest="44" HeightRequest="44"
                       SemanticProperties.Description="Notificações">
 
-                    <Border BackgroundColor="#1A1A1A" Stroke="Transparent">
+                    <Border BackgroundColor="{DynamicResource CinzaCampo}" Stroke="Transparent">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="22"/>
                         </Border.StrokeShape>
@@ -76,7 +76,7 @@
 
 
             <!-- ===== BANNER ===== -->
-            <Border HeightRequest="220" BackgroundColor="#171717" Stroke="#3A3A3A"
+            <Border HeightRequest="220" BackgroundColor="{DynamicResource CorCartaoTraseiro}" Stroke="{DynamicResource CorBordaForte}"
                     StrokeThickness="1" Padding="0">
 
                 <Border.StrokeShape>
@@ -96,14 +96,14 @@
                                          Spacing="9" ZIndex="1">
 
                         <VerticalStackLayout Spacing="-4">
-                            <Label Text="Dê um novo" FontSize="22" FontAttributes="Bold" TextColor="White"/>
-                            <Label Text="destino às" FontSize="22" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Dê um novo" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
+                            <Label Text="destino às" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
                             <Label Text="suas histórias." FontSize="22" FontAttributes="Bold"
-                                   TextColor="{StaticResource RoxoClaro}"/>
+                                   TextColor="{DynamicResource RoxoTexto}"/>
                         </VerticalStackLayout>
 
                         <Label Text="Cadastre livros, troque e descubra novas histórias."
-                               FontSize="12" TextColor="#AAAAAA" WidthRequest="190"
+                               FontSize="12" TextColor="{DynamicResource CinzaTextoSecundarioEscuro}" WidthRequest="190"
                                LineBreakMode="WordWrap" TranslationX="-8"/>
 
                         <Border Margin="0,4,0,0" WidthRequest="125" HeightRequest="43"
@@ -136,7 +136,7 @@
 
                 <!-- Meus Livros -->
                 <Border Grid.Row="0" Grid.Column="0" HeightRequest="112" Padding="11,12"
-                        BackgroundColor="#1A1A1A" Stroke="#252525" StrokeThickness="1">
+                        BackgroundColor="{DynamicResource CinzaCampo}" Stroke="{DynamicResource CorBordaForte}" StrokeThickness="1">
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="18"/>
@@ -154,12 +154,12 @@
 
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
                             <Label Text="Meus Livros" FontSize="14" FontAttributes="Bold"
-                                   TextColor="White" LineBreakMode="NoWrap"/>
-                            <Label Text="Gerencie seus livros" FontSize="11.5" TextColor="#999999"
+                                   TextColor="{DynamicResource CorTexto}" LineBreakMode="NoWrap"/>
+                            <Label Text="Gerencie seus livros" FontSize="11.5" TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                    LineBreakMode="WordWrap" MaxLines="2"/>
                         </VerticalStackLayout>
 
-                        <Label Grid.Column="2" Text="›" FontSize="18" TextColor="#686868"
+                        <Label Grid.Column="2" Text="›" FontSize="18" TextColor="{DynamicResource CorTextoTerciario}"
                                HorizontalOptions="End" VerticalOptions="Center"/>
 
                     </Grid>
@@ -168,7 +168,7 @@
 
                 <!-- Lista de Desejos -->
                 <Border Grid.Row="0" Grid.Column="1" HeightRequest="112" Padding="11,12"
-                        BackgroundColor="#1A1A1A" Stroke="#252525" StrokeThickness="1">
+                        BackgroundColor="{DynamicResource CinzaCampo}" Stroke="{DynamicResource CorBordaForte}" StrokeThickness="1">
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="18"/>
@@ -186,12 +186,12 @@
 
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
                             <Label Text="Lista de Desejos" FontSize="14" FontAttributes="Bold"
-                                   TextColor="White" LineBreakMode="WordWrap" MaxLines="2"/>
-                            <Label Text="Livros que quero" FontSize="11.5" TextColor="#999999"
+                                   TextColor="{DynamicResource CorTexto}" LineBreakMode="WordWrap" MaxLines="2"/>
+                            <Label Text="Livros que quero" FontSize="11.5" TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                    LineBreakMode="WordWrap" MaxLines="2"/>
                         </VerticalStackLayout>
 
-                        <Label Grid.Column="2" Text="›" FontSize="18" TextColor="#686868"
+                        <Label Grid.Column="2" Text="›" FontSize="18" TextColor="{DynamicResource CorTextoTerciario}"
                                HorizontalOptions="End" VerticalOptions="Center"/>
 
                     </Grid>
@@ -200,7 +200,7 @@
 
                 <!-- Match -->
                 <Border Grid.Row="1" Grid.Column="0" HeightRequest="112" Padding="11,12"
-                        BackgroundColor="#1A1A1A" Stroke="#252525" StrokeThickness="1">
+                        BackgroundColor="{DynamicResource CinzaCampo}" Stroke="{DynamicResource CorBordaForte}" StrokeThickness="1">
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="18"/>
@@ -218,12 +218,12 @@
 
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
                             <Label Text="Match" FontSize="14" FontAttributes="Bold"
-                                   TextColor="White" LineBreakMode="NoWrap"/>
-                            <Label Text="Encontre trocas compatíveis" FontSize="11.5" TextColor="#999999"
+                                   TextColor="{DynamicResource CorTexto}" LineBreakMode="NoWrap"/>
+                            <Label Text="Encontre trocas compatíveis" FontSize="11.5" TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                    LineBreakMode="WordWrap" MaxLines="2"/>
                         </VerticalStackLayout>
 
-                        <Label Grid.Column="2" Text="›" FontSize="18" TextColor="#686868"
+                        <Label Grid.Column="2" Text="›" FontSize="18" TextColor="{DynamicResource CorTextoTerciario}"
                                HorizontalOptions="End" VerticalOptions="Center"/>
 
                     </Grid>
@@ -232,7 +232,7 @@
 
                 <!-- Trocas -->
                 <Border Grid.Row="1" Grid.Column="1" HeightRequest="112" Padding="11,12"
-                        BackgroundColor="#1A1A1A" Stroke="#252525" StrokeThickness="1">
+                        BackgroundColor="{DynamicResource CinzaCampo}" Stroke="{DynamicResource CorBordaForte}" StrokeThickness="1">
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="18"/>
@@ -250,12 +250,12 @@
 
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
                             <Label Text="Trocas" FontSize="14" FontAttributes="Bold"
-                                   TextColor="White" LineBreakMode="NoWrap"/>
-                            <Label Text="Minhas trocas e solicitações" FontSize="11.5" TextColor="#999999"
+                                   TextColor="{DynamicResource CorTexto}" LineBreakMode="NoWrap"/>
+                            <Label Text="Minhas trocas e solicitações" FontSize="11.5" TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                    LineBreakMode="WordWrap" MaxLines="2"/>
                         </VerticalStackLayout>
 
-                        <Label Grid.Column="2" Text="›" FontSize="18" TextColor="#686868"
+                        <Label Grid.Column="2" Text="›" FontSize="18" TextColor="{DynamicResource CorTextoTerciario}"
                                HorizontalOptions="End" VerticalOptions="Center"/>
 
                     </Grid>
@@ -264,7 +264,7 @@
 
                 <!-- Pontos de Troca -->
                 <Border Grid.Row="2" Grid.Column="0" HeightRequest="112" Padding="11,12"
-                        BackgroundColor="#1A1A1A" Stroke="#252525" StrokeThickness="1">
+                        BackgroundColor="{DynamicResource CinzaCampo}" Stroke="{DynamicResource CorBordaForte}" StrokeThickness="1">
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="18"/>
@@ -282,12 +282,12 @@
 
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
                             <Label Text="Pontos de Troca" FontSize="14" FontAttributes="Bold"
-                                   TextColor="White" LineBreakMode="WordWrap" MaxLines="2"/>
-                            <Label Text="Veja locais perto de você" FontSize="11.5" TextColor="#999999"
+                                   TextColor="{DynamicResource CorTexto}" LineBreakMode="WordWrap" MaxLines="2"/>
+                            <Label Text="Veja locais perto de você" FontSize="11.5" TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                    LineBreakMode="WordWrap" MaxLines="2"/>
                         </VerticalStackLayout>
 
-                        <Label Grid.Column="2" Text="›" FontSize="18" TextColor="#686868"
+                        <Label Grid.Column="2" Text="›" FontSize="18" TextColor="{DynamicResource CorTextoTerciario}"
                                HorizontalOptions="End" VerticalOptions="Center"/>
 
                     </Grid>
@@ -296,7 +296,7 @@
 
                 <!-- Perfil -->
                 <Border Grid.Row="2" Grid.Column="1" HeightRequest="112" Padding="11,12"
-                        BackgroundColor="#1A1A1A" Stroke="#252525" StrokeThickness="1">
+                        BackgroundColor="{DynamicResource CinzaCampo}" Stroke="{DynamicResource CorBordaForte}" StrokeThickness="1">
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="18"/>
@@ -314,12 +314,12 @@
 
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
                             <Label Text="Perfil" FontSize="14" FontAttributes="Bold"
-                                   TextColor="White" LineBreakMode="NoWrap"/>
-                            <Label Text="Minha conta e preferências" FontSize="11.5" TextColor="#999999"
+                                   TextColor="{DynamicResource CorTexto}" LineBreakMode="NoWrap"/>
+                            <Label Text="Minha conta e preferências" FontSize="11.5" TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                    LineBreakMode="WordWrap" MaxLines="2"/>
                         </VerticalStackLayout>
 
-                        <Label Grid.Column="2" Text="›" FontSize="18" TextColor="#686868"
+                        <Label Grid.Column="2" Text="›" FontSize="18" TextColor="{DynamicResource CorTextoTerciario}"
                                HorizontalOptions="End" VerticalOptions="Center"/>
 
                     </Grid>
@@ -332,4 +332,4 @@
 
     </ScrollView>
 
-</ContentPage>
+</ContentPage>

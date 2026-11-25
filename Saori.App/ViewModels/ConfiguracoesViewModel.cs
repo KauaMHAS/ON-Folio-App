@@ -1,6 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using System.ComponentModel;
 using Saori.App.Services;
 
 
@@ -16,11 +15,45 @@ public partial class ConfiguracoesViewModel : ObservableObject
         _fotoService = fotoService;
     }
 
+    // ===== Aparência =====
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TemaEscuro))]
+    [NotifyPropertyChangedFor(nameof(TemaClaro))]
+    [NotifyPropertyChangedFor(nameof(TemaAutomatico))]
+    private TemaApp tema = TemaService.Atual;
+
+    public bool TemaEscuro => Tema == TemaApp.Escuro;
+    public bool TemaClaro => Tema == TemaApp.Claro;
+    public bool TemaAutomatico => Tema == TemaApp.Automatico;
+
+    [RelayCommand]
+    private void EscolherTema(string valor)
+    {
+        if (!Enum.TryParse<TemaApp>(valor, out var escolhido) || escolhido == Tema)
+            return;
+
+        Tema = escolhido;
+        TemaService.Definir(escolhido);
+    }
+
+
+    [RelayCommand] private async Task IrParaAlterarEmailAsync() => await Shell.Current.GoToAsync("alterar-email");
     [RelayCommand] private async Task IrParaEditarPerfilAsync() => await Shell.Current.GoToAsync("editar-perfil");
     [RelayCommand] private async Task IrParaAlterarSenhaAsync() => await Shell.Current.GoToAsync("alterar-senha");
     [RelayCommand] private async Task IrParaPreferenciasAsync() => await Shell.Current.GoToAsync("preferencias-literarias");
     [RelayCommand] private async Task IrParaWishlistAsync() => await Shell.Current.GoToAsync("wishlist");
+
+    [RelayCommand]
+    private async Task SairAsync()
+    {
+        var confirmar = await Shell.Current.DisplayAlert(
+            "Sair da conta", "Tem certeza que deseja sair?", "Sair", "Cancelar");
+        if (!confirmar) return;
+
+        _authService.Logout();
+        await Shell.Current.GoToAsync("//boas-vindas");
+    }
 
     [RelayCommand]
     private async Task ExcluirContaAsync()
@@ -37,7 +70,7 @@ public partial class ConfiguracoesViewModel : ObservableObject
         if (sucesso)
         {
             _authService.Logout();
-            await Shell.Current.GoToAsync("//boasvindas");
+            await Shell.Current.GoToAsync("//boas-vindas"); // a rota tem hífen
         }
         else
         {

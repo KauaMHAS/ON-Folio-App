@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    x:Class="Saori.App.Views.AlterarEmailPage"
+    x:DataType="vm:AlterarEmailViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{DynamicResource CorDeFundo}">
+
+    <Grid RowDefinitions="Auto,*">
+
+
+        <!-- ================================= -->
+        <!-- CABEÇALHO                         -->
+        <!-- ================================= -->
+
+        <Grid
+            Grid.Row="0"
+            ColumnDefinitions="44,*,44"
+            Padding="20,48,20,14">
+
+            <Border
+                Grid.Column="0"
+                WidthRequest="44"
+                HeightRequest="44"
+                BackgroundColor="{DynamicResource CinzaCampo}"
+                Stroke="{DynamicResource CorBorda}"
+                StrokeThickness="1"
+                SemanticProperties.Description="Voltar para configurações">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22"/>
+                </Border.StrokeShape>
+
+                <Label
+                    Text="‹"
+                    FontSize="27"
+                    TextColor="{DynamicResource CorTexto}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Margin="0,-2,0,0"/>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding VoltarCommand}"/>
+                </Border.GestureRecognizers>
+
+            </Border>
+
+            <Label
+                Grid.Column="1"
+                Text="Alterar e-mail"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="{DynamicResource CorTexto}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
+
+        </Grid>
+
+
+        <!-- ================================= -->
+        <!-- CONTEÚDO                          -->
+        <!-- ================================= -->
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout
+                Padding="20,18,20,30"
+                Spacing="18">
+
+
+                <!-- INTRODUÇÃO -->
+                <VerticalStackLayout Spacing="5">
+
+                    <Label
+                        Text="E-mail de acesso"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource CorTexto}"/>
+
+                    <Label
+                        Text="Você vai usar o novo e-mail para entrar no Saori. Para sua segurança, confirme com a sua senha."
+                        FontSize="12.5"
+                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                        LineBreakMode="WordWrap"/>
+
+                </VerticalStackLayout>
+
+
+                <!-- E-MAIL ATUAL (só leitura) -->
+                <VerticalStackLayout Spacing="7">
+
+                    <Label
+                        Text="E-mail atual"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource CorTexto}"/>
+
+                    <Border
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
+                        StrokeThickness="1"
+                        Padding="14,0"
+                        HeightRequest="56"
+                        Opacity="0.85">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14"/>
+                        </Border.StrokeShape>
+
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                            <Label Grid.Column="0" Text="✉" FontSize="17"
+                                   TextColor="{DynamicResource CinzaTextoSecundarioEscuro}" VerticalOptions="Center"/>
+                            <Label Grid.Column="1" Text="{Binding EmailAtual}" FontSize="14"
+                                   TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                   LineBreakMode="TailTruncation" VerticalOptions="Center"/>
+                            <Label Grid.Column="2" Text="🔒" FontSize="13" Opacity="0.7" VerticalOptions="Center"/>
+                        </Grid>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+
+                <VerticalStackLayout Spacing="7">
+
+                    <Label
+                        Text="Novo e-mail"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource CorTexto}"/>
+
+                    <Border
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
+                        StrokeThickness="1"
+                        Padding="14,5">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14"/>
+                        </Border.StrokeShape>
+
+                        <Entry
+                            Placeholder="seunome@email.com"
+                            Text="{Binding NovoEmail}"
+                            Keyboard="Email"
+                            TextColor="{DynamicResource CorTexto}"
+                            PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                            BackgroundColor="Transparent"
+                            FontSize="14"
+                            HeightRequest="46"/>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+
+                <VerticalStackLayout Spacing="7">
+
+                    <Label
+                        Text="Confirmar novo e-mail"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource CorTexto}"/>
+
+                    <Border
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
+                        StrokeThickness="1"
+                        Padding="14,5">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14"/>
+                        </Border.StrokeShape>
+
+                        <Entry
+                            Placeholder="Digite o novo e-mail de novo"
+                            Text="{Binding ConfirmarEmail}"
+                            Keyboard="Email"
+                            TextColor="{DynamicResource CorTexto}"
+                            PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                            BackgroundColor="Transparent"
+                            FontSize="14"
+                            HeightRequest="46"/>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+
+                <VerticalStackLayout Spacing="7">
+
+                    <Label
+                        Text="Senha atual"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource CorTexto}"/>
+
+                    <Border
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
+                        StrokeThickness="1"
+                        Padding="14,5">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14"/>
+                        </Border.StrokeShape>
+
+                        <Entry
+                            Placeholder="Digite sua senha"
+                            Text="{Binding SenhaAtual}"
+                            IsPassword="True"
+                            TextColor="{DynamicResource CorTexto}"
+                            PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                            BackgroundColor="Transparent"
+                            FontSize="14"
+                            HeightRequest="46"/>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+
+                <!-- ERRO -->
+                <Label
+                    Text="{Binding MensagemErro}"
+                    IsVisible="{Binding TemErro}"
+                    TextColor="{DynamicResource CorErro}"
+                    FontSize="12.5"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    Margin="5,0"/>
+
+
+                <!-- SALVAR -->
+                <Button
+                    Text="{Binding TextoBotao}"
+                    Command="{Binding SalvarCommand}"
+                    BackgroundColor="{StaticResource RoxoVibrante}"
+                    TextColor="White"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    CornerRadius="16"
+                    HeightRequest="50"
+                    Margin="0,4,0,0">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding PodeSalvar}" Value="False">
+                            <Setter Property="Opacity" Value="0.5"/>
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+
+
+                <ActivityIndicator
+                    IsRunning="{Binding Carregando}"
+                    IsVisible="{Binding Carregando}"
+                    Color="{StaticResource RoxoVibrante}"
+                    HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Saori.App.Models;
 using Saori.App.Services;
@@ -10,7 +10,6 @@ public partial class CadastroViewModel : ObservableObject
     private readonly AuthService _authService;
     public CadastroViewModel(AuthService authService) => _authService = authService;
     public string IconeGoogle => "google_icon.png";
-    public string IconeApple => "apple_icon.png";
     public string IconeFacebook => "facebook_icon.png";
 
     [ObservableProperty] private string nome = string.Empty;
@@ -78,6 +77,56 @@ public partial class CadastroViewModel : ObservableObject
         if (!sucesso) { MensagemErro = erro ?? "Erro ao criar conta."; return; }
 
         await Shell.Current.GoToAsync("//login?cadastro=sucesso");
+    }
+
+    // ===== Login com Google / Facebook =====
+
+    [RelayCommand]
+    private Task EntrarComGoogleAsync() => EntrarComProvedorAsync("google");
+
+    [RelayCommand]
+    private Task EntrarComFacebookAsync() => EntrarComProvedorAsync("facebook");
+
+    private async Task EntrarComProvedorAsync(string provedor)
+    {
+        if (Carregando) return;
+
+        MensagemErro = string.Empty;
+        Carregando = true;
+
+        try
+        {
+            var resultado = await _authService.EntrarComProvedorAsync(provedor, lembrarDeMim: true);
+
+            if (resultado.Cancelado) return;
+
+            if (!resultado.Sucesso)
+            {
+                MensagemErro = resultado.Erro ?? "Não foi possível entrar.";
+                return;
+            }
+
+            await Shell.Current.GoToAsync("//app/home");
+
+            // Conta criada agora (ou antiga sem estado): pede o estado para mostrar os pontos certos
+            if (resultado.CompletarPerfil)
+            {
+                await Shell.Current.DisplayAlert(
+                    resultado.ContaNova ? "Bem-vindo ao Saori!" : "Complete seu perfil",
+                    "Escolha o estado onde você mora para ver os pontos de troca da sua região.",
+                    "Continuar");
+
+                await Shell.Current.GoToAsync("editar-perfil");
+            }
+        }
+        catch (Exception)
+        {
+            MensagemErro = "Não foi possível conectar. Tente novamente.";
+        }
+        finally
+        {
+            Carregando = false;
+        }
     }
 
     [RelayCommand]

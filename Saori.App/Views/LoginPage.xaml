@@ -5,20 +5,20 @@
              x:Class="Saori.App.Views.LoginPage"
              x:DataType="vm:LoginViewModel"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="{StaticResource CorDeFundo}">
+             BackgroundColor="{DynamicResource CorDeFundo}">
     <ScrollView>
         <VerticalStackLayout Padding="24,0,24,32" Spacing="0">
 
             <Border StrokeShape="RoundRectangle 20"
                     WidthRequest="40"
                     HeightRequest="40"
-                    BackgroundColor="#1A1A1A"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
                     Stroke="Transparent"
                     HorizontalOptions="Start"
                     Margin="0,2,0,20">
                 <Label Text="‹"
                        FontSize="20"
-                       TextColor="White"
+                       TextColor="{DynamicResource CorTexto}"
                        HorizontalOptions="Center"
                        VerticalOptions="Center" />
                 <Border.GestureRecognizers>
@@ -29,38 +29,38 @@
             <Label Text="Entre na sua conta"
                    FontSize="26"
                    FontAttributes="Bold"
-                   TextColor="White"
+                   TextColor="{DynamicResource CorTexto}"
                    Margin="0,0,0,8" />
 
             <Label Text="Acesse sua conta para gerenciar configurações e explorar os recursos."
                    FontSize="13"
-                   TextColor="#8B8B8B"
+                   TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                    Margin="0,0,0,28" />
 
             <Label Text="Email"
                    FontSize="13"
-                   TextColor="White"
+                   TextColor="{DynamicResource CorTexto}"
                    Margin="4,0,0,8" />
             <Border StrokeShape="RoundRectangle 14"
-                    BackgroundColor="#1A1A1A"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
                     Stroke="Transparent"
                     Padding="16,2"
                     HeightRequest="52"
                     Margin="0,0,0,18">
                 <Entry Placeholder="jameschleifer@gmail.com"
-                       PlaceholderColor="#6B6B6B"
+                       PlaceholderColor="{DynamicResource CorTextoTerciario}"
                        Text="{Binding Email}"
                        Keyboard="Email"
-                       TextColor="White"
+                       TextColor="{DynamicResource CorTexto}"
                        BackgroundColor="Transparent" />
             </Border>
 
             <Label Text="Senha"
                    FontSize="13"
-                   TextColor="White"
+                   TextColor="{DynamicResource CorTexto}"
                    Margin="4,0,0,8" />
             <Border StrokeShape="RoundRectangle 14"
-                    BackgroundColor="#1A1A1A"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
                     Stroke="Transparent"
                     Padding="16,2"
                     HeightRequest="52"
@@ -68,10 +68,10 @@
                 <Grid ColumnDefinitions="*,Auto">
                     <Entry Grid.Column="0"
                            Placeholder="••••••••••"
-                           PlaceholderColor="#6B6B6B"
+                           PlaceholderColor="{DynamicResource CorTextoTerciario}"
                            Text="{Binding Senha}"
                            IsPassword="{Binding MostrarSenha, Converter={StaticResource InverterBool}}"
-                           TextColor="White"
+                           TextColor="{DynamicResource CorTexto}"
                            BackgroundColor="Transparent" />
                     <Image Grid.Column="1"
                            Source="{Binding IconeSenha}"
@@ -109,7 +109,7 @@
                                Margin="0,0,0,8" />
 
             <Label Text="{Binding MensagemErro}"
-                   TextColor="#E05252"
+                   TextColor="{DynamicResource CorErro}"
                    IsVisible="{Binding TemErro}"
                    HorizontalOptions="Center"
                    FontSize="13"
@@ -133,7 +133,7 @@
                             Padding="0"
                             StrokeShape="RoundRectangle 11"
                             BackgroundColor="Transparent"
-                            Stroke="#6B6B6B"
+                            Stroke="{DynamicResource CorTextoTerciario}"
                             StrokeThickness="1.5"
                             VerticalOptions="Center"
                             InputTransparent="True">
@@ -156,7 +156,7 @@
 
                     <Label Text="Lembrar de mim"
                            FontSize="13"
-                           TextColor="White"
+                           TextColor="{DynamicResource CorTexto}"
                            VerticalOptions="Center"/>
 
                 </HorizontalStackLayout>
@@ -164,7 +164,7 @@
                 <Label Grid.Column="1"
                        Text="Esqueceu a senha?"
                        FontSize="13"
-                       TextColor="{StaticResource RoxoClaro}"
+                       TextColor="{DynamicResource RoxoTexto}"
                        HorizontalOptions="End"
                        VerticalOptions="Center">
 
@@ -178,23 +178,27 @@
             </Grid>
 
             <Grid ColumnDefinitions="*,Auto,*" Margin="0,4,0,22" VerticalOptions="Center">
-                <BoxView Grid.Column="0" HeightRequest="1" Color="#2A2A2A" VerticalOptions="Center" />
+                <BoxView Grid.Column="0" HeightRequest="1" Color="{DynamicResource CorBordaForte}" VerticalOptions="Center" />
                 <Label Grid.Column="1"
                        Text="OU"
                        FontSize="12"
                        FontAttributes="Bold"
-                       TextColor="#8B8B8B"
+                       TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                        Margin="12,0" />
-                <BoxView Grid.Column="2" HeightRequest="1" Color="#2A2A2A" VerticalOptions="Center" />
+                <BoxView Grid.Column="2" HeightRequest="1" Color="{DynamicResource CorBordaForte}" VerticalOptions="Center" />
             </Grid>
             
-            <!-- Google -->
+            <!-- Google: abre o login no navegador -->
             <Border StrokeShape="RoundRectangle 28"
-                    BackgroundColor="#141414"
-                    Stroke="#2A2A2A"
+                    BackgroundColor="{DynamicResource CorSuperficieBotao}"
+                    Stroke="{DynamicResource CorBordaForte}"
                     StrokeThickness="1"
                     HeightRequest="52"
                     Margin="0,0,0,12">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding EntrarComGoogleCommand}" />
+                </Border.GestureRecognizers>
+
 
                 <Grid ColumnDefinitions="32,190"
                       HorizontalOptions="Center"
@@ -211,48 +215,23 @@
                     <Label Grid.Column="1"
                            Text="Continuar com Google"
                            FontSize="14"
-                           TextColor="White"
+                           TextColor="{DynamicResource CorTexto}"
                            VerticalOptions="Center" />
 
                 </Grid>
             </Border>
 
-            <!-- Apple -->
+            <!-- Facebook: abre o login no navegador -->
             <Border StrokeShape="RoundRectangle 28"
-                    BackgroundColor="#141414"
-                    Stroke="#2A2A2A"
-                    StrokeThickness="1"
-                    HeightRequest="52"
-                    Margin="0,0,0,12">
-
-                <Grid ColumnDefinitions="32,190"
-                      HorizontalOptions="Center"
-                      ColumnSpacing="8"
-                      TranslationX="16">
-
-                    <Image Grid.Column="0"
-                           Source="{Binding IconeApple}"
-                           WidthRequest="34"
-                           HeightRequest="34"
-                           HorizontalOptions="Center"
-                           VerticalOptions="Center" />
-
-                    <Label Grid.Column="1"
-                           Text="Continuar com Apple"
-                           FontSize="14"
-                           TextColor="White"
-                           VerticalOptions="Center" />
-
-                </Grid>
-            </Border>
-
-            <!-- Facebook -->
-            <Border StrokeShape="RoundRectangle 28"
-                    BackgroundColor="#141414"
-                    Stroke="#2A2A2A"
+                    BackgroundColor="{DynamicResource CorSuperficieBotao}"
+                    Stroke="{DynamicResource CorBordaForte}"
                     StrokeThickness="1"
                     HeightRequest="52"
                     Margin="0,0,0,22">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding EntrarComFacebookCommand}" />
+                </Border.GestureRecognizers>
+
 
                 <Grid ColumnDefinitions="32,190"
                       HorizontalOptions="Center"
@@ -269,15 +248,15 @@
                     <Label Grid.Column="1"
                            Text="Continuar com Facebook"
                            FontSize="14"
-                           TextColor="White"
+                           TextColor="{DynamicResource CorTexto}"
                            VerticalOptions="Center" />
 
                 </Grid>
             </Border>
 
             <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
-                <Label Text="Não tem uma conta?" FontSize="13" TextColor="#8B8B8B" />
-                <Label Text="Criar conta" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource RoxoClaro}">
+                <Label Text="Não tem uma conta?" FontSize="13" TextColor="{DynamicResource CinzaTextoSecundarioEscuro}" />
+                <Label Text="Criar conta" FontSize="13" FontAttributes="Bold" TextColor="{DynamicResource RoxoTexto}">
                     <Label.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding IrParaCadastroCommand}" />
                     </Label.GestureRecognizers>

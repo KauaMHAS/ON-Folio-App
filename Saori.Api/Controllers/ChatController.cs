@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Saori.Api.DTOs;
@@ -81,6 +81,9 @@ public class ChatController : ControllerBase
         if (match is null)
             return NotFound();
 
+        if (match.Status != "Aceito")
+            return Conflict(new { erro = "Esse match foi cancelado. A conversa está encerrada." });
+
         if (string.IsNullOrWhiteSpace(dto.Texto))
             return BadRequest(new { erro = "Mensagem vazia." });
 
@@ -145,4 +148,4 @@ public class ChatController : ControllerBase
             statusPresenca = Presenca.Texto(outro.UltimoAcesso)
         });
     }
-}
+}

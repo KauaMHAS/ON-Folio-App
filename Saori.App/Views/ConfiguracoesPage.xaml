@@ -7,7 +7,7 @@
     x:Class="Saori.App.Views.ConfiguracoesPage"
     x:DataType="vm:ConfiguracoesViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource CorDeFundo}">
+    BackgroundColor="{DynamicResource CorDeFundo}">
 
     <Grid RowDefinitions="Auto,*">
 
@@ -20,7 +20,7 @@
             Grid.Row="0"
             ColumnDefinitions="44,*,44"
             Padding="20,48,20,14"
-            BackgroundColor="{StaticResource CorDeFundo}">
+            BackgroundColor="{DynamicResource CorDeFundo}">
 
 
             <!-- VOLTAR -->
@@ -28,8 +28,8 @@
                 Grid.Column="0"
                 WidthRequest="44"
                 HeightRequest="44"
-                BackgroundColor="{StaticResource CinzaCampo}"
-                Stroke="#1A1A1A"
+                BackgroundColor="{DynamicResource CinzaCampo}"
+                Stroke="{DynamicResource CorBorda}"
                 StrokeThickness="1"
                 SemanticProperties.Description="Voltar">
 
@@ -40,7 +40,7 @@
                 <Label
                     Text="‹"
                     FontSize="27"
-                    TextColor="White"
+                    TextColor="{DynamicResource CorTexto}"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
                     Margin="0,-2,0,0"/>
@@ -59,7 +59,7 @@
                 Text="Configurações"
                 FontSize="20"
                 FontAttributes="Bold"
-                TextColor="White"
+                TextColor="{DynamicResource CorTexto}"
                 HorizontalOptions="Center"
                 VerticalOptions="Center"/>
 
@@ -93,20 +93,20 @@
                             Text="Conta"
                             FontSize="15"
                             FontAttributes="Bold"
-                            TextColor="White"/>
+                            TextColor="{DynamicResource CorTexto}"/>
 
                         <Label
                             Text="Gerencie os dados e a segurança da sua conta."
                             FontSize="11.5"
-                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                     </VerticalStackLayout>
 
 
                     <!-- CARD -->
                     <Border
-                        BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="#1A1A1A"
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
                         StrokeThickness="1"
                         Padding="0">
 
@@ -123,8 +123,7 @@
 
                             <Grid
                                 Padding="16,15"
-                                ColumnDefinitions="*,Auto"
-                                Opacity="0.45">
+                                ColumnDefinitions="*,Auto">
 
                                 <VerticalStackLayout
                                     Grid.Column="0"
@@ -135,12 +134,12 @@
                                         Text="Alterar e-mail"
                                         FontSize="14"
                                         FontAttributes="Bold"
-                                        TextColor="White"/>
+                                        TextColor="{DynamicResource CorTexto}"/>
 
                                     <Label
-                                        Text="Em breve"
+                                        Text="Troque o e-mail que você usa para entrar"
                                         FontSize="11"
-                                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                                 </VerticalStackLayout>
 
@@ -148,15 +147,20 @@
                                     Grid.Column="1"
                                     Text="›"
                                     FontSize="22"
-                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                     VerticalOptions="Center"/>
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding IrParaAlterarEmailCommand}"/>
+                                </Grid.GestureRecognizers>
 
                             </Grid>
 
 
                             <BoxView
                                 HeightRequest="1"
-                                BackgroundColor="#1A1A1A"
+                                BackgroundColor="{DynamicResource CorBorda}"
                                 Margin="16,0"/>
 
 
@@ -177,12 +181,12 @@
                                         Text="Alterar senha"
                                         FontSize="14"
                                         FontAttributes="Bold"
-                                        TextColor="White"/>
+                                        TextColor="{DynamicResource CorTexto}"/>
 
                                     <Label
                                         Text="Atualize a senha utilizada para acessar sua conta."
                                         FontSize="11"
-                                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                                 </VerticalStackLayout>
 
@@ -190,7 +194,7 @@
                                     Grid.Column="1"
                                     Text="›"
                                     FontSize="22"
-                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                     VerticalOptions="Center"/>
 
 
@@ -206,7 +210,7 @@
 
                             <BoxView
                                 HeightRequest="1"
-                                BackgroundColor="#1A1A1A"
+                                BackgroundColor="{DynamicResource CorBorda}"
                                 Margin="16,0"/>
 
 
@@ -232,7 +236,7 @@
                                     <Label
                                         Text="Remova permanentemente sua conta."
                                         FontSize="11"
-                                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                                 </VerticalStackLayout>
 
@@ -261,6 +265,248 @@
 
 
                 <!-- ================================= -->
+                <!-- APARÊNCIA                         -->
+                <!-- ================================= -->
+
+                <VerticalStackLayout Spacing="10">
+
+
+                    <!-- TÍTULO DA SEÇÃO -->
+                    <VerticalStackLayout Spacing="3">
+
+                        <Label
+                            Text="Aparência"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="{DynamicResource CorTexto}"/>
+
+                        <Label
+                            Text="Escolha se o aplicativo fica claro ou escuro."
+                            FontSize="11.5"
+                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+
+                    </VerticalStackLayout>
+
+
+                    <!-- CARD -->
+                    <Border
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
+                        StrokeThickness="1"
+                        Padding="0">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+
+                        <VerticalStackLayout>
+
+                            <!-- ESCURO -->
+                            <Grid
+                                Padding="16,14"
+                                ColumnDefinitions="Auto,*,Auto"
+                                ColumnSpacing="12"
+                                SemanticProperties.Description="Tema Escuro">
+
+                                <Label
+                                    Grid.Column="0"
+                                    Text="🌙"
+                                    FontSize="18"
+                                    VerticalOptions="Center"/>
+
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    Spacing="2"
+                                    VerticalOptions="Center">
+
+                                    <Label
+                                        Text="Escuro"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        TextColor="{DynamicResource CorTexto}"/>
+
+                                    <Label
+                                        Text="Fundo preto, ideal à noite"
+                                        FontSize="11"
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+
+                                </VerticalStackLayout>
+
+                                <!-- Bolinha de seleção -->
+                                <Border
+                                    Grid.Column="2"
+                                    WidthRequest="22"
+                                    HeightRequest="22"
+                                    BackgroundColor="Transparent"
+                                    Stroke="{DynamicResource CorTextoTerciario}"
+                                    StrokeThickness="2"
+                                    StrokeShape="RoundRectangle 11"
+                                    VerticalOptions="Center">
+
+                                    <Border.Triggers>
+                                        <DataTrigger
+                                            TargetType="Border"
+                                            Binding="{Binding TemaEscuro}"
+                                            Value="True">
+                                            <Setter Property="Stroke" Value="{StaticResource RoxoVibrante}"/>
+                                            <Setter Property="StrokeThickness" Value="7"/>
+                                        </DataTrigger>
+                                    </Border.Triggers>
+
+                                </Border>
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding EscolherTemaCommand}"
+                                        CommandParameter="Escuro"/>
+                                </Grid.GestureRecognizers>
+
+                            </Grid>
+
+
+                            <BoxView
+                                HeightRequest="1"
+                                BackgroundColor="{DynamicResource CorBorda}"
+                                Margin="16,0"/>
+
+                            <!-- CLARO -->
+                            <Grid
+                                Padding="16,14"
+                                ColumnDefinitions="Auto,*,Auto"
+                                ColumnSpacing="12"
+                                SemanticProperties.Description="Tema Claro">
+
+                                <Label
+                                    Grid.Column="0"
+                                    Text="☀️"
+                                    FontSize="18"
+                                    VerticalOptions="Center"/>
+
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    Spacing="2"
+                                    VerticalOptions="Center">
+
+                                    <Label
+                                        Text="Claro"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        TextColor="{DynamicResource CorTexto}"/>
+
+                                    <Label
+                                        Text="Fundo branco"
+                                        FontSize="11"
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+
+                                </VerticalStackLayout>
+
+                                <!-- Bolinha de seleção -->
+                                <Border
+                                    Grid.Column="2"
+                                    WidthRequest="22"
+                                    HeightRequest="22"
+                                    BackgroundColor="Transparent"
+                                    Stroke="{DynamicResource CorTextoTerciario}"
+                                    StrokeThickness="2"
+                                    StrokeShape="RoundRectangle 11"
+                                    VerticalOptions="Center">
+
+                                    <Border.Triggers>
+                                        <DataTrigger
+                                            TargetType="Border"
+                                            Binding="{Binding TemaClaro}"
+                                            Value="True">
+                                            <Setter Property="Stroke" Value="{StaticResource RoxoVibrante}"/>
+                                            <Setter Property="StrokeThickness" Value="7"/>
+                                        </DataTrigger>
+                                    </Border.Triggers>
+
+                                </Border>
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding EscolherTemaCommand}"
+                                        CommandParameter="Claro"/>
+                                </Grid.GestureRecognizers>
+
+                            </Grid>
+
+
+                            <BoxView
+                                HeightRequest="1"
+                                BackgroundColor="{DynamicResource CorBorda}"
+                                Margin="16,0"/>
+
+                            <!-- AUTOMÁTICO -->
+                            <Grid
+                                Padding="16,14"
+                                ColumnDefinitions="Auto,*,Auto"
+                                ColumnSpacing="12"
+                                SemanticProperties.Description="Tema Automático">
+
+                                <Label
+                                    Grid.Column="0"
+                                    Text="📱"
+                                    FontSize="18"
+                                    VerticalOptions="Center"/>
+
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    Spacing="2"
+                                    VerticalOptions="Center">
+
+                                    <Label
+                                        Text="Automático"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        TextColor="{DynamicResource CorTexto}"/>
+
+                                    <Label
+                                        Text="Igual ao tema do celular"
+                                        FontSize="11"
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+
+                                </VerticalStackLayout>
+
+                                <!-- Bolinha de seleção -->
+                                <Border
+                                    Grid.Column="2"
+                                    WidthRequest="22"
+                                    HeightRequest="22"
+                                    BackgroundColor="Transparent"
+                                    Stroke="{DynamicResource CorTextoTerciario}"
+                                    StrokeThickness="2"
+                                    StrokeShape="RoundRectangle 11"
+                                    VerticalOptions="Center">
+
+                                    <Border.Triggers>
+                                        <DataTrigger
+                                            TargetType="Border"
+                                            Binding="{Binding TemaAutomatico}"
+                                            Value="True">
+                                            <Setter Property="Stroke" Value="{StaticResource RoxoVibrante}"/>
+                                            <Setter Property="StrokeThickness" Value="7"/>
+                                        </DataTrigger>
+                                    </Border.Triggers>
+
+                                </Border>
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding EscolherTemaCommand}"
+                                        CommandParameter="Automatico"/>
+                                </Grid.GestureRecognizers>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+
+                <!-- ================================= -->
                 <!-- PREFERÊNCIAS LITERÁRIAS           -->
                 <!-- ================================= -->
 
@@ -274,20 +520,20 @@
                             Text="Preferências literárias"
                             FontSize="15"
                             FontAttributes="Bold"
-                            TextColor="White"/>
+                            TextColor="{DynamicResource CorTexto}"/>
 
                         <Label
                             Text="Personalize os livros e recomendações exibidos para você."
                             FontSize="11.5"
-                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                     </VerticalStackLayout>
 
 
                     <!-- CARD -->
                     <Border
-                        BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="#1A1A1A"
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
                         StrokeThickness="1"
                         Padding="0">
 
@@ -315,12 +561,12 @@
                                         Text="Preferências de leitura"
                                         FontSize="14"
                                         FontAttributes="Bold"
-                                        TextColor="White"/>
+                                        TextColor="{DynamicResource CorTexto}"/>
 
                                     <Label
                                         Text="Gêneros, autores, idiomas, idade e bloqueios"
                                         FontSize="11"
-                                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                         MaxLines="1"
                                         LineBreakMode="TailTruncation"/>
 
@@ -330,7 +576,7 @@
                                     Grid.Column="1"
                                     Text="›"
                                     FontSize="22"
-                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                     VerticalOptions="Center"/>
 
 
@@ -346,7 +592,7 @@
 
                             <BoxView
                                 HeightRequest="1"
-                                BackgroundColor="#1A1A1A"
+                                BackgroundColor="{DynamicResource CorBorda}"
                                 Margin="16,0"/>
 
 
@@ -367,12 +613,12 @@
                                         Text="Lista de desejos"
                                         FontSize="14"
                                         FontAttributes="Bold"
-                                        TextColor="White"/>
+                                        TextColor="{DynamicResource CorTexto}"/>
 
                                     <Label
                                         Text="Gerencie os livros que você deseja encontrar."
                                         FontSize="11"
-                                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                                 </VerticalStackLayout>
 
@@ -380,7 +626,7 @@
                                     Grid.Column="1"
                                     Text="›"
                                     FontSize="22"
-                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                     VerticalOptions="Center"/>
 
 
@@ -402,11 +648,62 @@
                     <Label
                         Text="Essas preferências ajudam a priorizar os livros que aparecem no Match. Sem nenhuma definida, os livros aparecem em ordem aleatória."
                         FontSize="11.5"
-                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                         LineBreakMode="WordWrap"
                         Margin="4,2,4,0"/>
 
                 </VerticalStackLayout>
+
+
+                <!-- ================================= -->
+                <!-- SAIR DA CONTA                     -->
+                <!-- ================================= -->
+
+                <Border
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
+                    StrokeThickness="1"
+                    Padding="16,12"
+                    SemanticProperties.Description="Sair da conta">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16"/>
+                    </Border.StrokeShape>
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+
+                        <Border
+                            Grid.Column="0"
+                            WidthRequest="40"
+                            HeightRequest="40"
+                            StrokeShape="RoundRectangle 12"
+                            BackgroundColor="{DynamicResource VermelhoSuave}"
+                            Stroke="Transparent">
+
+                            <Label
+                                Text="⇥"
+                                FontSize="18"
+                                TextColor="{DynamicResource VermelhoTexto}"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+
+                        </Border>
+
+                        <Label
+                            Grid.Column="1"
+                            Text="Sair da conta"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="{DynamicResource VermelhoTexto}"
+                            VerticalOptions="Center"/>
+
+                    </Grid>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SairCommand}"/>
+                    </Border.GestureRecognizers>
+
+                </Border>
 
             </VerticalStackLayout>
 

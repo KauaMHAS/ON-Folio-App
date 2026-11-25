@@ -8,7 +8,7 @@
     x:Class="Saori.App.Views.NotificacoesPage"
     x:DataType="vm:NotificacoesViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource CorDeFundo}">
+    BackgroundColor="{DynamicResource CorDeFundo}">
 
     <Grid RowDefinitions="Auto,*" Padding="16,48,16,16" RowSpacing="14">
 
@@ -16,9 +16,9 @@
         <Grid Grid.Row="0" ColumnDefinitions="44,*,Auto">
 
             <Border Grid.Column="0" WidthRequest="44" HeightRequest="44"
-                    BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
+                    BackgroundColor="{DynamicResource CinzaCampo}" Stroke="Transparent"
                     StrokeShape="RoundRectangle 22" SemanticProperties.Description="Voltar">
-                <Label Text="‹" FontSize="26" TextColor="White"
+                <Label Text="‹" FontSize="26" TextColor="{DynamicResource CorTexto}"
                        HorizontalOptions="Center" VerticalOptions="Center"/>
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding VoltarCommand}"/>
@@ -26,10 +26,10 @@
             </Border>
 
             <Label Grid.Column="1" Text="Notificações" FontSize="18" FontAttributes="Bold"
-                   TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                   TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center"/>
 
             <Label Grid.Column="2" Text="Marcar todas" FontSize="12" FontAttributes="Bold"
-                   TextColor="{StaticResource RoxoClaro}" VerticalOptions="Center"
+                   TextColor="{DynamicResource RoxoTexto}" VerticalOptions="Center"
                    MinimumHeightRequest="44" VerticalTextAlignment="Center"
                    IsVisible="{Binding TemNaoLidas}">
                 <Label.GestureRecognizers>
@@ -46,9 +46,9 @@
                 <VerticalStackLayout VerticalOptions="Center" Padding="40" Spacing="10">
                     <Label Text="🔔" FontSize="52" HorizontalOptions="Center"/>
                     <Label Text="Nenhuma notificação" FontSize="16" FontAttributes="Bold"
-                           TextColor="White" HorizontalOptions="Center"/>
+                           TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center"/>
                     <Label Text="Matches, mensagens e trocas aparecem aqui."
-                           FontSize="12.5" TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                           FontSize="12.5" TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                            HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
@@ -57,11 +57,11 @@
                 <DataTemplate x:DataType="models:NotificacaoDto">
 
                     <Border Margin="0,4" Padding="14" StrokeThickness="1"
-                            BackgroundColor="#14111C" Stroke="#1A1A1A" StrokeShape="RoundRectangle 16">
+                            BackgroundColor="{DynamicResource CorCartaoNotificacao}" Stroke="{DynamicResource CorBorda}" StrokeShape="RoundRectangle 16">
 
                         <Border.Triggers>
                             <DataTrigger TargetType="Border" Binding="{Binding Nova}" Value="True">
-                                <Setter Property="BackgroundColor" Value="#2A1F45"/>
+                                <Setter Property="BackgroundColor" Value="{DynamicResource CorRoxoFundo}"/>
                                 <Setter Property="Stroke" Value="{StaticResource RoxoVibrante}"/>
                             </DataTrigger>
                         </Border.Triggers>
@@ -69,17 +69,17 @@
                         <Grid ColumnDefinitions="40,*,Auto" ColumnSpacing="12">
 
                             <Border Grid.Column="0" WidthRequest="40" HeightRequest="40"
-                                    StrokeShape="RoundRectangle 20" BackgroundColor="#2A2733"
+                                    StrokeShape="RoundRectangle 20" BackgroundColor="{DynamicResource CorSuperficie2}"
                                     Stroke="Transparent" VerticalOptions="Start">
                                 <Label Text="{Binding Icone}" FontSize="18"
                                        HorizontalOptions="Center" VerticalOptions="Center"/>
                             </Border>
 
                             <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
-                                <Label Text="{Binding Mensagem}" FontSize="13.5" TextColor="White"
+                                <Label Text="{Binding Mensagem}" FontSize="13.5" TextColor="{DynamicResource CorTexto}"
                                        MaxLines="3" LineBreakMode="TailTruncation"/>
                                 <Label Text="{Binding TempoRelativo}" FontSize="11"
-                                       TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                       TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
                             </VerticalStackLayout>
 
                             <!-- Bolinha de "nova" -->
@@ -103,4 +103,4 @@
         <ActivityIndicator Grid.Row="1" IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}"
                            Color="{StaticResource RoxoVibrante}" VerticalOptions="Center"/>
     </Grid>
-</ContentPage>
+</ContentPage>

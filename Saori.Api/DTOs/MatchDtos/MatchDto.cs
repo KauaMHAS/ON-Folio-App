@@ -1,4 +1,4 @@
-﻿namespace Saori.Api.DTOs.MatchDtos
+namespace Saori.Api.DTOs.MatchDtos
 {
     public class MatchDto
     {
@@ -26,6 +26,10 @@
         public int? MinhaNota { get; set; }
         public string? MeuComentario { get; set; }
 
+        // Match cancelado por uma das pessoas
+        public bool Cancelado { get; set; }
+        public bool CanceladoPorMim { get; set; }
+
         public class ConfirmacaoTrocaDto
         {
             public int IdMatch { get; set; }
@@ -35,6 +39,8 @@
             public string MeuLivro { get; set; } = string.Empty;
             public string LivroDele { get; set; } = string.Empty;
             public string OutroNome { get; set; } = string.Empty;
+            public bool Cancelado { get; set; }
+            public bool CanceladoPorMim { get; set; }
         }
     }
 

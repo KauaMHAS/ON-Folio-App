@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Saori.Domain.Entities;
 using Saori.Domain.Entities;
@@ -145,6 +145,7 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<Match>().Property(m => m.ConfirmouA).HasColumnName("confirmou_a");
             modelBuilder.Entity<Match>().Property(m => m.ConfirmouB).HasColumnName("confirmou_b");
             modelBuilder.Entity<Match>().Property(m => m.DataConclusao).HasColumnName("data_conclusao");
+            modelBuilder.Entity<Match>().Property(m => m.CanceladoPorId).HasColumnName("id_cancelado_por");
 
 
             //chats
@@ -407,4 +408,4 @@ namespace Saori.Infrastructure.Data
             // se quiser essa regra valendo, crie o índice direto no SQL também)
         }
     }
-}
+}

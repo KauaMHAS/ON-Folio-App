@@ -8,13 +8,13 @@
 
     Shell.NavBarIsVisible="False"
 
-    Shell.BackgroundColor="{StaticResource CorDeFundo}"
-    Shell.ForegroundColor="White"
+    Shell.BackgroundColor="{DynamicResource CorDeFundo}"
+    Shell.ForegroundColor="{DynamicResource CorTexto}"
 
-    Shell.TabBarBackgroundColor="#161218"
-    Shell.TabBarForegroundColor="{StaticResource RoxoClaro}"
-    Shell.TabBarTitleColor="{StaticResource RoxoClaro}"
-    Shell.TabBarUnselectedColor="#77727C">
+    Shell.TabBarBackgroundColor="{DynamicResource CorTabBar}"
+    Shell.TabBarForegroundColor="{DynamicResource RoxoTexto}"
+    Shell.TabBarTitleColor="{DynamicResource RoxoTexto}"
+    Shell.TabBarUnselectedColor="{DynamicResource CorTextoTerciario}">
 
 
     <!-- ================================= -->
@@ -90,15 +90,15 @@
 
                 <Setter
                     Property="Shell.BackgroundColor"
-                    Value="{StaticResource CorDeFundo}" />
+                    Value="{DynamicResource CorDeFundo}" />
 
                 <Setter
                     Property="Shell.ForegroundColor"
-                    Value="White" />
+                    Value="{DynamicResource CorTexto}" />
 
                 <Setter
                     Property="Shell.TitleColor"
-                    Value="White" />
+                    Value="{DynamicResource CorTexto}" />
 
                 <Setter
                     Property="Shell.NavBarHasShadow"
@@ -108,19 +108,19 @@
 
                 <Setter
                     Property="Shell.TabBarBackgroundColor"
-                    Value="#161218" />
+                    Value="{DynamicResource CorTabBar}" />
 
                 <Setter
                     Property="Shell.TabBarForegroundColor"
-                    Value="{StaticResource RoxoClaro}" />
+                    Value="{DynamicResource RoxoTexto}" />
 
                 <Setter
                     Property="Shell.TabBarTitleColor"
-                    Value="{StaticResource RoxoClaro}" />
+                    Value="{DynamicResource RoxoTexto}" />
 
                 <Setter
                     Property="Shell.TabBarUnselectedColor"
-                    Value="#77727C" />
+                    Value="{DynamicResource CorTextoTerciario}" />
 
             </Style>
 

@@ -7,7 +7,7 @@
     x:Class="Saori.App.Views.AlterarSenhaPage"
     x:DataType="vm:AlterarSenhaViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource CorDeFundo}">
+    BackgroundColor="{DynamicResource CorDeFundo}">
 
     <Grid RowDefinitions="Auto,*">
 
@@ -26,8 +26,8 @@
                 Grid.Column="0"
                 WidthRequest="44"
                 HeightRequest="44"
-                BackgroundColor="{StaticResource CinzaCampo}"
-                Stroke="#1A1A1A"
+                BackgroundColor="{DynamicResource CinzaCampo}"
+                Stroke="{DynamicResource CorBorda}"
                 StrokeThickness="1"
                 SemanticProperties.Description="Voltar para o perfil">
 
@@ -38,7 +38,7 @@
                 <Label
                     Text="‹"
                     FontSize="27"
-                    TextColor="White"
+                    TextColor="{DynamicResource CorTexto}"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
                     Margin="0,-2,0,0"/>
@@ -57,7 +57,7 @@
                 Text="Alterar senha"
                 FontSize="20"
                 FontAttributes="Bold"
-                TextColor="White"
+                TextColor="{DynamicResource CorTexto}"
                 HorizontalOptions="Center"
                 VerticalOptions="Center"/>
 
@@ -82,12 +82,12 @@
                         Text="Segurança da conta"
                         FontSize="17"
                         FontAttributes="Bold"
-                        TextColor="White"/>
+                        TextColor="{DynamicResource CorTexto}"/>
 
                     <Label
                         Text="Digite sua senha atual e escolha uma nova senha para sua conta."
                         FontSize="12.5"
-                        TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                         LineBreakMode="WordWrap"/>
 
                 </VerticalStackLayout>
@@ -103,11 +103,11 @@
                         Text="Senha atual"
                         FontSize="12"
                         FontAttributes="Bold"
-                        TextColor="White"/>
+                        TextColor="{DynamicResource CorTexto}"/>
 
                     <Border
-                        BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="#1A1A1A"
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
                         StrokeThickness="1"
                         Padding="14,5">
 
@@ -119,8 +119,8 @@
                             Placeholder="Digite sua senha atual"
                             Text="{Binding SenhaAtual}"
                             IsPassword="True"
-                            TextColor="White"
-                            PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                            TextColor="{DynamicResource CorTexto}"
+                            PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                             BackgroundColor="Transparent"
                             FontSize="14"
                             HeightRequest="46"/>
@@ -140,11 +140,11 @@
                         Text="Nova senha"
                         FontSize="12"
                         FontAttributes="Bold"
-                        TextColor="White"/>
+                        TextColor="{DynamicResource CorTexto}"/>
 
                     <Border
-                        BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="#1A1A1A"
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
                         StrokeThickness="1"
                         Padding="14,5">
 
@@ -156,8 +156,8 @@
                             Placeholder="Digite sua nova senha"
                             Text="{Binding NovaSenha}"
                             IsPassword="True"
-                            TextColor="White"
-                            PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                            TextColor="{DynamicResource CorTexto}"
+                            PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                             BackgroundColor="Transparent"
                             FontSize="14"
                             HeightRequest="46"/>
@@ -177,11 +177,11 @@
                         Text="Confirmar nova senha"
                         FontSize="12"
                         FontAttributes="Bold"
-                        TextColor="White"/>
+                        TextColor="{DynamicResource CorTexto}"/>
 
                     <Border
-                        BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="#1A1A1A"
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
                         StrokeThickness="1"
                         Padding="14,5">
 
@@ -193,8 +193,8 @@
                             Placeholder="Digite novamente a nova senha"
                             Text="{Binding ConfirmarNovaSenha}"
                             IsPassword="True"
-                            TextColor="White"
-                            PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                            TextColor="{DynamicResource CorTexto}"
+                            PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                             BackgroundColor="Transparent"
                             FontSize="14"
                             HeightRequest="46"/>
@@ -247,4 +247,4 @@
 
     </Grid>
 
-</ContentPage>
+</ContentPage>

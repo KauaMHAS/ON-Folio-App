@@ -1,4 +1,3 @@
-﻿
 using Microsoft.Extensions.DependencyInjection;
 using Saori.App.Services;
 
@@ -12,7 +11,8 @@ public partial class App : Application
     {
         InitializeComponent();
 
-        UserAppTheme = AppTheme.Light;
+        // Aplica o tema salvo (Escuro, Claro ou Automático) antes de abrir as telas
+        TemaService.Inicializar(this);
 
         _authService =
             services.GetRequiredService<AuthService>();
@@ -27,6 +27,9 @@ public partial class App : Application
 
         shell.Loaded += async (_, _) =>
         {
+            // A Activity do Android só existe agora: pinta a barra de status com o tema
+            TemaService.AtualizarBarrasDoSistema();
+
             if (verificouSessao)
                 return;
 

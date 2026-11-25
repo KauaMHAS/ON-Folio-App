@@ -8,7 +8,7 @@
     x:DataType="vm:CadastroLivroViewModel"
     Title="Cadastrar Livro"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource CorDeFundo}">
+    BackgroundColor="{DynamicResource CorDeFundo}">
 
     <ScrollView VerticalScrollBarVisibility="Never">
 
@@ -18,10 +18,10 @@
             <Grid ColumnDefinitions="44,*,44" RowDefinitions="Auto,Auto" RowSpacing="10">
 
                 <Border Grid.Row="0" Grid.Column="0" WidthRequest="44" HeightRequest="44"
-                        BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
+                        BackgroundColor="{DynamicResource CinzaCampo}" Stroke="Transparent"
                         StrokeShape="RoundRectangle 22"
                         SemanticProperties.Description="Voltar">
-                    <Label Text="‹" FontSize="26" TextColor="White"
+                    <Label Text="‹" FontSize="26" TextColor="{DynamicResource CorTexto}"
                            HorizontalOptions="Center" VerticalOptions="Center"/>
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding VoltarCommand}"/>
@@ -29,18 +29,18 @@
                 </Border>
 
                 <Label Grid.Row="0" Grid.Column="1" Text="Cadastrar livro" FontSize="18"
-                       FontAttributes="Bold" TextColor="White"
+                       FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"
                        HorizontalOptions="Center" VerticalOptions="Center"/>
 
                 <Label Grid.Row="1" Grid.ColumnSpan="3"
                        Text="Adicione as informações do livro que deseja trocar"
                        FontSize="13" HorizontalOptions="Center" HorizontalTextAlignment="Center"
-                       TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                       TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
             </Grid>
 
 
             <!-- ===== FOTOS ===== -->
-            <Border BackgroundColor="Transparent" Stroke="#2A2A2A" StrokeThickness="1" Padding="18">
+            <Border BackgroundColor="Transparent" Stroke="{DynamicResource CorBordaForte}" StrokeThickness="1" Padding="18">
 
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="18"/>
@@ -49,9 +49,9 @@
                 <VerticalStackLayout Spacing="16">
 
                     <VerticalStackLayout Spacing="3">
-                        <Label Text="Fotos do livro" FontSize="17" FontAttributes="Bold" TextColor="White"/>
+                        <Label Text="Fotos do livro" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
                         <Label Text="Adicione até 5 fotos" FontSize="12"
-                               TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                               TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
                     </VerticalStackLayout>
 
                     <!-- Fotos selecionadas -->
@@ -64,8 +64,8 @@
                                 <Grid Padding="4" WidthRequest="100">
 
                                     <Border WidthRequest="92" HeightRequest="92"
-                                            BackgroundColor="{StaticResource CinzaCampo}"
-                                            Stroke="#1A1A1A" StrokeThickness="1" Padding="0">
+                                            BackgroundColor="{DynamicResource CinzaCampo}"
+                                            Stroke="{DynamicResource CorBorda}" StrokeThickness="1" Padding="0">
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="12"/>
                                         </Border.StrokeShape>
@@ -75,7 +75,7 @@
                                     <Border WidthRequest="28" HeightRequest="28"
                                             HorizontalOptions="End" VerticalOptions="Start"
                                             BackgroundColor="#B94A4A"
-                                            Stroke="{StaticResource CorDeFundo}"
+                                            Stroke="{DynamicResource CorDeFundo}"
                                             StrokeThickness="2" Padding="0">
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="14"/>
@@ -100,26 +100,26 @@
                     <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
 
                         <Border Grid.Row="0" Grid.Column="0" HeightRequest="46"
-                                BackgroundColor="{StaticResource CinzaCampo}"
-                                Stroke="#1A1A1A" StrokeThickness="1" Padding="12,0">
+                                BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorBorda}" StrokeThickness="1" Padding="12,0">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="14"/>
                             </Border.StrokeShape>
                             <Label Text="Escolher da galeria" FontSize="12.5" FontAttributes="Bold"
-                                   TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                   TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center"/>
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding EscolherFotoCommand}"/>
                             </Border.GestureRecognizers>
                         </Border>
 
                         <Border Grid.Row="0" Grid.Column="1" HeightRequest="46"
-                                BackgroundColor="{StaticResource CinzaCampo}"
-                                Stroke="#1A1A1A" StrokeThickness="1" Padding="12,0">
+                                BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorBorda}" StrokeThickness="1" Padding="12,0">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="14"/>
                             </Border.StrokeShape>
                             <Label Text="Tirar foto" FontSize="12.5" FontAttributes="Bold"
-                                   TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                   TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center"/>
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding TirarFotoCommand}"/>
                             </Border.GestureRecognizers>
@@ -132,7 +132,7 @@
                                 <RoundRectangle CornerRadius="14"/>
                             </Border.StrokeShape>
                             <Label Text="📁   Escolher arquivo (pastas)" FontSize="12.5" FontAttributes="Bold"
-                                   TextColor="{StaticResource RoxoClaro}"
+                                   TextColor="{DynamicResource RoxoTexto}"
                                    HorizontalOptions="Center" VerticalOptions="Center"/>
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding EscolherArquivoCommand}"/>
@@ -147,7 +147,7 @@
 
 
             <!-- ===== INFORMAÇÕES DO LIVRO ===== -->
-            <Border BackgroundColor="Transparent" Stroke="#2A2A2A" StrokeThickness="1" Padding="18">
+            <Border BackgroundColor="Transparent" Stroke="{DynamicResource CorBordaForte}" StrokeThickness="1" Padding="18">
 
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="18"/>
@@ -155,63 +155,63 @@
 
                 <VerticalStackLayout Spacing="16">
 
-                    <Label Text="Informações do livro" FontSize="17" FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="Informações do livro" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
 
                     <!-- Título -->
                     <VerticalStackLayout Spacing="7">
-                        <Label Text="Título" FontSize="13" FontAttributes="Bold" TextColor="White"/>
-                        <Border HeightRequest="50" BackgroundColor="{StaticResource CinzaCampo}"
-                                Stroke="#1A1A1A" StrokeThickness="1" Padding="14,0">
+                        <Label Text="Título" FontSize="13" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
+                        <Border HeightRequest="50" BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorBorda}" StrokeThickness="1" Padding="14,0">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="14"/>
                             </Border.StrokeShape>
                             <Entry Text="{Binding Titulo}" Placeholder="Digite o título do livro"
-                                   PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                                   TextColor="White" FontSize="14" BackgroundColor="Transparent"/>
+                                   PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                   TextColor="{DynamicResource CorTexto}" FontSize="14" BackgroundColor="Transparent"/>
                         </Border>
                     </VerticalStackLayout>
 
                     <!-- Autor -->
                     <VerticalStackLayout Spacing="7">
-                        <Label Text="Autor" FontSize="13" FontAttributes="Bold" TextColor="White"/>
-                        <Border HeightRequest="50" BackgroundColor="{StaticResource CinzaCampo}"
-                                Stroke="#1A1A1A" StrokeThickness="1" Padding="14,0">
+                        <Label Text="Autor" FontSize="13" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
+                        <Border HeightRequest="50" BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorBorda}" StrokeThickness="1" Padding="14,0">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="14"/>
                             </Border.StrokeShape>
                             <Entry Text="{Binding Autor}" Placeholder="Digite o nome do autor"
-                                   PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                                   TextColor="White" FontSize="14" BackgroundColor="Transparent"/>
+                                   PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                   TextColor="{DynamicResource CorTexto}" FontSize="14" BackgroundColor="Transparent"/>
                         </Border>
                     </VerticalStackLayout>
 
                     <!-- Gênero -->
                     <VerticalStackLayout Spacing="7">
-                        <Label Text="Gênero" FontSize="13" FontAttributes="Bold" TextColor="White"/>
-                        <Border HeightRequest="50" BackgroundColor="{StaticResource CinzaCampo}"
-                                Stroke="#1A1A1A" StrokeThickness="1" Padding="14,0">
+                        <Label Text="Gênero" FontSize="13" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
+                        <Border HeightRequest="50" BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorBorda}" StrokeThickness="1" Padding="14,0">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="14"/>
                             </Border.StrokeShape>
                             <Picker ItemsSource="{Binding GenerosDisponiveis}" SelectedItem="{Binding Genero}"
                                     Title="Selecione um gênero"
-                                    TitleColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                                    TextColor="White" FontSize="14" BackgroundColor="Transparent"
+                                    TitleColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                    TextColor="{DynamicResource CorTexto}" FontSize="14" BackgroundColor="Transparent"
                                     HorizontalOptions="Fill" VerticalOptions="Center"/>
                         </Border>
                     </VerticalStackLayout>
 
                     <!-- Estado -->
                     <VerticalStackLayout Spacing="7">
-                        <Label Text="Estado de conservação" FontSize="13" FontAttributes="Bold" TextColor="White"/>
-                        <Border HeightRequest="50" BackgroundColor="{StaticResource CinzaCampo}"
-                                Stroke="#1A1A1A" StrokeThickness="1" Padding="14,0">
+                        <Label Text="Estado de conservação" FontSize="13" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
+                        <Border HeightRequest="50" BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorBorda}" StrokeThickness="1" Padding="14,0">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="14"/>
                             </Border.StrokeShape>
                             <Picker SelectedItem="{Binding Estado}" Title="Selecione o estado"
-                                    TitleColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                                    TextColor="White" FontSize="14" BackgroundColor="Transparent"
+                                    TitleColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                    TextColor="{DynamicResource CorTexto}" FontSize="14" BackgroundColor="Transparent"
                                     HorizontalOptions="Fill" VerticalOptions="Center">
                                 <Picker.ItemsSource>
                                     <x:Array Type="{x:Type x:String}">
@@ -231,7 +231,7 @@
 
 
             <!-- ===== ERRO ===== -->
-            <Label Text="{Binding MensagemErro}" TextColor="#E57373" FontSize="12"
+            <Label Text="{Binding MensagemErro}" TextColor="{DynamicResource CorErro}" FontSize="12"
                    IsVisible="{Binding TemErro}"/>
 
 
@@ -255,4 +255,4 @@
 
     </ScrollView>
 
-</ContentPage>
+</ContentPage>

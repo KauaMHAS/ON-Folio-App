@@ -8,7 +8,7 @@
     x:Class="Saori.App.Views.LivrosPage"
     x:DataType="vm:LivrosViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource CorDeFundo}">
+    BackgroundColor="{DynamicResource CorDeFundo}">
 
     <Grid RowDefinitions="Auto,*,Auto" Padding="20,10,20,16" RowSpacing="14">
 
@@ -17,10 +17,10 @@
 
             <VerticalStackLayout Grid.Column="0" Spacing="2">
 
-                <Label Text="Meus livros" FontSize="22" FontAttributes="Bold" TextColor="White"/>
+                <Label Text="Meus livros" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
 
                 <Label Text="Toque em um livro para editar ou excluir" FontSize="12"
-                       TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                       TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
             </VerticalStackLayout>
 
@@ -44,11 +44,11 @@
                     <Label Text="📚" FontSize="42" HorizontalOptions="Center"/>
 
                     <Label Text="Você ainda não cadastrou nenhum livro" FontSize="14"
-                           FontAttributes="Bold" TextColor="White"
+                           FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"
                            HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
 
                     <Label Text="Adicione um livro para começar a trocar." FontSize="11.5"
-                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                           TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                            HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
 
                 </VerticalStackLayout>
@@ -62,8 +62,8 @@
 
                         <!-- Capa -->
                         <Border WidthRequest="108" HeightRequest="148"
-                                BackgroundColor="{StaticResource CinzaCampo}"
-                                Stroke="#1A1A1A" StrokeThickness="1" Padding="0">
+                                BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorBorda}" StrokeThickness="1" Padding="0">
 
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="11"/>
@@ -77,7 +77,7 @@
                                     <Label Text="📖" FontSize="24" Opacity="0.45"
                                            HorizontalOptions="Center"/>
                                     <Label Text="Sem capa" FontSize="10"
-                                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                           TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                            HorizontalOptions="Center"/>
                                 </VerticalStackLayout>
 
@@ -120,16 +120,16 @@
 
                         <!-- Título -->
                         <Label Text="{Binding Titulo}" FontSize="12" FontAttributes="Bold"
-                               TextColor="White" MaxLines="1" LineBreakMode="TailTruncation"/>
+                               TextColor="{DynamicResource CorTexto}" MaxLines="1" LineBreakMode="TailTruncation"/>
 
                         <!-- Autor -->
                         <Label Text="{Binding Autor}" FontSize="10.5"
-                               TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                               TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                MaxLines="1" LineBreakMode="TailTruncation"/>
 
                         <!-- Situação -->
                         <Label Text="{Binding DetalheSituacao}" FontSize="9.5"
-                               TextColor="{StaticResource AppTextoSecundario}"
+                               TextColor="{DynamicResource AppTextoSecundario}"
                                MaxLines="1" LineBreakMode="TailTruncation"
                                IsVisible="{Binding TemSituacao}"/>
 
@@ -175,4 +175,4 @@
 
     </Grid>
 
-</ContentPage>
+</ContentPage>

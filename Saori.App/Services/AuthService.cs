@@ -1,4 +1,4 @@
-﻿using System.Net.Http.Headers;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Saori.App.Models;
@@ -66,6 +66,59 @@ public class AuthService
         _tokenEmMemoria = dados.Token;
 
         return (true, null);
+    }
+
+    // ===== Login com Google / Facebook =====
+
+    public record ResultadoLoginSocial(bool Sucesso, bool Cancelado, string? Erro, bool ContaNova, bool CompletarPerfil);
+
+    /// <summary>
+    /// Abre o navegador no login do Google ou do Facebook (passando pela nossa API)
+    /// e guarda o token que volta, igual ao login com e-mail e senha.
+    /// </summary>
+    public async Task<ResultadoLoginSocial> EntrarComProvedorAsync(string provedor, bool lembrarDeMim)
+    {
+        if (_http.BaseAddress is null)
+            return new(false, false, "Endereço da API não configurado.", false, false);
+
+        WebAuthenticatorResult resultado;
+
+        try
+        {
+            resultado = await WebAuthenticator.Default.AuthenticateAsync(new WebAuthenticatorOptions
+            {
+                Url = new Uri(_http.BaseAddress, $"api/auth/externo/{provedor}"),
+                CallbackUrl = new Uri("saori://login"),
+                PrefersEphemeralWebBrowserSession = true
+            });
+        }
+        catch (TaskCanceledException)
+        {
+            return new(false, true, null, false, false); // a pessoa fechou o navegador
+        }
+        catch (Exception ex)
+        {
+            return new(false, false, $"Não foi possível abrir o login: {ex.Message}", false, false);
+        }
+
+        if (resultado.Properties.TryGetValue("erro", out var erro) && !string.IsNullOrWhiteSpace(erro))
+            return new(false, false, erro, false, false);
+
+        var token = resultado.Properties.TryGetValue("token", out var t) ? t : resultado.AccessToken;
+
+        if (string.IsNullOrWhiteSpace(token) || !TokenNaoExpirado(token))
+            return new(false, false, "Token de autenticação inválido.", false, false);
+
+        if (lembrarDeMim)
+            await SecureStorage.SetAsync(TokenKey, token);
+        else
+            SecureStorage.Remove(TokenKey);
+
+        _tokenEmMemoria = token;
+
+        return new(true, false, null,
+            resultado.Properties.ContainsKey("novo"),
+            resultado.Properties.ContainsKey("completar"));
     }
 
     // ===== Sessão =====
@@ -181,6 +234,21 @@ public class AuthService
 
         var erro = await resposta.Content.ReadFromJsonAsync<ErroResponse>();
         return (false, erro?.Erro ?? "Não foi possível alterar a senha.");
+    }
+
+    public async Task<(bool sucesso, string? erro)> AlterarEmailAsync(string novoEmail, string senhaAtual)
+    {
+        await AnexarTokenAsync();
+
+        var resposta = await _http.PostAsJsonAsync(
+            "api/auth/alterar-email",
+            new { novoEmail, senhaAtual });
+
+        if (resposta.IsSuccessStatusCode)
+            return (true, null);
+
+        var corpo = await resposta.Content.ReadAsStringAsync();
+        return (false, ExtrairErro(resposta, corpo));
     }
 
     public async Task<bool> ExcluirContaAsync()

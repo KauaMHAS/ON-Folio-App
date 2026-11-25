@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Saori.App.Models;
@@ -49,6 +49,7 @@ public partial class TrocasViewModel : ObservableObject
         }));
         Carregando = false;
 
+        // Cancelados ficam em Conversas (acinzentados, no fim da lista)
         Conversas.Clear();
         foreach (var m in matches.Where(m => !m.Concluida)) Conversas.Add(m);
 
@@ -62,7 +63,12 @@ public partial class TrocasViewModel : ObservableObject
 
     [RelayCommand]
     private async Task AbrirChatAsync(MatchDto match)
-        => await Shell.Current.GoToAsync($"chat?idMatch={match.IdMatch}");
+    {
+        // Match cancelado: a conversa fica bloqueada para os dois
+        if (match.Cancelado) return;
+
+        await Shell.Current.GoToAsync($"chat?idMatch={match.IdMatch}");
+    }
 
     [RelayCommand]
     private async Task AbrirTrocaAsync(MatchDto match)

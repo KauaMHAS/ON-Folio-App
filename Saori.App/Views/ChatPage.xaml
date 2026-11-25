@@ -8,7 +8,7 @@
     x:Class="Saori.App.Views.ChatPage"
     x:DataType="vm:ChatViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource CorDeFundo}">
+    BackgroundColor="{DynamicResource CorDeFundo}">
 
     <Grid RowDefinitions="Auto,Auto,*,Auto">
 
@@ -20,7 +20,7 @@
         <Grid
             Grid.Row="0"
             RowDefinitions="Auto,1"
-            BackgroundColor="{StaticResource CorDeFundo}">
+            BackgroundColor="{DynamicResource CorDeFundo}">
 
             <Grid
                 Grid.Row="0"
@@ -39,8 +39,8 @@
                     HeightRequest="44"
                     HorizontalOptions="Start"
                     VerticalOptions="Center"
-                    BackgroundColor="{StaticResource CinzaCampo}"
-                    Stroke="#1A1A1A"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
                     StrokeThickness="1">
 
                     <Border.StrokeShape>
@@ -50,7 +50,7 @@
                     <Label
                         Text="‹"
                         FontSize="27"
-                        TextColor="White"
+                        TextColor="{DynamicResource CorTexto}"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
                         Margin="0,-2,0,0"/>
@@ -71,8 +71,8 @@
                     Grid.Column="1"
                     WidthRequest="44"
                     HeightRequest="44"
-                    BackgroundColor="{StaticResource CinzaCampo}"
-                    Stroke="#1A1A1A"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
                     StrokeThickness="1"
                     Padding="0"
                     HorizontalOptions="Center"
@@ -113,7 +113,7 @@
                         Text="{Binding Cabecalho.Nome}"
                         FontSize="15.5"
                         FontAttributes="Bold"
-                        TextColor="White"
+                        TextColor="{DynamicResource CorTexto}"
                         MaxLines="1"
                         LineBreakMode="TailTruncation"/>
 
@@ -126,7 +126,7 @@
                             Text="●"
                             FontSize="9"
                             VerticalOptions="Center"
-                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}">
+                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}">
 
                             <Label.Triggers>
 
@@ -150,7 +150,7 @@
                         <Label
                             Text="{Binding Cabecalho.StatusPresenca}"
                             FontSize="11.5"
-                            TextColor="{StaticResource AppTextoSecundario}"
+                            TextColor="{DynamicResource AppTextoSecundario}"
                             VerticalOptions="Center"/>
 
                     </HorizontalStackLayout>
@@ -175,8 +175,8 @@
                     HeightRequest="44"
                     HorizontalOptions="End"
                     VerticalOptions="Center"
-                    BackgroundColor="{StaticResource CinzaCampo}"
-                    Stroke="#1A1A1A"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
                     StrokeThickness="1">
 
                     <Border.StrokeShape>
@@ -186,7 +186,7 @@
                     <Label
                         Text="⋮"
                         FontSize="22"
-                        TextColor="#D5D1D8"
+                        TextColor="{DynamicResource CorTextoSuave}"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"/>
 
@@ -204,7 +204,7 @@
             <BoxView
                 Grid.Row="1"
                 HeightRequest="1"
-                Color="#1A1A1A"
+                Color="{DynamicResource CorBorda}"
                 HorizontalOptions="Fill"/>
 
         </Grid>
@@ -216,10 +216,11 @@
 
         <Border
             Grid.Row="1"
+            IsVisible="{Binding MatchAtivo}"
             Margin="16,10,16,0"
             Padding="14,12"
-            BackgroundColor="{StaticResource CinzaCampo}"
-            Stroke="#1A1A1A"
+            BackgroundColor="{DynamicResource CinzaCampo}"
+            Stroke="{DynamicResource CorBorda}"
             StrokeThickness="1">
 
             <Border.StrokeShape>
@@ -241,12 +242,12 @@
                             Text="📅 Combinar encontro"
                             FontSize="13.5"
                             FontAttributes="Bold"
-                            TextColor="White"/>
+                            TextColor="{DynamicResource CorTexto}"/>
 
                         <Label
                             Text="Marque dia e hora em uma biblioteca parceira"
                             FontSize="11.5"
-                            TextColor="{StaticResource AppTextoSecundario}"/>
+                            TextColor="{DynamicResource AppTextoSecundario}"/>
 
                     </VerticalStackLayout>
 
@@ -254,7 +255,7 @@
                         Grid.Column="1"
                         Text="›"
                         FontSize="22"
-                        TextColor="{StaticResource RoxoClaro}"
+                        TextColor="{DynamicResource RoxoTexto}"
                         VerticalOptions="Center"/>
 
                     <Grid.GestureRecognizers>
@@ -275,12 +276,12 @@
                             Text="{Binding TituloEncontro}"
                             FontSize="13.5"
                             FontAttributes="Bold"
-                            TextColor="White"/>
+                            TextColor="{DynamicResource CorTexto}"/>
 
                         <Label
                             Text="{Binding DetalheEncontro}"
                             FontSize="12"
-                            TextColor="{StaticResource RoxoClaro}"/>
+                            TextColor="{DynamicResource RoxoTexto}"/>
 
                     </VerticalStackLayout>
 
@@ -314,7 +315,7 @@
                         <Border
                             Padding="18,9"
                             BackgroundColor="Transparent"
-                            Stroke="#3A3A3A"
+                            Stroke="{DynamicResource CorBordaForte}"
                             StrokeThickness="1">
 
                             <Border.StrokeShape>
@@ -325,7 +326,7 @@
                                 Text="Recusar"
                                 FontSize="12.5"
                                 FontAttributes="Bold"
-                                TextColor="White"/>
+                                TextColor="{DynamicResource CorTexto}"/>
 
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding RecusarEncontroCommand}"/>
@@ -341,7 +342,7 @@
                         HorizontalOptions="Start"
                         Padding="18,9"
                         BackgroundColor="Transparent"
-                        Stroke="#3A3A3A"
+                        Stroke="{DynamicResource CorBordaForte}"
                         StrokeThickness="1"
                         IsVisible="{Binding PodeCancelarEncontro}">
 
@@ -353,7 +354,7 @@
                             Text="Cancelar"
                             FontSize="12.5"
                             FontAttributes="Bold"
-                            TextColor="White"/>
+                            TextColor="{DynamicResource CorTexto}"/>
 
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding CancelarEncontroCommand}"/>
@@ -416,7 +417,7 @@
                             <Label
                                 Text="{Binding HoraFormatada}"
                                 FontSize="10"
-                                TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                 HorizontalOptions="{Binding EnviadaPorMim, Converter={StaticResource BoolToAlignment}}"/>
 
                         </VerticalStackLayout>
@@ -434,17 +435,41 @@
         <!-- ÁREA DE ENVIO                     -->
         <!-- ================================= -->
 
+        <!-- Match cancelado: aviso no lugar do campo de envio -->
+        <Border
+            Grid.Row="3"
+            IsVisible="{Binding MatchCancelado}"
+            Margin="16,8,16,14"
+            Padding="14,12"
+            BackgroundColor="{DynamicResource CorSuperficie2}"
+            Stroke="{DynamicResource CorBorda}"
+            StrokeThickness="1">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="14"/>
+            </Border.StrokeShape>
+
+            <Label
+                Text="{Binding TextoCancelado}"
+                FontSize="12.5"
+                FontAttributes="Bold"
+                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                HorizontalTextAlignment="Center"/>
+
+        </Border>
+
         <Grid
             Grid.Row="3"
+            IsVisible="{Binding MatchAtivo}"
             RowDefinitions="1,Auto"
-            BackgroundColor="{StaticResource CorDeFundo}">
+            BackgroundColor="{DynamicResource CorDeFundo}">
 
 
             <!-- Linha superior -->
             <BoxView
                 Grid.Row="0"
                 HeightRequest="1"
-                Color="#1A1A1A"
+                Color="{DynamicResource CorBorda}"
                 HorizontalOptions="Fill"/>
 
 
@@ -462,8 +487,8 @@
                 <Border
                     Grid.Column="0"
                     HeightRequest="48"
-                    BackgroundColor="{StaticResource CinzaCampo}"
-                    Stroke="#1A1A1A"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
                     StrokeThickness="1"
                     Padding="15,0">
 
@@ -474,8 +499,8 @@
                     <Entry
                         Text="{Binding TextoNovo}"
                         Placeholder="Digite uma mensagem..."
-                        PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                        TextColor="White"
+                        PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                        TextColor="{DynamicResource CorTexto}"
                         BackgroundColor="Transparent"
                         FontSize="13.5"
                         VerticalOptions="Center"
@@ -523,4 +548,4 @@
 
     </Grid>
 
-</ContentPage>
+</ContentPage>

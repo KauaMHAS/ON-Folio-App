@@ -7,7 +7,7 @@
     x:Class="Saori.App.Views.TrocaConcluidaPage"
     x:DataType="vm:TrocaConcluidaViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource CorDeFundo}">
+    BackgroundColor="{DynamicResource CorDeFundo}">
 
     <ScrollView VerticalScrollBarVisibility="Never">
         <VerticalStackLayout Padding="20,48,20,32" Spacing="0">
@@ -15,38 +15,38 @@
             <!-- Topo -->
             <Grid ColumnDefinitions="44,*,44">
                 <Border Grid.Column="0" WidthRequest="44" HeightRequest="44"
-                        BackgroundColor="{StaticResource CinzaCampo}" Stroke="Transparent"
+                        BackgroundColor="{DynamicResource CinzaCampo}" Stroke="Transparent"
                         StrokeShape="RoundRectangle 22" SemanticProperties.Description="Voltar">
-                    <Label Text="‹" FontSize="26" TextColor="White"
+                    <Label Text="‹" FontSize="26" TextColor="{DynamicResource CorTexto}"
                            HorizontalOptions="Center" VerticalOptions="Center"/>
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding VoltarCommand}"/>
                     </Border.GestureRecognizers>
                 </Border>
                 <Label Grid.Column="1" Text="Detalhes da troca" FontSize="18" FontAttributes="Bold"
-                       TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                       TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center"/>
             </Grid>
 
             <!-- Selo de concluída -->
             <Border WidthRequest="72" HeightRequest="72" StrokeShape="RoundRectangle 36"
-                    BackgroundColor="#183A24" Stroke="#245A34" StrokeThickness="1"
+                    BackgroundColor="{DynamicResource CorSucessoFundo}" Stroke="{DynamicResource CorSucessoBorda}" StrokeThickness="1"
                     HorizontalOptions="Center" Margin="0,28,0,0">
-                <Label Text="✓" FontSize="34" FontAttributes="Bold" TextColor="#77C98A"
+                <Label Text="✓" FontSize="34" FontAttributes="Bold" TextColor="{DynamicResource CorSucesso}"
                        HorizontalOptions="Center" VerticalOptions="Center"/>
             </Border>
 
-            <Label Text="Troca concluída!" FontSize="22" FontAttributes="Bold" TextColor="White"
+            <Label Text="Troca concluída!" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"
                    HorizontalOptions="Center" Margin="0,14,0,0"/>
-            <Label Text="{Binding Troca.ConcluidaTexto}" FontSize="12.5" TextColor="#77C98A"
+            <Label Text="{Binding Troca.ConcluidaTexto}" FontSize="12.5" TextColor="{DynamicResource CorSucesso}"
                    HorizontalOptions="Center" Margin="0,4,0,0"/>
 
             <!-- Com quem você trocou -->
-            <Border Margin="0,24,0,0" Padding="14" BackgroundColor="{StaticResource CinzaCampo}"
-                    Stroke="#1A1A1A" StrokeThickness="1" StrokeShape="RoundRectangle 16">
+            <Border Margin="0,24,0,0" Padding="14" BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}" StrokeThickness="1" StrokeShape="RoundRectangle 16">
                 <Grid ColumnDefinitions="56,*" ColumnSpacing="14">
                     <Border Grid.Column="0" WidthRequest="56" HeightRequest="56"
                             StrokeShape="RoundRectangle 28" Padding="0"
-                            BackgroundColor="#2A2733" Stroke="Transparent">
+                            BackgroundColor="{DynamicResource CorSuperficie2}" Stroke="Transparent">
                         <Grid>
                             <Label Text="👤" FontSize="24" Opacity="0.4"
                                    HorizontalOptions="Center" VerticalOptions="Center"/>
@@ -56,9 +56,9 @@
                     </Border>
                     <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
                         <Label Text="Você trocou com" FontSize="11.5"
-                               TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                               TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
                         <Label Text="{Binding Troca.OutroLeitorNome}" FontSize="17"
-                               FontAttributes="Bold" TextColor="White"/>
+                               FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
                     </VerticalStackLayout>
                 </Grid>
             </Border>
@@ -69,9 +69,9 @@
                 <!-- Você deu -->
                 <VerticalStackLayout Grid.Column="0" Spacing="6" HorizontalOptions="Center">
                     <Label Text="Você deu" FontSize="12" FontAttributes="Bold"
-                           TextColor="{StaticResource RoxoClaro}" HorizontalOptions="Center"/>
+                           TextColor="{DynamicResource RoxoTexto}" HorizontalOptions="Center"/>
                     <Border WidthRequest="124" HeightRequest="176" StrokeShape="RoundRectangle 11"
-                            BackgroundColor="{StaticResource CinzaCampo}" Stroke="#1A1A1A"
+                            BackgroundColor="{DynamicResource CinzaCampo}" Stroke="{DynamicResource CorBorda}"
                             StrokeThickness="1" Padding="0">
                         <Grid>
                             <Label Text="📖" FontSize="36" Opacity="0.3"
@@ -80,10 +80,10 @@
                         </Grid>
                     </Border>
                     <Label Text="{Binding Troca.LivroQueEuOfereco}" FontSize="13" FontAttributes="Bold"
-                           TextColor="White" WidthRequest="124" MaxLines="2"
+                           TextColor="{DynamicResource CorTexto}" WidthRequest="124" MaxLines="2"
                            LineBreakMode="TailTruncation" HorizontalTextAlignment="Center"/>
                     <Label Text="{Binding Troca.AutorLivroQueEuOfereco}" FontSize="11"
-                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}" WidthRequest="124"
+                           TextColor="{DynamicResource CinzaTextoSecundarioEscuro}" WidthRequest="124"
                            LineBreakMode="TailTruncation" HorizontalTextAlignment="Center"/>
                 </VerticalStackLayout>
 
@@ -93,9 +93,9 @@
                 <!-- Você recebeu -->
                 <VerticalStackLayout Grid.Column="2" Spacing="6" HorizontalOptions="Center">
                     <Label Text="Você recebeu" FontSize="12" FontAttributes="Bold"
-                           TextColor="#77C98A" HorizontalOptions="Center"/>
+                           TextColor="{DynamicResource CorSucesso}" HorizontalOptions="Center"/>
                     <Border WidthRequest="124" HeightRequest="176" StrokeShape="RoundRectangle 11"
-                            BackgroundColor="{StaticResource CinzaCampo}" Stroke="#1A1A1A"
+                            BackgroundColor="{DynamicResource CinzaCampo}" Stroke="{DynamicResource CorBorda}"
                             StrokeThickness="1" Padding="0">
                         <Grid>
                             <Label Text="📖" FontSize="36" Opacity="0.3"
@@ -104,55 +104,55 @@
                         </Grid>
                     </Border>
                     <Label Text="{Binding Troca.LivroQueEuGanho}" FontSize="13" FontAttributes="Bold"
-                           TextColor="White" WidthRequest="124" MaxLines="2"
+                           TextColor="{DynamicResource CorTexto}" WidthRequest="124" MaxLines="2"
                            LineBreakMode="TailTruncation" HorizontalTextAlignment="Center"/>
                     <Label Text="{Binding Troca.AutorLivroQueEuGanho}" FontSize="11"
-                           TextColor="{StaticResource CinzaTextoSecundarioEscuro}" WidthRequest="124"
+                           TextColor="{DynamicResource CinzaTextoSecundarioEscuro}" WidthRequest="124"
                            LineBreakMode="TailTruncation" HorizontalTextAlignment="Center"/>
                 </VerticalStackLayout>
             </Grid>
 
             <!-- ===== AVALIAÇÃO ===== -->
-            <Border Margin="0,28,0,0" Padding="18" BackgroundColor="{StaticResource CinzaCampo}"
-        Stroke="#1A1A1A" StrokeThickness="1" StrokeShape="RoundRectangle 16">
+            <Border Margin="0,28,0,0" Padding="18" BackgroundColor="{DynamicResource CinzaCampo}"
+        Stroke="{DynamicResource CorBorda}" StrokeThickness="1" StrokeShape="RoundRectangle 16">
                 <VerticalStackLayout Spacing="10">
 
-                    <Label Text="Como foi essa troca?" FontSize="15" FontAttributes="Bold" TextColor="White"
+                    <Label Text="Como foi essa troca?" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"
                HorizontalOptions="Center" IsVisible="{Binding PodeAvaliar}"/>
 
-                    <Label Text="✓ Avaliação enviada!" FontSize="15" FontAttributes="Bold" TextColor="#77C98A"
+                    <Label Text="✓ Avaliação enviada!" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource CorSucesso}"
                HorizontalOptions="Center" IsVisible="{Binding JaAvaliou}"/>
 
                     <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
-                        <Label Text="{Binding Estrela1}" FontSize="38" TextColor="{StaticResource AmareloAguardando}"
+                        <Label Text="{Binding Estrela1}" FontSize="38" TextColor="{DynamicResource AmareloTexto}"
                    WidthRequest="48" HeightRequest="48" HorizontalTextAlignment="Center"
                    SemanticProperties.Description="1 estrela">
                             <Label.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding DefinirNotaCommand}" CommandParameter="1"/>
                             </Label.GestureRecognizers>
                         </Label>
-                        <Label Text="{Binding Estrela2}" FontSize="38" TextColor="{StaticResource AmareloAguardando}"
+                        <Label Text="{Binding Estrela2}" FontSize="38" TextColor="{DynamicResource AmareloTexto}"
                    WidthRequest="48" HeightRequest="48" HorizontalTextAlignment="Center"
                    SemanticProperties.Description="2 estrelas">
                             <Label.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding DefinirNotaCommand}" CommandParameter="2"/>
                             </Label.GestureRecognizers>
                         </Label>
-                        <Label Text="{Binding Estrela3}" FontSize="38" TextColor="{StaticResource AmareloAguardando}"
+                        <Label Text="{Binding Estrela3}" FontSize="38" TextColor="{DynamicResource AmareloTexto}"
                    WidthRequest="48" HeightRequest="48" HorizontalTextAlignment="Center"
                    SemanticProperties.Description="3 estrelas">
                             <Label.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding DefinirNotaCommand}" CommandParameter="3"/>
                             </Label.GestureRecognizers>
                         </Label>
-                        <Label Text="{Binding Estrela4}" FontSize="38" TextColor="{StaticResource AmareloAguardando}"
+                        <Label Text="{Binding Estrela4}" FontSize="38" TextColor="{DynamicResource AmareloTexto}"
                    WidthRequest="48" HeightRequest="48" HorizontalTextAlignment="Center"
                    SemanticProperties.Description="4 estrelas">
                             <Label.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding DefinirNotaCommand}" CommandParameter="4"/>
                             </Label.GestureRecognizers>
                         </Label>
-                        <Label Text="{Binding Estrela5}" FontSize="38" TextColor="{StaticResource AmareloAguardando}"
+                        <Label Text="{Binding Estrela5}" FontSize="38" TextColor="{DynamicResource AmareloTexto}"
                    WidthRequest="48" HeightRequest="48" HorizontalTextAlignment="Center"
                    SemanticProperties.Description="5 estrelas">
                             <Label.GestureRecognizers>
@@ -162,16 +162,16 @@
                     </HorizontalStackLayout>
 
                     <Label Text="{Binding TextoNota}" FontSize="12.5" HorizontalOptions="Center"
-               TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+               TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                     <!-- Antes de enviar: comentário e botão -->
                     <VerticalStackLayout Spacing="10" IsVisible="{Binding PodeAvaliar}">
 
-                        <Border Padding="12,4" BackgroundColor="#1E1B26" Stroke="#2A2733" StrokeThickness="1"
+                        <Border Padding="12,4" BackgroundColor="{DynamicResource CorSuperficie2}" Stroke="{DynamicResource CorBordaForte}" StrokeThickness="1"
                     StrokeShape="RoundRectangle 12">
                             <Editor Text="{Binding Comentario}" Placeholder="Conte como foi (opcional)"
-                        PlaceholderColor="{StaticResource CinzaTextoSecundarioEscuro}"
-                        TextColor="White" FontSize="13" MaxLength="300" HeightRequest="80"
+                        PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                        TextColor="{DynamicResource CorTexto}" FontSize="13" MaxLength="300" HeightRequest="80"
                         BackgroundColor="Transparent"/>
                         </Border>
 
@@ -182,7 +182,7 @@
 
                     <!-- Depois de enviar: comentário só para leitura -->
                     <Label Text="{Binding Comentario, StringFormat='“{0}”'}" IsVisible="{Binding TemComentario}"
-               FontSize="13" FontAttributes="Italic" TextColor="#C7C2CA"
+               FontSize="13" FontAttributes="Italic" TextColor="{DynamicResource CorTextoSuave}"
                HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
 
                 </VerticalStackLayout>
@@ -193,4 +193,4 @@
 
         </VerticalStackLayout>
     </ScrollView>
-</ContentPage>
+</ContentPage>

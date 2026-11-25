@@ -8,7 +8,7 @@
     x:Class="Saori.App.Views.PerfilPage"
     x:DataType="vm:PerfilViewModel"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource CorDeFundo}">
+    BackgroundColor="{DynamicResource CorDeFundo}">
 
     <ScrollView VerticalScrollBarVisibility="Never">
 
@@ -32,7 +32,7 @@
                 <Grid
                     Grid.Row="0"
                     HeightRequest="180"
-                    BackgroundColor="{StaticResource CinzaCampo}"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
                     IsClippedToBounds="True">
 
                     <!-- Banner escolhido pelo usuário -->
@@ -73,8 +73,8 @@
                             WidthRequest="44"
                             HeightRequest="44"
                             HorizontalOptions="Start"
-                            BackgroundColor="{StaticResource CinzaCampo}"
-                            Stroke="#1A1A1A"
+                            BackgroundColor="{DynamicResource CinzaCampo}"
+                            Stroke="{DynamicResource CorBorda}"
                             StrokeThickness="1">
 
                             <Border.StrokeShape>
@@ -103,8 +103,8 @@
                             WidthRequest="44"
                             HeightRequest="44"
                             HorizontalOptions="End"
-                            BackgroundColor="{StaticResource CinzaCampo}"
-                            Stroke="#1A1A1A"
+                            BackgroundColor="{DynamicResource CinzaCampo}"
+                            Stroke="{DynamicResource CorBorda}"
                             StrokeThickness="1">
 
                             <Border.StrokeShape>
@@ -157,8 +157,8 @@
                             HeightRequest="150"
                             HorizontalOptions="Center"
                             VerticalOptions="Start"
-                            BackgroundColor="{StaticResource CinzaCampo}"
-                            Stroke="{StaticResource CorDeFundo}"
+                            BackgroundColor="{DynamicResource CinzaCampo}"
+                            Stroke="{DynamicResource CorDeFundo}"
                             StrokeThickness="5"
                             Padding="0">
 
@@ -172,7 +172,7 @@
                                 <Label
                                     Text="Perfil"
                                     FontSize="14"
-                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                     HorizontalOptions="Center"
                                     VerticalOptions="Center"/>
 
@@ -211,7 +211,7 @@
                             VerticalOptions="End"
                             Margin="0,0,3,3"
                             BackgroundColor="{StaticResource RoxoVibrante}"
-                            Stroke="{StaticResource CorDeFundo}"
+                            Stroke="{DynamicResource CorDeFundo}"
                             StrokeThickness="3">
 
                             <Border.StrokeShape>
@@ -245,7 +245,7 @@
                         Text="{Binding Nome}"
                         FontSize="22"
                         FontAttributes="Bold"
-                        TextColor="White"
+                        TextColor="{DynamicResource CorTexto}"
                         HorizontalOptions="Center"
                         HorizontalTextAlignment="Center"
                         Margin="0,10,0,0"/>
@@ -255,7 +255,7 @@
                     <Label
                         Text="{Binding Usuario}"
                         FontSize="13"
-                        TextColor="{StaticResource AppTextoSecundario}"
+                        TextColor="{DynamicResource AppTextoSecundario}"
                         HorizontalOptions="Center"
                         HorizontalTextAlignment="Center"
                         Margin="0,3,0,0"/>
@@ -264,7 +264,7 @@
                     <Label
                         Text="{Binding Bio}"
                         FontSize="13.5"
-                        TextColor="White"
+                        TextColor="{DynamicResource CorTexto}"
                         HorizontalTextAlignment="Center"
                         HorizontalOptions="Center"
                         MaxLines="2"
@@ -276,7 +276,7 @@
                         Text="{Binding TextoAvaliacao}" 
                         FontSize="12.5" 
                         FontAttributes="Bold"
-                        TextColor="{StaticResource AmareloAguardando}"
+                        TextColor="{DynamicResource AmareloTexto}"
                         HorizontalOptions="Center" Margin="0,4,0,0"/>
 
 
@@ -286,8 +286,8 @@
 
                     <Border
                         HorizontalOptions="Center"
-                        BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="#1A1A1A"
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
                         StrokeThickness="1"
                         Padding="24,10"
                         MinimumHeightRequest="44"
@@ -301,7 +301,7 @@
                             Text="Editar Perfil"
                             FontSize="13"
                             FontAttributes="Bold"
-                            TextColor="White"
+                            TextColor="{DynamicResource CorTexto}"
                             HorizontalOptions="Center"
                             VerticalOptions="Center"/>
 
@@ -335,8 +335,8 @@
                     <!-- TROCAS -->
                     <Border
                         Grid.Column="0"
-                        BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="#1A1A1A"
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
                         StrokeThickness="1"
                         Padding="15,15">
 
@@ -366,12 +366,12 @@
                                     Text="{Binding TotalTrocas}"
                                     FontSize="19"
                                     FontAttributes="Bold"
-                                    TextColor="White"/>
+                                    TextColor="{DynamicResource CorTexto}"/>
 
                                 <Label
                                     Text="Trocas"
                                     FontSize="11.5"
-                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                             </VerticalStackLayout>
 
@@ -388,8 +388,8 @@
                     <!-- WISHLIST -->
                     <Border
                         Grid.Column="1"
-                        BackgroundColor="{StaticResource CinzaCampo}"
-                        Stroke="#1A1A1A"
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
                         StrokeThickness="1"
                         Padding="15,15">
 
@@ -419,12 +419,12 @@
                                     Text="{Binding TotalWishlist}"
                                     FontSize="19"
                                     FontAttributes="Bold"
-                                    TextColor="White"/>
+                                    TextColor="{DynamicResource CorTexto}"/>
 
                                 <Label
                                     Text="Desejos"
                                     FontSize="11.5"
-                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                             </VerticalStackLayout>
 
@@ -456,12 +456,12 @@
                             Text="Meus livros para troca"
                             FontSize="16"
                             FontAttributes="Bold"
-                            TextColor="White"/>
+                            TextColor="{DynamicResource CorTexto}"/>
 
                         <Label
                             Text="Livros disponíveis no seu perfil"
                             FontSize="11"
-                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"/>
+                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                     </VerticalStackLayout>
 
@@ -471,7 +471,7 @@
                         Text="Ver todos"
                         FontSize="12.5"
                         FontAttributes="Bold"
-                        TextColor="{StaticResource RoxoClaro}"
+                        TextColor="{DynamicResource RoxoTexto}"
                         MinimumHeightRequest="44"
                         VerticalTextAlignment="Center"
                         VerticalOptions="Center">
@@ -514,8 +514,8 @@
                                         <Border
                                             WidthRequest="108"
                                             HeightRequest="148"
-                                            BackgroundColor="{StaticResource CinzaCampo}"
-                                            Stroke="#1A1A1A"
+                                            BackgroundColor="{DynamicResource CinzaCampo}"
+                                            Stroke="{DynamicResource CorBorda}"
                                             StrokeThickness="1"
                                             Padding="0">
 
@@ -529,7 +529,7 @@
                                                 <Label
                                                     Text="Sem capa"
                                                     FontSize="11"
-                                                    TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                                     HorizontalOptions="Center"
                                                     VerticalOptions="Center"/>
 
@@ -602,7 +602,7 @@
                                             Text="{Binding Titulo}"
                                             FontSize="12"
                                             FontAttributes="Bold"
-                                            TextColor="White"
+                                            TextColor="{DynamicResource CorTexto}"
                                             MaxLines="1"
                                             LineBreakMode="TailTruncation"/>
 
@@ -611,7 +611,7 @@
                                         <Label
                                             Text="{Binding Autor}"
                                             FontSize="10.5"
-                                            TextColor="{StaticResource CinzaTextoSecundarioEscuro}"
+                                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                             MaxLines="1"
                                             LineBreakMode="TailTruncation"/>
 
@@ -633,8 +633,8 @@
                             <Border
                                 WidthRequest="108"
                                 HeightRequest="148"
-                                BackgroundColor="{StaticResource CinzaCampo}"
-                                Stroke="#1A1A1A"
+                                BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorBorda}"
                                 StrokeThickness="1">
 
                                 <Border.StrokeShape>
@@ -649,14 +649,14 @@
                                     <Label
                                         Text="+"
                                         FontSize="27"
-                                        TextColor="{StaticResource RoxoClaro}"
+                                        TextColor="{DynamicResource RoxoTexto}"
                                         HorizontalOptions="Center"/>
 
                                     <Label
                                         Text="Adicionar livro"
                                         FontSize="11"
                                         FontAttributes="Bold"
-                                        TextColor="#C7C2CA"
+                                        TextColor="{DynamicResource CorTextoSuave}"
                                         HorizontalOptions="Center"
                                         HorizontalTextAlignment="Center"/>
 
@@ -681,4 +681,4 @@
 
     </ScrollView>
 
-</ContentPage>
+</ContentPage>

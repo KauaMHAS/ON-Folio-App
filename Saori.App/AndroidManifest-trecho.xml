@@ -1,0 +1,7 @@
+<!-- Cole dentro de <manifest>, antes de <application>, em Platforms/Android/AndroidManifest.xml.
+     Permite ao app abrir o navegador para o login com Google/Facebook (Android 11 ou mais novo). -->
+<queries>
+    <intent>
+        <action android:name="android.support.customtabs.action.CustomTabsService" />
+    </intent>
+</queries>

@@ -1,4 +1,5 @@
-﻿using System.Net.Http.Headers;
+using System.Net;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using Saori.App.Models;
 
@@ -105,5 +106,42 @@ public class DescobrirService
             $"api/descobrir/recusados/{idLivro}");
 
         return resposta.IsSuccessStatusCode;
+    }
+
+    // ===== Curtidos (♥) =====
+
+    public async Task<List<CurtidoDto>> ObterCurtidosAsync()
+    {
+        await AnexarTokenAsync();
+
+        using var resposta = await _http.GetAsync(
+            "api/descobrir/curtidos");
+
+        if (!resposta.IsSuccessStatusCode)
+            return new();
+
+        return await resposta.Content
+            .ReadFromJsonAsync<List<CurtidoDto>>() ?? new();
+    }
+
+    /// <summary>
+    /// Desfaz o like. Retorna null se deu certo, ou a mensagem de erro.
+    /// </summary>
+    public async Task<string?> DesfazerLikeAsync(int idLivro)
+    {
+        await AnexarTokenAsync();
+
+        using var resposta = await _http.DeleteAsync(
+            $"api/descobrir/curtidos/{idLivro}");
+
+        if (resposta.IsSuccessStatusCode)
+            return null;
+
+        return resposta.StatusCode switch
+        {
+            HttpStatusCode.Conflict => "Esse livro já deu match, então o like não pode mais ser desfeito.",
+            HttpStatusCode.NotFound => "Esse like não existe mais.",
+            _ => "Não foi possível desfazer o like agora. Tente de novo."
+        };
     }
 }

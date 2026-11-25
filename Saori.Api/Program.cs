@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Saori.Api;
+using Saori.Api.Controllers;
 using Saori.Infrastructure.Data;
 using System.Text;
 
@@ -36,7 +38,16 @@ var jwtIssuer = builder.Configuration["Jwt:Issuer"]
 var jwtAudience = builder.Configuration["Jwt:Audience"]
     ?? throw new InvalidOperationException("Configuração 'Jwt:Audience' não encontrada no appsettings.json.");
 
-builder.Services.AddAuthentication(options =>
+// O Render atende em HTTPS e repassa para a API em HTTP. Sem isto, o Google e o Facebook
+// recebem um endereço de retorno "http://" e recusam o login.
+builder.Services.Configure<ForwardedHeadersOptions>(o =>
+{
+    o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    o.KnownIPNetworks.Clear();
+    o.KnownProxies.Clear();
+});
+
+var autenticacao = builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
     options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -53,11 +64,50 @@ builder.Services.AddAuthentication(options =>
         ValidAudience = jwtAudience,
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
     };
+})
+// Cookie temporário só para a volta do Google/Facebook (dura 5 minutos)
+.AddCookie(LoginSocialController.EsquemaExterno, o =>
+{
+    o.Cookie.Name = "saori_externo";
+    o.Cookie.SameSite = SameSiteMode.None;
+    o.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    o.ExpireTimeSpan = TimeSpan.FromMinutes(5);
 });
+
+// Login com Google: no Render, defina Autenticacao__Google__ClientId e Autenticacao__Google__ClientSecret
+var googleId = builder.Configuration["Autenticacao:Google:ClientId"];
+var googleSegredo = builder.Configuration["Autenticacao:Google:ClientSecret"];
+if (!string.IsNullOrWhiteSpace(googleId) && !string.IsNullOrWhiteSpace(googleSegredo))
+{
+    autenticacao.AddGoogle(o =>
+    {
+        o.SignInScheme = LoginSocialController.EsquemaExterno;
+        o.ClientId = googleId;
+        o.ClientSecret = googleSegredo;
+    });
+}
+
+// Login com Facebook: no Render, defina Autenticacao__Facebook__AppId e Autenticacao__Facebook__AppSecret
+var facebookId = builder.Configuration["Autenticacao:Facebook:AppId"];
+var facebookSegredo = builder.Configuration["Autenticacao:Facebook:AppSecret"];
+if (!string.IsNullOrWhiteSpace(facebookId) && !string.IsNullOrWhiteSpace(facebookSegredo))
+{
+    autenticacao.AddFacebook(o =>
+    {
+        o.SignInScheme = LoginSocialController.EsquemaExterno;
+        o.AppId = facebookId;
+        o.AppSecret = facebookSegredo;
+        o.Scope.Add("email");
+        o.Fields.Add("email");
+    });
+}
 
 builder.Services.AddHttpClient<SupabaseStorageService>();
 
 var app = builder.Build();
+
+// Primeira coisa do pipeline: faz a API saber que, por fora, o acesso é HTTPS
+app.UseForwardedHeaders();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -117,4 +167,4 @@ app.MapControllers();
 // O Render usa este endereço para saber se a API está viva
 app.MapGet("/saude", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
 
-app.Run();
+app.Run();
