@@ -159,4 +159,4 @@ public class ChatController : ControllerBase
             statusPresenca = Presenca.Texto(outro.UltimoAcesso)
         });
     }
-}
+}
