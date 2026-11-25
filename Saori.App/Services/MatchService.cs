@@ -151,6 +151,25 @@ public class MatchService
         return await LerConfirmacaoAsync(resposta);
     }
 
+    /// <summary>Apaga a conversa só da minha lista. Retorna null se deu certo, ou a mensagem de erro.</summary>
+    public async Task<string?> ApagarConversaAsync(int idMatch)
+    {
+        await AnexarTokenAsync();
+
+        using var resposta = await _http.DeleteAsync($"api/match/{idMatch}");
+        if (resposta.IsSuccessStatusCode) return null;
+
+        var corpo = await resposta.Content.ReadAsStringAsync();
+        try
+        {
+            var erro = JsonSerializer.Deserialize<ErroResponse>(corpo, OpcoesJson);
+            if (!string.IsNullOrWhiteSpace(erro?.Erro)) return erro.Erro;
+        }
+        catch (JsonException) { }
+
+        return $"Erro {(int)resposta.StatusCode} ao apagar a conversa.";
+    }
+
     private static async Task<(ConfirmacaoTrocaDto? dados, string? erro)>
         LerConfirmacaoAsync(HttpResponseMessage resposta)
     {

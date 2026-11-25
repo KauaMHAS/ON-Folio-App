@@ -24,5 +24,9 @@ namespace Saori.Domain.Entities
 
         // Quem cancelou o match (null = não foi cancelado por uma pessoa)
         public int? CanceladoPorId { get; set; }
+
+        // Conversa apagada da lista de cada um (a outra pessoa continua vendo a dela)
+        public bool OcultoA { get; set; }
+        public bool OcultoB { get; set; }
     }
 }

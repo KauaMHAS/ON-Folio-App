@@ -129,7 +129,7 @@ public class MatchController : ControllerBase
             .Include(m => m.LeitorA).Include(m => m.LeitorB)
             .Include(m => m.LivroA).ThenInclude(l => l.Fotos)
             .Include(m => m.LivroB).ThenInclude(l => l.Fotos)
-            .Where(m => (m.LeitorAId == meuId || m.LeitorBId == meuId)
+            .Where(m => ((m.LeitorAId == meuId && !m.OcultoA) || (m.LeitorBId == meuId && !m.OcultoB))
                         && (m.Status == "Aceito" || (m.Status == "Cancelado" && m.CanceladoPorId != null)))
             .OrderBy(m => m.Status == "Cancelado")   // ativos primeiro, cancelados no fim
             .ThenByDescending(m => m.DataCriacao)
@@ -293,6 +293,34 @@ public class MatchController : ControllerBase
 
         await _db.SaveChangesAsync();
         return Ok(MapConfirmacao(match));
+    }
+
+    // ===== Apagar conversa (só da minha lista) =====
+    // Permitido em match cancelado, ou em troca concluída que eu já avaliei.
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> ApagarDaLista(int id)
+    {
+        var meuId = LeitorIdAtual;
+        var match = await _db.Matches.FirstOrDefaultAsync(m => m.IdMatch == id);
+        if (match is null || (match.LeitorAId != meuId && match.LeitorBId != meuId))
+            return NotFound();
+
+        var cancelado = match.Status == "Cancelado";
+        var concluida = match.DataConclusao != null;
+
+        if (!cancelado && !concluida)
+            return Conflict(new { erro = "Só dá para apagar conversas de matches cancelados ou trocas finalizadas." });
+
+        if (concluida && !cancelado &&
+            !await _db.Avaliacoes.AnyAsync(a => a.MatchId == id && a.AvaliadorId == meuId))
+            return Conflict(new { erro = "Avalie a troca antes de apagar a conversa." });
+
+        if (match.LeitorAId == meuId) match.OcultoA = true;
+        else match.OcultoB = true;
+
+        await _db.SaveChangesAsync();
+        return NoContent();
     }
 
     // ===== Confirmação da troca (os dois precisam confirmar) =====

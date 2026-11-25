@@ -412,14 +412,23 @@
                                     VerticalOptions="Center"
                                     Margin="8,0,4,0"/>
 
-                                <!-- Cadeado no lugar da seta quando cancelado -->
-                                <Label
+                                <!-- Cancelado: ⋮ no lugar da seta (apagar conversa) -->
+                                <Button
                                     Grid.Column="3"
-                                    Text="🔒"
                                     IsVisible="{Binding Cancelado}"
-                                    FontSize="14"
+                                    Text="⋮"
+                                    FontSize="22"
+                                    FontAttributes="Bold"
+                                    TextColor="{DynamicResource CorTexto}"
+                                    BackgroundColor="Transparent"
+                                    BorderWidth="0"
+                                    Padding="0"
+                                    WidthRequest="36"
+                                    HeightRequest="44"
                                     VerticalOptions="Center"
-                                    Margin="8,0,4,0"/>
+                                    SemanticProperties.Description="Opções da conversa"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TrocasViewModel}}, Path=AbrirOpcoesCommand}"
+                                    CommandParameter="{Binding .}"/>
 
                             </Grid>
 
@@ -600,13 +609,36 @@
                                 <!-- SETA                              -->
                                 <!-- ================================= -->
 
-                                <Label
+                                <HorizontalStackLayout
                                     Grid.Column="2"
-                                    Text="›"
-                                    FontSize="24"
-                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
-                                    VerticalOptions="Center"
-                                    Margin="8,0,4,0"/>
+                                    Spacing="0"
+                                    VerticalOptions="Center">
+
+                                    <!-- ⋮ só depois de avaliar a troca -->
+                                    <Button
+                                        IsVisible="{Binding PodeApagar}"
+                                        Text="⋮"
+                                        FontSize="22"
+                                        FontAttributes="Bold"
+                                        TextColor="{DynamicResource CorTexto}"
+                                        BackgroundColor="Transparent"
+                                        BorderWidth="0"
+                                        Padding="0"
+                                        WidthRequest="36"
+                                        HeightRequest="44"
+                                        VerticalOptions="Center"
+                                        SemanticProperties.Description="Opções da troca"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TrocasViewModel}}, Path=AbrirOpcoesCommand}"
+                                        CommandParameter="{Binding .}"/>
+
+                                    <Label
+                                        Text="›"
+                                        FontSize="24"
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                        VerticalOptions="Center"
+                                        Margin="4,0,4,0"/>
+
+                                </HorizontalStackLayout>
 
                             </Grid>
 

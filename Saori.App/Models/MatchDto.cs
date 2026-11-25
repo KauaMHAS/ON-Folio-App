@@ -64,6 +64,9 @@ namespace Saori.App.Models
         // Conversa só abre se o match ainda estiver ativo
         [JsonIgnore] public bool Ativo => !Cancelado;
         [JsonIgnore] public double OpacidadeCartao => Cancelado ? 0.5 : 1.0;
+
+        // Menu ⋮ "Apagar conversa": match cancelado, ou troca finalizada já avaliada
+        [JsonIgnore] public bool PodeApagar => Cancelado || (Concluida && MinhaNota is not null);
     }
 
     public class ConfirmacaoTrocaDto

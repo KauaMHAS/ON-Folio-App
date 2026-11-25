@@ -70,6 +70,35 @@ public partial class TrocasViewModel : ObservableObject
         await Shell.Current.GoToAsync($"chat?idMatch={match.IdMatch}");
     }
 
+    // ===== Menu ⋮ =====
+
+    [RelayCommand]
+    private async Task AbrirOpcoesAsync(MatchDto match)
+    {
+        if (!match.PodeApagar) return;
+
+        var escolha = await Shell.Current.DisplayActionSheet(
+            match.OutroLeitorNome, "Voltar", null, "🗑  Apagar conversa");
+        if (escolha != "🗑  Apagar conversa") return;
+
+        var ok = await Shell.Current.DisplayAlert(
+            "Apagar conversa",
+            $"A conversa com {match.OutroLeitorNome} vai sumir da sua lista. " +
+            "Para a outra pessoa nada muda. Isso não pode ser desfeito.",
+            "Apagar", "Voltar");
+        if (!ok) return;
+
+        var erro = await _matchService.ApagarConversaAsync(match.IdMatch);
+        if (erro is not null)
+        {
+            await Shell.Current.DisplayAlert("Apagar conversa", erro, "OK");
+            return;
+        }
+
+        Conversas.Remove(match);
+        Finalizadas.Remove(match);
+    }
+
     [RelayCommand]
     private async Task AbrirTrocaAsync(MatchDto match)
         => await Shell.Current.GoToAsync("troca-concluida",
