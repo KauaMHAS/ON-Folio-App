@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "782096700579",
+    "project_id": "on-folio-livros",
+    "storage_bucket": "on-folio-livros.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:782096700579:android:8a933c1b67a23bbbc55b16",
+        "android_client_info": {
+          "package_name": "com.companyname.saori.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQ1g1zP1f4V--dHGFjf5wK_QC1mMR8zE4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

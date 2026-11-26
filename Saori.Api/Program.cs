@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Saori.Api;
 using Saori.Api.Controllers;
+using Saori.Api.Push;
 using Saori.Infrastructure.Data;
 using System.Text;
 
@@ -15,10 +16,17 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<SaoriDbContext>(options =>
+// Push: toda notificação salva no banco também vai para o celular (Firebase).
+// No Render, defina Firebase__CredenciaisJson com o conteúdo do JSON da conta de serviço.
+builder.Services.AddSingleton<FilaPush>();
+builder.Services.AddSingleton<NotificacaoPushInterceptor>();
+builder.Services.AddHostedService<EnvioPushWorker>();
+
+builder.Services.AddDbContext<SaoriDbContext>((sp, options) =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("SaoriDb"))
-    .UseSnakeCaseNamingConvention());
+    .UseSnakeCaseNamingConvention()
+    .AddInterceptors(sp.GetRequiredService<NotificacaoPushInterceptor>()));
 
 // Política da conta de biblioteca (site das bibliotecas)
 builder.Services.AddAuthorization(o =>

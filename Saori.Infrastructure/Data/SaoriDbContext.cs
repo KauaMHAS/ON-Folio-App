@@ -42,6 +42,8 @@ namespace Saori.Infrastructure.Data
 
         public DbSet<Encontro> Encontros => Set<Encontro>();
 
+        public DbSet<DispositivoPush> DispositivosPush => Set<DispositivoPush>();
+
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -284,6 +286,18 @@ namespace Saori.Infrastructure.Data
 
 
 
+
+            // Push (celulares que recebem notificação)
+            modelBuilder.Entity<DispositivoPush>().ToTable("dispositivo_push");
+            modelBuilder.Entity<DispositivoPush>().HasKey(d => d.IdDispositivo);
+            modelBuilder.Entity<DispositivoPush>().Property(d => d.IdDispositivo).HasColumnName("id_dispositivo");
+            modelBuilder.Entity<DispositivoPush>().Property(d => d.LeitorId).HasColumnName("id_leitor");
+            modelBuilder.Entity<DispositivoPush>().Property(d => d.Token).HasColumnName("token").HasMaxLength(512);
+            modelBuilder.Entity<DispositivoPush>().Property(d => d.Plataforma).HasColumnName("plataforma").HasMaxLength(20);
+            modelBuilder.Entity<DispositivoPush>().Property(d => d.DataAtualizacao).HasColumnName("data_atualizacao");
+            modelBuilder.Entity<DispositivoPush>().HasIndex(d => d.Token).IsUnique();
+            modelBuilder.Entity<DispositivoPush>().HasOne<Leitor>().WithMany()
+                .HasForeignKey(d => d.LeitorId).OnDelete(DeleteBehavior.Cascade);
 
             // ===== Leitor <-> ListaDesejos (1:1) =====
             modelBuilder.Entity<ListaDesejos>()

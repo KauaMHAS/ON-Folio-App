@@ -65,6 +65,8 @@ public class AuthService
         // Mantém a sessão durante a execução
         _tokenEmMemoria = dados.Token;
 
+        _ = RegistrarCelularAsync(forcar: true); // push: este celular passa a receber as notificações
+
         return (true, null);
     }
 
@@ -116,6 +118,8 @@ public class AuthService
 
         _tokenEmMemoria = token;
 
+        _ = RegistrarCelularAsync(forcar: true); // push
+
         return new(true, false, null,
             resultado.Properties.ContainsKey("novo"),
             resultado.Properties.ContainsKey("completar"));
@@ -130,7 +134,9 @@ public class AuthService
 
         try
         {
-            return await SecureStorage.GetAsync(TokenKey);
+            // Guarda em memória também (o Logout precisa dele para desligar o push)
+            _tokenEmMemoria = await SecureStorage.GetAsync(TokenKey);
+            return _tokenEmMemoria;
         }
         catch
         {
@@ -152,6 +158,7 @@ public class AuthService
             return false;
         }
 
+        _ = RegistrarCelularAsync(); // push (uma vez por abertura do app)
         return true;
     }
 
@@ -193,9 +200,87 @@ public class AuthService
 
     public void Logout()
     {
+        RemoverCelular(_tokenEmMemoria); // este celular para de receber as notificações da conta
+
         _tokenEmMemoria = null;
         SecureStorage.Remove(TokenKey);
         _http.DefaultRequestHeaders.Authorization = null;
+    }
+
+    // ===== Notificações push (Firebase) =====
+
+    private const string PushTokenKey = "push_token_enviado";
+    private static bool _celularRegistrado;
+
+    /// <summary>
+    /// Pede permissão de notificação (Android 13+), pega o token do Firebase
+    /// e manda para a API. Roda em segundo plano e nunca dá erro na tela.
+    /// </summary>
+    public async Task RegistrarCelularAsync(bool forcar = false)
+    {
+#if ANDROID
+        if (_celularRegistrado && !forcar) return;
+        _celularRegistrado = true;
+
+        try
+        {
+            if (OperatingSystem.IsAndroidVersionAtLeast(33))
+            {
+                var status = await MainThread.InvokeOnMainThreadAsync(
+                    () => Permissions.RequestAsync<Permissions.PostNotifications>());
+
+                if (status != PermissionStatus.Granted) return; // a pessoa não quis notificações
+            }
+
+            var tokenPush = await TokenFirebase.ObterAsync();
+            var jwt = await ObterTokenAsync();
+            if (string.IsNullOrWhiteSpace(tokenPush) || string.IsNullOrWhiteSpace(jwt)) return;
+
+            // Header próprio: não mexe no Authorization compartilhado do HttpClient
+            using var requisicao = new HttpRequestMessage(HttpMethod.Post, "api/dispositivos")
+            {
+                Content = JsonContent.Create(new { token = tokenPush, plataforma = "android" })
+            };
+            requisicao.Headers.Authorization = new AuthenticationHeaderValue("Bearer", jwt);
+
+            using var resposta = await _http.SendAsync(requisicao);
+            if (resposta.IsSuccessStatusCode)
+                Preferences.Default.Set(PushTokenKey, tokenPush);
+            else
+                _celularRegistrado = false; // tenta de novo na próxima vez
+        }
+        catch (Exception ex)
+        {
+            _celularRegistrado = false;
+            System.Diagnostics.Debug.WriteLine($"[PUSH] Falha ao registrar o celular: {ex.Message}");
+        }
+#else
+        await Task.CompletedTask;
+#endif
+    }
+
+    private void RemoverCelular(string? jwt)
+    {
+        _celularRegistrado = false;
+
+        var tokenPush = Preferences.Default.Get<string?>(PushTokenKey, null);
+        Preferences.Default.Remove(PushTokenKey);
+
+        if (string.IsNullOrWhiteSpace(tokenPush) || string.IsNullOrWhiteSpace(jwt)) return;
+
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                using var requisicao = new HttpRequestMessage(HttpMethod.Post, "api/dispositivos/remover")
+                {
+                    Content = JsonContent.Create(new { token = tokenPush })
+                };
+                requisicao.Headers.Authorization = new AuthenticationHeaderValue("Bearer", jwt);
+                using var resposta = await _http.SendAsync(requisicao);
+            }
+            catch { /* sem internet: o próximo login no celular reatribui o token */ }
+        });
     }
 
     // ===== Perfil e conta =====
