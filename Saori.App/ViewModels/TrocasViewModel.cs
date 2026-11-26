@@ -49,13 +49,87 @@ public partial class TrocasViewModel : ObservableObject
         }));
         Carregando = false;
 
-        // Cancelados ficam em Conversas (acinzentados, no fim da lista)
+        // Conversas: com mensagem nova primeiro, cancelados no fim
         Conversas.Clear();
-        foreach (var m in matches.Where(m => !m.Concluida)) Conversas.Add(m);
+        foreach (var m in matches.Where(m => !m.Concluida)
+                                 .OrderBy(m => m.Cancelado)
+                                 .ThenByDescending(m => m.TemNaoLidas))
+            Conversas.Add(m);
+
+        IniciarAtualizacaoDosContadores();
 
         Finalizadas.Clear();
         foreach (var m in matches.Where(m => m.Concluida).OrderByDescending(m => m.DataConclusao))
             Finalizadas.Add(m);
+    }
+
+    // ===== Contador de mensagens novas (+1, +2...) ao vivo =====
+    // Enquanto a tela de Trocas está aberta, confere a cada 5 s se chegou mensagem.
+
+    private IDispatcherTimer? _timer;
+    private bool _atualizandoContadores;
+
+    private void IniciarAtualizacaoDosContadores()
+    {
+        if (_timer is not null) return;
+
+        _timer = Application.Current!.Dispatcher.CreateTimer();
+        _timer.Interval = TimeSpan.FromSeconds(5);
+        _timer.Tick += async (_, _) => await AtualizarContadoresAsync();
+        _timer.Start();
+    }
+
+    private void PararAtualizacaoDosContadores()
+    {
+        _timer?.Stop();
+        _timer = null;
+    }
+
+    private async Task AtualizarContadoresAsync()
+    {
+        // Saiu da tela de Trocas (abriu um chat, trocou de aba...): para de consultar.
+        // Ao voltar, o CarregarAsync liga de novo.
+        if (Shell.Current?.CurrentPage?.BindingContext != this)
+        {
+            PararAtualizacaoDosContadores();
+            return;
+        }
+
+        if (_atualizandoContadores || Carregando) return;
+        _atualizandoContadores = true;
+        try
+        {
+            var doServidor = (await _matchService.ListarAsyncSilencioso())
+                .ToDictionary(m => m.IdMatch);
+
+            var mudou = false;
+            for (var i = 0; i < Conversas.Count; i++)
+            {
+                var atual = Conversas[i];
+                if (!doServidor.TryGetValue(atual.IdMatch, out var novo) || novo.NaoLidas == atual.NaoLidas)
+                    continue;
+
+                // Reaproveita as imagens já baixadas e troca o item para a tela redesenhar
+                novo.OutroLeitorFoto = atual.OutroLeitorFoto;
+                novo.CapaLivro = atual.CapaLivro;
+                novo.CapaMeuLivro = atual.CapaMeuLivro;
+                Conversas[i] = novo;
+                mudou = true;
+            }
+
+            // Conversa que recebeu mensagem sobe para o topo
+            if (mudou)
+            {
+                var ordenadas = Conversas.OrderBy(m => m.Cancelado).ThenByDescending(m => m.TemNaoLidas).ToList();
+                for (var i = 0; i < ordenadas.Count; i++)
+                {
+                    var antigo = Conversas.IndexOf(ordenadas[i]);
+                    if (antigo != i) Conversas.Move(antigo, i);
+                }
+            }
+        }
+        catch { /* sem internet: tenta de novo no próximo ciclo */ }
+        finally { _atualizandoContadores = false; }
     }
 
     [RelayCommand] private void MostrarConversas() => MostrandoConversas = true;

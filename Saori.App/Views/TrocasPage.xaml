@@ -353,7 +353,15 @@
                                     <Label
                                         Text="{Binding TempoRelativo, StringFormat='• {0}'}"
                                         FontSize="11"
-                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}">
+                                        <!-- Mensagem nova: horário em destaque, como no WhatsApp -->
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding TemNaoLidas}" Value="True">
+                                                <Setter Property="TextColor" Value="{StaticResource RoxoVibrante}"/>
+                                                <Setter Property="FontAttributes" Value="Bold"/>
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
 
                                     <Label
                                         Text="{Binding StatusConfirmacao}"
@@ -403,10 +411,38 @@
                                 <!-- SETA                              -->
                                 <!-- ================================= -->
 
+                                <!-- Contador de mensagens novas (+1, +2...) no lugar da seta -->
+                                <Border
+                                    Grid.Column="3"
+                                    IsVisible="{Binding TemNaoLidas}"
+                                    BackgroundColor="{StaticResource RoxoVibrante}"
+                                    Stroke="Transparent"
+                                    StrokeThickness="0"
+                                    MinimumWidthRequest="30"
+                                    HeightRequest="24"
+                                    Padding="7,0"
+                                    Margin="8,0,2,0"
+                                    VerticalOptions="Center"
+                                    SemanticProperties.Description="Mensagens novas">
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="12"/>
+                                    </Border.StrokeShape>
+
+                                    <Label
+                                        Text="{Binding TextoNaoLidas}"
+                                        TextColor="White"
+                                        FontSize="11.5"
+                                        FontAttributes="Bold"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"/>
+
+                                </Border>
+
                                 <Label
                                     Grid.Column="3"
                                     Text="›"
-                                    IsVisible="{Binding Ativo}"
+                                    IsVisible="{Binding MostrarSeta}"
                                     FontSize="24"
                                     TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                     VerticalOptions="Center"

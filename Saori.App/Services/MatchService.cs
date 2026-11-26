@@ -81,6 +81,17 @@ public class MatchService
             .ReadFromJsonAsync<List<MatchDto>>() ?? new();
     }
 
+    /// <summary>Igual ao ListarAsync, mas sem alerta de erro (usado na atualização automática).</summary>
+    public async Task<List<MatchDto>> ListarAsyncSilencioso()
+    {
+        await AnexarTokenAsync();
+
+        using var resposta = await _http.GetAsync("api/match/meus");
+        if (!resposta.IsSuccessStatusCode) return new();
+
+        return await resposta.Content.ReadFromJsonAsync<List<MatchDto>>() ?? new();
+    }
+
     public async Task<bool> ResponderAsync(int idMatch, string status)
     {
         await AnexarTokenAsync();

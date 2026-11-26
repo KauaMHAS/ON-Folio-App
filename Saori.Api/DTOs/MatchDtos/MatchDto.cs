@@ -30,6 +30,9 @@ namespace Saori.Api.DTOs.MatchDtos
         public bool Cancelado { get; set; }
         public bool CanceladoPorMim { get; set; }
 
+        // Quantas mensagens a outra pessoa mandou que eu ainda não vi
+        public int NaoLidas { get; set; }
+
         public class ConfirmacaoTrocaDto
         {
             public int IdMatch { get; set; }

@@ -142,6 +142,15 @@ public class MatchController : ControllerBase
             .Where(a => a.AvaliadorId == meuId && idsDosMatches.Contains(a.MatchId))
             .ToDictionaryAsync(a => a.MatchId);
 
+        // Mensagens não lidas por conversa: vem da notificação de mensagem agrupada
+        // (ela é marcada como lida quando a pessoa abre o chat)
+        var naoLidas = await _db.Notificacoes
+            .Where(n => n.LeitorId == meuId && n.Tipo == "mensagem" && !n.Lida
+                        && n.ReferenciaId != null && idsDosMatches.Contains(n.ReferenciaId.Value))
+            .GroupBy(n => n.ReferenciaId!.Value)
+            .Select(g => new { IdMatch = g.Key, Total = g.Sum(n => n.Quantidade) })
+            .ToDictionaryAsync(x => x.IdMatch, x => x.Total);
+
         var dtos = matches.Select(m =>
         {
             bool souA = m.LeitorAId == meuId;
@@ -173,7 +182,8 @@ public class MatchController : ControllerBase
                 MinhaNota = avaliacao?.Nota,
                 MeuComentario = avaliacao?.Comentario,
                 Cancelado = m.Status == "Cancelado",
-                CanceladoPorMim = m.Status == "Cancelado" && m.CanceladoPorId == meuId
+                CanceladoPorMim = m.Status == "Cancelado" && m.CanceladoPorId == meuId,
+                NaoLidas = m.Status == "Cancelado" ? 0 : naoLidas.GetValueOrDefault(m.IdMatch)
             };
         });
 
@@ -487,4 +497,4 @@ public class MatchController : ControllerBase
         await _db.SaveChangesAsync();
         return NoContent();
     }
-}
+}

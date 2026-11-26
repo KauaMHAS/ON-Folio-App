@@ -75,6 +75,14 @@
 	<ItemGroup Condition="$(TargetFramework.Contains('-android'))">
 		<PackageReference Include="Xamarin.Firebase.Messaging" Version="125.1.3" />
 		<GoogleServicesJson Include="google-services.json" />
+
+		<!-- Alinha as extensões (Ktx) do AndroidX com as versões novas que o Firebase trouxe.
+		     Sem isso dá "JAVA0000 ... defined multiple times". -->
+		<PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.9.0" />
+		<PackageReference Include="Xamarin.AndroidX.Collection.Ktx" Version="1.6.0.1" />
+		<PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData" Version="2.11.0.1" />
+		<PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx" Version="2.11.0.1" />
+		<PackageReference Include="Xamarin.AndroidX.Lifecycle.Process" Version="2.11.0.1" />
 	</ItemGroup>
 
 	<ItemGroup>

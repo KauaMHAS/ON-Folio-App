@@ -30,6 +30,15 @@ namespace Saori.App.Models
         public bool Cancelado { get; set; }
         public bool CanceladoPorMim { get; set; }
 
+        // Mensagens que a outra pessoa mandou e eu ainda não vi
+        public int NaoLidas { get; set; }
+
+        [JsonIgnore] public bool TemNaoLidas => NaoLidas > 0 && !Cancelado;
+        [JsonIgnore] public string TextoNaoLidas => NaoLidas > 99 ? "+99" : $"+{NaoLidas}";
+
+        // A seta some quando aparece o contador (ou quando está cancelado)
+        [JsonIgnore] public bool MostrarSeta => !Cancelado && !TemNaoLidas;
+
         // Imagens baixadas pelo app (não vêm do JSON)
         [JsonIgnore] public ImageSource? OutroLeitorFoto { get; set; }
         [JsonIgnore] public ImageSource? CapaLivro { get; set; }
