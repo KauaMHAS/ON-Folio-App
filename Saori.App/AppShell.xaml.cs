@@ -28,6 +28,12 @@ namespace Saori.App
             Routing.RegisterRoute("editar-livro", typeof(EditarLivroPage));
             Routing.RegisterRoute("propor-encontro", typeof(ProporEncontroPage));
             Routing.RegisterRoute("notificacoes", typeof(NotificacoesPage));
+
+            // Suporte técnico
+            Routing.RegisterRoute("ajuda", typeof(AjudaPage));
+            Routing.RegisterRoute("novo-chamado", typeof(NovoChamadoPage));
+            Routing.RegisterRoute("meus-chamados", typeof(MeusChamadosPage));
+            Routing.RegisterRoute("chamado", typeof(ChamadoPage));
         }
     }
 }

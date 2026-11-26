@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Saori.App.Models;
@@ -38,7 +38,12 @@ public partial class NotificacoesViewModel : ObservableObject
             case "match":
             case "mensagem":
             case "confirmacao":
+            case "encontro":
                 if (n.ReferenciaId is int id) await Shell.Current.GoToAsync($"chat?idMatch={id}");
+                break;
+
+            case "suporte":
+                if (n.ReferenciaId is int idChamado) await Shell.Current.GoToAsync($"chamado?idChamado={idChamado}");
                 break;
 
             case "concluida":
@@ -57,4 +62,4 @@ public partial class NotificacoesViewModel : ObservableObject
 
     [RelayCommand]
     private async Task VoltarAsync() => await Shell.Current.GoToAsync("..");
-}
+}

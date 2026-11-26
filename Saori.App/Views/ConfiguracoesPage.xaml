@@ -656,6 +656,84 @@
 
 
                 <!-- ================================= -->
+                <!-- AJUDA                             -->
+                <!-- ================================= -->
+
+                <VerticalStackLayout Spacing="10">
+
+                    <VerticalStackLayout Spacing="3">
+
+                        <Label
+                            Text="Ajuda"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="{DynamicResource CorTexto}"/>
+
+                        <Label
+                            Text="Tire dúvidas ou fale com a nossa equipe."
+                            FontSize="11.5"
+                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+
+                    </VerticalStackLayout>
+
+                    <Border
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
+                        StrokeThickness="1"
+                        Padding="0">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+
+                        <Grid
+                            Padding="16,15"
+                            ColumnDefinitions="Auto,*,Auto"
+                            ColumnSpacing="12">
+
+                            <Label
+                                Grid.Column="0"
+                                Text="🎧"
+                                FontSize="18"
+                                VerticalOptions="Center"/>
+
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Spacing="2"
+                                VerticalOptions="Center">
+
+                                <Label
+                                    Text="Ajuda e suporte"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    TextColor="{DynamicResource CorTexto}"/>
+
+                                <Label
+                                    Text="Perguntas frequentes e chamados"
+                                    FontSize="11"
+                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+
+                            </VerticalStackLayout>
+
+                            <Label
+                                Grid.Column="2"
+                                Text="›"
+                                FontSize="22"
+                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                VerticalOptions="Center"/>
+
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding IrParaAjudaCommand}"/>
+                            </Grid.GestureRecognizers>
+
+                        </Grid>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+
+                <!-- ================================= -->
                 <!-- SAIR DA CONTA                     -->
                 <!-- ================================= -->
 

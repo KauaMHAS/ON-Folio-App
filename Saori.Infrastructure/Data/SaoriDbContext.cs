@@ -44,6 +44,9 @@ namespace Saori.Infrastructure.Data
 
         public DbSet<DispositivoPush> DispositivosPush => Set<DispositivoPush>();
 
+        public DbSet<ChamadoSuporte> ChamadosSuporte => Set<ChamadoSuporte>();
+        public DbSet<MensagemSuporte> MensagensSuporte => Set<MensagemSuporte>();
+
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -298,6 +301,35 @@ namespace Saori.Infrastructure.Data
             modelBuilder.Entity<DispositivoPush>().HasIndex(d => d.Token).IsUnique();
             modelBuilder.Entity<DispositivoPush>().HasOne<Leitor>().WithMany()
                 .HasForeignKey(d => d.LeitorId).OnDelete(DeleteBehavior.Cascade);
+
+            // Suporte técnico (chamados e conversa)
+            modelBuilder.Entity<ChamadoSuporte>().ToTable("chamado_suporte");
+            modelBuilder.Entity<ChamadoSuporte>().HasKey(c => c.IdChamado);
+            modelBuilder.Entity<ChamadoSuporte>().Property(c => c.IdChamado).HasColumnName("id_chamado");
+            modelBuilder.Entity<ChamadoSuporte>().Property(c => c.LeitorId).HasColumnName("id_leitor");
+            modelBuilder.Entity<ChamadoSuporte>().Property(c => c.Categoria).HasColumnName("categoria").HasMaxLength(30);
+            modelBuilder.Entity<ChamadoSuporte>().Property(c => c.Assunto).HasColumnName("assunto").HasMaxLength(80);
+            modelBuilder.Entity<ChamadoSuporte>().Property(c => c.Status).HasColumnName("status").HasMaxLength(20);
+            modelBuilder.Entity<ChamadoSuporte>().Property(c => c.PrintUrl).HasColumnName("print_url");
+            modelBuilder.Entity<ChamadoSuporte>().Property(c => c.InfoDispositivo).HasColumnName("info_dispositivo").HasMaxLength(200);
+            modelBuilder.Entity<ChamadoSuporte>().Property(c => c.LidoPeloLeitor).HasColumnName("lido_pelo_leitor");
+            modelBuilder.Entity<ChamadoSuporte>().Property(c => c.DataCriacao).HasColumnName("data_criacao");
+            modelBuilder.Entity<ChamadoSuporte>().Property(c => c.DataAtualizacao).HasColumnName("data_atualizacao");
+            modelBuilder.Entity<ChamadoSuporte>().HasOne(c => c.Leitor).WithMany()
+                .HasForeignKey(c => c.LeitorId).OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<MensagemSuporte>().ToTable("mensagem_suporte");
+            modelBuilder.Entity<MensagemSuporte>().HasKey(m => m.IdMensagem);
+            modelBuilder.Entity<MensagemSuporte>().Property(m => m.IdMensagem).HasColumnName("id_mensagem");
+            modelBuilder.Entity<MensagemSuporte>().Property(m => m.ChamadoId).HasColumnName("id_chamado");
+            modelBuilder.Entity<MensagemSuporte>().Property(m => m.Texto).HasColumnName("texto");
+            modelBuilder.Entity<MensagemSuporte>().Property(m => m.DoSuporte).HasColumnName("do_suporte");
+            modelBuilder.Entity<MensagemSuporte>().Property(m => m.AutorId).HasColumnName("id_autor");
+            modelBuilder.Entity<MensagemSuporte>().Property(m => m.DataEnvio).HasColumnName("data_envio");
+            modelBuilder.Entity<MensagemSuporte>().HasOne(m => m.Chamado).WithMany(c => c.Mensagens)
+                .HasForeignKey(m => m.ChamadoId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<MensagemSuporte>().HasOne<Leitor>().WithMany()
+                .HasForeignKey(m => m.AutorId).OnDelete(DeleteBehavior.SetNull);
 
             // ===== Leitor <-> ListaDesejos (1:1) =====
             modelBuilder.Entity<ListaDesejos>()

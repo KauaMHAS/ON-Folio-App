@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    xmlns:models="clr-namespace:Saori.App.Models"
+    x:Class="Saori.App.Views.NovoChamadoPage"
+    x:DataType="vm:NovoChamadoViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{DynamicResource CorDeFundo}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ================================= -->
+        <!-- CABEÇALHO                         -->
+        <!-- ================================= -->
+
+        <Grid
+            Grid.Row="0"
+            ColumnDefinitions="44,*,44"
+            Padding="20,48,20,14">
+
+            <Border
+                Grid.Column="0"
+                WidthRequest="44"
+                HeightRequest="44"
+                BackgroundColor="{DynamicResource CinzaCampo}"
+                Stroke="{DynamicResource CorBorda}"
+                StrokeThickness="1"
+                SemanticProperties.Description="Voltar">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22"/>
+                </Border.StrokeShape>
+
+                <Label
+                    Text="‹"
+                    FontSize="27"
+                    TextColor="{DynamicResource CorTexto}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Margin="0,-2,0,0"/>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding VoltarCommand}"/>
+                </Border.GestureRecognizers>
+
+            </Border>
+
+            <Label
+                Grid.Column="1"
+                Text="Falar com o suporte"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="{DynamicResource CorTexto}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
+
+        </Grid>
+
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout Padding="20,10,20,30" Spacing="18">
+
+                <Label
+                    Text="Conte o que aconteceu. Nossa equipe responde aqui no app e você recebe uma notificação."
+                    FontSize="12.5"
+                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                    LineBreakMode="WordWrap"/>
+
+                <VerticalStackLayout Spacing="7">
+
+                    <Label
+                        Text="Categoria"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource CorTexto}"/>
+
+                    <FlexLayout
+                        Wrap="Wrap"
+                        JustifyContent="Start"
+                        BindableLayout.ItemsSource="{Binding Categorias}">
+
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:OpcaoCategoria">
+
+                                <Border
+                                    Margin="0,0,8,8"
+                                    Padding="12,8"
+                                    BackgroundColor="{DynamicResource CinzaCampo}"
+                                    Stroke="{DynamicResource CorBorda}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 16">
+
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Selecionada}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource RoxoVibrante}"/>
+                                            <Setter Property="Stroke" Value="{StaticResource RoxoVibrante}"/>
+                                        </DataTrigger>
+                                    </Border.Triggers>
+
+                                    <Label
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        TextColor="{DynamicResource CorTexto}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding Icone}"/>
+                                                <Span Text=" "/>
+                                                <Span Text="{Binding Nome}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Selecionada}" Value="True">
+                                                <Setter Property="TextColor" Value="White"/>
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NovoChamadoViewModel}}, Path=EscolherCategoriaCommand}"
+                                            CommandParameter="{Binding .}"/>
+                                    </Border.GestureRecognizers>
+
+                                </Border>
+
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+
+                    </FlexLayout>
+
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="7">
+
+                    <Label
+                        Text="Assunto"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource CorTexto}"/>
+
+                    <Border
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="14,5">
+
+                        <Entry
+                            Placeholder="Ex.: Não consigo enviar foto do livro"
+                            Text="{Binding Assunto}"
+                            MaxLength="80"
+                            TextColor="{DynamicResource CorTexto}"
+                            PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                            BackgroundColor="Transparent"
+                            FontSize="14"
+                            HeightRequest="46"/>
+
+                    </Border>
+
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="7">
+
+                    <Label
+                        Text="Descrição"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource CorTexto}"/>
+
+                    <Border
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="14,8">
+
+                        <Editor
+                            Placeholder="O que aconteceu? O que você estava fazendo quando o problema apareceu?"
+                            Text="{Binding Descricao}"
+                            MaxLength="2000"
+                            AutoSize="TextChanges"
+                            MinimumHeightRequest="130"
+                            TextColor="{DynamicResource CorTexto}"
+                            PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                            BackgroundColor="Transparent"
+                            FontSize="14"/>
+
+                    </Border>
+
+                    <Label
+                        Text="{Binding ContadorDescricao}"
+                        FontSize="10.5"
+                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                        HorizontalOptions="End"/>
+
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="7">
+
+                    <Label
+                        Text="Print da tela (opcional)"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource CorTexto}"/>
+
+                    <!-- Sem print: botão para escolher -->
+                    <Border
+                        IsVisible="{Binding SemPrint}"
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBordaForte}"
+                        StrokeThickness="1"
+                        StrokeDashArray="4,3"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="14,18">
+
+                        <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                            <Label Text="🖼️" FontSize="24" HorizontalOptions="Center"/>
+                            <Label
+                                Text="Toque para anexar um print"
+                                FontSize="12.5"
+                                FontAttributes="Bold"
+                                TextColor="{DynamicResource CorTexto}"
+                                HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding EscolherPrintCommand}"/>
+                        </Border.GestureRecognizers>
+
+                    </Border>
+
+                    <!-- Com print: prévia + remover -->
+                    <Grid IsVisible="{Binding TemPrint}" ColumnDefinitions="Auto,*" ColumnSpacing="14">
+
+                        <Border
+                            Grid.Column="0"
+                            WidthRequest="90"
+                            HeightRequest="140"
+                            Padding="0"
+                            Stroke="{DynamicResource CorBorda}"
+                            StrokeShape="RoundRectangle 12">
+                            <Image Source="{Binding PrintImagem}" Aspect="AspectFill"/>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center">
+                            <Button
+                                Text="Trocar imagem"
+                                FontSize="12"
+                                BackgroundColor="{DynamicResource CinzaCampo}"
+                                TextColor="{DynamicResource CorTexto}"
+                                BorderColor="{DynamicResource CorBordaForte}"
+                                BorderWidth="1"
+                                CornerRadius="12"
+                                HeightRequest="40"
+                                Command="{Binding EscolherPrintCommand}"/>
+                            <Button
+                                Text="Remover"
+                                FontSize="12"
+                                BackgroundColor="Transparent"
+                                TextColor="{DynamicResource VermelhoTexto}"
+                                BorderColor="{DynamicResource CorErro}"
+                                BorderWidth="1"
+                                CornerRadius="12"
+                                HeightRequest="40"
+                                Command="{Binding RemoverPrintCommand}"/>
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+
+                <!-- Dados do aparelho que vão junto -->
+                <Label
+                    Text="{Binding InfoDispositivo, StringFormat='ℹ️ Vamos enviar junto: {0}'}"
+                    FontSize="10.5"
+                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                    LineBreakMode="WordWrap"/>
+
+                <Grid>
+                    <Button
+                        Text="Enviar chamado"
+                        Style="{StaticResource BotaoPrimarioApp}"
+                        Command="{Binding EnviarCommand}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding Enviando}" Value="True">
+                                <Setter Property="Text" Value="Enviando..."/>
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                </Grid>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

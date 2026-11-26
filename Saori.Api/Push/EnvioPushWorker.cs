@@ -52,6 +52,7 @@ public class EnvioPushWorker : BackgroundService
         "confirmacao" => "Confirmação de troca",
         "concluida" => "Troca concluída! 🎉",
         "avaliacao" => "Nova avaliação",
+        "suporte" => "Suporte On-Fólio",
         _ => "On-Fólio"
     };
 

@@ -47,6 +47,11 @@ public static class NavegacaoPush
                             await Shell.Current.GoToAsync($"chat?idMatch={id}");
                         break;
 
+                    case "suporte":
+                        if (p.Value.ReferenciaId is int idChamado)
+                            await Shell.Current.GoToAsync($"chamado?idChamado={idChamado}");
+                        break;
+
                     case "concluida":
                     case "avaliacao":
                     case "geral":

@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using Saori.App.Services;
 using Saori.App.ViewModels;
 using Saori.App.Views;
@@ -77,6 +77,7 @@ namespace Saori.App
             builder.Services.AddSingleton<BannerPerfilService>();
             builder.Services.AddSingleton<NotificacaoService>();
             builder.Services.AddSingleton<EncontroService>();
+            builder.Services.AddSingleton<SuporteService>();
 
 
 
@@ -125,6 +126,16 @@ namespace Saori.App
             builder.Services.AddTransient<AlterarEmailViewModel>();
             builder.Services.AddTransient<AlterarEmailPage>();
 
+            // Suporte técnico
+            builder.Services.AddTransient<AjudaViewModel>();
+            builder.Services.AddTransient<AjudaPage>();
+            builder.Services.AddTransient<NovoChamadoViewModel>();
+            builder.Services.AddTransient<NovoChamadoPage>();
+            builder.Services.AddTransient<MeusChamadosViewModel>();
+            builder.Services.AddTransient<MeusChamadosPage>();
+            builder.Services.AddTransient<ChamadoViewModel>();
+            builder.Services.AddTransient<ChamadoPage>();
+
             // Usa o renderer que trata o toque na aba já selecionada.
 #if ANDROID
             builder.ConfigureMauiHandlers(handlers =>
@@ -138,4 +149,4 @@ namespace Saori.App
             return builder.Build();
         }
     }
-}
+}
