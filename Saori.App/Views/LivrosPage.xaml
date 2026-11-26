@@ -71,9 +71,9 @@
 
                             <Grid IsClippedToBounds="True">
 
-                                <!-- Caso não tenha capa -->
+                                <!-- Caso não tenha capa (só aparece sem foto) -->
                                 <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
-                                                     Spacing="3">
+                                                     Spacing="3" IsVisible="{Binding SemFoto}">
                                     <Label Text="📖" FontSize="24" Opacity="0.45"
                                            HorizontalOptions="Center"/>
                                     <Label Text="Sem capa" FontSize="10"
@@ -81,16 +81,18 @@
                                            HorizontalOptions="Center"/>
                                 </VerticalStackLayout>
 
-                                <!-- Capa -->
+                                <!-- Capa (livro trocado: fica acinzentada, mas visível) -->
                                 <Image Source="{Binding FotoCapa}" WidthRequest="108" HeightRequest="148"
                                        Aspect="AspectFill">
                                     <Image.Clip>
                                         <RoundRectangleGeometry Rect="0,0,108,148" CornerRadius="11"/>
                                     </Image.Clip>
+                                    <Image.Triggers>
+                                        <DataTrigger TargetType="Image" Binding="{Binding Trocado}" Value="True">
+                                            <Setter Property="Opacity" Value="0.45"/>
+                                        </DataTrigger>
+                                    </Image.Triggers>
                                 </Image>
-
-                                <!-- Escurece livro trocado -->
-                                <BoxView Color="#A6000000" IsVisible="{Binding Trocado}"/>
 
                                 <!-- Em troca -->
                                 <Border IsVisible="{Binding EmTroca}" Padding="7,3" Margin="6"
@@ -120,7 +122,13 @@
 
                         <!-- Título -->
                         <Label Text="{Binding Titulo}" FontSize="12" FontAttributes="Bold"
-                               TextColor="{DynamicResource CorTexto}" MaxLines="1" LineBreakMode="TailTruncation"/>
+                               TextColor="{DynamicResource CorTexto}" MaxLines="1" LineBreakMode="TailTruncation">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding Trocado}" Value="True">
+                                    <Setter Property="Opacity" Value="0.7"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
 
                         <!-- Autor -->
                         <Label Text="{Binding Autor}" FontSize="10.5"
