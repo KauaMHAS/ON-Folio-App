@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    xmlns:models="clr-namespace:Saori.App.Models"
+    x:Class="Saori.App.Views.DenunciarPage"
+    x:DataType="vm:DenunciarViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{DynamicResource CorDeFundo}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Grid Grid.Row="0" ColumnDefinitions="44,*,44" Padding="20,48,20,14">
+            <Border
+                Grid.Column="0"
+                WidthRequest="44"
+                HeightRequest="44"
+                BackgroundColor="{DynamicResource CinzaCampo}"
+                Stroke="{DynamicResource CorBorda}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 22"
+                SemanticProperties.Description="Voltar">
+                <Label Text="‹" FontSize="27" TextColor="{DynamicResource CorTexto}"
+                       HorizontalOptions="Center" VerticalOptions="Center" Margin="0,-2,0,0"/>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding VoltarCommand}"/>
+                </Border.GestureRecognizers>
+            </Border>
+            <Label Grid.Column="1" Text="{Binding Titulo}" FontSize="18" FontAttributes="Bold"
+                   TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center"
+                   MaxLines="1" LineBreakMode="TailTruncation"/>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,6,20,30" Spacing="18">
+
+                <Label
+                    Text="Sua denúncia é enviada para a equipe do On-Fólio e a outra pessoa não fica sabendo quem denunciou."
+                    FontSize="12.5"
+                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                    LineBreakMode="WordWrap"/>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Motivo" FontSize="12" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
+
+                    <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Motivos}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:OpcaoCategoria">
+                                <Border
+                                    Padding="14,12"
+                                    BackgroundColor="{DynamicResource CinzaCampo}"
+                                    Stroke="{DynamicResource CorBorda}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 14">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Selecionada}" Value="True">
+                                            <Setter Property="Stroke" Value="{DynamicResource CorErro}"/>
+                                            <Setter Property="StrokeThickness" Value="2"/>
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Nome}" FontSize="13.5" FontAttributes="Bold"
+                                               TextColor="{DynamicResource CorTexto}" VerticalOptions="Center"/>
+                                        <Label Grid.Column="1" Text="●" FontSize="14" TextColor="{DynamicResource CorErro}"
+                                               IsVisible="{Binding Selecionada}" VerticalOptions="Center"/>
+                                    </Grid>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DenunciarViewModel}}, Path=EscolherMotivoCommand}"
+                                            CommandParameter="{Binding .}"/>
+                                    </Border.GestureRecognizers>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="7">
+                    <Label Text="O que aconteceu? (opcional)" FontSize="12" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"/>
+                    <Border
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="14,8">
+                        <Editor
+                            Placeholder="Conte o que aconteceu. Quanto mais detalhes, melhor."
+                            Text="{Binding Descricao}"
+                            MaxLength="1500"
+                            AutoSize="TextChanges"
+                            MinimumHeightRequest="110"
+                            TextColor="{DynamicResource CorTexto}"
+                            PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                            BackgroundColor="Transparent"
+                            FontSize="14"/>
+                    </Border>
+                    <Label Text="{Binding ContadorDescricao}" FontSize="10.5"
+                           TextColor="{DynamicResource CinzaTextoSecundarioEscuro}" HorizontalOptions="End"/>
+                </VerticalStackLayout>
+
+                <!-- Também bloquear -->
+                <Border
+                    Padding="14,12"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="{Binding TextoBloquear}" FontSize="13.5" FontAttributes="Bold"
+                                   TextColor="{DynamicResource CorTexto}"/>
+                            <Label Text="Vocês deixam de se ver no Match e não conversam mais."
+                                   FontSize="11" TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1" IsToggled="{Binding TambemBloquear}"
+                                OnColor="{StaticResource RoxoVibrante}" VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+
+                <Button
+                    Text="Enviar denúncia"
+                    BackgroundColor="{DynamicResource CorErro}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="16"
+                    HeightRequest="50"
+                    Command="{Binding EnviarCommand}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding Enviando}" Value="True">
+                            <Setter Property="Text" Value="Enviando..."/>
+                            <Setter Property="IsEnabled" Value="False"/>
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

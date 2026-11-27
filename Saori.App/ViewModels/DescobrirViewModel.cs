@@ -1,6 +1,9 @@
 using System.Collections.ObjectModel;
+using System.Security.Cryptography;
+using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Saori.App.Logica;
 using Saori.App.Models;
 using Saori.App.Services;
 
@@ -55,15 +58,48 @@ public partial class DescobrirViewModel : ObservableObject
     [ObservableProperty] private CurtirResponse? ultimoMatch;
 
     // ===== Carrossel de imagens do card =====
+    // Setas e indicadores só aparecem com 2 fotos ou mais (regras em Logica/MatchLogica.cs)
+
+    private readonly CarrosselFotos _fotos = new();
 
     [ObservableProperty] private int indiceImagem;
 
-    public ImageSource? ImagemAtual => CardAtual?.Imagens.ElementAtOrDefault(IndiceImagem);
-    public int TotalImagens => CardAtual?.Imagens.Count ?? 0;
-    public bool TemVariasImagens => TotalImagens > 1;
-    public bool TemImagemAnterior => IndiceImagem > 0;
-    public bool TemProximaImagem => IndiceImagem < TotalImagens - 1;
-    public string ContadorImagens => $"{IndiceImagem + 1}/{TotalImagens}";
+    public ImageSource? ImagemAtual => CardAtual?.Imagens.ElementAtOrDefault(_fotos.Indice);
+    public bool SemImagem => ImagemAtual is null;
+    public int TotalImagens => _fotos.Total;
+    public bool TemVariasImagens => _fotos.TemVarias;
+    public bool TemImagemAnterior => _fotos.TemAnterior;
+    public bool TemProximaImagem => _fotos.TemProxima;
+    public string ContadorImagens => $"{_fotos.Indice + 1}/{_fotos.Total}";
+    public IReadOnlyList<bool> IndicadoresFotos => _fotos.Indicadores;
+
+    // ===== Próximo livro (card de trás) =====
+    // Mostra o próximo livro real da fila atrás do atual. Só é atualizado DEPOIS que a
+    // capa da frente terminou de aparecer (o CartaoArrastavel chama SincronizarCardDeTras),
+    // para a troca acontecer sem piscar.
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TemCardDeTras))]
+    [NotifyPropertyChangedFor(nameof(ImagemDeTras))]
+    [NotifyPropertyChangedFor(nameof(SemImagemDeTras))]
+    [NotifyPropertyChangedFor(nameof(IndicadoresDeTras))]
+    [NotifyPropertyChangedFor(nameof(TemVariasImagensDeTras))]
+    private CardLivroDto? cardDeTras;
+
+    public bool TemCardDeTras => CardDeTras is not null;
+    public ImageSource? ImagemDeTras => CardDeTras?.Imagens.FirstOrDefault();
+    public bool SemImagemDeTras => ImagemDeTras is null;
+    public bool TemVariasImagensDeTras => (CardDeTras?.Imagens.Count ?? 0) > 1;
+    public IReadOnlyList<bool> IndicadoresDeTras =>
+        TemVariasImagensDeTras ? CardDeTras!.Imagens.Select((_, i) => i == 0).ToList() : Array.Empty<bool>();
+
+    [RelayCommand]
+    private void SincronizarCardDeTras() => CardDeTras = Pilha.FirstOrDefault();
+
+    // ===== Curtir / pular: cada livro é registrado uma vez só =====
+    // (gesto, botão e toque duplo passam pelo mesmo AvaliarAsync)
+
+    private readonly RegistroAvaliacoes _registro = new();
 
     // ===== Recusados =====
 
@@ -83,8 +119,10 @@ public partial class DescobrirViewModel : ObservableObject
 
     private bool _desfezLike;
 
+    // Livro novo (ou voltou um livro): sempre começa pela primeira foto
     partial void OnCardAtualChanged(CardLivroDto? value)
     {
+        _fotos.Reiniciar(value?.Imagens.Count ?? 0);
         IndiceImagem = 0;
         NotificarImagem();
     }
@@ -94,6 +132,8 @@ public partial class DescobrirViewModel : ObservableObject
     private void NotificarImagem()
     {
         OnPropertyChanged(nameof(ImagemAtual));
+        OnPropertyChanged(nameof(SemImagem));
+        OnPropertyChanged(nameof(IndicadoresFotos));
         OnPropertyChanged(nameof(TotalImagens));
         OnPropertyChanged(nameof(TemVariasImagens));
         OnPropertyChanged(nameof(TemImagemAnterior));
@@ -101,16 +141,17 @@ public partial class DescobrirViewModel : ObservableObject
         OnPropertyChanged(nameof(ContadorImagens));
     }
 
+    // As setas trocam só a foto do livro atual
     [RelayCommand]
     private void ProximaImagem()
     {
-        if (TemProximaImagem) IndiceImagem++;
+        if (_fotos.Proxima()) IndiceImagem = _fotos.Indice;
     }
 
     [RelayCommand]
     private void ImagemAnterior()
     {
-        if (TemImagemAnterior) IndiceImagem--;
+        if (_fotos.Anterior()) IndiceImagem = _fotos.Indice;
     }
 
     // ===== Escolha do livro =====
@@ -137,6 +178,7 @@ public partial class DescobrirViewModel : ObservableObject
         {
             Pilha.Clear();
             CardAtual = null;
+            SincronizarCardDeTras();
             Carregando = false;
             return;
         }
@@ -168,6 +210,7 @@ public partial class DescobrirViewModel : ObservableObject
         LivroSelecionado = null;
         Pilha.Clear();
         CardAtual = null;
+        SincronizarCardDeTras();
         _historico.Clear();
     }
 
@@ -175,12 +218,15 @@ public partial class DescobrirViewModel : ObservableObject
 
     private async Task CarregarFeedAsync()
     {
+        // Feed novo: a API já não manda os livros avaliados
+        _registro.Limpar();
+
         var feed = await _service.ObterFeedAsync();
 
         // Baixa todas as fotos de cada livro pelo HttpClient do app, em paralelo
         await Task.WhenAll(feed.Select(async c =>
         {
-            var baixadas = await Task.WhenAll(c.FotosUrls.Select(u => _authService.BaixarImagemAsync(u)));
+            var baixadas = await Task.WhenAll(c.FotosUrls.Select(BaixarParaCacheAsync));
             c.Imagens = baixadas.Where(i => i is not null).Select(i => i!).ToList();
         }));
         Carregando = false;
@@ -188,6 +234,39 @@ public partial class DescobrirViewModel : ObservableObject
         Pilha.Clear();
         foreach (var c in feed) Pilha.Add(c);
         ProximoCard();
+        SincronizarCardDeTras();
+    }
+
+    /// <summary>
+    /// Baixa a foto para um arquivo de cache e usa ImageSource.FromFile.
+    /// Diferente de FromStream, o Android guarda a imagem já carregada na memória:
+    /// quando o card de trás vira o da frente, a capa aparece na hora, sem piscar.
+    /// </summary>
+    private async Task<ImageSource?> BaixarParaCacheAsync(string? url)
+    {
+        if (string.IsNullOrWhiteSpace(url) || !Uri.TryCreate(url, UriKind.Absolute, out var endereco))
+            return null;
+
+        try
+        {
+            var chave = Convert.ToHexString(SHA1.HashData(Encoding.UTF8.GetBytes(url)));
+            var caminho = Path.Combine(FileSystem.CacheDirectory, $"match_{chave}{Path.GetExtension(endereco.LocalPath)}");
+
+            if (!File.Exists(caminho))
+            {
+                var bytes = await _authService.BaixarBytesAsync(endereco);
+                var temporario = caminho + ".tmp";
+                await File.WriteAllBytesAsync(temporario, bytes);
+                File.Move(temporario, caminho, overwrite: true); // nunca deixa arquivo pela metade
+            }
+
+            return ImageSource.FromFile(caminho);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[MATCH] Falha ao baixar {url}: {ex.Message}");
+            return null;
+        }
     }
 
     private void ProximoCard()
@@ -197,17 +276,42 @@ public partial class DescobrirViewModel : ObservableObject
         Pilha.RemoveAt(0);
     }
 
-    [RelayCommand]
-    private async Task CurtirAsync()
+    // AllowConcurrentExecutions: o botão não fica travado esperando a API;
+    // quem impede registro duplicado é o _registro.
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task CurtirAsync() => AvaliarAsync("Like");
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task PassarAsync() => AvaliarAsync("Pass");
+
+    /// <summary>
+    /// Lógica única do ✕, do ♥ e dos gestos de arrastar.
+    /// O próximo livro aparece na hora; a API é chamada em seguida.
+    /// </summary>
+    private async Task AvaliarAsync(string tipo)
     {
-        if (CardAtual is null || LivroSelecionado is null) return;
         var card = CardAtual;
+        var oferecido = LivroSelecionado;
+        if (card is null || oferecido is null) return;
+
+        if (!_registro.TentarRegistrar(card.IdLivro)) return; // já registrado
+
         _historico.Push(card);
+        ProximoCard(); // antes de qualquer await: o card que saiu da tela já mostra o próximo
 
-        var resposta = await _service.CurtirAsync(card.IdLivro, "Like", LivroSelecionado.IdLivro);
-        ProximoCard();
+        var resposta = await _service.CurtirAsync(card.IdLivro, tipo, oferecido.IdLivro);
 
-        if (resposta?.DeuMatch == true)
+        if (resposta is null)
+        {
+            // Não foi registrado: libera para tentar de novo (ele volta no próximo carregamento)
+            _registro.Liberar(card.IdLivro);
+            await Shell.Current.DisplayAlert("Match",
+                $"Não foi possível registrar sua escolha para \"{card.Titulo}\". Verifique a internet; o livro pode aparecer de novo.",
+                "OK");
+            return;
+        }
+
+        if (tipo == "Like" && resposta.DeuMatch)
         {
             var minha = _authService.BaixarImagemAsync(resposta.MinhaFotoLivroUrl);
             var dele = _authService.BaixarImagemAsync(resposta.FotoLivroDeleUrl);
@@ -221,23 +325,14 @@ public partial class DescobrirViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private async Task PassarAsync()
-    {
-        if (CardAtual is null || LivroSelecionado is null) return;
-        var card = CardAtual;
-        _historico.Push(card);
-
-        await _service.CurtirAsync(card.IdLivro, "Pass", LivroSelecionado.IdLivro);
-        ProximoCard();
-    }
-
-    [RelayCommand]
     private void Voltar()
     {
         if (_historico.Count == 0) return;
         var anterior = _historico.Pop();
         if (CardAtual is not null) Pilha.Insert(0, CardAtual);
         CardAtual = anterior;
+        SincronizarCardDeTras();
+        _registro.Liberar(anterior.IdLivro); // pode curtir/pular de novo
         // A curtida já foi registrada no servidor: isto é só uma volta visual.
     }
 
@@ -260,6 +355,7 @@ public partial class DescobrirViewModel : ObservableObject
         LivroSelecionado = null;
         Pilha.Clear();
         CardAtual = null;
+        SincronizarCardDeTras();
         _historico.Clear();
     }
 

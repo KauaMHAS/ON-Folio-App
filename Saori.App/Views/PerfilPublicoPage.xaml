@@ -42,6 +42,23 @@
                         </Border.GestureRecognizers>
                     </Border>
 
+                    <!-- Menu ⋯: bloquear / denunciar -->
+                    <Border WidthRequest="44" HeightRequest="44"
+                            HorizontalOptions="End" VerticalOptions="Start"
+                            Margin="0,16,20,0"
+                            BackgroundColor="{DynamicResource CinzaCampo}"
+                            Stroke="{DynamicResource CorBorda}" StrokeThickness="1"
+                            SemanticProperties.Description="Mais opções">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="22"/>
+                        </Border.StrokeShape>
+                        <Label Text="⋯" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}"
+                               HorizontalOptions="Center" VerticalOptions="Center" Margin="0,-4,0,0"/>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AbrirMenuCommand}"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+
                 </Grid>
 
                 <!-- Área do perfil -->
@@ -163,6 +180,136 @@
                                            MaxLines="1" LineBreakMode="TailTruncation"/>
 
                                 </VerticalStackLayout>
+
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+
+                    </HorizontalStackLayout>
+
+                </ScrollView>
+
+
+                <!-- ================================= -->
+                <!-- CONQUISTAS                        -->
+                <!-- ================================= -->
+
+                <Grid ColumnDefinitions="*,Auto" Margin="0,28,0,12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <Label
+                            Text="Conquistas"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="{DynamicResource CorTexto}"/>
+                        <Label
+                            Text="Toque em uma conquista para ver como ganhar"
+                            FontSize="11"
+                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+                    </VerticalStackLayout>
+                    <Label
+                        Grid.Column="1"
+                        Text="{Binding ResumoConquistas}"
+                        FontSize="12.5"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource RoxoTexto}"
+                        VerticalOptions="Center"/>
+                </Grid>
+
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+
+                    <HorizontalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Conquistas}">
+
+                        <BindableLayout.EmptyView>
+                            <Label
+                                Text="Carregando conquistas..."
+                                FontSize="12.5"
+                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+                        </BindableLayout.EmptyView>
+
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:ConquistaDto">
+
+                                <Border
+                                    WidthRequest="112"
+                                    Padding="10,12"
+                                    BackgroundColor="{DynamicResource CinzaCampo}"
+                                    Stroke="{DynamicResource CorBorda}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 16"
+                                    SemanticProperties.Description="{Binding Titulo}">
+
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Conquistada}" Value="True">
+                                            <Setter Property="Stroke" Value="{StaticResource RoxoVibrante}"/>
+                                        </DataTrigger>
+                                    </Border.Triggers>
+
+                                    <VerticalStackLayout Spacing="6">
+
+                                        <!-- Ícone: colorido se conquistada, apagado se não -->
+                                        <Border
+                                            WidthRequest="48"
+                                            HeightRequest="48"
+                                            HorizontalOptions="Center"
+                                            BackgroundColor="{DynamicResource CorSuperficie2}"
+                                            Stroke="Transparent"
+                                            StrokeShape="RoundRectangle 24">
+                                            <Border.Triggers>
+                                                <DataTrigger TargetType="Border" Binding="{Binding Conquistada}" Value="True">
+                                                    <Setter Property="BackgroundColor" Value="{DynamicResource CorRoxoFundo}"/>
+                                                </DataTrigger>
+                                            </Border.Triggers>
+                                            <Label
+                                                Text="{Binding Icone}"
+                                                FontSize="22"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                Opacity="0.35">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding Conquistada}" Value="True">
+                                                        <Setter Property="Opacity" Value="1"/>
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
+                                        </Border>
+
+                                        <Label
+                                            Text="{Binding Titulo}"
+                                            FontSize="11.5"
+                                            FontAttributes="Bold"
+                                            TextColor="{DynamicResource CorTexto}"
+                                            HorizontalTextAlignment="Center"
+                                            MaxLines="2"
+                                            LineBreakMode="TailTruncation"
+                                            MinimumHeightRequest="30"/>
+
+                                        <ProgressBar
+                                            Progress="{Binding Progresso}"
+                                            ProgressColor="{StaticResource RoxoVibrante}"
+                                            HeightRequest="4"
+                                            IsVisible="{Binding Bloqueada}"/>
+
+                                        <Label
+                                            Text="{Binding TextoProgresso}"
+                                            FontSize="10.5"
+                                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                            HorizontalTextAlignment="Center">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Conquistada}" Value="True">
+                                                    <Setter Property="TextColor" Value="{DynamicResource RoxoTexto}"/>
+                                                    <Setter Property="FontAttributes" Value="Bold"/>
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+
+                                    </VerticalStackLayout>
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PerfilPublicoViewModel}}, Path=VerConquistaCommand}"
+                                            CommandParameter="{Binding .}"/>
+                                    </Border.GestureRecognizers>
+
+                                </Border>
 
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>

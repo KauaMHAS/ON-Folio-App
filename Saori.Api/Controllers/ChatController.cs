@@ -97,6 +97,9 @@ public class ChatController : ControllerBase
         if (match.Status != "Aceito")
             return Conflict(new { erro = "Esse match foi cancelado. A conversa está encerrada." });
 
+        if (await _db.HaBloqueioEntreAsync(match.LeitorAId, match.LeitorBId))
+            return Conflict(new { erro = "Não é possível enviar mensagens para este usuário." });
+
         if (string.IsNullOrWhiteSpace(dto.Texto))
             return BadRequest(new { erro = "Mensagem vazia." });
 
@@ -159,4 +162,4 @@ public class ChatController : ControllerBase
             statusPresenca = Presenca.Texto(outro.UltimoAcesso)
         });
     }
-}
+}

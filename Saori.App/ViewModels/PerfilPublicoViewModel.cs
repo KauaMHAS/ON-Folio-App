@@ -12,12 +12,30 @@ public partial class PerfilPublicoViewModel : ObservableObject
 {
     private readonly MatchService _matchService;
     private readonly AuthService _authService;
+    private readonly BloqueioService _bloqueioService;
 
-    public PerfilPublicoViewModel(MatchService matchService, AuthService authService)
+    public PerfilPublicoViewModel(MatchService matchService, AuthService authService, BloqueioService bloqueioService)
     {
         _matchService = matchService;
         _authService = authService;
+        _bloqueioService = bloqueioService;
     }
+
+    // ===== Conquistas =====
+
+    public ObservableCollection<ConquistaDto> Conquistas { get; } = new();
+
+    [ObservableProperty] private string resumoConquistas = string.Empty;
+
+    [RelayCommand]
+    private Task VerConquistaAsync(ConquistaDto c) =>
+        Shell.Current.DisplayAlert($"{c.Icone} {c.Titulo}", $"{c.Descricao}\n\n{c.TextoProgresso}", "OK");
+
+    // ===== Menu ⋯ (bloquear / denunciar) =====
+
+    [RelayCommand]
+    private Task AbrirMenuAsync() =>
+        AcoesUsuario.MostrarMenuAsync(_bloqueioService, IdLeitor, Nome, IdMatch == 0 ? null : IdMatch);
 
     [ObservableProperty] private int idLeitor;
     [ObservableProperty] private int idMatch;
@@ -119,6 +137,12 @@ public partial class PerfilPublicoViewModel : ObservableObject
 
         if (IdMatch != 0)
             AtualizarEstado(await _matchService.ObterConfirmacaoAsync(IdMatch));
+
+        var conquistas = await _bloqueioService.ConquistasAsync(IdLeitor);
+        Conquistas.Clear();
+        foreach (var c in conquistas) Conquistas.Add(c);
+        ResumoConquistas = conquistas.Count == 0 ? string.Empty
+            : $"{conquistas.Count(c => c.Conquistada)} de {conquistas.Count}";
     }
 
     [RelayCommand]

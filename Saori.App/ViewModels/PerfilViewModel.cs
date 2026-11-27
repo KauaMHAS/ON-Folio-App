@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Saori.App.Models;
 using Saori.App.Services;
@@ -14,6 +14,7 @@ public partial class PerfilViewModel : ObservableObject
     private readonly InteresseService _interesseService;
     private readonly FotoPerfilService _fotoService;
     private readonly BannerPerfilService _bannerService;
+    private readonly BloqueioService _bloqueioService;
 
     private string? _bannerUrlCarregada;
 
@@ -23,8 +24,10 @@ public partial class PerfilViewModel : ObservableObject
         MatchService matchService,
         InteresseService interesseService,
         FotoPerfilService fotoService,
-        BannerPerfilService bannerService)
+        BannerPerfilService bannerService,
+        BloqueioService bloqueioService)
     {
+        _bloqueioService = bloqueioService;
         _authService = authService;
         _livroService = livroService;
         _matchService = matchService;
@@ -106,6 +109,20 @@ public partial class PerfilViewModel : ObservableObject
 
 
     // =================================
+    // CONQUISTAS
+    // =================================
+
+    public ObservableCollection<ConquistaDto> Conquistas { get; } = new();
+
+    [ObservableProperty]
+    private string resumoConquistas = string.Empty;
+
+    [RelayCommand]
+    private Task VerConquistaAsync(ConquistaDto c) =>
+        Shell.Current.DisplayAlert($"{c.Icone} {c.Titulo}", $"{c.Descricao}\n\n{c.TextoProgresso}", "OK");
+
+
+    // =================================
     // CARREGAR PERFIL
     // =================================
 
@@ -169,6 +186,20 @@ public partial class PerfilViewModel : ObservableObject
 
         TotalTrocas = matches.Count(m => m.Concluida);
         TotalWishlist = wishlist.Count;
+
+
+        // =================================
+        // CONQUISTAS
+        // =================================
+
+        if (perfil is not null)
+        {
+            var conquistas = await _bloqueioService.ConquistasAsync(perfil.IdLeitor);
+            Conquistas.Clear();
+            foreach (var c in conquistas) Conquistas.Add(c);
+            ResumoConquistas = conquistas.Count == 0 ? string.Empty
+                : $"{conquistas.Count(c => c.Conquistada)} de {conquistas.Count}";
+        }
     }
 
 
@@ -315,4 +346,4 @@ public partial class PerfilViewModel : ObservableObject
     [RelayCommand]
     private async Task IrParaTrocasAsync()
         => await Shell.Current.GoToAsync("//app/trocas");
-}
+}

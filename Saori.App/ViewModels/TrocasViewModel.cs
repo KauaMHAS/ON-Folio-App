@@ -10,9 +10,11 @@ public partial class TrocasViewModel : ObservableObject
 {
     private readonly MatchService _matchService;
     private readonly AuthService _authService;
+    private readonly BloqueioService _bloqueioService;
 
-    public TrocasViewModel(MatchService matchService, AuthService authService)
+    public TrocasViewModel(MatchService matchService, AuthService authService, BloqueioService bloqueioService)
     {
+        _bloqueioService = bloqueioService;
         _matchService = matchService;
         _authService = authService;
     }
@@ -144,17 +146,30 @@ public partial class TrocasViewModel : ObservableObject
         await Shell.Current.GoToAsync($"chat?idMatch={match.IdMatch}");
     }
 
-    // ===== Menu ⋮ =====
+    // ===== Menu ⋮ (bloquear, denunciar e apagar conversa) =====
+    // Fica aqui na lista para funcionar mesmo depois do match cancelado,
+    // quando a conversa já não abre mais.
+
+    private const string ApagarConversa = "🗑  Apagar conversa";
 
     [RelayCommand]
     private async Task AbrirOpcoesAsync(MatchDto match)
     {
-        if (!match.PodeApagar) return;
+        var extras = new List<(string, Func<Task>)>();
+        if (match.PodeApagar)
+            extras.Add((ApagarConversa, () => ApagarAsync(match)));
 
-        var escolha = await Shell.Current.DisplayActionSheet(
-            match.OutroLeitorNome, "Voltar", null, "🗑  Apagar conversa");
-        if (escolha != "🗑  Apagar conversa") return;
+        await AcoesUsuario.MostrarMenuAsync(
+            _bloqueioService,
+            match.OutroLeitorId,
+            match.OutroLeitorNome,
+            match.IdMatch,
+            extras: extras,
+            depoisDeBloquear: () => CarregarAsync()); // o match vira "cancelado" na lista
+    }
 
+    private async Task ApagarAsync(MatchDto match)
+    {
         var ok = await Shell.Current.DisplayAlert(
             "Apagar conversa",
             $"A conversa com {match.OutroLeitorNome} vai sumir da sua lista. " +

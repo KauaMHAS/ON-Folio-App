@@ -44,6 +44,7 @@ public partial class ConfiguracoesViewModel : ObservableObject
     [RelayCommand] private async Task IrParaPreferenciasAsync() => await Shell.Current.GoToAsync("preferencias-literarias");
     [RelayCommand] private async Task IrParaWishlistAsync() => await Shell.Current.GoToAsync("wishlist");
     [RelayCommand] private async Task IrParaAjudaAsync() => await Shell.Current.GoToAsync("ajuda");
+    [RelayCommand] private async Task IrParaBloqueadosAsync() => await Shell.Current.GoToAsync("usuarios-bloqueados");
 
     [RelayCommand]
     private async Task SairAsync()

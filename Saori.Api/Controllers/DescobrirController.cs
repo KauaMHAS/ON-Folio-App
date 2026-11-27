@@ -1,4 +1,4 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -47,6 +47,9 @@ public class DescobrirController : ControllerBase
 
         var bloqueios = await _db.Bloqueios.Where(b => b.LeitorId == meuId).ToListAsync();
 
+        // Usuários bloqueados (eu bloqueei ou me bloquearam): os livros deles somem
+        var usuariosBloqueados = await _db.IdsBloqueadosEntreAsync(meuId);
+
         var candidatos = await _db.Livros
             .Include(l => l.Fotos)
             .Include(l => l.ListaDesejos).ThenInclude(ld => ld.Leitor)
@@ -54,7 +57,8 @@ public class DescobrirController : ControllerBase
                 && l.StatusLivroId == "Disponivel"
                 && l.TrocaId == null
                 && l.Ofertado
-                && !jaAvaliados.Contains(l.IdLivro))
+                && !jaAvaliados.Contains(l.IdLivro)
+                && !usuariosBloqueados.Contains(l.ListaDesejos.LeitorId))
             .ToListAsync();
 
         // Filtro rígido: remove livros bloqueados (título ou autor combinando)
@@ -135,6 +139,10 @@ public class DescobrirController : ControllerBase
 
         var donoId = livroAlvo.ListaDesejos.LeitorId;
         if (donoId == meuId) return BadRequest(new { erro = "Você não pode curtir seu próprio livro." });
+
+        // Bloqueio em qualquer sentido: o livro "não existe" para essa pessoa
+        if (await _db.HaBloqueioEntreAsync(meuId, donoId))
+            return BadRequest(new { erro = "Esse livro não está mais disponível para troca." });
 
         var jaAvaliou = await _db.Curtidas.AnyAsync(c => c.LeitorId == meuId && c.LivroId == dto.IdLivro);
         if (!jaAvaliou)
@@ -249,4 +257,4 @@ public class DescobrirController : ControllerBase
         await _db.SaveChangesAsync();
         return NoContent();
     }
-}
+}

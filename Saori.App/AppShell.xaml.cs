@@ -34,6 +34,10 @@ namespace Saori.App
             Routing.RegisterRoute("novo-chamado", typeof(NovoChamadoPage));
             Routing.RegisterRoute("meus-chamados", typeof(MeusChamadosPage));
             Routing.RegisterRoute("chamado", typeof(ChamadoPage));
+
+            // Bloquear / denunciar
+            Routing.RegisterRoute("denunciar", typeof(DenunciarPage));
+            Routing.RegisterRoute("usuarios-bloqueados", typeof(BloqueadosPage));
         }
     }
 }

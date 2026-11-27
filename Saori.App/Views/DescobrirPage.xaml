@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:Saori.App.ViewModels"
     xmlns:models="clr-namespace:Saori.App.Models"
+    xmlns:controls="clr-namespace:Saori.App.Controls"
     x:Class="Saori.App.Views.DescobrirPage"
     x:DataType="vm:DescobrirViewModel"
     Shell.NavBarIsVisible="False"
@@ -273,128 +274,122 @@
 
                     <GridItemsLayout
                         Orientation="Vertical"
-                        Span="2"
-                        HorizontalItemSpacing="12"
-                        VerticalItemSpacing="14"/>
+                        Span="3"
+                        HorizontalItemSpacing="10"
+                        VerticalItemSpacing="16"/>
 
                 </CollectionView.ItemsLayout>
+
 
                 <CollectionView.ItemTemplate>
 
                     <DataTemplate x:DataType="models:LivroDto">
 
-                        <Border
-                            Padding="10"
-                            Margin="2"
-                            BackgroundColor="{DynamicResource CinzaCampo}"
-                            Stroke="{DynamicResource CorBorda}"
-                            StrokeThickness="1"
-                            HorizontalOptions="Fill">
+                        <VerticalStackLayout
+                            WidthRequest="104"
+                            Spacing="5"
+                            HorizontalOptions="Center">
 
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="14"/>
-                            </Border.StrokeShape>
 
-                            <VerticalStackLayout Spacing="7" HorizontalOptions="Fill">
+                            <!-- CAPA -->
+                            <Border
+                                WidthRequest="104"
+                                HeightRequest="144"
+                                Padding="0"
+                                BackgroundColor="{DynamicResource CinzaCampo}"
+                                Stroke="{DynamicResource CorBorda}"
+                                StrokeThickness="1">
 
-                                <Border
-                                    WidthRequest="106"
-                                    HeightRequest="148"
-                                    Padding="0"
-                                    HorizontalOptions="Center"
-                                    BackgroundColor="{DynamicResource CorDeFundo}"
-                                    Stroke="{DynamicResource CorBorda}"
-                                    StrokeThickness="1">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10"/>
+                                </Border.StrokeShape>
 
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="9"/>
-                                    </Border.StrokeShape>
+                                <Grid IsClippedToBounds="True">
 
-                                    <Grid IsClippedToBounds="True">
+                                    <!-- SEM CAPA -->
+                                    <VerticalStackLayout
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        Spacing="2">
 
-                                        <VerticalStackLayout
-                                            HorizontalOptions="Center"
-                                            VerticalOptions="Center"
-                                            Spacing="2">
+                                        <Label
+                                            Text="📖"
+                                            FontSize="23"
+                                            Opacity="0.4"
+                                            HorizontalOptions="Center"/>
 
-                                            <Label
-                                                Text="📖"
-                                                FontSize="23"
-                                                Opacity="0.4"
-                                                HorizontalOptions="Center"/>
+                                        <Label
+                                            Text="Sem capa"
+                                            FontSize="9"
+                                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                            HorizontalOptions="Center"/>
 
-                                            <Label
-                                                Text="Sem capa"
-                                                FontSize="9"
-                                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
-                                                HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
 
-                                        </VerticalStackLayout>
 
-                                        <Image
-                                            Source="{Binding FotoCapa}"
-                                            WidthRequest="106"
-                                            HeightRequest="148"
-                                            Aspect="AspectFit"
-                                            HorizontalOptions="Center"
-                                            VerticalOptions="Center"/>
-
-                                    </Grid>
-
-                                </Border>
-
-                                <VerticalStackLayout Spacing="2" HorizontalOptions="Fill">
-
-                                    <Label
-                                        Text="{Binding Titulo}"
-                                        FontSize="12"
-                                        FontAttributes="Bold"
-                                        TextColor="{DynamicResource CorTexto}"
-                                        MaxLines="2"
-                                        LineBreakMode="TailTruncation"
-                                        HorizontalTextAlignment="Center"/>
-
-                                    <Label
-                                        Text="{Binding Autor}"
-                                        FontSize="10.5"
-                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
-                                        MaxLines="1"
-                                        LineBreakMode="TailTruncation"
-                                        HorizontalTextAlignment="Center"/>
-
-                                </VerticalStackLayout>
-
-                                <Border
-                                    HeightRequest="34"
-                                    HorizontalOptions="Fill"
-                                    BackgroundColor="{StaticResource RoxoVibrante}"
-                                    Stroke="Transparent">
-
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="10"/>
-                                    </Border.StrokeShape>
-
-                                    <Label
-                                        Text="Oferecer"
-                                        FontSize="11"
-                                        FontAttributes="Bold"
-                                        TextColor="White"
+                                    <!-- CAPA REAL -->
+                                    <Image
+                                        Source="{Binding FotoCapa}"
+                                        WidthRequest="104"
+                                        HeightRequest="144"
+                                        Aspect="AspectFit"
                                         HorizontalOptions="Center"
                                         VerticalOptions="Center"/>
 
-                                </Border>
+                                </Grid>
 
-                            </VerticalStackLayout>
+                            </Border>
 
-                            <Border.GestureRecognizers>
+
+                            <!-- TÍTULO -->
+                            <Label
+                                Text="{Binding Titulo}"
+                                FontSize="11.5"
+                                FontAttributes="Bold"
+                                TextColor="{DynamicResource CorTexto}"
+                                MaxLines="1"
+                                LineBreakMode="TailTruncation"/>
+
+
+                            <!-- AUTOR -->
+                            <Label
+                                Text="{Binding Autor}"
+                                FontSize="10"
+                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                MaxLines="1"
+                                LineBreakMode="TailTruncation"/>
+
+
+                            <!-- OFERECER -->
+                            <Border
+                                HeightRequest="32"
+                                BackgroundColor="{StaticResource RoxoVibrante}"
+                                Stroke="Transparent">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="11"/>
+                                </Border.StrokeShape>
+
+                                <Label
+                                    Text="Oferecer"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    TextColor="White"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"/>
+
+                            </Border>
+
+
+                            <VerticalStackLayout.GestureRecognizers>
 
                                 <TapGestureRecognizer
                                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DescobrirViewModel}}, Path=SelecionarLivroCommand}"
                                     CommandParameter="{Binding .}"/>
 
-                            </Border.GestureRecognizers>
+                            </VerticalStackLayout.GestureRecognizers>
 
-                        </Border>
+                        </VerticalStackLayout>
 
                     </DataTemplate>
 
@@ -449,346 +444,799 @@
 
             <!-- ================================= -->
             <!-- ETAPA 2: CARD DO LIVRO            -->
+            <!-- Próximo livro atrás, card atual   -->
+            <!-- arrastável e botões fixos         -->
             <!-- ================================= -->
 
             <Grid
                 Grid.Row="1"
                 IsVisible="{Binding TemCard}"
-                VerticalOptions="Center"
-                Margin="0,2,0,2">
-
-
-                <!-- CARD TRASEIRO 1 -->
-                <Border
-                    BackgroundColor="{DynamicResource CorCartaoTraseiro}"
-                    Stroke="{DynamicResource CorBordaForte}"
-                    StrokeThickness="1"
-                    Margin="14,8,14,-4">
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="19"/>
-                    </Border.StrokeShape>
-
-                </Border>
-
-
-                <!-- CARD TRASEIRO 2 -->
-                <Border
-                    BackgroundColor="{DynamicResource CinzaCampo}"
-                    Stroke="{DynamicResource CorBordaForte}"
-                    StrokeThickness="1"
-                    Margin="7,4,7,-2">
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="19"/>
-                    </Border.StrokeShape>
-
-                </Border>
+                Margin="-10,4,-10,10">
 
 
                 <!-- ================================= -->
-                <!-- CARD PRINCIPAL                    -->
+                <!-- PRÓXIMO LIVRO (card de trás)      -->
+                <!-- Menor e com a borda à mostra;     -->
+                <!-- cresce conforme o arraste         -->
                 <!-- ================================= -->
 
                 <Border
+                    x:Name="CartaoDeTras"
+                    IsVisible="{Binding TemCardDeTras}"
+                    Scale="0.94"
+                    TranslationY="26"
+                    InputTransparent="True"
                     BackgroundColor="{DynamicResource CinzaCampo}"
-                    Stroke="{DynamicResource CorBorda}"
+                    Stroke="{DynamicResource CorBordaForte}"
                     StrokeThickness="1"
+                    StrokeShape="RoundRectangle 22"
                     Padding="0">
 
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="19"/>
-                    </Border.StrokeShape>
+                    <Grid IsClippedToBounds="True">
 
-
-                    <!--
-                    Auto,Auto é proposital aqui.
-                    A capa e as informações usam apenas
-                    o espaço realmente necessário.
-                    -->
-                    <Grid RowDefinitions="Auto,Auto">
-
-
-                        <!-- ================================= -->
-                        <!-- ÁREA DA CAPA                      -->
-                        <!-- ================================= -->
-
-                        <Grid
-                            Grid.Row="0"
-                            Padding="10,6,10,2">
-
-
-                            <!-- CAPA PRINCIPAL -->
-                            <Border
-                                WidthRequest="220"
-                                HeightRequest="305"
-                                HorizontalOptions="Center"
+                            <!-- SEM FOTO -->
+                            <VerticalStackLayout
+                                IsVisible="{Binding SemImagemDeTras}"
                                 VerticalOptions="Center"
-                                BackgroundColor="{DynamicResource CorDeFundo}"
-                                Stroke="{DynamicResource CorBorda}"
-                                StrokeThickness="1"
-                                Padding="0">
-
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="11"/>
-                                </Border.StrokeShape>
-
-
-                                <Grid IsClippedToBounds="True">
-
-
-                                    <!-- SEM FOTO -->
-                                    <VerticalStackLayout
-                                        VerticalOptions="Center"
-                                        HorizontalOptions="Center"
-                                        Spacing="6">
-
-                                        <Label
-                                            Text="📖"
-                                            FontSize="48"
-                                            Opacity="0.35"
-                                            HorizontalOptions="Center"/>
-
-                                        <Label
-                                            Text="Este livro não tem fotos"
-                                            FontSize="11"
-                                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
-                                            HorizontalOptions="Center"
-                                            HorizontalTextAlignment="Center"
-                                            IsVisible="{Binding CardAtual.SemFotos}"/>
-
-                                        <Label
-                                            Text="Não foi possível carregar a imagem"
-                                            FontSize="11"
-                                            TextColor="{DynamicResource CorErro}"
-                                            HorizontalOptions="Center"
-                                            HorizontalTextAlignment="Center"
-                                            IsVisible="{Binding CardAtual.FalhouImagens}"/>
-
-                                    </VerticalStackLayout>
+                                HorizontalOptions="Center"
+                                TranslationY="-90"
+                                Spacing="6">
+                                <Label
+                                    Text="📖"
+                                    FontSize="56"
+                                    Opacity="0.35"
+                                    HorizontalOptions="Center"/>
+                                <Label
+                                    Text="Este livro não tem fotos"
+                                    FontSize="12"
+                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                    HorizontalOptions="Center"
+                                    IsVisible="{Binding CardDeTras.SemFotos}"/>
+                                <Label
+                                    Text="Não foi possível carregar a imagem"
+                                    FontSize="12"
+                                    TextColor="{DynamicResource CorErro}"
+                                    HorizontalOptions="Center"
+                                    IsVisible="{Binding CardDeTras.FalhouImagens}"/>
+                            </VerticalStackLayout>
 
 
-                                    <!-- IMAGEM -->
-                                    <Image
-                                        Source="{Binding ImagemAtual}"
-                                        WidthRequest="220"
-                                        HeightRequest="305"
-                                        Aspect="AspectFit"
-                                        HorizontalOptions="Center"
-                                        VerticalOptions="Center"/>
+                            <!-- FOTO DE FUNDO: preenche o card sem esticar -->
+                            <Image
+                                Source="{Binding ImagemDeTras}"
+                                Aspect="AspectFill"
+                                InputTransparent="True"/>
 
 
-                                    <!-- WISHLIST -->
+                            <!-- DEGRADÊ DE CIMA (só o suficiente para os indicadores) -->
+                            <BoxView
+                                VerticalOptions="Start"
+                                HeightRequest="70"
+                                InputTransparent="True">
+                                <BoxView.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#4D000000" Offset="0"/>
+                                        <GradientStop Color="#00000000" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </BoxView.Background>
+                            </BoxView>
+
+
+                            <!-- DEGRADÊ DE BAIXO: concentrado atrás do título, autor e etiquetas -->
+                            <BoxView
+                                VerticalOptions="End"
+                                HeightRequest="300"
+                                InputTransparent="True">
+                                <BoxView.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#00000000" Offset="0"/>
+                                        <GradientStop Color="#40000000" Offset="0.25"/>
+                                        <GradientStop Color="#B3000000" Offset="0.55"/>
+                                        <GradientStop Color="#E6000000" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </BoxView.Background>
+                            </BoxView>
+
+
+                            <!-- INDICADORES DE FOTO (só com 2 ou mais) -->
+                            <FlexLayout
+                                VerticalOptions="Start"
+                                Margin="12,10,12,0"
+                                HeightRequest="4"
+                                Direction="Row"
+                                InputTransparent="True"
+                                IsVisible="{Binding TemVariasImagensDeTras}"
+                                BindableLayout.ItemsSource="{Binding IndicadoresDeTras}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="x:Boolean">
+                                        <BoxView
+                                            FlexLayout.Grow="1"
+                                            FlexLayout.Basis="0"
+                                            HeightRequest="4"
+                                            Margin="2,0"
+                                            CornerRadius="2"
+                                            Color="White"
+                                            Opacity="0.35">
+                                            <BoxView.Triggers>
+                                                <DataTrigger TargetType="BoxView" Binding="{Binding .}" Value="True">
+                                                    <Setter Property="Opacity" Value="1"/>
+                                                </DataTrigger>
+                                            </BoxView.Triggers>
+                                        </BoxView>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </FlexLayout>
+
+
+                            <!-- NA SUA LISTA -->
+                            <Border
+                                Margin="14,24,0,0"
+                                Padding="8,4"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Start"
+                                BackgroundColor="{StaticResource RoxoVibrante}"
+                                Stroke="Transparent"
+                                StrokeShape="RoundRectangle 10"
+                                InputTransparent="True"
+                                IsVisible="{Binding CardDeTras.EstaNaMinhaWishlist}">
+                                <Label
+                                    Text="⭐ Na sua lista"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    TextColor="White"/>
+                            </Border>
+
+
+                            <!-- INFORMAÇÕES (acima dos botões fixos) -->
+                            <VerticalStackLayout
+                                VerticalOptions="End"
+                                Padding="20,0,20,104"
+                                Spacing="4"
+                                InputTransparent="True">
+
+                                <Label
+                                    Text="{Binding CardDeTras.Titulo}"
+                                    FontSize="24"
+                                    FontAttributes="Bold"
+                                    TextColor="White"
+                                    MaxLines="2"
+                                    LineBreakMode="TailTruncation"/>
+
+                                <Label
+                                    Text="{Binding CardDeTras.Autor}"
+                                    FontSize="14"
+                                    TextColor="White"
+                                    Opacity="0.88"
+                                    MaxLines="1"
+                                    LineBreakMode="TailTruncation"/>
+
+                                <Label
+                                    Text="{Binding CardDeTras.Descricao}"
+                                    FontSize="12"
+                                    TextColor="White"
+                                    Opacity="0.75"
+                                    MaxLines="2"
+                                    LineBreakMode="TailTruncation"/>
+
+                                <!-- ETIQUETAS: gênero, estado e dono, todas no mesmo estilo
+                                     (cada uma só aparece quando está preenchida) -->
+                                <FlexLayout Wrap="Wrap" AlignItems="Center" Margin="0,6,0,0">
                                     <Border
-                                        Margin="7"
-                                        Padding="7,3"
-                                        HorizontalOptions="Start"
-                                        VerticalOptions="Start"
-                                        BackgroundColor="{StaticResource RoxoVibrante}"
-                                        Stroke="Transparent"
-                                        IsVisible="{Binding CardAtual.EstaNaMinhaWishlist}">
-
-                                        <Border.StrokeShape>
-                                            <RoundRectangle CornerRadius="9"/>
-                                        </Border.StrokeShape>
-
+                                        Margin="0,0,6,6"
+                                        Padding="10,5"
+                                        BackgroundColor="#33FFFFFF"
+                                        Stroke="#4DFFFFFF"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 12">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding CardDeTras.Genero}" Value="">
+                                                <Setter Property="IsVisible" Value="False"/>
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Border" Binding="{Binding CardDeTras.Genero}" Value="{x:Null}">
+                                                <Setter Property="IsVisible" Value="False"/>
+                                            </DataTrigger>
+                                        </Border.Triggers>
                                         <Label
-                                            Text="⭐ Na sua lista"
-                                            FontSize="9"
-                                            TextColor="White"
-                                            FontAttributes="Bold"/>
-
-                                    </Border>
-
-
-                                    <!-- CONTADOR DE FOTOS -->
-                                    <Border
-                                        Margin="7"
-                                        Padding="7,3"
-                                        HorizontalOptions="End"
-                                        VerticalOptions="Start"
-                                        BackgroundColor="#99000000"
-                                        Stroke="Transparent"
-                                        IsVisible="{Binding TemVariasImagens}">
-
-                                        <Border.StrokeShape>
-                                            <RoundRectangle CornerRadius="9"/>
-                                        </Border.StrokeShape>
-
-                                        <Label
-                                            Text="{Binding ContadorImagens}"
-                                            FontSize="9.5"
+                                            Text="{Binding CardDeTras.Genero}"
+                                            FontSize="11"
                                             FontAttributes="Bold"
                                             TextColor="White"/>
-
                                     </Border>
+                                    <Border
+                                        Margin="0,0,6,6"
+                                        Padding="10,5"
+                                        BackgroundColor="#33FFFFFF"
+                                        Stroke="#4DFFFFFF"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 12">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding CardDeTras.Estado}" Value="">
+                                                <Setter Property="IsVisible" Value="False"/>
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Border" Binding="{Binding CardDeTras.Estado}" Value="{x:Null}">
+                                                <Setter Property="IsVisible" Value="False"/>
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Label
+                                            Text="{Binding CardDeTras.Estado}"
+                                            FontSize="11"
+                                            FontAttributes="Bold"
+                                            TextColor="White"/>
+                                    </Border>
+                                    <Border
+                                        Margin="0,0,6,6"
+                                        Padding="10,5"
+                                        BackgroundColor="#33FFFFFF"
+                                        Stroke="#4DFFFFFF"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 12">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding CardDeTras.DonoNome}" Value="">
+                                                <Setter Property="IsVisible" Value="False"/>
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Border" Binding="{Binding CardDeTras.DonoNome}" Value="{x:Null}">
+                                                <Setter Property="IsVisible" Value="False"/>
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Label
+                                            Text="{Binding CardDeTras.DonoNome, StringFormat='de {0}'}"
+                                            FontSize="11"
+                                            FontAttributes="Bold"
+                                            TextColor="White"/>
+                                    </Border>
+                                </FlexLayout>
 
-                                </Grid>
-
-                            </Border>
-
-
-                            <!-- FOTO ANTERIOR -->
-                            <Border
-                                WidthRequest="40"
-                                HeightRequest="40"
-                                HorizontalOptions="Start"
-                                VerticalOptions="Center"
-                                BackgroundColor="{DynamicResource CinzaCampo}"
-                                Stroke="{DynamicResource CorBorda}"
-                                StrokeThickness="1"
-                                IsVisible="{Binding TemImagemAnterior}"
-                                SemanticProperties.Description="Foto anterior">
-
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="20"/>
-                                </Border.StrokeShape>
-
-                                <Label
-                                    Text="‹"
-                                    FontSize="25"
-                                    TextColor="{DynamicResource CorTexto}"
-                                    HorizontalOptions="Center"
-                                    VerticalOptions="Center"/>
-
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer
-                                        Command="{Binding ImagemAnteriorCommand}"/>
-                                </Border.GestureRecognizers>
-
-                            </Border>
-
-
-                            <!-- PRÓXIMA FOTO -->
-                            <Border
-                                WidthRequest="40"
-                                HeightRequest="40"
-                                HorizontalOptions="End"
-                                VerticalOptions="Center"
-                                BackgroundColor="{DynamicResource CinzaCampo}"
-                                Stroke="{DynamicResource CorBorda}"
-                                StrokeThickness="1"
-                                IsVisible="{Binding TemProximaImagem}"
-                                SemanticProperties.Description="Próxima foto">
-
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="20"/>
-                                </Border.StrokeShape>
-
-                                <Label
-                                    Text="›"
-                                    FontSize="25"
-                                    TextColor="{DynamicResource CorTexto}"
-                                    HorizontalOptions="Center"
-                                    VerticalOptions="Center"/>
-
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer
-                                        Command="{Binding ProximaImagemCommand}"/>
-                                </Border.GestureRecognizers>
-
-                            </Border>
-
-                        </Grid>
-
-
-                        <!-- ================================= -->
-                        <!-- INFORMAÇÕES DO LIVRO              -->
-                        <!-- ================================= -->
-
-                        <VerticalStackLayout
-                            Grid.Row="1"
-                            Padding="18,5,18,11"
-                            Spacing="3">
-
-
-                            <!-- TÍTULO -->
-                            <Label
-                                Text="{Binding CardAtual.Titulo}"
-                                FontSize="17"
-                                FontAttributes="Bold"
-                                TextColor="{DynamicResource CorTexto}"
-                                MaxLines="1"
-                                LineBreakMode="TailTruncation"/>
-
-
-                            <!-- AUTOR -->
-                            <Label
-                                Text="{Binding CardAtual.Autor}"
-                                FontSize="12.5"
-                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
-                                MaxLines="1"
-                                LineBreakMode="TailTruncation"/>
-
-
-                            <!-- DESCRIÇÃO -->
-                            <Label
-                                Text="{Binding CardAtual.Descricao}"
-                                FontSize="11.5"
-                                TextColor="{DynamicResource AppTextoSecundario}"
-                                MaxLines="2"
-                                LineBreakMode="TailTruncation"
-                                Margin="0,2,0,0"/>
-
-
-                            <!-- ================================= -->
-                            <!-- GÊNERO / ESTADO                   -->
-                            <!-- ================================= -->
-
-                            <HorizontalStackLayout
-                                Spacing="7"
-                                Margin="0,4,0,0">
-
-                                <Border
-                                    Padding="8,4"
-                                    BackgroundColor="{DynamicResource CinzaCampo}"
-                                    Stroke="{DynamicResource CorBordaForte}"
-                                    StrokeThickness="1">
-
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="9"/>
-                                    </Border.StrokeShape>
-
-                                    <Label
-                                        Text="{Binding CardAtual.Genero}"
-                                        FontSize="10"
-                                        TextColor="{DynamicResource CorTexto}"/>
-
-                                </Border>
-
-
-                                <Border
-                                    Padding="8,4"
-                                    BackgroundColor="{DynamicResource CinzaCampo}"
-                                    Stroke="{DynamicResource CorBordaForte}"
-                                    StrokeThickness="1">
-
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="9"/>
-                                    </Border.StrokeShape>
-
-                                    <Label
-                                        Text="{Binding CardAtual.Estado}"
-                                        FontSize="10"
-                                        TextColor="{DynamicResource CorTexto}"/>
-
-                                </Border>
-
-                            </HorizontalStackLayout>
-
-
-                            <!-- DONO -->
-                            <Label
-                                Text="{Binding CardAtual.DonoNome, StringFormat='de {0}'}"
-                                FontSize="10"
-                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
-                                Margin="0,1,0,0"/>
-
-                        </VerticalStackLayout>
+                            </VerticalStackLayout>
 
                     </Grid>
 
                 </Border>
+
+
+                <!-- ================================= -->
+                <!-- CARD ATUAL (arrastável)           -->
+                <!-- ================================= -->
+
+                <controls:CartaoArrastavel
+                    x:Name="Cartao"
+                    ComandoPular="{Binding PassarCommand}"
+                    ComandoCurtir="{Binding CurtirCommand}"
+                    ComandoVoltar="{Binding VoltarCommand}"
+                    ComandoAposTroca="{Binding SincronizarCardDeTrasCommand}">
+
+                    <!-- Fundo transparente com foto: se a capa nova levar um instante
+                         para aparecer, o card de trás (mesma capa) aparece no lugar -->
+                    <Border
+                        BackgroundColor="Transparent"
+                        Stroke="{DynamicResource CorBorda}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 22"
+                        Padding="0">
+
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding SemImagem}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{DynamicResource CinzaCampo}"/>
+                            </DataTrigger>
+                        </Border.Triggers>
+
+                        <Grid IsClippedToBounds="True">
+
+                            <!-- SEM FOTO -->
+                            <VerticalStackLayout
+                                IsVisible="{Binding SemImagem}"
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                TranslationY="-90"
+                                Spacing="6">
+                                <Label
+                                    Text="📖"
+                                    FontSize="56"
+                                    Opacity="0.35"
+                                    HorizontalOptions="Center"/>
+                                <Label
+                                    Text="Este livro não tem fotos"
+                                    FontSize="12"
+                                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                    HorizontalOptions="Center"
+                                    IsVisible="{Binding CardAtual.SemFotos}"/>
+                                <Label
+                                    Text="Não foi possível carregar a imagem"
+                                    FontSize="12"
+                                    TextColor="{DynamicResource CorErro}"
+                                    HorizontalOptions="Center"
+                                    IsVisible="{Binding CardAtual.FalhouImagens}"/>
+                            </VerticalStackLayout>
+
+
+                            <!-- FOTO DE FUNDO: preenche o card sem esticar -->
+                            <Image
+                                x:Name="ImagemFrente"
+                                Source="{Binding ImagemAtual}"
+                                Aspect="AspectFill"
+                                InputTransparent="True"/>
+
+
+                            <!-- DEGRADÊ DE CIMA (só o suficiente para os indicadores) -->
+                            <BoxView
+                                VerticalOptions="Start"
+                                HeightRequest="70"
+                                InputTransparent="True">
+                                <BoxView.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#4D000000" Offset="0"/>
+                                        <GradientStop Color="#00000000" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </BoxView.Background>
+                            </BoxView>
+
+
+                            <!-- DEGRADÊ DE BAIXO: concentrado atrás do título, autor e etiquetas -->
+                            <BoxView
+                                VerticalOptions="End"
+                                HeightRequest="300"
+                                InputTransparent="True">
+                                <BoxView.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#00000000" Offset="0"/>
+                                        <GradientStop Color="#40000000" Offset="0.25"/>
+                                        <GradientStop Color="#B3000000" Offset="0.55"/>
+                                        <GradientStop Color="#E6000000" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </BoxView.Background>
+                            </BoxView>
+
+
+                            <!-- INDICADORES DE FOTO (só com 2 ou mais) -->
+                            <FlexLayout
+                                VerticalOptions="Start"
+                                Margin="12,10,12,0"
+                                HeightRequest="4"
+                                Direction="Row"
+                                InputTransparent="True"
+                                IsVisible="{Binding TemVariasImagens}"
+                                BindableLayout.ItemsSource="{Binding IndicadoresFotos}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="x:Boolean">
+                                        <BoxView
+                                            FlexLayout.Grow="1"
+                                            FlexLayout.Basis="0"
+                                            HeightRequest="4"
+                                            Margin="2,0"
+                                            CornerRadius="2"
+                                            Color="White"
+                                            Opacity="0.35">
+                                            <BoxView.Triggers>
+                                                <DataTrigger TargetType="BoxView" Binding="{Binding .}" Value="True">
+                                                    <Setter Property="Opacity" Value="1"/>
+                                                </DataTrigger>
+                                            </BoxView.Triggers>
+                                        </BoxView>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </FlexLayout>
+
+
+                            <!-- NA SUA LISTA -->
+                            <Border
+                                Margin="14,24,0,0"
+                                Padding="8,4"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Start"
+                                BackgroundColor="{StaticResource RoxoVibrante}"
+                                Stroke="Transparent"
+                                StrokeShape="RoundRectangle 10"
+                                InputTransparent="True"
+                                IsVisible="{Binding CardAtual.EstaNaMinhaWishlist}">
+                                <Label
+                                    Text="⭐ Na sua lista"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    TextColor="White"/>
+                            </Border>
+
+                            <!-- SELO CURTIR: aparece aos poucos com o arraste -->
+                            <Border
+                                x:Name="SeloCurtir"
+                                Opacity="0"
+                                Scale="0.85"
+                                InputTransparent="True"
+                                Margin="22,48"
+                                Padding="14,5"
+                                Rotation="-12"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Start"
+                                BackgroundColor="#A6111015"
+                                Stroke="{StaticResource RoxoVibrante}"
+                                StrokeThickness="3"
+                                StrokeShape="RoundRectangle 12">
+                                <Label
+                                    Text="CURTIR"
+                                    FontSize="26"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource RoxoVibrante}"/>
+                            </Border>
+
+                            <!-- SELO PULAR: aparece aos poucos com o arraste -->
+                            <Border
+                                x:Name="SeloPular"
+                                Opacity="0"
+                                Scale="0.85"
+                                InputTransparent="True"
+                                Margin="22,48"
+                                Padding="14,5"
+                                Rotation="12"
+                                HorizontalOptions="End"
+                                VerticalOptions="Start"
+                                BackgroundColor="#A6111015"
+                                Stroke="#FF6F61"
+                                StrokeThickness="3"
+                                StrokeShape="RoundRectangle 12">
+                                <Label
+                                    Text="PULAR"
+                                    FontSize="26"
+                                    FontAttributes="Bold"
+                                    TextColor="#FF6F61"/>
+                            </Border>
+
+                            <!-- FOTO ANTERIOR: troca só a foto (não dispara o swipe) -->
+                            <Border
+                                WidthRequest="42"
+                                HeightRequest="42"
+                                Margin="10,0"
+                                TranslationY="-70"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Center"
+                                BackgroundColor="#59000000"
+                                Stroke="#40FFFFFF"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 21"
+                                IsVisible="{Binding TemImagemAnterior}"
+                                SemanticProperties.Description="Foto anterior">
+                                <Label
+                                    Text="‹"
+                                    FontSize="26"
+                                    TextColor="White"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    Margin="0,-3,0,0"/>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ImagemAnteriorCommand}"/>
+                                </Border.GestureRecognizers>
+                            </Border>
+
+                            <!-- PRÓXIMA FOTO: troca só a foto (não dispara o swipe) -->
+                            <Border
+                                WidthRequest="42"
+                                HeightRequest="42"
+                                Margin="10,0"
+                                TranslationY="-70"
+                                HorizontalOptions="End"
+                                VerticalOptions="Center"
+                                BackgroundColor="#59000000"
+                                Stroke="#40FFFFFF"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 21"
+                                IsVisible="{Binding TemProximaImagem}"
+                                SemanticProperties.Description="Próxima foto">
+                                <Label
+                                    Text="›"
+                                    FontSize="26"
+                                    TextColor="White"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    Margin="0,-3,0,0"/>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ProximaImagemCommand}"/>
+                                </Border.GestureRecognizers>
+                            </Border>
+
+
+                            <!-- INFORMAÇÕES (acima dos botões fixos) -->
+                            <VerticalStackLayout
+                                VerticalOptions="End"
+                                Padding="20,0,20,104"
+                                Spacing="4"
+                                InputTransparent="True">
+
+                                <Label
+                                    Text="{Binding CardAtual.Titulo}"
+                                    FontSize="24"
+                                    FontAttributes="Bold"
+                                    TextColor="White"
+                                    MaxLines="2"
+                                    LineBreakMode="TailTruncation"/>
+
+                                <Label
+                                    Text="{Binding CardAtual.Autor}"
+                                    FontSize="14"
+                                    TextColor="White"
+                                    Opacity="0.88"
+                                    MaxLines="1"
+                                    LineBreakMode="TailTruncation"/>
+
+                                <Label
+                                    Text="{Binding CardAtual.Descricao}"
+                                    FontSize="12"
+                                    TextColor="White"
+                                    Opacity="0.75"
+                                    MaxLines="2"
+                                    LineBreakMode="TailTruncation"/>
+
+                                <!-- ETIQUETAS: gênero, estado e dono, todas no mesmo estilo
+                                     (cada uma só aparece quando está preenchida) -->
+                                <FlexLayout Wrap="Wrap" AlignItems="Center" Margin="0,6,0,0">
+                                    <Border
+                                        Margin="0,0,6,6"
+                                        Padding="10,5"
+                                        BackgroundColor="#33FFFFFF"
+                                        Stroke="#4DFFFFFF"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 12">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding CardAtual.Genero}" Value="">
+                                                <Setter Property="IsVisible" Value="False"/>
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Border" Binding="{Binding CardAtual.Genero}" Value="{x:Null}">
+                                                <Setter Property="IsVisible" Value="False"/>
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Label
+                                            Text="{Binding CardAtual.Genero}"
+                                            FontSize="11"
+                                            FontAttributes="Bold"
+                                            TextColor="White"/>
+                                    </Border>
+                                    <Border
+                                        Margin="0,0,6,6"
+                                        Padding="10,5"
+                                        BackgroundColor="#33FFFFFF"
+                                        Stroke="#4DFFFFFF"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 12">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding CardAtual.Estado}" Value="">
+                                                <Setter Property="IsVisible" Value="False"/>
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Border" Binding="{Binding CardAtual.Estado}" Value="{x:Null}">
+                                                <Setter Property="IsVisible" Value="False"/>
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Label
+                                            Text="{Binding CardAtual.Estado}"
+                                            FontSize="11"
+                                            FontAttributes="Bold"
+                                            TextColor="White"/>
+                                    </Border>
+                                    <Border
+                                        Margin="0,0,6,6"
+                                        Padding="10,5"
+                                        BackgroundColor="#33FFFFFF"
+                                        Stroke="#4DFFFFFF"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 12">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding CardAtual.DonoNome}" Value="">
+                                                <Setter Property="IsVisible" Value="False"/>
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Border" Binding="{Binding CardAtual.DonoNome}" Value="{x:Null}">
+                                                <Setter Property="IsVisible" Value="False"/>
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Label
+                                            Text="{Binding CardAtual.DonoNome, StringFormat='de {0}'}"
+                                            FontSize="11"
+                                            FontAttributes="Bold"
+                                            TextColor="White"/>
+                                    </Border>
+                                </FlexLayout>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Border>
+
+                </controls:CartaoArrastavel>
+
+
+                <!-- ================================= -->
+                <!-- BOTÕES FIXOS, ESTILO TINDER:      -->
+                <!-- contorno fino + vidro transparente -->
+                <!-- e ícone colorido; enchem de cor   -->
+                <!-- conforme o gesto                  -->
+                <!-- ================================= -->
+
+                <HorizontalStackLayout
+                    VerticalOptions="End"
+                    HorizontalOptions="Center"
+                    Spacing="26"
+                    Margin="0,0,0,20">
+
+                <!-- PULAR LIVRO -->
+                <Grid
+                    x:Name="BotaoPular"
+                    WidthRequest="62"
+                    HeightRequest="62"
+                    VerticalOptions="Center"
+                    SemanticProperties.Description="Pular livro">
+
+                    <!-- brilho: aparece com o gesto -->
+                    <Border
+                        x:Name="BrilhoPular"
+                        Opacity="0"
+                        BackgroundColor="#FF6F61"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 31"
+                        InputTransparent="True"/>
+
+                    <!-- vidro escuro bem transparente: a capa aparece por trás -->
+                    <Border
+                        Opacity="0.32"
+                        BackgroundColor="Black"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 31"
+                        InputTransparent="True"/>
+
+                    <!-- cor que enche conforme o gesto avança (parado: invisível) -->
+                    <Border
+                        x:Name="FundoPular"
+                        Opacity="0"
+                        BackgroundColor="#FF6F61"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 31"
+                        InputTransparent="True"/>
+
+                    <!-- contorno fino colorido -->
+                    <Border
+                        BackgroundColor="Transparent"
+                        Stroke="#FF6F61"
+                        StrokeThickness="1.5"
+                        StrokeShape="RoundRectangle 31"
+                        InputTransparent="True"/>
+
+                    <Path
+                        x:Name="IconePular"
+                        Data="M19,6.41 L17.59,5 L12,10.59 L6.41,5 L5,6.41 L10.59,12 L5,17.59 L6.41,19 L12,13.41 L17.59,19 L19,17.59 L13.41,12 Z"
+                        Fill="#FF6F61"
+                        Aspect="Uniform"
+                        WidthRequest="26"
+                        HeightRequest="26"
+                        Opacity="1"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        InputTransparent="True"/>
+
+                    <Path
+                        x:Name="IconeBrancoPular"
+                        Data="M19,6.41 L17.59,5 L12,10.59 L6.41,5 L5,6.41 L10.59,12 L5,17.59 L6.41,19 L12,13.41 L17.59,19 L19,17.59 L13.41,12 Z"
+                        Fill="White"
+                        Aspect="Uniform"
+                        WidthRequest="26"
+                        HeightRequest="26"
+                        Opacity="0"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        InputTransparent="True"/>
+
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Source={x:Reference Cartao}, Path=LancarPularCommand}"/>
+                    </Grid.GestureRecognizers>
+
+                </Grid>
+
+                <!-- VOLTAR AO LIVRO ANTERIOR -->
+                <Grid
+                    WidthRequest="44"
+                    HeightRequest="44"
+                    VerticalOptions="Center"
+                    SemanticProperties.Description="Voltar ao livro anterior">
+
+                    <!-- vidro escuro bem transparente: a capa aparece por trás -->
+                    <Border
+                        Opacity="0.32"
+                        BackgroundColor="Black"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 22"
+                        InputTransparent="True"/>
+
+                    <!-- contorno fino colorido -->
+                    <Border
+                        BackgroundColor="Transparent"
+                        Stroke="White"
+                        StrokeThickness="1.5"
+                        StrokeShape="RoundRectangle 22"
+                        InputTransparent="True"/>
+
+                    <Path
+                        Data="M12,5 V1 L7,6 L12,11 V7 C15.31,7 18,9.69 18,13 C18,16.31 15.31,19 12,19 C8.69,19 6,16.31 6,13 H4 C4,17.42 7.58,21 12,21 C16.42,21 20,17.42 20,13 C20,8.58 16.42,5 12,5 Z"
+                        Fill="White"
+                        Aspect="Uniform"
+                        WidthRequest="20"
+                        HeightRequest="20"
+                        Opacity="1"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        InputTransparent="True"/>
+
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Source={x:Reference Cartao}, Path=VoltarCommand}"/>
+                    </Grid.GestureRecognizers>
+
+                </Grid>
+
+                <!-- CURTIR LIVRO -->
+                <Grid
+                    x:Name="BotaoCurtir"
+                    WidthRequest="62"
+                    HeightRequest="62"
+                    VerticalOptions="Center"
+                    SemanticProperties.Description="Curtir livro">
+
+                    <!-- brilho: aparece com o gesto -->
+                    <Border
+                        x:Name="BrilhoCurtir"
+                        Opacity="0"
+                        BackgroundColor="{StaticResource RoxoVibrante}"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 31"
+                        InputTransparent="True"/>
+
+                    <!-- vidro escuro bem transparente: a capa aparece por trás -->
+                    <Border
+                        Opacity="0.32"
+                        BackgroundColor="Black"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 31"
+                        InputTransparent="True"/>
+
+                    <!-- cor que enche conforme o gesto avança (parado: invisível) -->
+                    <Border
+                        x:Name="FundoCurtir"
+                        Opacity="0"
+                        BackgroundColor="{StaticResource RoxoVibrante}"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 31"
+                        InputTransparent="True"/>
+
+                    <!-- contorno fino colorido -->
+                    <Border
+                        BackgroundColor="Transparent"
+                        Stroke="{StaticResource RoxoVibrante}"
+                        StrokeThickness="1.5"
+                        StrokeShape="RoundRectangle 31"
+                        InputTransparent="True"/>
+
+                    <Path
+                        x:Name="IconeCurtir"
+                        Data="M12,21.35 L10.55,20.03 C5.4,15.36 2,12.28 2,8.5 C2,5.42 4.42,3 7.5,3 C9.24,3 10.91,3.81 12,5.09 C13.09,3.81 14.76,3 16.5,3 C19.58,3 22,5.42 22,8.5 C22,12.28 18.6,15.36 13.45,20.04 Z"
+                        Fill="{StaticResource RoxoVibrante}"
+                        Aspect="Uniform"
+                        WidthRequest="28"
+                        HeightRequest="28"
+                        Opacity="1"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        InputTransparent="True"/>
+
+                    <Path
+                        x:Name="IconeBrancoCurtir"
+                        Data="M12,21.35 L10.55,20.03 C5.4,15.36 2,12.28 2,8.5 C2,5.42 4.42,3 7.5,3 C9.24,3 10.91,3.81 12,5.09 C13.09,3.81 14.76,3 16.5,3 C19.58,3 22,5.42 22,8.5 C22,12.28 18.6,15.36 13.45,20.04 Z"
+                        Fill="White"
+                        Aspect="Uniform"
+                        WidthRequest="28"
+                        HeightRequest="28"
+                        Opacity="0"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        InputTransparent="True"/>
+
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Source={x:Reference Cartao}, Path=LancarCurtirCommand}"/>
+                    </Grid.GestureRecognizers>
+
+                </Grid>
+
+                </HorizontalStackLayout>
 
             </Grid>
 
@@ -836,100 +1284,6 @@
 
             </VerticalStackLayout>
 
-
-            <!-- ================================= -->
-            <!-- BOTÕES DE AÇÃO                    -->
-            <!-- ================================= -->
-
-            <HorizontalStackLayout
-                Grid.Row="2"
-                Spacing="24"
-                HorizontalOptions="Center"
-                IsVisible="{Binding TemCard}">
-
-
-                <!-- RECUSAR -->
-                <Border
-                    WidthRequest="62"
-                    HeightRequest="62"
-                    BackgroundColor="{DynamicResource CinzaCampo}"
-                    Stroke="{DynamicResource CorBorda}"
-                    StrokeThickness="1">
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="31"/>
-                    </Border.StrokeShape>
-
-                    <Label
-                        Text="✕"
-                        FontSize="24"
-                        FontAttributes="Bold"
-                        TextColor="{DynamicResource CorErro}"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"/>
-
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer
-                            Command="{Binding PassarCommand}"/>
-                    </Border.GestureRecognizers>
-
-                </Border>
-
-
-                <!-- VOLTAR -->
-                <Border
-                    WidthRequest="48"
-                    HeightRequest="48"
-                    BackgroundColor="{DynamicResource CinzaCampo}"
-                    Stroke="{DynamicResource CorBorda}"
-                    StrokeThickness="1"
-                    VerticalOptions="Center">
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="24"/>
-                    </Border.StrokeShape>
-
-                    <Label
-                        Text="↺"
-                        FontSize="19"
-                        TextColor="{DynamicResource CorTexto}"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"/>
-
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer
-                            Command="{Binding VoltarCommand}"/>
-                    </Border.GestureRecognizers>
-
-                </Border>
-
-
-                <!-- CURTIR -->
-                <Border
-                    WidthRequest="62"
-                    HeightRequest="62"
-                    BackgroundColor="{StaticResource RoxoVibrante}"
-                    Stroke="Transparent">
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="31"/>
-                    </Border.StrokeShape>
-
-                    <Label
-                        Text="♥"
-                        FontSize="25"
-                        TextColor="White"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"/>
-
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer
-                            Command="{Binding CurtirCommand}"/>
-                    </Border.GestureRecognizers>
-
-                </Border>
-
-            </HorizontalStackLayout>
 
         </Grid>
 

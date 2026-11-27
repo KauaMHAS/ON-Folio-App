@@ -78,6 +78,7 @@ namespace Saori.App
             builder.Services.AddSingleton<NotificacaoService>();
             builder.Services.AddSingleton<EncontroService>();
             builder.Services.AddSingleton<SuporteService>();
+            builder.Services.AddSingleton<BloqueioService>();
 
 
 
@@ -135,6 +136,12 @@ namespace Saori.App
             builder.Services.AddTransient<MeusChamadosPage>();
             builder.Services.AddTransient<ChamadoViewModel>();
             builder.Services.AddTransient<ChamadoPage>();
+
+            // Bloquear / denunciar
+            builder.Services.AddTransient<DenunciarViewModel>();
+            builder.Services.AddTransient<DenunciarPage>();
+            builder.Services.AddTransient<BloqueadosViewModel>();
+            builder.Services.AddTransient<BloqueadosPage>();
 
             // Usa o renderer que trata o toque na aba já selecionada.
 #if ANDROID

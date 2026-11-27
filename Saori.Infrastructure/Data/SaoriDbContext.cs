@@ -47,6 +47,9 @@ namespace Saori.Infrastructure.Data
         public DbSet<ChamadoSuporte> ChamadosSuporte => Set<ChamadoSuporte>();
         public DbSet<MensagemSuporte> MensagensSuporte => Set<MensagemSuporte>();
 
+        public DbSet<BloqueioUsuario> BloqueiosUsuario => Set<BloqueioUsuario>();
+        public DbSet<DenunciaUsuario> DenunciasUsuario => Set<DenunciaUsuario>();
+
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -330,6 +333,35 @@ namespace Saori.Infrastructure.Data
                 .HasForeignKey(m => m.ChamadoId).OnDelete(DeleteBehavior.Cascade);
             modelBuilder.Entity<MensagemSuporte>().HasOne<Leitor>().WithMany()
                 .HasForeignKey(m => m.AutorId).OnDelete(DeleteBehavior.SetNull);
+
+            // Usuários bloqueados
+            modelBuilder.Entity<BloqueioUsuario>().ToTable("bloqueio_usuario");
+            modelBuilder.Entity<BloqueioUsuario>().HasKey(b => b.IdBloqueioUsuario);
+            modelBuilder.Entity<BloqueioUsuario>().Property(b => b.IdBloqueioUsuario).HasColumnName("id_bloqueio_usuario");
+            modelBuilder.Entity<BloqueioUsuario>().Property(b => b.BloqueadorId).HasColumnName("id_bloqueador");
+            modelBuilder.Entity<BloqueioUsuario>().Property(b => b.BloqueadoId).HasColumnName("id_bloqueado");
+            modelBuilder.Entity<BloqueioUsuario>().Property(b => b.DataCriacao).HasColumnName("data_criacao");
+            modelBuilder.Entity<BloqueioUsuario>().HasIndex(b => new { b.BloqueadorId, b.BloqueadoId }).IsUnique();
+            modelBuilder.Entity<BloqueioUsuario>().HasOne<Leitor>().WithMany()
+                .HasForeignKey(b => b.BloqueadorId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<BloqueioUsuario>().HasOne<Leitor>().WithMany()
+                .HasForeignKey(b => b.BloqueadoId).OnDelete(DeleteBehavior.Cascade);
+
+            // Denúncias (uma por par denunciante/denunciado)
+            modelBuilder.Entity<DenunciaUsuario>().ToTable("denuncia_usuario");
+            modelBuilder.Entity<DenunciaUsuario>().HasKey(d => d.IdDenunciaUsuario);
+            modelBuilder.Entity<DenunciaUsuario>().Property(d => d.IdDenunciaUsuario).HasColumnName("id_denuncia_usuario");
+            modelBuilder.Entity<DenunciaUsuario>().Property(d => d.DenuncianteId).HasColumnName("id_denunciante");
+            modelBuilder.Entity<DenunciaUsuario>().Property(d => d.DenunciadoId).HasColumnName("id_denunciado");
+            modelBuilder.Entity<DenunciaUsuario>().Property(d => d.ChamadoId).HasColumnName("id_chamado");
+            modelBuilder.Entity<DenunciaUsuario>().Property(d => d.DataCriacao).HasColumnName("data_criacao");
+            modelBuilder.Entity<DenunciaUsuario>().HasIndex(d => new { d.DenuncianteId, d.DenunciadoId }).IsUnique();
+            modelBuilder.Entity<DenunciaUsuario>().HasOne<Leitor>().WithMany()
+                .HasForeignKey(d => d.DenuncianteId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<DenunciaUsuario>().HasOne<Leitor>().WithMany()
+                .HasForeignKey(d => d.DenunciadoId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<DenunciaUsuario>().HasOne<ChamadoSuporte>().WithMany()
+                .HasForeignKey(d => d.ChamadoId).OnDelete(DeleteBehavior.SetNull);
 
             // ===== Leitor <-> ListaDesejos (1:1) =====
             modelBuilder.Entity<ListaDesejos>()

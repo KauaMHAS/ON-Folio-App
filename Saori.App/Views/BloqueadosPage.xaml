@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Saori.App.ViewModels"
+    xmlns:models="clr-namespace:Saori.App.Models"
+    x:Class="Saori.App.Views.BloqueadosPage"
+    x:DataType="vm:BloqueadosViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{DynamicResource CorDeFundo}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Grid Grid.Row="0" ColumnDefinitions="44,*,44" Padding="20,48,20,14">
+            <Border
+                Grid.Column="0"
+                WidthRequest="44"
+                HeightRequest="44"
+                BackgroundColor="{DynamicResource CinzaCampo}"
+                Stroke="{DynamicResource CorBorda}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 22"
+                SemanticProperties.Description="Voltar">
+                <Label Text="‹" FontSize="27" TextColor="{DynamicResource CorTexto}"
+                       HorizontalOptions="Center" VerticalOptions="Center" Margin="0,-2,0,0"/>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding VoltarCommand}"/>
+                </Border.GestureRecognizers>
+            </Border>
+            <Label Grid.Column="1" Text="Usuários bloqueados" FontSize="18" FontAttributes="Bold"
+                   TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center"
+                   MaxLines="1" LineBreakMode="TailTruncation"/>
+        </Grid>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Bloqueados}" Margin="20,0" VerticalScrollBarVisibility="Never">
+
+            <CollectionView.Header>
+                <Label
+                    Text="Quem está aqui não vê seus livros no Match e não pode conversar com você (e vice-versa)."
+                    FontSize="12"
+                    TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                    LineBreakMode="WordWrap"
+                    Margin="0,0,0,10"/>
+            </CollectionView.Header>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="30,60" Spacing="10" IsVisible="{Binding Vazio}">
+                    <Label Text="🙂" FontSize="44" HorizontalOptions="Center"/>
+                    <Label Text="Ninguém bloqueado" FontSize="16" FontAttributes="Bold"
+                           TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center"/>
+                    <Label Text="Para bloquear alguém, use o ⋯ no perfil ou no chat da pessoa."
+                           FontSize="12.5" TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:UsuarioBloqueadoDto">
+                    <Border
+                        Margin="0,5"
+                        Padding="12"
+                        BackgroundColor="{DynamicResource CinzaCampo}"
+                        Stroke="{DynamicResource CorBorda}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16">
+                        <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="12">
+
+                            <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" Padding="0"
+                                    BackgroundColor="{DynamicResource CorSuperficie2}" Stroke="Transparent"
+                                    StrokeShape="RoundRectangle 24">
+                                <Grid>
+                                    <Label Text="{Binding Iniciais}" FontSize="18" FontAttributes="Bold"
+                                           TextColor="{DynamicResource CorTexto}" IsVisible="{Binding SemFoto}"
+                                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                                    <Image Source="{Binding Foto}" Aspect="AspectFill"/>
+                                </Grid>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding Nome}" FontSize="14.5" FontAttributes="Bold"
+                                       TextColor="{DynamicResource CorTexto}" MaxLines="1" LineBreakMode="TailTruncation"/>
+                                <Label Text="{Binding DataTexto}" FontSize="11"
+                                       TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="2"
+                                    Text="Desbloquear"
+                                    FontSize="11.5"
+                                    FontAttributes="Bold"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{DynamicResource RoxoTexto}"
+                                    BorderColor="{StaticResource RoxoVibrante}"
+                                    BorderWidth="1"
+                                    CornerRadius="14"
+                                    HeightRequest="38"
+                                    Padding="12,0"
+                                    VerticalOptions="Center"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BloqueadosViewModel}}, Path=DesbloquearCommand}"
+                                    CommandParameter="{Binding .}"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <ActivityIndicator Grid.Row="1" IsRunning="{Binding Carregando}" IsVisible="{Binding Carregando}"
+                           Color="{StaticResource RoxoVibrante}" VerticalOptions="Center"/>
+
+    </Grid>
+
+</ContentPage>
