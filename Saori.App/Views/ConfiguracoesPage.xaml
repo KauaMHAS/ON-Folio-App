@@ -215,43 +215,32 @@
 
 
                             <!-- ================================= -->
-                            <!-- EXCLUIR CONTA                     -->
+                            <!-- SAIR DA CONTA                     -->
                             <!-- ================================= -->
 
                             <Grid
                                 Padding="16,15"
-                                ColumnDefinitions="*,Auto">
+                                ColumnDefinitions="*">
 
-                                <VerticalStackLayout
-                                    Grid.Column="0"
-                                    Spacing="2"
-                                    VerticalOptions="Center">
+                                <VerticalStackLayout Spacing="2">
 
                                     <Label
-                                        Text="Excluir conta"
+                                        Text="Sair da conta"
                                         FontSize="14"
                                         FontAttributes="Bold"
-                                        TextColor="{StaticResource VermelhoAcao}"/>
+                                        TextColor="{DynamicResource VermelhoAcao}"/>
 
                                     <Label
-                                        Text="Remova permanentemente sua conta."
+                                        Text="Encerre sua sessão neste dispositivo."
                                         FontSize="11"
                                         TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
                                 </VerticalStackLayout>
 
-                                <Label
-                                    Grid.Column="1"
-                                    Text="›"
-                                    FontSize="22"
-                                    TextColor="{StaticResource VermelhoAcao}"
-                                    VerticalOptions="Center"/>
-
-
                                 <Grid.GestureRecognizers>
 
                                     <TapGestureRecognizer
-                                        Command="{Binding ExcluirContaCommand}"/>
+                                        Command="{Binding SairCommand}"/>
 
                                 </Grid.GestureRecognizers>
 
@@ -446,8 +435,8 @@
 
                                 <Label
                                     Grid.Column="0"
-                                    Text="📱"
-                                    FontSize="18"
+                                    Text="✨"
+                                    FontSize="16"
                                     VerticalOptions="Center"/>
 
                                 <VerticalStackLayout
@@ -734,7 +723,7 @@
 
 
                 <!-- ================================= -->
-                <!-- SAIR DA CONTA                     -->
+                <!-- EXCLUIR CONTA                     -->
                 <!-- ================================= -->
 
                 <Border
@@ -742,43 +731,33 @@
                     Stroke="{DynamicResource CorBorda}"
                     StrokeThickness="1"
                     Padding="16,12"
-                    SemanticProperties.Description="Sair da conta">
+                    SemanticProperties.Description="Excluir conta">
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="16"/>
                     </Border.StrokeShape>
 
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <Grid ColumnDefinitions="*">
 
-                        <Border
-                            Grid.Column="0"
-                            WidthRequest="40"
-                            HeightRequest="40"
-                            StrokeShape="RoundRectangle 12"
-                            BackgroundColor="{DynamicResource VermelhoSuave}"
-                            Stroke="Transparent">
+                        <VerticalStackLayout Spacing="2">
 
                             <Label
-                                Text="⇥"
-                                FontSize="18"
-                                TextColor="{DynamicResource VermelhoTexto}"
-                                HorizontalOptions="Center"
-                                VerticalOptions="Center"/>
+                                Text="Excluir conta"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{DynamicResource VermelhoAcao}"/>
 
-                        </Border>
+                            <Label
+                                Text="Remova sua conta do On-Fólio."
+                                FontSize="11"
+                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
 
-                        <Label
-                            Grid.Column="1"
-                            Text="Sair da conta"
-                            FontSize="15"
-                            FontAttributes="Bold"
-                            TextColor="{DynamicResource VermelhoTexto}"
-                            VerticalOptions="Center"/>
+                        </VerticalStackLayout>
 
                     </Grid>
 
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding SairCommand}"/>
+                        <TapGestureRecognizer Command="{Binding ExcluirContaCommand}"/>
                     </Border.GestureRecognizers>
 
                 </Border>

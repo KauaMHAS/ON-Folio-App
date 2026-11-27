@@ -12,18 +12,12 @@
 
     <Grid RowDefinitions="Auto,*">
 
-
-        <!-- ================================= -->
-        <!-- CABEÇALHO                         -->
-        <!-- ================================= -->
-
         <Grid
             Grid.Row="0"
             ColumnDefinitions="44,*,44"
             Padding="20,48,20,14"
             BackgroundColor="{DynamicResource CorDeFundo}">
 
-            <!-- VOLTAR -->
             <Border
                 Grid.Column="0"
                 WidthRequest="44"
@@ -46,14 +40,10 @@
                     Margin="0,-2,0,0"/>
 
                 <Border.GestureRecognizers>
-                    <TapGestureRecognizer
-                        Command="{Binding VoltarCommand}"/>
+                    <TapGestureRecognizer Command="{Binding VoltarCommand}"/>
                 </Border.GestureRecognizers>
-
             </Border>
 
-
-            <!-- TÍTULO -->
             <Label
                 Grid.Column="1"
                 Text="Preferências Literárias"
@@ -62,353 +52,331 @@
                 TextColor="{DynamicResource CorTexto}"
                 HorizontalOptions="Center"
                 VerticalOptions="Center"/>
-
         </Grid>
 
-
-        <!-- ================================= -->
-        <!-- CONTEÚDO                          -->
-        <!-- ================================= -->
-
         <ScrollView Grid.Row="1">
-
             <VerticalStackLayout
-                Padding="20,14,20,30"
-                Spacing="22">
+                Padding="20,12,20,30"
+                Spacing="16">
 
-
-                <!-- ================================= -->
-                <!-- INTRODUÇÃO                        -->
-                <!-- ================================= -->
-
-                <VerticalStackLayout Spacing="5">
-
+                <VerticalStackLayout Spacing="5" Margin="0,0,0,2">
                     <Label
                         Text="Personalize suas recomendações"
-                        FontSize="17"
+                        FontSize="19"
                         FontAttributes="Bold"
                         TextColor="{DynamicResource CorTexto}"/>
 
                     <Label
                         Text="Escolha os gêneros, autores e idiomas que mais combinam com suas preferências."
-                        FontSize="12.5"
+                        FontSize="13"
                         TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                         LineBreakMode="WordWrap"/>
-
                 </VerticalStackLayout>
 
+                <Border
+                    Padding="15"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
+                    StrokeThickness="1">
 
-                <!-- ================================= -->
-                <!-- GÊNEROS                           -->
-                <!-- ================================= -->
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18"/>
+                    </Border.StrokeShape>
 
-                <VerticalStackLayout Spacing="10">
+                    <VerticalStackLayout Spacing="10">
+                        <VerticalStackLayout Spacing="3">
+                            <Label
+                                Text="Gêneros favoritos"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="{DynamicResource CorTexto}"/>
 
-                    <Label
-                        Text="Gêneros favoritos"
-                        FontSize="14"
-                        FontAttributes="Bold"
-                        TextColor="{DynamicResource CorTexto}"/>
+                            <Label
+                                Text="Toque nos gêneros que você gosta."
+                                FontSize="11.5"
+                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+                        </VerticalStackLayout>
 
-                    <FlexLayout
-                        BindableLayout.ItemsSource="{Binding Generos}"
-                        Wrap="Wrap">
+                        <FlexLayout
+                            BindableLayout.ItemsSource="{Binding Generos}"
+                            Wrap="Wrap">
 
-                        <BindableLayout.ItemTemplate>
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OpcaoSelecionavel">
+                                    <Border
+                                        Margin="0,0,7,7"
+                                        Padding="11,8"
+                                        Stroke="{DynamicResource CorBorda}"
+                                        StrokeThickness="1"
+                                        BackgroundColor="{Binding Selecionado, Converter={StaticResource BoolToColor}}">
 
-                            <DataTemplate x:DataType="vm:OpcaoSelecionavel">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="14"/>
+                                        </Border.StrokeShape>
 
-                                <Border
-                                    Margin="0,0,8,8"
-                                    Padding="12,7"
-                                    Stroke="{DynamicResource CorBorda}"
-                                    StrokeThickness="1"
-                                    BackgroundColor="{Binding Selecionado, Converter={StaticResource BoolToColor}}">
+                                        <Label
+                                            Text="{Binding Nome}"
+                                            FontSize="12"
+                                            TextColor="{Binding Selecionado, Converter={StaticResource BoolToTexto}}"
+                                            VerticalOptions="Center"/>
 
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="16"/>
-                                    </Border.StrokeShape>
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Tapped="OnGeneroTapped"
+                                                CommandParameter="{Binding .}"/>
+                                        </Border.GestureRecognizers>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </Border>
 
-                                    <Label
-                                        Text="{Binding Nome}"
-                                        FontSize="12"
-                                        TextColor="{Binding Selecionado, Converter={StaticResource BoolToTexto}}"/>
+                <Border
+                    Padding="15"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
+                    StrokeThickness="1">
 
-                                    <Border.GestureRecognizers>
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18"/>
+                    </Border.StrokeShape>
 
-                                        <TapGestureRecognizer
-                                            Tapped="OnGeneroTapped"
-                                            CommandParameter="{Binding .}"/>
+                    <VerticalStackLayout Spacing="10">
+                        <VerticalStackLayout Spacing="3">
+                            <Label
+                                Text="Autores favoritos"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="{DynamicResource CorTexto}"/>
 
-                                    </Border.GestureRecognizers>
+                            <Label
+                                Text="Adicione autores que você costuma ler."
+                                FontSize="11.5"
+                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+                        </VerticalStackLayout>
 
-                                </Border>
+                        <Grid ColumnDefinitions="*,48" ColumnSpacing="8">
+                            <Border
+                                Grid.Column="0"
+                                BackgroundColor="{DynamicResource CorDeFundo}"
+                                Stroke="{DynamicResource CorBorda}"
+                                StrokeThickness="1"
+                                Padding="12,3">
 
-                            </DataTemplate>
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="13"/>
+                                </Border.StrokeShape>
 
-                        </BindableLayout.ItemTemplate>
+                                <Entry
+                                    Placeholder="Nome do autor"
+                                    Text="{Binding NovoAutor}"
+                                    TextColor="{DynamicResource CorTexto}"
+                                    PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                    BackgroundColor="Transparent"
+                                    FontSize="13"
+                                    HeightRequest="44"/>
+                            </Border>
 
-                    </FlexLayout>
+                            <Button
+                                Grid.Column="1"
+                                Text="+"
+                                FontSize="21"
+                                FontAttributes="Bold"
+                                WidthRequest="48"
+                                HeightRequest="48"
+                                BackgroundColor="{StaticResource RoxoVibrante}"
+                                TextColor="White"
+                                CornerRadius="13"
+                                Command="{Binding AdicionarAutorCommand}"/>
+                        </Grid>
 
-                </VerticalStackLayout>
+                        <FlexLayout
+                            BindableLayout.ItemsSource="{Binding Autores}"
+                            Wrap="Wrap">
 
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Border
+                                        Margin="0,0,7,7"
+                                        Padding="10,7"
+                                        BackgroundColor="{DynamicResource CorDeFundo}"
+                                        Stroke="{DynamicResource CorBorda}"
+                                        StrokeThickness="1">
 
-                <!-- ================================= -->
-                <!-- AUTORES                           -->
-                <!-- ================================= -->
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="13"/>
+                                        </Border.StrokeShape>
 
-                <VerticalStackLayout Spacing="10">
+                                        <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="7">
+                                            <Label
+                                                Text="{Binding .}"
+                                                FontSize="12"
+                                                TextColor="{DynamicResource CorTexto}"
+                                                VerticalOptions="Center"/>
 
-                    <Label
-                        Text="Autores favoritos"
-                        FontSize="14"
-                        FontAttributes="Bold"
-                        TextColor="{DynamicResource CorTexto}"/>
+                                            <Label
+                                                Grid.Column="1"
+                                                Text="×"
+                                                FontSize="14"
+                                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                                VerticalOptions="Center"/>
+                                        </Grid>
 
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Tapped="OnAutorTapped"
+                                                CommandParameter="{Binding .}"/>
+                                        </Border.GestureRecognizers>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </Border>
 
-                    <Grid
-                        ColumnDefinitions="*,48"
-                        ColumnSpacing="8">
+                <Border
+                    Padding="15"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
+                    StrokeThickness="1">
 
-                        <!-- CAMPO -->
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18"/>
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="10">
+                        <VerticalStackLayout Spacing="3">
+                            <Label
+                                Text="Idiomas preferidos"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="{DynamicResource CorTexto}"/>
+
+                            <Label
+                                Text="Selecione os idiomas dos livros que procura."
+                                FontSize="11.5"
+                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"/>
+                        </VerticalStackLayout>
+
+                        <FlexLayout
+                            BindableLayout.ItemsSource="{Binding Idiomas}"
+                            Wrap="Wrap">
+
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OpcaoSelecionavel">
+                                    <Border
+                                        Margin="0,0,7,7"
+                                        Padding="11,8"
+                                        Stroke="{DynamicResource CorBorda}"
+                                        StrokeThickness="1"
+                                        BackgroundColor="{Binding Selecionado, Converter={StaticResource BoolToColor}}">
+
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="14"/>
+                                        </Border.StrokeShape>
+
+                                        <Label
+                                            Text="{Binding Nome}"
+                                            FontSize="12"
+                                            TextColor="{Binding Selecionado, Converter={StaticResource BoolToTexto}}"
+                                            VerticalOptions="Center"/>
+
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Tapped="OnIdiomaTapped"
+                                                CommandParameter="{Binding .}"/>
+                                        </Border.GestureRecognizers>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Padding="15"
+                    BackgroundColor="{DynamicResource CinzaCampo}"
+                    Stroke="{DynamicResource CorBorda}"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18"/>
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            Text="Faixa etária dos livros"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="{DynamicResource CorTexto}"/>
+
                         <Border
-                            Grid.Column="0"
-                            BackgroundColor="{DynamicResource CinzaCampo}"
+                            BackgroundColor="{DynamicResource CorDeFundo}"
                             Stroke="{DynamicResource CorBorda}"
                             StrokeThickness="1"
-                            Padding="14,4">
+                            Padding="12,2">
 
                             <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="14"/>
+                                <RoundRectangle CornerRadius="13"/>
                             </Border.StrokeShape>
 
-                            <Entry
-                                Placeholder="Nome do autor"
-                                Text="{Binding NovoAutor}"
+                            <Picker
+                                ItemsSource="{Binding FaixasEtarias}"
+                                SelectedItem="{Binding FaixaEtariaSelecionada}"
                                 TextColor="{DynamicResource CorTexto}"
-                                PlaceholderColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                TitleColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                                 BackgroundColor="Transparent"
-                                FontSize="14"
                                 HeightRequest="46"/>
-
                         </Border>
-
-
-                        <!-- ADICIONAR -->
-                        <Button
-                            Grid.Column="1"
-                            Text="+"
-                            FontSize="20"
-                            FontAttributes="Bold"
-                            WidthRequest="48"
-                            HeightRequest="48"
-                            BackgroundColor="{StaticResource RoxoVibrante}"
-                            TextColor="White"
-                            CornerRadius="14"
-                            Command="{Binding AdicionarAutorCommand}"/>
-
-                    </Grid>
-
-
-                    <!-- AUTORES ADICIONADOS -->
-                    <FlexLayout
-                        BindableLayout.ItemsSource="{Binding Autores}"
-                        Wrap="Wrap">
-
-                        <BindableLayout.ItemTemplate>
-
-                            <DataTemplate x:DataType="x:String">
-
-                                <Border
-                                    Margin="0,0,8,8"
-                                    Padding="12,7"
-                                    BackgroundColor="{DynamicResource CinzaCampo}"
-                                    Stroke="{DynamicResource CorBorda}"
-                                    StrokeThickness="1">
-
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="16"/>
-                                    </Border.StrokeShape>
-
-                                    <Label
-                                        Text="{Binding .}"
-                                        FontSize="12"
-                                        TextColor="{DynamicResource CorTexto}"/>
-
-                                    <Border.GestureRecognizers>
-
-                                        <TapGestureRecognizer
-                                            Tapped="OnAutorTapped"
-                                            CommandParameter="{Binding .}"/>
-
-                                    </Border.GestureRecognizers>
-
-                                </Border>
-
-                            </DataTemplate>
-
-                        </BindableLayout.ItemTemplate>
-
-                    </FlexLayout>
-
-                </VerticalStackLayout>
-
-
-                <!-- ================================= -->
-                <!-- IDIOMAS                           -->
-                <!-- ================================= -->
-
-                <VerticalStackLayout Spacing="10">
-
-                    <Label
-                        Text="Idiomas preferidos"
-                        FontSize="14"
-                        FontAttributes="Bold"
-                        TextColor="{DynamicResource CorTexto}"/>
-
-                    <FlexLayout
-                        BindableLayout.ItemsSource="{Binding Idiomas}"
-                        Wrap="Wrap">
-
-                        <BindableLayout.ItemTemplate>
-
-                            <DataTemplate x:DataType="vm:OpcaoSelecionavel">
-
-                                <Border
-                                    Margin="0,0,8,8"
-                                    Padding="12,7"
-                                    Stroke="{DynamicResource CorBorda}"
-                                    StrokeThickness="1"
-                                    BackgroundColor="{Binding Selecionado, Converter={StaticResource BoolToColor}}">
-
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="16"/>
-                                    </Border.StrokeShape>
-
-                                    <Label
-                                        Text="{Binding Nome}"
-                                        FontSize="12"
-                                        TextColor="{Binding Selecionado, Converter={StaticResource BoolToTexto}}"/>
-
-                                    <Border.GestureRecognizers>
-
-                                        <TapGestureRecognizer
-                                            Tapped="OnIdiomaTapped"
-                                            CommandParameter="{Binding .}"/>
-
-                                    </Border.GestureRecognizers>
-
-                                </Border>
-
-                            </DataTemplate>
-
-                        </BindableLayout.ItemTemplate>
-
-                    </FlexLayout>
-
-                </VerticalStackLayout>
-
-
-                <!-- ================================= -->
-                <!-- FAIXA ETÁRIA                      -->
-                <!-- ================================= -->
+                    </VerticalStackLayout>
+                </Border>
 
                 <VerticalStackLayout Spacing="8">
+                    <Button
+                        Text="Salvar preferências"
+                        Command="{Binding SalvarGenerosEIdiomasCommand}"
+                        BackgroundColor="{StaticResource RoxoVibrante}"
+                        TextColor="White"
+                        CornerRadius="15"
+                        HeightRequest="50"
+                        FontAttributes="Bold"
+                        FontSize="14"/>
 
                     <Label
-                        Text="Faixa etária dos livros"
-                        FontSize="14"
-                        FontAttributes="Bold"
-                        TextColor="{DynamicResource CorTexto}"/>
+                        Text="{Binding Mensagem}"
+                        TextColor="{StaticResource RoxoVibrante}"
+                        FontSize="12.5"
+                        HorizontalOptions="Center"
+                        HorizontalTextAlignment="Center"/>
 
-                    <Border
-                        BackgroundColor="{DynamicResource CinzaCampo}"
-                        Stroke="{DynamicResource CorBorda}"
-                        StrokeThickness="1"
-                        Padding="14,4">
-
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="14"/>
-                        </Border.StrokeShape>
-
-                        <Picker
-                            ItemsSource="{Binding FaixasEtarias}"
-                            SelectedItem="{Binding FaixaEtariaSelecionada}"
-                            TextColor="{DynamicResource CorTexto}"
-                            TitleColor="{DynamicResource CinzaTextoSecundarioEscuro}"
-                            BackgroundColor="Transparent"
-                            HeightRequest="48"/>
-
-                    </Border>
-
+                    <ActivityIndicator
+                        IsRunning="{Binding Carregando}"
+                        IsVisible="{Binding Carregando}"
+                        Color="{StaticResource RoxoVibrante}"
+                        HorizontalOptions="Center"/>
                 </VerticalStackLayout>
-
-
-                <!-- ================================= -->
-                <!-- SALVAR PREFERÊNCIAS               -->
-                <!-- ================================= -->
-
-                <Button
-                    Text="Salvar preferências"
-                    Command="{Binding SalvarGenerosEIdiomasCommand}"
-                    BackgroundColor="{StaticResource RoxoVibrante}"
-                    TextColor="White"
-                    CornerRadius="16"
-                    HeightRequest="50"
-                    FontAttributes="Bold"
-                    FontSize="14"
-                    Margin="0,2,0,0"/>
-
-
-                <Label
-                    Text="{Binding Mensagem}"
-                    TextColor="{StaticResource RoxoVibrante}"
-                    FontSize="12.5"
-                    HorizontalOptions="Center"
-                    HorizontalTextAlignment="Center"/>
-
-
-                <ActivityIndicator
-                    IsRunning="{Binding Carregando}"
-                    IsVisible="{Binding Carregando}"
-                    Color="{StaticResource RoxoVibrante}"
-                    HorizontalOptions="Center"/>
-
-
-                <!-- ================================= -->
-                <!-- SEPARAÇÃO                         -->
-                <!-- ================================= -->
 
                 <BoxView
                     HeightRequest="1"
                     BackgroundColor="{DynamicResource CorBorda}"
-                    Margin="0,4,0,2"/>
+                    Margin="0,8,0,2"/>
 
-
-                <!-- ================================= -->
-                <!-- LIVROS BLOQUEADOS                  -->
-                <!-- ================================= -->
-
-                <VerticalStackLayout Spacing="10">
-
+                <VerticalStackLayout Spacing="11">
                     <VerticalStackLayout Spacing="4">
-
                         <Label
                             Text="Livros que não deseja receber"
-                            FontSize="15"
+                            FontSize="17"
                             FontAttributes="Bold"
                             TextColor="{DynamicResource CorTexto}"/>
 
                         <Label
                             Text="Adicione títulos ou autores que você não quer encontrar nas recomendações."
-                            FontSize="12"
+                            FontSize="12.5"
                             TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
                             LineBreakMode="WordWrap"/>
-
                     </VerticalStackLayout>
 
-
-                    <!-- CAIXA DE BLOQUEIO -->
                     <Border
                         BackgroundColor="{DynamicResource CinzaCampo}"
                         Stroke="{DynamicResource CorBorda}"
@@ -416,19 +384,15 @@
                         Padding="14">
 
                         <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="16"/>
+                            <RoundRectangle CornerRadius="18"/>
                         </Border.StrokeShape>
 
-
-                        <VerticalStackLayout Spacing="10">
-
-
-                            <!-- TÍTULO -->
+                        <VerticalStackLayout Spacing="9">
                             <Border
                                 BackgroundColor="{DynamicResource CorDeFundo}"
                                 Stroke="{DynamicResource CorBorda}"
                                 StrokeThickness="1"
-                                Padding="12,3">
+                                Padding="12,2">
 
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="12"/>
@@ -442,16 +406,13 @@
                                     BackgroundColor="Transparent"
                                     FontSize="13"
                                     HeightRequest="44"/>
-
                             </Border>
 
-
-                            <!-- AUTOR -->
                             <Border
                                 BackgroundColor="{DynamicResource CorDeFundo}"
                                 Stroke="{DynamicResource CorBorda}"
                                 StrokeThickness="1"
-                                Padding="12,3">
+                                Padding="12,2">
 
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="12"/>
@@ -465,129 +426,95 @@
                                     BackgroundColor="Transparent"
                                     FontSize="13"
                                     HeightRequest="44"/>
-
                             </Border>
 
-
-                            <!-- BLOQUEAR -->
                             <Button
                                 Text="Bloquear livro"
                                 Command="{Binding AdicionarBloqueioCommand}"
                                 BackgroundColor="{StaticResource VermelhoAcao}"
                                 TextColor="White"
-                                CornerRadius="14"
+                                CornerRadius="13"
                                 HeightRequest="44"
                                 FontSize="13"
                                 FontAttributes="Bold"/>
-
                         </VerticalStackLayout>
-
                     </Border>
 
+                    <CollectionView
+                        ItemsSource="{Binding Bloqueios}"
+                        HeightRequest="190"
+                        VerticalScrollBarVisibility="Never">
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:BloqueioDto">
+                                <Border
+                                    Margin="0,4"
+                                    Padding="12,10"
+                                    BackgroundColor="{DynamicResource CinzaCampo}"
+                                    Stroke="{DynamicResource CorBorda}"
+                                    StrokeThickness="1">
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="14"/>
+                                    </Border.StrokeShape>
+
+                                    <Grid ColumnDefinitions="*,38" ColumnSpacing="8">
+                                        <VerticalStackLayout
+                                            Grid.Column="0"
+                                            VerticalOptions="Center"
+                                            Spacing="2">
+
+                                            <Label
+                                                Text="{Binding Titulo}"
+                                                FontSize="13"
+                                                FontAttributes="Bold"
+                                                TextColor="{DynamicResource CorTexto}"
+                                                MaxLines="1"
+                                                LineBreakMode="TailTruncation"/>
+
+                                            <Label
+                                                Text="{Binding Autor}"
+                                                FontSize="11"
+                                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                                MaxLines="1"
+                                                LineBreakMode="TailTruncation"/>
+                                        </VerticalStackLayout>
+
+                                        <Border
+                                            Grid.Column="1"
+                                            WidthRequest="36"
+                                            HeightRequest="36"
+                                            HorizontalOptions="End"
+                                            VerticalOptions="Center"
+                                            BackgroundColor="{DynamicResource CorDeFundo}"
+                                            Stroke="{DynamicResource CorBorda}"
+                                            StrokeThickness="1">
+
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="18"/>
+                                            </Border.StrokeShape>
+
+                                            <Label
+                                                Text="✕"
+                                                TextColor="{StaticResource VermelhoAcao}"
+                                                FontSize="16"
+                                                FontAttributes="Bold"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"/>
+
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                    Tapped="OnRemoverBloqueioTapped"
+                                                    CommandParameter="{Binding .}"/>
+                                            </Border.GestureRecognizers>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
                 </VerticalStackLayout>
-
-
-                <!-- ================================= -->
-                <!-- LISTA DE BLOQUEIOS                 -->
-                <!-- ================================= -->
-
-                <CollectionView
-                    ItemsSource="{Binding Bloqueios}"
-                    HeightRequest="170"
-                    Margin="0,-6,0,0"
-                    VerticalScrollBarVisibility="Never">
-
-                    <CollectionView.ItemTemplate>
-
-                        <DataTemplate x:DataType="models:BloqueioDto">
-
-                            <Border
-                                Margin="0,4"
-                                Padding="12,10"
-                                BackgroundColor="{DynamicResource CinzaCampo}"
-                                Stroke="{DynamicResource CorBorda}"
-                                StrokeThickness="1">
-
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="14"/>
-                                </Border.StrokeShape>
-
-                                <Grid
-                                    ColumnDefinitions="*,40"
-                                    ColumnSpacing="8">
-
-
-                                    <!-- INFORMAÇÕES -->
-                                    <VerticalStackLayout
-                                        Grid.Column="0"
-                                        VerticalOptions="Center"
-                                        Spacing="2">
-
-                                        <Label
-                                            Text="{Binding Titulo}"
-                                            FontSize="13"
-                                            FontAttributes="Bold"
-                                            TextColor="{DynamicResource CorTexto}"
-                                            MaxLines="1"
-                                            LineBreakMode="TailTruncation"/>
-
-                                        <Label
-                                            Text="{Binding Autor}"
-                                            FontSize="11"
-                                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
-                                            MaxLines="1"
-                                            LineBreakMode="TailTruncation"/>
-
-                                    </VerticalStackLayout>
-
-
-                                    <!-- REMOVER -->
-                                    <Border
-                                        Grid.Column="1"
-                                        WidthRequest="36"
-                                        HeightRequest="36"
-                                        HorizontalOptions="End"
-                                        VerticalOptions="Center"
-                                        BackgroundColor="{DynamicResource CorDeFundo}"
-                                        Stroke="{DynamicResource CorBorda}"
-                                        StrokeThickness="1">
-
-                                        <Border.StrokeShape>
-                                            <RoundRectangle CornerRadius="18"/>
-                                        </Border.StrokeShape>
-
-                                        <Label
-                                            Text="✕"
-                                            TextColor="{StaticResource VermelhoAcao}"
-                                            FontSize="16"
-                                            FontAttributes="Bold"
-                                            HorizontalOptions="Center"
-                                            VerticalOptions="Center"/>
-
-                                        <Border.GestureRecognizers>
-
-                                            <TapGestureRecognizer
-                                                Tapped="OnRemoverBloqueioTapped"
-                                                CommandParameter="{Binding .}"/>
-
-                                        </Border.GestureRecognizers>
-
-                                    </Border>
-
-                                </Grid>
-
-                            </Border>
-
-                        </DataTemplate>
-
-                    </CollectionView.ItemTemplate>
-
-                </CollectionView>
-
             </VerticalStackLayout>
-
         </ScrollView>
-
     </Grid>
-
-</ContentPage>
+</ContentPage>

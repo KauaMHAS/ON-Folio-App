@@ -273,122 +273,128 @@
 
                     <GridItemsLayout
                         Orientation="Vertical"
-                        Span="3"
-                        HorizontalItemSpacing="10"
-                        VerticalItemSpacing="16"/>
+                        Span="2"
+                        HorizontalItemSpacing="12"
+                        VerticalItemSpacing="14"/>
 
                 </CollectionView.ItemsLayout>
-
 
                 <CollectionView.ItemTemplate>
 
                     <DataTemplate x:DataType="models:LivroDto">
 
-                        <VerticalStackLayout
-                            WidthRequest="104"
-                            Spacing="5"
-                            HorizontalOptions="Center">
+                        <Border
+                            Padding="10"
+                            Margin="2"
+                            BackgroundColor="{DynamicResource CinzaCampo}"
+                            Stroke="{DynamicResource CorBorda}"
+                            StrokeThickness="1"
+                            HorizontalOptions="Fill">
 
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14"/>
+                            </Border.StrokeShape>
 
-                            <!-- CAPA -->
-                            <Border
-                                WidthRequest="104"
-                                HeightRequest="144"
-                                Padding="0"
-                                BackgroundColor="{DynamicResource CinzaCampo}"
-                                Stroke="{DynamicResource CorBorda}"
-                                StrokeThickness="1">
+                            <VerticalStackLayout Spacing="7" HorizontalOptions="Fill">
 
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="10"/>
-                                </Border.StrokeShape>
+                                <Border
+                                    WidthRequest="106"
+                                    HeightRequest="148"
+                                    Padding="0"
+                                    HorizontalOptions="Center"
+                                    BackgroundColor="{DynamicResource CorDeFundo}"
+                                    Stroke="{DynamicResource CorBorda}"
+                                    StrokeThickness="1">
 
-                                <Grid IsClippedToBounds="True">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="9"/>
+                                    </Border.StrokeShape>
 
-                                    <!-- SEM CAPA -->
-                                    <VerticalStackLayout
-                                        HorizontalOptions="Center"
-                                        VerticalOptions="Center"
-                                        Spacing="2">
+                                    <Grid IsClippedToBounds="True">
 
-                                        <Label
-                                            Text="📖"
-                                            FontSize="23"
-                                            Opacity="0.4"
-                                            HorizontalOptions="Center"/>
+                                        <VerticalStackLayout
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"
+                                            Spacing="2">
 
-                                        <Label
-                                            Text="Sem capa"
-                                            FontSize="9"
-                                            TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
-                                            HorizontalOptions="Center"/>
+                                            <Label
+                                                Text="📖"
+                                                FontSize="23"
+                                                Opacity="0.4"
+                                                HorizontalOptions="Center"/>
 
-                                    </VerticalStackLayout>
+                                            <Label
+                                                Text="Sem capa"
+                                                FontSize="9"
+                                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                                HorizontalOptions="Center"/>
 
+                                        </VerticalStackLayout>
 
-                                    <!-- CAPA REAL -->
-                                    <Image
-                                        Source="{Binding FotoCapa}"
-                                        WidthRequest="104"
-                                        HeightRequest="144"
-                                        Aspect="AspectFit"
+                                        <Image
+                                            Source="{Binding FotoCapa}"
+                                            WidthRequest="106"
+                                            HeightRequest="148"
+                                            Aspect="AspectFit"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"/>
+
+                                    </Grid>
+
+                                </Border>
+
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Fill">
+
+                                    <Label
+                                        Text="{Binding Titulo}"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        TextColor="{DynamicResource CorTexto}"
+                                        MaxLines="2"
+                                        LineBreakMode="TailTruncation"
+                                        HorizontalTextAlignment="Center"/>
+
+                                    <Label
+                                        Text="{Binding Autor}"
+                                        FontSize="10.5"
+                                        TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
+                                        MaxLines="1"
+                                        LineBreakMode="TailTruncation"
+                                        HorizontalTextAlignment="Center"/>
+
+                                </VerticalStackLayout>
+
+                                <Border
+                                    HeightRequest="34"
+                                    HorizontalOptions="Fill"
+                                    BackgroundColor="{StaticResource RoxoVibrante}"
+                                    Stroke="Transparent">
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10"/>
+                                    </Border.StrokeShape>
+
+                                    <Label
+                                        Text="Oferecer"
+                                        FontSize="11"
+                                        FontAttributes="Bold"
+                                        TextColor="White"
                                         HorizontalOptions="Center"
                                         VerticalOptions="Center"/>
 
-                                </Grid>
+                                </Border>
 
-                            </Border>
+                            </VerticalStackLayout>
 
-
-                            <!-- TÍTULO -->
-                            <Label
-                                Text="{Binding Titulo}"
-                                FontSize="11.5"
-                                FontAttributes="Bold"
-                                TextColor="{DynamicResource CorTexto}"
-                                MaxLines="1"
-                                LineBreakMode="TailTruncation"/>
-
-
-                            <!-- AUTOR -->
-                            <Label
-                                Text="{Binding Autor}"
-                                FontSize="10"
-                                TextColor="{DynamicResource CinzaTextoSecundarioEscuro}"
-                                MaxLines="1"
-                                LineBreakMode="TailTruncation"/>
-
-
-                            <!-- OFERECER -->
-                            <Border
-                                HeightRequest="32"
-                                BackgroundColor="{StaticResource RoxoVibrante}"
-                                Stroke="Transparent">
-
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="11"/>
-                                </Border.StrokeShape>
-
-                                <Label
-                                    Text="Oferecer"
-                                    FontSize="10"
-                                    FontAttributes="Bold"
-                                    TextColor="White"
-                                    HorizontalOptions="Center"
-                                    VerticalOptions="Center"/>
-
-                            </Border>
-
-
-                            <VerticalStackLayout.GestureRecognizers>
+                            <Border.GestureRecognizers>
 
                                 <TapGestureRecognizer
                                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DescobrirViewModel}}, Path=SelecionarLivroCommand}"
                                     CommandParameter="{Binding .}"/>
 
-                            </VerticalStackLayout.GestureRecognizers>
+                            </Border.GestureRecognizers>
 
-                        </VerticalStackLayout>
+                        </Border>
 
                     </DataTemplate>
 
