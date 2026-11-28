@@ -10,7 +10,7 @@
     BackgroundColor="{DynamicResource CorDeFundo}">
 
     <ScrollView VerticalScrollBarVisibility="Never">
-        <VerticalStackLayout Padding="20,48,20,32" Spacing="22">
+        <VerticalStackLayout Padding="20,16,20,32" Spacing="22">
 
             <!-- Topo -->
             <Grid ColumnDefinitions="44,*,44">
@@ -85,14 +85,15 @@
                         </CollectionView.ItemTemplate>
                     </CollectionView>
 
-                    <Border HeightRequest="46" BackgroundColor="Transparent"
-                            Stroke="{StaticResource RoxoVibrante}" StrokeThickness="1.2" Padding="12,0">
+                    <Border HeightRequest="46"
+        BackgroundColor="{DynamicResource CinzaCampo}"
+        Stroke="{DynamicResource CorBorda}" StrokeThickness="1" Padding="12,0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="14"/>
                         </Border.StrokeShape>
-                        <Label Text="+  Adicionar fotos" FontSize="12.5" FontAttributes="Bold"
-                               TextColor="{DynamicResource RoxoTexto}"
-                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <Label Text="Adicionar fotos" FontSize="12.5" FontAttributes="Bold"
+           TextColor="{DynamicResource CorTexto}"
+           HorizontalOptions="Center" VerticalOptions="Center"/>
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding AdicionarFotosCommand}"/>
                         </Border.GestureRecognizers>

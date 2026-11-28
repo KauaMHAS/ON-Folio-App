@@ -6,7 +6,6 @@ using System.Collections.ObjectModel;
 
 namespace Saori.App.ViewModels;
 
-// Representa uma foto escolhida, ainda não enviada
 public partial class FotoSelecionada : ObservableObject
 {
     public FileResult Arquivo { get; }
@@ -25,7 +24,7 @@ public partial class CadastroLivroViewModel : ObservableObject
     public CadastroLivroViewModel(LivroService livroService) => _livroService = livroService;
 
     private const int MaxFotos = 5;
-    private const long LimiteBytesFoto = 10 * 1024 * 1024; // 10 MB por imagem
+    private const long LimiteBytesFoto = 10 * 1024 * 1024;
 
     private static readonly string[] ExtensoesImagem = { ".jpg", ".jpeg", ".png", ".webp" };
 
@@ -41,7 +40,6 @@ public partial class CadastroLivroViewModel : ObservableObject
     [ObservableProperty] private string autor = string.Empty;
     [ObservableProperty] private string genero = "Romance";
     [ObservableProperty] private string estado = "Usado";
-
     [ObservableProperty] private string idioma = "Português";
     [ObservableProperty] private string faixaEtaria = "Adulto";
 
@@ -60,29 +58,6 @@ public partial class CadastroLivroViewModel : ObservableObject
 
     [RelayCommand]
     private async Task EscolherFotoAsync()
-    {
-        if (Fotos.Count >= MaxFotos)
-        {
-            MensagemErro = $"Máximo de {MaxFotos} fotos por livro.";
-            return;
-        }
-
-        try
-        {
-            var resultado = await MediaPicker.Default.PickPhotoAsync();
-            if (resultado is null) return;
-
-            Fotos.Add(new FotoSelecionada(resultado, ImageSource.FromFile(resultado.FullPath)));
-        }
-        catch
-        {
-            MensagemErro = "Não foi possível acessar a galeria.";
-        }
-    }
-
-    // Abre o seletor de arquivos do sistema (pastas como Downloads e Documentos)
-    [RelayCommand]
-    private async Task EscolherArquivoAsync()
     {
         MensagemErro = string.Empty;
 
@@ -109,10 +84,18 @@ public partial class CadastroLivroViewModel : ObservableObject
             foreach (var arquivo in lista.Take(vagas))
             {
                 var extensao = Path.GetExtension(arquivo.FileName).ToLowerInvariant();
-                if (!ExtensoesImagem.Contains(extensao)) { ignoradas++; continue; }
+                if (!ExtensoesImagem.Contains(extensao))
+                {
+                    ignoradas++;
+                    continue;
+                }
 
                 await using var stream = await arquivo.OpenReadAsync();
-                if (stream.CanSeek && stream.Length > LimiteBytesFoto) { ignoradas++; continue; }
+                if (stream.CanSeek && stream.Length > LimiteBytesFoto)
+                {
+                    ignoradas++;
+                    continue;
+                }
 
                 Fotos.Add(new FotoSelecionada(arquivo, ImageSource.FromFile(arquivo.FullPath)));
             }
@@ -183,7 +166,11 @@ public partial class CadastroLivroViewModel : ObservableObject
         var (sucesso, erro) = await _livroService.CadastrarAsync(Titulo, Autor, Genero, Estado, arquivos);
         Carregando = false;
 
-        if (!sucesso) { MensagemErro = erro ?? "Erro ao cadastrar livro."; return; }
+        if (!sucesso)
+        {
+            MensagemErro = erro ?? "Erro ao cadastrar livro.";
+            return;
+        }
 
         await Shell.Current.GoToAsync("..");
     }
