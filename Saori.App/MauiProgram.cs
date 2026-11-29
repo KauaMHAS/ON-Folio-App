@@ -9,7 +9,7 @@ namespace Saori.App
     {
         // false = usa a API publicada no Render (celular em qualquer rede)
         // true  = usa a API rodando no seu PC (só para desenvolver)
-        private const bool UsarApiLocal = true;
+        private const bool UsarApiLocal = false;
 
       
         private const string UrlPublicada = "https://saori-api.onrender.com/";

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
@@ -92,6 +93,8 @@ if (!string.IsNullOrWhiteSpace(googleId) && !string.IsNullOrWhiteSpace(googleSeg
         o.SignInScheme = LoginSocialController.EsquemaExterno;
         o.ClientId = googleId;
         o.ClientSecret = googleSegredo;
+        // Foto de perfil da conta Google (vem no campo "picture")
+        o.ClaimActions.MapJsonKey(LoginSocialController.ClaimFoto, "picture", "url");
     });
 }
 
@@ -107,6 +110,16 @@ if (!string.IsNullOrWhiteSpace(facebookId) && !string.IsNullOrWhiteSpace(faceboo
         o.AppSecret = facebookSegredo;
         o.Scope.Add("email");
         o.Fields.Add("email");
+        // Foto de perfil da conta Facebook (ignora a silhueta padrão de quem não tem foto)
+        o.Fields.Add("picture.type(large)");
+        o.ClaimActions.MapCustomJson(LoginSocialController.ClaimFoto, usuario =>
+        {
+            if (!usuario.TryGetProperty("picture", out var foto) ||
+                !foto.TryGetProperty("data", out var dados)) return null;
+            if (dados.TryGetProperty("is_silhouette", out var silhueta) &&
+                silhueta.ValueKind == System.Text.Json.JsonValueKind.True) return null;
+            return dados.TryGetProperty("url", out var url) ? url.GetString() : null;
+        });
     });
 }
 
@@ -175,4 +188,4 @@ app.MapControllers();
 // O Render usa este endereço para saber se a API está viva
 app.MapGet("/saude", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
 
-app.Run();
+app.Run();
